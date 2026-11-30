@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-30T07:57+01:00",
+ "as_of": "2026-11-30T09:22+01:00",
  "timezone": "Europe/Zurich",
  "wow_basis": "Polymarket: implied price from CLOB price history at fetch time vs exactly 7 days earlier (last print at or before, max 24h old). Ornn: settle date vs settle date minus 7 calendar days.",
  "polymarket": [
@@ -12,14 +12,14 @@
    "p75": 3.332142857142857,
    "live_status": "ok",
    "strikes_quoted": 12,
-   "volume_usd": 1207807.581,
-   "open_interest_usd": 192311.67569099998,
+   "volume_usd": 1217393.5610000002,
+   "open_interest_usd": 186415.504907,
    "implied_hist_now": 3.1045454545454545,
-   "implied_hist_7d_ago": 2.9448275862068964,
+   "implied_hist_7d_ago": 2.946428571428571,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": 0.15971786833855806,
-   "wow_pct": 5.423674685969759,
+   "wow_abs": 0.15811688311688332,
+   "wow_pct": 5.366391184573005,
    "strikes": [
     {
      "strike": 2.4,
@@ -31,7 +31,7 @@
     {
      "strike": 2.5,
      "p_yes_now_hist": 0.955,
-     "p_yes_7d_ago": 0.875,
+     "p_yes_7d_ago": 0.885,
      "bid": 0.95,
      "ask": 0.96
     },
@@ -45,14 +45,14 @@
     {
      "strike": 2.7,
      "p_yes_now_hist": 0.895,
-     "p_yes_7d_ago": 0.79,
+     "p_yes_7d_ago": 0.795,
      "bid": 0.89,
      "ask": 0.9
     },
     {
      "strike": 2.8,
      "p_yes_now_hist": 0.875,
-     "p_yes_7d_ago": 0.725,
+     "p_yes_7d_ago": 0.685,
      "bid": 0.87,
      "ask": 0.88
     },
@@ -66,42 +66,42 @@
     {
      "strike": 3.0,
      "p_yes_now_hist": 0.645,
-     "p_yes_7d_ago": 0.42,
+     "p_yes_7d_ago": 0.425,
      "bid": 0.64,
      "ask": 0.65
     },
     {
      "strike": 3.1,
      "p_yes_now_hist": 0.505,
-     "p_yes_7d_ago": 0.3,
+     "p_yes_7d_ago": 0.285,
      "bid": 0.5,
      "ask": 0.51
     },
     {
      "strike": 3.2,
      "p_yes_now_hist": 0.395,
-     "p_yes_7d_ago": 0.2,
+     "p_yes_7d_ago": 0.215,
      "bid": 0.39,
      "ask": 0.4
     },
     {
      "strike": 3.3,
      "p_yes_now_hist": 0.295,
-     "p_yes_7d_ago": 0.195,
+     "p_yes_7d_ago": 0.175,
      "bid": 0.29,
      "ask": 0.3
     },
     {
      "strike": 3.4,
      "p_yes_now_hist": 0.155,
-     "p_yes_7d_ago": 0.195,
+     "p_yes_7d_ago": 0.14,
      "bid": 0.15,
      "ask": 0.16
     },
     {
      "strike": 3.5,
      "p_yes_now_hist": 0.095,
-     "p_yes_7d_ago": 0.06,
+     "p_yes_7d_ago": 0.055,
      "bid": 0.09,
      "ask": 0.1
     }
@@ -117,14 +117,14 @@
    "p75": 3.35,
    "live_status": "ok",
    "strikes_quoted": 19,
-   "volume_usd": 1931749.3308309999,
-   "open_interest_usd": 168255.36046899998,
+   "volume_usd": 1932149.3308309999,
+   "open_interest_usd": 167895.360469,
    "implied_hist_now": 3.040909090909091,
-   "implied_hist_7d_ago": null,
+   "implied_hist_7d_ago": 2.84375,
    "hist_status_now": "ok",
-   "hist_status_7d": "flat ladder (all strikes ~same price: market not yet trading)",
-   "wow_abs": null,
-   "wow_pct": null,
+   "hist_status_7d": "ok",
+   "wow_abs": 0.197159090909091,
+   "wow_pct": 6.933066933066945,
    "strikes": [
     {
      "strike": 1.5,
@@ -143,91 +143,91 @@
     {
      "strike": 2.3,
      "p_yes_now_hist": 0.925,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.92,
      "ask": 0.93
     },
     {
      "strike": 2.4,
      "p_yes_now_hist": 0.915,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.86,
      "bid": 0.91,
      "ask": 0.92
     },
     {
      "strike": 2.5,
      "p_yes_now_hist": 0.855,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.79,
      "bid": 0.85,
      "ask": 0.86
     },
     {
      "strike": 2.6,
      "p_yes_now_hist": 0.815,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.71,
      "bid": 0.81,
      "ask": 0.82
     },
     {
      "strike": 2.7,
      "p_yes_now_hist": 0.755,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.625,
      "bid": 0.75,
      "ask": 0.76
     },
     {
      "strike": 2.8,
      "p_yes_now_hist": 0.655,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.535,
      "bid": 0.65,
      "ask": 0.66
     },
     {
      "strike": 2.9,
-     "p_yes_now_hist": 0.575,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.57,
-     "ask": 0.58
+     "p_yes_now_hist": 0.585,
+     "p_yes_7d_ago": 0.455,
+     "bid": 0.58,
+     "ask": 0.59
     },
     {
      "strike": 3.0,
      "p_yes_now_hist": 0.545,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.365,
      "bid": 0.54,
      "ask": 0.55
     },
     {
      "strike": 3.1,
      "p_yes_now_hist": 0.435,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.3,
      "bid": 0.43,
      "ask": 0.44
     },
     {
      "strike": 3.2,
      "p_yes_now_hist": 0.355,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.23,
      "bid": 0.35,
      "ask": 0.36
     },
     {
      "strike": 3.3,
      "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.17,
      "bid": 0.27,
      "ask": 0.28
     },
     {
      "strike": 3.4,
      "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.12,
      "bid": 0.22,
      "ask": 0.23
     },
     {
      "strike": 3.5,
      "p_yes_now_hist": 0.195,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.19,
      "ask": 0.2
     },
@@ -241,7 +241,7 @@
     {
      "strike": 3.7,
      "p_yes_now_hist": 0.125,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.12,
      "ask": 0.13
     },
@@ -254,10 +254,10 @@
     },
     {
      "strike": 4.5,
-     "p_yes_now_hist": 0.0345,
+     "p_yes_now_hist": 0.033,
      "p_yes_7d_ago": null,
      "bid": 0.032,
-     "ask": 0.037
+     "ask": 0.034
     }
    ],
    "url": "https://polymarket.com/event/h100-average-rental-price-in-january-2027"
@@ -271,14 +271,14 @@
    "p75": 3.6125000000000003,
    "live_status": "ok",
    "strikes_quoted": 14,
-   "volume_usd": 525064.9165279999,
-   "open_interest_usd": 42063.914076999994,
+   "volume_usd": 525066.956528,
+   "open_interest_usd": 42063.914077,
    "implied_hist_now": 3.0357142857142856,
-   "implied_hist_7d_ago": null,
+   "implied_hist_7d_ago": 2.896774193548387,
    "hist_status_now": "ok",
-   "hist_status_7d": "flat ladder (all strikes ~same price: market not yet trading)",
-   "wow_abs": null,
-   "wow_pct": null,
+   "hist_status_7d": "ok",
+   "wow_abs": 0.13894009216589875,
+   "wow_pct": 4.796372892141276,
    "strikes": [
     {
      "strike": 1.4,
@@ -297,63 +297,63 @@
     {
      "strike": 2.2,
      "p_yes_now_hist": 0.915,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.87,
      "bid": 0.91,
      "ask": 0.92
     },
     {
      "strike": 2.4,
      "p_yes_now_hist": 0.805,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.8,
      "bid": 0.8,
      "ask": 0.81
     },
     {
      "strike": 2.6,
      "p_yes_now_hist": 0.755,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.705,
      "bid": 0.75,
      "ask": 0.76
     },
     {
      "strike": 2.8,
      "p_yes_now_hist": 0.635,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.575,
      "bid": 0.63,
      "ask": 0.64
     },
     {
      "strike": 3.0,
      "p_yes_now_hist": 0.525,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.42,
      "bid": 0.52,
      "ask": 0.53
     },
     {
      "strike": 3.2,
      "p_yes_now_hist": 0.385,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.345,
      "bid": 0.38,
      "ask": 0.39
     },
     {
      "strike": 3.4,
      "p_yes_now_hist": 0.325,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.225,
      "bid": 0.32,
      "ask": 0.33
     },
     {
      "strike": 3.6,
      "p_yes_now_hist": 0.255,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.16,
      "bid": 0.25,
      "ask": 0.26
     },
     {
      "strike": 3.8,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.145,
      "bid": 0.17,
      "ask": 0.18
     },
@@ -390,8 +390,8 @@
    "p75": 3.5300000000000002,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 890143.773909,
-   "open_interest_usd": 64446.69314799999,
+   "volume_usd": 890168.336694,
+   "open_interest_usd": 64481.60593300001,
    "implied_hist_now": 3.0076923076923077,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -416,7 +416,7 @@
     {
      "strike": 2.0,
      "p_yes_now_hist": 0.905,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.9,
      "ask": 0.91
     },
@@ -437,14 +437,14 @@
     {
      "strike": 2.6,
      "p_yes_now_hist": 0.665,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.66,
      "ask": 0.67
     },
     {
      "strike": 2.8,
      "p_yes_now_hist": 0.595,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.59,
      "ask": 0.6
     },
@@ -513,11 +513,11 @@
    "month": "2027-06",
    "implied_live_book": 2.944444444444444,
    "p25": 2.2142857142857144,
-   "p75": 3.8833333333333333,
+   "p75": 3.9,
    "live_status": "ok",
    "strikes_quoted": 18,
    "volume_usd": 434025.087559,
-   "open_interest_usd": 65184.540694,
+   "open_interest_usd": 65184.540693999996,
    "implied_hist_now": 2.944444444444444,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -535,14 +535,14 @@
     {
      "strike": 1.8,
      "p_yes_now_hist": 0.835,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.83,
      "ask": 0.84
     },
     {
      "strike": 2.0,
      "p_yes_now_hist": 0.815,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.81,
      "ask": 0.82
     },
@@ -556,21 +556,21 @@
     {
      "strike": 2.4,
      "p_yes_now_hist": 0.685,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.68,
      "ask": 0.69
     },
     {
      "strike": 2.6,
      "p_yes_now_hist": 0.625,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.62,
      "ask": 0.63
     },
     {
      "strike": 2.8,
      "p_yes_now_hist": 0.565,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.475,
      "bid": 0.56,
      "ask": 0.57
     },
@@ -598,21 +598,21 @@
     {
      "strike": 3.6,
      "p_yes_now_hist": 0.335,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.33,
      "ask": 0.34
     },
     {
      "strike": 3.8,
-     "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.27,
-     "ask": 0.28
+     "p_yes_now_hist": 0.285,
+     "p_yes_7d_ago": 0.49,
+     "bid": 0.28,
+     "ask": 0.29
     },
     {
      "strike": 4.0,
      "p_yes_now_hist": 0.215,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.21,
      "ask": 0.22
     },
@@ -664,7 +664,7 @@
    "live_status": "ok",
    "strikes_quoted": 22,
    "volume_usd": 191383.001516,
-   "open_interest_usd": 26851.405664000005,
+   "open_interest_usd": 26851.405663999998,
    "implied_hist_now": 2.73,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -703,7 +703,7 @@
     {
      "strike": 2.0,
      "p_yes_now_hist": 0.725,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.72,
      "ask": 0.73
     },
@@ -717,7 +717,7 @@
     {
      "strike": 2.4,
      "p_yes_now_hist": 0.615,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.61,
      "ask": 0.62
     },
@@ -731,14 +731,14 @@
     {
      "strike": 2.8,
      "p_yes_now_hist": 0.465,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.46,
      "ask": 0.47
     },
     {
      "strike": 3.0,
      "p_yes_now_hist": 0.425,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.42,
      "ask": 0.43
     },
@@ -752,7 +752,7 @@
     {
      "strike": 3.4,
      "p_yes_now_hist": 0.395,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.39,
      "ask": 0.4
     },
@@ -766,14 +766,14 @@
     {
      "strike": 3.8,
      "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.465,
      "bid": 0.27,
      "ask": 0.28
     },
     {
      "strike": 4.0,
      "p_yes_now_hist": 0.265,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.26,
      "ask": 0.27
     },
@@ -841,11 +841,11 @@
    "volume_usd": 122328.680123,
    "open_interest_usd": 42062.680609999996,
    "implied_hist_now": 2.90625,
-   "implied_hist_7d_ago": 2.5428571428571427,
+   "implied_hist_7d_ago": 2.6724137931034484,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": 0.3633928571428573,
-   "wow_pct": 14.29073033707866,
+   "wow_abs": 0.2338362068965516,
+   "wow_pct": 8.749999999999991,
    "strikes": [
     {
      "strike": 0.5,
@@ -871,49 +871,49 @@
     {
      "strike": 2.0,
      "p_yes_now_hist": 0.725,
-     "p_yes_7d_ago": 0.63,
+     "p_yes_7d_ago": 0.655,
      "bid": 0.72,
      "ask": 0.73
     },
     {
      "strike": 2.5,
      "p_yes_now_hist": 0.565,
-     "p_yes_7d_ago": 0.515,
+     "p_yes_7d_ago": 0.55,
      "bid": 0.56,
      "ask": 0.57
     },
     {
      "strike": 3.0,
      "p_yes_now_hist": 0.485,
-     "p_yes_7d_ago": 0.34,
+     "p_yes_7d_ago": 0.405,
      "bid": 0.48,
      "ask": 0.49
     },
     {
      "strike": 3.5,
      "p_yes_now_hist": 0.335,
-     "p_yes_7d_ago": 0.24,
+     "p_yes_7d_ago": 0.3,
      "bid": 0.33,
      "ask": 0.34
     },
     {
      "strike": 4.0,
      "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.25,
+     "p_yes_7d_ago": 0.255,
      "bid": 0.27,
      "ask": 0.28
     },
     {
      "strike": 4.5,
      "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.165,
+     "p_yes_7d_ago": 0.175,
      "bid": 0.22,
      "ask": 0.23
     },
     {
      "strike": 5.0,
      "p_yes_now_hist": 0.165,
-     "p_yes_7d_ago": 0.13,
+     "p_yes_7d_ago": 0.125,
      "bid": 0.16,
      "ask": 0.17
     },
@@ -935,8 +935,8 @@
      "strike": 10.0,
      "p_yes_now_hist": 0.095,
      "p_yes_7d_ago": null,
-     "bid": 0.09,
-     "ask": 0.1
+     "bid": 0.1,
+     "ask": 0.11
     }
    ],
    "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2027"
@@ -946,18 +946,18 @@
    "chip": "H100",
    "month": "2028-12",
    "implied_live_book": 1.9722222222222223,
-   "p25": 0.75,
+   "p25": 0.725,
    "p75": 3.6875,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 272376.593544,
-   "open_interest_usd": 28935.674302,
+   "volume_usd": 276553.089648,
+   "open_interest_usd": 28218.194301,
    "implied_hist_now": 1.9722222222222223,
-   "implied_hist_7d_ago": 1.9166666666666665,
+   "implied_hist_7d_ago": 1.9848484848484849,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": 0.0555555555555558,
-   "wow_pct": 2.898550724637694,
+   "wow_abs": -0.012626262626262541,
+   "wow_pct": -0.6361323155216203,
    "strikes": [
     {
      "strike": 0.25,
@@ -975,43 +975,43 @@
     },
     {
      "strike": 1.0,
-     "p_yes_now_hist": 0.705,
+     "p_yes_now_hist": 0.695,
      "p_yes_7d_ago": 0.8,
-     "bid": 0.7,
-     "ask": 0.71
+     "bid": 0.69,
+     "ask": 0.7
     },
     {
      "strike": 1.5,
      "p_yes_now_hist": 0.585,
-     "p_yes_7d_ago": 0.625,
+     "p_yes_7d_ago": 0.66,
      "bid": 0.58,
      "ask": 0.59
     },
     {
      "strike": 2.0,
      "p_yes_now_hist": 0.495,
-     "p_yes_7d_ago": 0.475,
+     "p_yes_7d_ago": 0.495,
      "bid": 0.49,
      "ask": 0.5
     },
     {
      "strike": 2.5,
-     "p_yes_now_hist": 0.405,
-     "p_yes_7d_ago": 0.385,
-     "bid": 0.4,
-     "ask": 0.41
+     "p_yes_now_hist": 0.415,
+     "p_yes_7d_ago": 0.395,
+     "bid": 0.41,
+     "ask": 0.42
     },
     {
      "strike": 3.0,
      "p_yes_now_hist": 0.305,
-     "p_yes_7d_ago": 0.3,
+     "p_yes_7d_ago": 0.31,
      "bid": 0.3,
      "ask": 0.31
     },
     {
      "strike": 3.5,
      "p_yes_now_hist": 0.265,
-     "p_yes_7d_ago": 0.255,
+     "p_yes_7d_ago": 0.265,
      "bid": 0.26,
      "ask": 0.27
     },
@@ -1024,15 +1024,15 @@
     },
     {
      "strike": 4.5,
-     "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.145,
-     "bid": 0.2,
-     "ask": 0.21
+     "p_yes_now_hist": 0.195,
+     "p_yes_7d_ago": 0.155,
+     "bid": 0.19,
+     "ask": 0.2
     },
     {
      "strike": 5.0,
      "p_yes_now_hist": 0.185,
-     "p_yes_7d_ago": 0.13,
+     "p_yes_7d_ago": 0.115,
      "bid": 0.18,
      "ask": 0.19
     },
@@ -1076,8 +1076,8 @@
    "p75": 9.922222222222222,
    "live_status": "ok",
    "strikes_quoted": 18,
-   "volume_usd": 2038459.556943,
-   "open_interest_usd": 161398.40343299997,
+   "volume_usd": 2041989.274912,
+   "open_interest_usd": 162938.402585,
    "implied_hist_now": 9.40909090909091,
    "implied_hist_7d_ago": 9.0625,
    "hist_status_now": "ok",
@@ -1094,43 +1094,43 @@
     },
     {
      "strike": 7.4,
-     "p_yes_now_hist": 0.965,
+     "p_yes_now_hist": 0.9675,
      "p_yes_7d_ago": null,
-     "bid": 0.96,
+     "bid": 0.965,
      "ask": 0.97
     },
     {
      "strike": 7.8,
-     "p_yes_now_hist": 0.935,
-     "p_yes_7d_ago": 0.8,
-     "bid": 0.93,
-     "ask": 0.94
+     "p_yes_now_hist": 0.945,
+     "p_yes_7d_ago": 0.815,
+     "bid": 0.94,
+     "ask": 0.95
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.905,
-     "p_yes_7d_ago": 0.775,
+     "p_yes_7d_ago": 0.79,
      "bid": 0.9,
      "ask": 0.91
     },
     {
      "strike": 8.2,
      "p_yes_now_hist": 0.865,
-     "p_yes_7d_ago": 0.785,
+     "p_yes_7d_ago": 0.775,
      "bid": 0.86,
      "ask": 0.87
     },
     {
      "strike": 8.4,
-     "p_yes_now_hist": 0.805,
+     "p_yes_now_hist": 0.815,
      "p_yes_7d_ago": 0.69,
-     "bid": 0.8,
-     "ask": 0.81
+     "bid": 0.81,
+     "ask": 0.82
     },
     {
      "strike": 8.6,
      "p_yes_now_hist": 0.785,
-     "p_yes_7d_ago": 0.655,
+     "p_yes_7d_ago": 0.675,
      "bid": 0.78,
      "ask": 0.79
     },
@@ -1179,21 +1179,21 @@
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.215,
-     "p_yes_7d_ago": 0.325,
+     "p_yes_7d_ago": 0.205,
      "bid": 0.21,
      "ask": 0.22
     },
     {
      "strike": 10.2,
      "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.22,
-     "bid": 0.14,
-     "ask": 0.15
+     "p_yes_7d_ago": 0.155,
+     "bid": 0.13,
+     "ask": 0.14
     },
     {
      "strike": 10.4,
      "p_yes_now_hist": 0.095,
-     "p_yes_7d_ago": 0.22,
+     "p_yes_7d_ago": 0.165,
      "bid": 0.09,
      "ask": 0.1
     },
@@ -1219,18 +1219,18 @@
    "chip": "B200",
    "month": "2027-01",
    "implied_live_book": 9.367647058823529,
-   "p25": 8.425,
+   "p25": 8.431818181818182,
    "p75": 10.425,
    "live_status": "ok",
    "strikes_quoted": 14,
-   "volume_usd": 708416.1191969999,
-   "open_interest_usd": 104042.08934199999,
-   "implied_hist_now": 9.442307692307692,
-   "implied_hist_7d_ago": 10.0,
+   "volume_usd": 710212.902833,
+   "open_interest_usd": 104970.17816199997,
+   "implied_hist_now": 9.367647058823529,
+   "implied_hist_7d_ago": 8.95,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.5576923076923084,
-   "wow_pct": -5.576923076923079,
+   "wow_abs": 0.4176470588235297,
+   "wow_pct": 4.666447584620448,
    "strikes": [
     {
      "strike": 4.0,
@@ -1242,63 +1242,63 @@
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.9495,
-     "p_yes_7d_ago": 0.925,
+     "p_yes_7d_ago": 0.91,
      "bid": 0.949,
      "ask": 0.95
     },
     {
      "strike": 7.5,
-     "p_yes_now_hist": 0.895,
-     "p_yes_7d_ago": 0.945,
-     "bid": 0.89,
-     "ask": 0.9
+     "p_yes_now_hist": 0.905,
+     "p_yes_7d_ago": 0.92,
+     "bid": 0.9,
+     "ask": 0.91
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.835,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.83,
-     "ask": 0.84
+     "p_yes_now_hist": 0.845,
+     "p_yes_7d_ago": 0.77,
+     "bid": 0.84,
+     "ask": 0.85
     },
     {
      "strike": 8.5,
      "p_yes_now_hist": 0.735,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.635,
      "bid": 0.73,
      "ask": 0.74
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.615,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.625,
+     "p_yes_7d_ago": 0.485,
      "bid": 0.62,
      "ask": 0.63
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.485,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.455,
+     "p_yes_7d_ago": 0.345,
      "bid": 0.45,
      "ask": 0.46
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.335,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.23,
      "bid": 0.33,
      "ask": 0.34
     },
     {
      "strike": 10.5,
      "p_yes_now_hist": 0.235,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.15,
      "bid": 0.23,
      "ask": 0.24
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.095,
      "bid": 0.14,
      "ask": 0.15
     },
@@ -1311,23 +1311,23 @@
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.075,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.07,
-     "ask": 0.08
+     "p_yes_now_hist": 0.065,
+     "p_yes_7d_ago": 0.49,
+     "bid": 0.06,
+     "ask": 0.07
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.0505,
+     "p_yes_now_hist": 0.044,
      "p_yes_7d_ago": null,
-     "bid": 0.044,
-     "ask": 0.048
+     "bid": 0.043,
+     "ask": 0.045
     },
     {
      "strike": 15.5,
-     "p_yes_now_hist": 0.027,
+     "p_yes_now_hist": 0.0255,
      "p_yes_7d_ago": null,
-     "bid": 0.021,
+     "bid": 0.02,
      "ask": 0.03
     }
    ],
@@ -1342,8 +1342,8 @@
    "p75": 10.475,
    "live_status": "ok",
    "strikes_quoted": 16,
-   "volume_usd": 689497.518261,
-   "open_interest_usd": 57304.445116,
+   "volume_usd": 691058.208261,
+   "open_interest_usd": 57515.495116000006,
    "implied_hist_now": 9.288461538461538,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -1381,7 +1381,7 @@
     },
     {
      "strike": 7.5,
-     "p_yes_now_hist": 0.825,
+     "p_yes_now_hist": 0.815,
      "p_yes_7d_ago": 0.5,
      "bid": 0.81,
      "ask": 0.82
@@ -1403,56 +1403,56 @@
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.575,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.57,
      "ask": 0.58
     },
     {
      "strike": 9.5,
      "p_yes_now_hist": 0.445,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.44,
      "ask": 0.45
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.345,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.475,
      "bid": 0.34,
      "ask": 0.35
     },
     {
      "strike": 10.5,
      "p_yes_now_hist": 0.245,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.52,
      "bid": 0.24,
      "ask": 0.25
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.525,
      "bid": 0.17,
      "ask": 0.18
     },
     {
      "strike": 11.5,
      "p_yes_now_hist": 0.155,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.15,
      "ask": 0.16
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.085,
+     "p_yes_now_hist": 0.095,
      "p_yes_7d_ago": 0.5,
-     "bid": 0.08,
-     "ask": 0.09
+     "bid": 0.09,
+     "ask": 0.1
     },
     {
      "strike": 12.5,
      "p_yes_now_hist": 0.075,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.07,
      "ask": 0.08
     },
@@ -1471,12 +1471,12 @@
    "chip": "B200",
    "month": "2027-03",
    "implied_live_book": 9.107142857142858,
-   "p25": 7.65625,
+   "p25": 7.625,
    "p75": 11.208333333333334,
    "live_status": "ok",
    "strikes_quoted": 17,
-   "volume_usd": 748173.983544,
-   "open_interest_usd": 159006.401259,
+   "volume_usd": 867816.864151,
+   "open_interest_usd": 67662.218267,
    "implied_hist_now": 9.107142857142858,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -1486,7 +1486,7 @@
    "strikes": [
     {
      "strike": 3.5,
-     "p_yes_now_hist": 0.957,
+     "p_yes_now_hist": 0.9595,
      "p_yes_7d_ago": null,
      "bid": 0.959,
      "ask": 0.96
@@ -1501,7 +1501,7 @@
     {
      "strike": 6.5,
      "p_yes_now_hist": 0.855,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.85,
      "ask": 0.86
     },
@@ -1515,23 +1515,23 @@
     {
      "strike": 7.5,
      "p_yes_now_hist": 0.775,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.77,
      "ask": 0.78
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.695,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.69,
-     "ask": 0.7
+     "p_yes_now_hist": 0.675,
+     "p_yes_7d_ago": 0.49,
+     "bid": 0.67,
+     "ask": 0.68
     },
     {
      "strike": 8.5,
-     "p_yes_now_hist": 0.645,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.64,
-     "ask": 0.65
+     "p_yes_now_hist": 0.605,
+     "p_yes_7d_ago": 0.49,
+     "bid": 0.6,
+     "ask": 0.61
     },
     {
      "strike": 9.0,
@@ -1543,41 +1543,41 @@
     {
      "strike": 9.5,
      "p_yes_now_hist": 0.445,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.44,
      "ask": 0.45
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.375,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.37,
      "ask": 0.38
     },
     {
      "strike": 10.5,
      "p_yes_now_hist": 0.315,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.31,
      "ask": 0.32
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.27,
      "ask": 0.28
     },
     {
      "strike": 11.5,
      "p_yes_now_hist": 0.215,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.21,
      "ask": 0.22
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.185,
+     "p_yes_now_hist": 0.175,
      "p_yes_7d_ago": 0.5,
      "bid": 0.17,
      "ask": 0.18
@@ -1615,14 +1615,14 @@
    "p75": 12.0625,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 1062442.6507,
-   "open_interest_usd": 102588.05738000001,
+   "volume_usd": 1064342.5207,
+   "open_interest_usd": 103448.22738,
    "implied_hist_now": 8.458333333333334,
-   "implied_hist_7d_ago": null,
+   "implied_hist_7d_ago": 8.5,
    "hist_status_now": "ok",
-   "hist_status_7d": "flat ladder (all strikes ~same price: market not yet trading)",
-   "wow_abs": null,
-   "wow_pct": null,
+   "hist_status_7d": "ok",
+   "wow_abs": -0.041666666666666075,
+   "wow_pct": -0.4901960784313708,
    "strikes": [
     {
      "strike": 1.5,
@@ -1641,70 +1641,70 @@
     {
      "strike": 5.0,
      "p_yes_now_hist": 0.785,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.835,
      "bid": 0.78,
      "ask": 0.79
     },
     {
      "strike": 6.0,
      "p_yes_now_hist": 0.775,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.785,
      "bid": 0.77,
      "ask": 0.78
     },
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.675,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.715,
      "bid": 0.67,
      "ask": 0.68
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.555,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.565,
      "bid": 0.55,
      "ask": 0.56
     },
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.435,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.435,
      "bid": 0.43,
      "ask": 0.44
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.335,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.335,
      "bid": 0.33,
      "ask": 0.34
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.295,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.27,
      "bid": 0.29,
      "ask": 0.3
     },
     {
      "strike": 12.0,
      "p_yes_now_hist": 0.255,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.215,
      "bid": 0.25,
      "ask": 0.26
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.225,
+     "p_yes_7d_ago": 0.185,
      "bid": 0.17,
      "ask": 0.18
     },
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.155,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.165,
      "bid": 0.15,
      "ask": 0.16
     },
@@ -1741,8 +1741,8 @@
    "p75": 10.9,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 145978.024436,
-   "open_interest_usd": 48423.592238,
+   "volume_usd": 145998.024436,
+   "open_interest_usd": 48443.592238,
    "implied_hist_now": 7.642857142857143,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -1767,35 +1767,35 @@
     {
      "strike": 5.0,
      "p_yes_now_hist": 0.765,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.495,
      "bid": 0.76,
      "ask": 0.77
     },
     {
      "strike": 6.0,
      "p_yes_now_hist": 0.675,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.515,
      "bid": 0.67,
      "ask": 0.68
     },
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.545,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.54,
      "ask": 0.55
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.475,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.47,
      "ask": 0.48
     },
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.375,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.37,
      "ask": 0.38
     },
@@ -1809,7 +1809,7 @@
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.245,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.24,
      "ask": 0.25
     },
@@ -1823,14 +1823,14 @@
     {
      "strike": 13.0,
      "p_yes_now_hist": 0.195,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.19,
      "ask": 0.2
     },
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.17,
      "ask": 0.18
     },
@@ -1867,14 +1867,14 @@
    "p75": 11.5,
    "live_status": "ok",
    "strikes_quoted": 16,
-   "volume_usd": 227472.663832,
-   "open_interest_usd": 49712.67357900001,
-   "implied_hist_now": 7.318181818181818,
-   "implied_hist_7d_ago": null,
+   "volume_usd": 229786.833832,
+   "open_interest_usd": 48863.473581000006,
+   "implied_hist_now": 7.5,
+   "implied_hist_7d_ago": 8.45945945945946,
    "hist_status_now": "ok",
-   "hist_status_7d": "flat ladder (all strikes ~same price: market not yet trading)",
-   "wow_abs": null,
-   "wow_pct": null,
+   "hist_status_7d": "ok",
+   "wow_abs": -0.9594594594594597,
+   "wow_pct": -11.341853035143767,
    "strikes": [
     {
      "strike": 1.5,
@@ -1913,50 +1913,50 @@
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.425,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.465,
+     "p_yes_7d_ago": 0.585,
      "bid": 0.46,
      "ask": 0.47
     },
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.335,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.475,
      "bid": 0.33,
      "ask": 0.34
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.295,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.365,
      "bid": 0.29,
      "ask": 0.3
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.265,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.285,
      "bid": 0.26,
      "ask": 0.27
     },
     {
      "strike": 12.0,
      "p_yes_now_hist": 0.235,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.235,
      "bid": 0.23,
      "ask": 0.24
     },
     {
      "strike": 13.0,
      "p_yes_now_hist": 0.215,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.195,
      "bid": 0.21,
      "ask": 0.22
     },
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.165,
      "bid": 0.2,
      "ask": 0.21
     },
@@ -1996,12 +1996,12 @@
    "chip": "B200",
    "month": "2028-12",
    "implied_live_book": 5.318181818181818,
-   "p25": 2.0625,
+   "p25": 1.9444444444444444,
    "p75": 9.833333333333334,
    "live_status": "ok",
    "strikes_quoted": 18,
-   "volume_usd": 376329.252024,
-   "open_interest_usd": 72138.83743799999,
+   "volume_usd": 377609.902024,
+   "open_interest_usd": 72352.327438,
    "implied_hist_now": 5.318181818181818,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -2027,8 +2027,8 @@
      "strike": 3.0,
      "p_yes_now_hist": 0.655,
      "p_yes_7d_ago": null,
-     "bid": 0.67,
-     "ask": 0.68
+     "bid": 0.65,
+     "ask": 0.66
     },
     {
      "strike": 5.0,
@@ -2047,14 +2047,14 @@
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.375,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.37,
      "ask": 0.38
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.315,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.31,
      "ask": 0.32
     },
@@ -2075,14 +2075,14 @@
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.245,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.24,
      "ask": 0.25
     },
     {
      "strike": 12.0,
      "p_yes_now_hist": 0.235,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.23,
      "ask": 0.24
     },
@@ -2096,7 +2096,7 @@
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.17,
      "ask": 0.18
     },
@@ -2142,19 +2142,19 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2026-12",
-   "implied_live_book": 11.046875,
-   "p25": 10.375,
-   "p75": 11.9375,
+   "implied_live_book": 10.98913043478261,
+   "p25": 10.403846153846153,
+   "p75": 11.875,
    "live_status": "ok",
    "strikes_quoted": 12,
-   "volume_usd": 1135489.193412,
-   "open_interest_usd": 108118.20270600001,
+   "volume_usd": 1137484.933412,
+   "open_interest_usd": 107176.00470500001,
    "implied_hist_now": 10.988636363636363,
-   "implied_hist_7d_ago": 11.63953488372093,
+   "implied_hist_7d_ago": 11.6375,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.6508985200845672,
-   "wow_pct": -5.592135137589693,
+   "wow_abs": -0.648863636363636,
+   "wow_pct": -5.575627380138659,
    "strikes": [
     {
      "strike": 6.5,
@@ -2165,10 +2165,10 @@
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.925,
+     "p_yes_now_hist": 0.905,
      "p_yes_7d_ago": 0.915,
-     "bid": 0.92,
-     "ask": 0.93
+     "bid": 0.9,
+     "ask": 0.91
     },
     {
      "strike": 10.0,
@@ -2180,51 +2180,51 @@
     {
      "strike": 10.5,
      "p_yes_now_hist": 0.715,
-     "p_yes_7d_ago": 0.79,
-     "bid": 0.71,
-     "ask": 0.72
+     "p_yes_7d_ago": 0.83,
+     "bid": 0.72,
+     "ask": 0.73
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.495,
-     "p_yes_7d_ago": 0.71,
-     "bid": 0.51,
-     "ask": 0.52
+     "p_yes_7d_ago": 0.715,
+     "bid": 0.49,
+     "ask": 0.5
     },
     {
      "strike": 11.5,
      "p_yes_now_hist": 0.355,
-     "p_yes_7d_ago": 0.56,
+     "p_yes_7d_ago": 0.555,
      "bid": 0.35,
      "ask": 0.36
     },
     {
      "strike": 12.0,
      "p_yes_now_hist": 0.235,
-     "p_yes_7d_ago": 0.345,
-     "bid": 0.23,
-     "ask": 0.24
+     "p_yes_7d_ago": 0.355,
+     "bid": 0.21,
+     "ask": 0.22
     },
     {
      "strike": 12.5,
-     "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.275,
-     "bid": 0.17,
-     "ask": 0.18
+     "p_yes_now_hist": 0.165,
+     "p_yes_7d_ago": 0.245,
+     "bid": 0.13,
+     "ask": 0.14
     },
     {
      "strike": 13.0,
      "p_yes_now_hist": 0.125,
-     "p_yes_7d_ago": 0.2,
-     "bid": 0.12,
-     "ask": 0.13
+     "p_yes_7d_ago": 0.185,
+     "bid": 0.1,
+     "ask": 0.11
     },
     {
      "strike": 13.5,
      "p_yes_now_hist": 0.105,
-     "p_yes_7d_ago": 0.135,
-     "bid": 0.1,
-     "ask": 0.11
+     "p_yes_7d_ago": 0.13,
+     "bid": 0.07,
+     "ask": 0.08
     },
     {
      "strike": 14.0,
@@ -2236,7 +2236,7 @@
     {
      "strike": 14.5,
      "p_yes_now_hist": 0.0135,
-     "p_yes_7d_ago": 0.06,
+     "p_yes_7d_ago": 0.065,
      "bid": 0.013,
      "ask": 0.014
     }
@@ -2248,12 +2248,12 @@
    "chip": "B300",
    "month": "2027-01",
    "implied_live_book": 11.125,
-   "p25": 10.022727272727273,
-   "p75": 12.625,
+   "p25": 9.972222222222221,
+   "p75": 12.583333333333334,
    "live_status": "ok",
    "strikes_quoted": 16,
-   "volume_usd": 1519886.209506,
-   "open_interest_usd": 136825.18526800003,
+   "volume_usd": 1526827.242006,
+   "open_interest_usd": 138921.179476,
    "implied_hist_now": 11.125,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -2271,27 +2271,27 @@
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.915,
-     "p_yes_7d_ago": 0.525,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.91,
      "ask": 0.92
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.845,
+     "p_yes_now_hist": 0.835,
      "p_yes_7d_ago": 0.5,
-     "bid": 0.84,
-     "ask": 0.85
+     "bid": 0.83,
+     "ask": 0.84
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.755,
+     "p_yes_now_hist": 0.745,
      "p_yes_7d_ago": 0.5,
-     "bid": 0.75,
-     "ask": 0.76
+     "bid": 0.74,
+     "ask": 0.75
     },
     {
      "strike": 10.5,
-     "p_yes_now_hist": 0.615,
+     "p_yes_now_hist": 0.645,
      "p_yes_7d_ago": 0.5,
      "bid": 0.64,
      "ask": 0.65
@@ -2306,7 +2306,7 @@
     {
      "strike": 11.5,
      "p_yes_now_hist": 0.425,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.42,
      "ask": 0.43
     },
@@ -2320,35 +2320,35 @@
     {
      "strike": 12.5,
      "p_yes_now_hist": 0.265,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.26,
      "ask": 0.27
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.2,
-     "ask": 0.21
+     "p_yes_now_hist": 0.175,
+     "p_yes_7d_ago": 0.51,
+     "bid": 0.17,
+     "ask": 0.18
     },
     {
      "strike": 13.5,
      "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.14,
-     "ask": 0.15
+     "p_yes_7d_ago": 0.51,
+     "bid": 0.1,
+     "ask": 0.11
     },
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.105,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.1,
      "ask": 0.11
     },
     {
      "strike": 14.5,
      "p_yes_now_hist": 0.065,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.06,
      "ask": 0.07
     },
@@ -2362,7 +2362,7 @@
     {
      "strike": 15.5,
      "p_yes_now_hist": 0.0505,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.05,
      "ask": 0.051
     },
@@ -2381,18 +2381,18 @@
    "chip": "B300",
    "month": "2027-02",
    "implied_live_book": 10.928571428571429,
-   "p25": 9.633333333333333,
-   "p75": 13.15,
+   "p25": 9.607142857142858,
+   "p75": 13.227272727272727,
    "live_status": "ok",
    "strikes_quoted": 13,
-   "volume_usd": 489244.925627,
-   "open_interest_usd": 56991.692375,
+   "volume_usd": 489868.925627,
+   "open_interest_usd": 56791.692374,
    "implied_hist_now": 10.928571428571429,
-   "implied_hist_7d_ago": null,
+   "implied_hist_7d_ago": 11.5,
    "hist_status_now": "ok",
-   "hist_status_7d": "flat ladder (all strikes ~same price: market not yet trading)",
-   "wow_abs": null,
-   "wow_pct": null,
+   "hist_status_7d": "ok",
+   "wow_abs": -0.5714285714285712,
+   "wow_pct": -4.968944099378881,
    "strikes": [
     {
      "strike": 6.0,
@@ -2404,70 +2404,70 @@
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.935,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.86,
      "bid": 0.93,
      "ask": 0.94
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.845,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.84,
-     "ask": 0.85
+     "p_yes_now_hist": 0.835,
+     "p_yes_7d_ago": 0.8,
+     "bid": 0.83,
+     "ask": 0.84
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.695,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.685,
      "bid": 0.69,
      "ask": 0.7
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.485,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.57,
      "bid": 0.48,
      "ask": 0.49
     },
     {
      "strike": 12.0,
      "p_yes_now_hist": 0.375,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.43,
      "bid": 0.37,
      "ask": 0.38
     },
     {
      "strike": 13.0,
      "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.26,
-     "ask": 0.27
+     "p_yes_7d_ago": 0.355,
+     "bid": 0.27,
+     "ask": 0.28
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.165,
+     "p_yes_7d_ago": 0.23,
      "bid": 0.16,
      "ask": 0.17
     },
     {
      "strike": 15.0,
      "p_yes_now_hist": 0.095,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.195,
      "bid": 0.09,
      "ask": 0.1
     },
     {
      "strike": 16.0,
      "p_yes_now_hist": 0.075,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.15,
      "bid": 0.07,
      "ask": 0.08
     },
     {
      "strike": 17.0,
      "p_yes_now_hist": 0.055,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.08,
      "bid": 0.05,
      "ask": 0.06
     },
@@ -2497,18 +2497,18 @@
    "p75": 13.35,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 668447.8524730001,
-   "open_interest_usd": 98393.955071,
-   "implied_hist_now": 10.966666666666667,
-   "implied_hist_7d_ago": null,
+   "volume_usd": 668849.812473,
+   "open_interest_usd": 98393.95507099999,
+   "implied_hist_now": 10.763157894736842,
+   "implied_hist_7d_ago": 11.24,
    "hist_status_now": "ok",
-   "hist_status_7d": "flat ladder (all strikes ~same price: market not yet trading)",
-   "wow_abs": null,
-   "wow_pct": null,
+   "hist_status_7d": "ok",
+   "wow_abs": -0.47684210526315773,
+   "wow_pct": -4.242367484547671,
    "strikes": [
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.9925,
+     "p_yes_now_hist": 0.992,
      "p_yes_7d_ago": null,
      "bid": 0.986,
      "ask": 0.998
@@ -2522,71 +2522,71 @@
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.915,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.91,
-     "ask": 0.92
+     "p_yes_now_hist": 0.905,
+     "p_yes_7d_ago": 0.82,
+     "bid": 0.9,
+     "ask": 0.91
     },
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.815,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.735,
      "bid": 0.81,
      "ask": 0.82
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.645,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.635,
      "bid": 0.64,
      "ask": 0.65
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.495,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.455,
+     "p_yes_7d_ago": 0.53,
      "bid": 0.45,
      "ask": 0.46
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.385,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.335,
+     "p_yes_7d_ago": 0.405,
      "bid": 0.33,
      "ask": 0.34
     },
     {
      "strike": 13.0,
      "p_yes_now_hist": 0.285,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.325,
      "bid": 0.28,
      "ask": 0.29
     },
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.185,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.255,
      "bid": 0.18,
      "ask": 0.19
     },
     {
      "strike": 15.0,
      "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.2,
      "bid": 0.14,
      "ask": 0.15
     },
     {
      "strike": 16.0,
      "p_yes_now_hist": 0.135,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.15,
      "bid": 0.13,
      "ask": 0.14
     },
     {
      "strike": 17.0,
      "p_yes_now_hist": 0.095,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.13,
      "bid": 0.09,
      "ask": 0.1
     },
@@ -2599,7 +2599,7 @@
     },
     {
      "strike": 21.0,
-     "p_yes_now_hist": 0.052,
+     "p_yes_now_hist": 0.0515,
      "p_yes_7d_ago": null,
      "bid": 0.05,
      "ask": 0.053
@@ -2623,8 +2623,8 @@
    "p75": 13.9375,
    "live_status": "ok",
    "strikes_quoted": 17,
-   "volume_usd": 60994.95815599999,
-   "open_interest_usd": 9551.497564,
+   "volume_usd": 62977.346729,
+   "open_interest_usd": 10267.953277999999,
    "implied_hist_now": 10.59090909090909,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -2642,21 +2642,21 @@
     {
      "strike": 6.0,
      "p_yes_now_hist": 0.855,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.85,
      "ask": 0.86
     },
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.815,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.81,
      "ask": 0.82
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.735,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.705,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.73,
      "ask": 0.74
     },
@@ -2684,14 +2684,14 @@
     {
      "strike": 12.0,
      "p_yes_now_hist": 0.365,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.495,
      "bid": 0.36,
      "ask": 0.37
     },
     {
      "strike": 13.0,
      "p_yes_now_hist": 0.325,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.505,
      "bid": 0.32,
      "ask": 0.33
     },
@@ -2705,7 +2705,7 @@
     {
      "strike": 15.0,
      "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.535,
      "bid": 0.22,
      "ask": 0.23
     },
@@ -2758,14 +2758,14 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2027-09",
-   "implied_live_book": 10.071428571428571,
+   "implied_live_book": 9.928571428571429,
    "p25": 6.785714285714286,
    "p75": 14.375,
    "live_status": "ok",
    "strikes_quoted": 17,
-   "volume_usd": 78640.738677,
-   "open_interest_usd": 29493.811069,
-   "implied_hist_now": 10.071428571428571,
+   "volume_usd": 83178.375408,
+   "open_interest_usd": 30060.481068999998,
+   "implied_hist_now": 9.928571428571429,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
    "hist_status_7d": "flat ladder (all strikes ~same price: market not yet trading)",
@@ -2803,21 +2803,21 @@
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.565,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.56,
      "ask": 0.57
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.505,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.5,
-     "ask": 0.51
+     "p_yes_now_hist": 0.495,
+     "p_yes_7d_ago": 0.505,
+     "bid": 0.49,
+     "ask": 0.5
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.435,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.505,
      "bid": 0.43,
      "ask": 0.44
     },
@@ -2838,28 +2838,28 @@
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.265,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.26,
      "ask": 0.27
     },
     {
      "strike": 15.0,
      "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.22,
      "ask": 0.23
     },
     {
      "strike": 16.0,
      "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.22,
      "ask": 0.23
     },
     {
      "strike": 17.0,
      "p_yes_now_hist": 0.215,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.535,
      "bid": 0.21,
      "ask": 0.22
     },
@@ -2903,8 +2903,8 @@
    "p75": 15.5,
    "live_status": "ok",
    "strikes_quoted": 19,
-   "volume_usd": 66531.89131199999,
-   "open_interest_usd": 12787.879741999997,
+   "volume_usd": 69281.977068,
+   "open_interest_usd": 14002.652898999999,
    "implied_hist_now": 9.25,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -2942,10 +2942,10 @@
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.655,
-     "p_yes_7d_ago": 0.5,
-     "bid": 0.65,
-     "ask": 0.66
+     "p_yes_now_hist": 0.615,
+     "p_yes_7d_ago": 0.51,
+     "bid": 0.61,
+     "ask": 0.62
     },
     {
      "strike": 9.0,
@@ -2964,7 +2964,7 @@
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.415,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.41,
      "ask": 0.42
     },
@@ -2978,7 +2978,7 @@
     {
      "strike": 13.0,
      "p_yes_now_hist": 0.325,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.32,
      "ask": 0.33
     },
@@ -2992,28 +2992,28 @@
     {
      "strike": 15.0,
      "p_yes_now_hist": 0.255,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.52,
      "bid": 0.25,
      "ask": 0.26
     },
     {
      "strike": 16.0,
      "p_yes_now_hist": 0.245,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.24,
      "ask": 0.25
     },
     {
      "strike": 17.0,
      "p_yes_now_hist": 0.235,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.505,
      "bid": 0.23,
      "ask": 0.24
     },
     {
      "strike": 18.0,
      "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.495,
      "bid": 0.2,
      "ask": 0.21
     },
@@ -3053,13 +3053,13 @@
    "chip": "B300",
    "month": "2028-12",
    "implied_live_book": 7.9375,
-   "p25": 3.545454545454545,
+   "p25": 3.6999999999999997,
    "p75": 15.166666666666666,
    "live_status": "ok",
    "strikes_quoted": 21,
-   "volume_usd": 209393.488591,
-   "open_interest_usd": 23189.454194,
-   "implied_hist_now": 7.9,
+   "volume_usd": 209539.898591,
+   "open_interest_usd": 23043.044194000006,
+   "implied_hist_now": 7.9375,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
    "hist_status_7d": "flat ladder (all strikes ~same price: market not yet trading)",
@@ -3082,43 +3082,43 @@
     },
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.725,
+     "p_yes_now_hist": 0.735,
      "p_yes_7d_ago": null,
-     "bid": 0.72,
-     "ask": 0.73
+     "bid": 0.73,
+     "ask": 0.74
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.565,
+     "p_yes_now_hist": 0.605,
      "p_yes_7d_ago": 0.5,
      "bid": 0.6,
      "ask": 0.61
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.545,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.575,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.57,
      "ask": 0.58
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.495,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.52,
      "bid": 0.49,
      "ask": 0.5
     },
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.455,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.495,
      "bid": 0.45,
      "ask": 0.46
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.415,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.485,
      "bid": 0.41,
      "ask": 0.42
     },
@@ -3145,22 +3145,22 @@
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.295,
+     "p_yes_now_hist": 0.305,
      "p_yes_7d_ago": 0.5,
      "bid": 0.3,
      "ask": 0.31
     },
     {
      "strike": 15.0,
-     "p_yes_now_hist": 0.245,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_now_hist": 0.255,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.25,
      "ask": 0.26
     },
     {
      "strike": 16.0,
      "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.49,
      "bid": 0.22,
      "ask": 0.23
     },
@@ -3174,7 +3174,7 @@
     {
      "strike": 18.0,
      "p_yes_now_hist": 0.195,
-     "p_yes_7d_ago": 0.5,
+     "p_yes_7d_ago": 0.51,
      "bid": 0.19,
      "ask": 0.2
     },
@@ -3225,8 +3225,8 @@
    "p75": 7.3375,
    "live_status": "ok",
    "strikes_quoted": 13,
-   "volume_usd": 992441.852186,
-   "open_interest_usd": 100143.044031,
+   "volume_usd": 992488.047308,
+   "open_interest_usd": 100248.044031,
    "implied_hist_now": 6.776785714285714,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -3257,7 +3257,7 @@
     },
     {
      "strike": 5.75,
-     "p_yes_now_hist": 0.885,
+     "p_yes_now_hist": 0.895,
      "p_yes_7d_ago": null,
      "bid": 0.89,
      "ask": 0.9
@@ -3333,12 +3333,12 @@
    "chip": "H200",
    "month": "2027-09",
    "implied_live_book": 6.166666666666667,
-   "p25": 3.833333333333333,
+   "p25": 3.9411764705882355,
    "p75": 9.214285714285715,
    "live_status": "ok",
    "strikes_quoted": 8,
-   "volume_usd": 88175.885051,
-   "open_interest_usd": 11566.264562,
+   "volume_usd": 88251.885051,
+   "open_interest_usd": 11490.264562,
    "implied_hist_now": 6.166666666666667,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -3357,8 +3357,8 @@
      "strike": 4.0,
      "p_yes_now_hist": 0.735,
      "p_yes_7d_ago": null,
-     "bid": 0.73,
-     "ask": 0.74
+     "bid": 0.74,
+     "ask": 0.75
     },
     {
      "strike": 6.0,
@@ -3409,14 +3409,14 @@
    "venue": "Polymarket",
    "chip": "H200",
    "month": "2027-12",
-   "implied_live_book": 6.45,
+   "implied_live_book": 6.277777777777778,
    "p25": 3.5882352941176467,
-   "p75": 9.80952380952381,
+   "p75": 9.727272727272727,
    "live_status": "ok",
    "strikes_quoted": 10,
-   "volume_usd": 138973.63517300002,
-   "open_interest_usd": 25065.979109000004,
-   "implied_hist_now": 6.45,
+   "volume_usd": 141603.92660200002,
+   "open_interest_usd": 25166.070538,
+   "implied_hist_now": 6.277777777777778,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
    "hist_status_7d": "fewer than 2 strikes with a price",
@@ -3439,10 +3439,10 @@
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.545,
+     "p_yes_now_hist": 0.525,
      "p_yes_7d_ago": null,
-     "bid": 0.54,
-     "ask": 0.55
+     "bid": 0.52,
+     "ask": 0.53
     },
     {
      "strike": 8.0,
@@ -3453,10 +3453,10 @@
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.265,
+     "p_yes_now_hist": 0.235,
      "p_yes_7d_ago": null,
      "bid": 0.23,
-     "ask": 0.25
+     "ask": 0.24
     },
     {
      "strike": 12.0,
@@ -3467,10 +3467,10 @@
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.135,
+     "p_yes_now_hist": 0.125,
      "p_yes_7d_ago": null,
-     "bid": 0.11,
-     "ask": 0.12
+     "bid": 0.12,
+     "ask": 0.13
     },
     {
      "strike": 16.0,
@@ -3506,7 +3506,7 @@
    "live_status": "ok",
    "strikes_quoted": 12,
    "volume_usd": 165449.886287,
-   "open_interest_usd": 9493.355178999998,
+   "open_interest_usd": 9493.355179,
    "implied_hist_now": 4.357142857142858,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -3605,13 +3605,13 @@
    "venue": "Polymarket",
    "chip": "H200",
    "month": "2027-03",
-   "implied_live_book": 6.5,
+   "implied_live_book": 6.59375,
    "p25": 4.966666666666667,
    "p75": 8.1875,
    "live_status": "ok",
    "strikes_quoted": 10,
-   "volume_usd": 374050.0256410001,
-   "open_interest_usd": 15717.168053,
+   "volume_usd": 378410.87226300006,
+   "open_interest_usd": 16555.128054,
    "implied_hist_now": 6.5,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -3651,8 +3651,8 @@
      "strike": 7.0,
      "p_yes_now_hist": 0.405,
      "p_yes_7d_ago": null,
-     "bid": 0.4,
-     "ask": 0.41
+     "bid": 0.43,
+     "ask": 0.44
     },
     {
      "strike": 8.0,
@@ -3663,7 +3663,7 @@
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.185,
+     "p_yes_now_hist": 0.155,
      "p_yes_7d_ago": null,
      "bid": 0.18,
      "ask": 0.19
@@ -3672,8 +3672,8 @@
      "strike": 10.0,
      "p_yes_now_hist": 0.135,
      "p_yes_7d_ago": null,
-     "bid": 0.13,
-     "ask": 0.14
+     "bid": 0.09,
+     "ask": 0.1
     },
     {
      "strike": 11.0,
@@ -3684,9 +3684,9 @@
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.035,
+     "p_yes_now_hist": 0.0355,
      "p_yes_7d_ago": null,
-     "bid": 0.031,
+     "bid": 0.032,
      "ask": 0.039
     }
    ],
@@ -3702,7 +3702,7 @@
    "live_status": "ok",
    "strikes_quoted": 8,
    "volume_usd": 160914.627509,
-   "open_interest_usd": 12657.471925999998,
+   "open_interest_usd": 12657.471926,
    "implied_hist_now": 6.44,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
@@ -3862,9 +3862,9 @@
    "p75": 7.660714285714286,
    "live_status": "ok",
    "strikes_quoted": 13,
-   "volume_usd": 747139.730784,
-   "open_interest_usd": 60398.487924999994,
-   "implied_hist_now": 6.78125,
+   "volume_usd": 747189.730784,
+   "open_interest_usd": 60398.487925,
+   "implied_hist_now": 6.673076923076923,
    "implied_hist_7d_ago": null,
    "hist_status_now": "ok",
    "hist_status_7d": "fewer than 2 strikes with a price",
@@ -3915,7 +3915,7 @@
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.465,
+     "p_yes_now_hist": 0.415,
      "p_yes_7d_ago": null,
      "bid": 0.41,
      "ask": 0.42
@@ -3959,7 +3959,7 @@
      "strike": 10.0,
      "p_yes_now_hist": 0.036,
      "p_yes_7d_ago": null,
-     "bid": 0.032,
+     "bid": 0.031,
      "ask": 0.04
     }
    ],
@@ -3990,7 +3990,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live bid (3); spread 0.98 > 0.20 (1); spread 0.67 > 0.20 (1); spread 0.97 > 0.20 (1); spread 0.74 > 0.20 (1); spread 0.58 > 0.20 (1); spread 0.21 > 0.20 (1))",
+   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live bid (3); spread 0.97 > 0.20 (2); spread 0.67 > 0.20 (1); spread 0.74 > 0.20 (1); spread 0.58 > 0.20 (1); spread 0.21 > 0.20 (1))",
    "strikes_quoted": 0,
    "volume_usd": 42943.96,
    "open_interest_usd": 22494.57,
@@ -4086,7 +4086,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20\u201380% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $3.00)=0.555, P(above max strike $3.00)=0.555); no extrapolation",
+   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $3.00)=0.555, P(above max strike $3.00)=0.555); no extrapolation",
    "strikes_quoted": 1,
    "volume_usd": 8697.34,
    "open_interest_usd": 2628.17,
@@ -4102,7 +4102,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (2); spread 0.25 > 0.20 (1); spread 0.31 > 0.20 (1); spread 0.30 > 0.20 (1); spread 0.42 > 0.20 (1); spread 0.37 > 0.20 (1); spread 0.41 > 0.20 (1); spread 0.35 > 0.20 (1))",
+   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (2); spread 0.25 > 0.20 (1); spread 0.31 > 0.20 (3); spread 0.37 > 0.20 (1); spread 0.42 > 0.20 (1); spread 0.43 > 0.20 (1))",
    "strikes_quoted": 0,
    "volume_usd": 11064.96,
    "open_interest_usd": 3334.5,
@@ -4118,7 +4118,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20\u201380% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $2.00)=0.973, P(above max strike $3.00)=0.973); no extrapolation",
+   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $2.00)=0.973, P(above max strike $3.00)=0.973); no extrapolation",
    "strikes_quoted": 5,
    "volume_usd": 11144.56,
    "open_interest_usd": 4840.0,
@@ -4182,7 +4182,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20\u201380% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $3.00)=0.940, P(above max strike $3.00)=0.940); no extrapolation",
+   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $3.00)=0.940, P(above max strike $3.00)=0.940); no extrapolation",
    "strikes_quoted": 1,
    "volume_usd": 19858.69,
    "open_interest_usd": 4326.18,
@@ -4198,7 +4198,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live bid (16); spread 0.24 > 0.20 (1); spread 0.98 > 0.20 (1); spread 0.79 > 0.20 (1))",
+   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (spread 0.31 > 0.20 (1); spread 0.24 > 0.20 (1); spread 0.98 > 0.20 (1); no live bid (15); spread 0.79 > 0.20 (1))",
    "strikes_quoted": 0,
    "volume_usd": 22551.82,
    "open_interest_usd": 6561.03,
@@ -4211,7 +4211,7 @@
    "venue": "Kalshi",
    "chip": "B200",
    "month": "2027-01",
-   "implied_live_book": 9.428571428571429,
+   "implied_live_book": 9.321428571428571,
    "p25": 8.25,
    "p75": 10.394736842105264,
    "live_status": "ok",
@@ -4230,7 +4230,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20\u201380% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $6.50)=0.930, P(above max strike $7.50)=0.900); no extrapolation",
+   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $6.50)=0.930, P(above max strike $7.50)=0.900); no extrapolation",
    "strikes_quoted": 2,
    "volume_usd": 26597.03,
    "open_interest_usd": 6845.250000000001,
@@ -4246,7 +4246,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20\u201380% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $9.50)=0.955, P(above max strike $9.50)=0.955); no extrapolation",
+   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $9.50)=0.955, P(above max strike $9.50)=0.955); no extrapolation",
    "strikes_quoted": 1,
    "volume_usd": 38065.0,
    "open_interest_usd": 11910.960000000001,
@@ -4262,7 +4262,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (spread 0.98 > 0.20 (1); no live ask (1); no live bid (13))",
+   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (2); no live bid (13))",
    "strikes_quoted": 0,
    "volume_usd": 5266.73,
    "open_interest_usd": 1903.6000000000001,
@@ -4294,8 +4294,8 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (6); spread 0.24 > 0.20 (2); spread 0.31 > 0.20 (1); spread 0.85 > 0.20 (1); spread 0.30 > 0.20 (1); spread 0.48 > 0.20 (2); no live bid (8))",
-   "strikes_quoted": 0,
+   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $3.00)=0.905, P(above max strike $4.50)=0.790); no extrapolation",
+   "strikes_quoted": 3,
    "volume_usd": 24366.45,
    "open_interest_usd": 7125.81,
    "wow_abs": null,
@@ -4310,7 +4310,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live bid (9); spread 0.96 > 0.20 (1); spread 0.57 > 0.20 (1); spread 0.97 > 0.20 (2); spread 0.98 > 0.20 (8))",
+   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live bid (7); spread 0.64 > 0.20 (1); spread 0.65 > 0.20 (1); spread 0.95 > 0.20 (1); spread 0.57 > 0.20 (1); spread 0.97 > 0.20 (2); spread 0.98 > 0.20 (8))",
    "strikes_quoted": 0,
    "volume_usd": 18287.050000000003,
    "open_interest_usd": 3903.51,
@@ -4326,7 +4326,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (6); no live bid (11); spread 0.39 > 0.20 (1); spread 0.96 > 0.20 (2))",
+   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (1); no live bid (2); spread 0.30 > 0.20 (2); spread 0.27 > 0.20 (1); spread 0.35 > 0.20 (1); spread 0.39 > 0.20 (1); spread 0.36 > 0.20 (1); spread 0.44 > 0.20 (1); spread 0.48 > 0.20 (1); spread 0.41 > 0.20 (4); spread 0.55 > 0.20 (1); spread 0.58 > 0.20 (1); spread 0.50 > 0.20 (1); spread 0.46 > 0.20 (1); spread 0.32 > 0.20 (1))",
    "strikes_quoted": 0,
    "volume_usd": 42893.7,
    "open_interest_usd": 12833.88,
@@ -4342,8 +4342,8 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20\u201380% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $1.50)=0.970, P(above max strike $6.00)=0.958); no extrapolation",
-   "strikes_quoted": 8,
+   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $1.50)=0.970, P(above max strike $6.50)=0.940); no extrapolation",
+   "strikes_quoted": 11,
    "volume_usd": 24156.33,
    "open_interest_usd": 7448.09,
    "wow_abs": null,
@@ -4454,7 +4454,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (2); no live bid (7); spread 0.98 > 0.20 (1))",
+   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (3); no live bid (7))",
    "strikes_quoted": 0,
    "volume_usd": 1329.08,
    "open_interest_usd": 1028.08,
@@ -4566,8 +4566,8 @@
    "implied_live_book": null,
    "p25": null,
    "p75": 1.1694915254237288,
-   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20\u201380% (need at least 2)",
-   "strikes_quoted": 2,
+   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20–80% (need at least 2)",
+   "strikes_quoted": 3,
    "volume_usd": 3354.3900000000003,
    "open_interest_usd": 859.8,
    "wow_abs": null,
@@ -4581,9 +4581,9 @@
    "month": "2026-12",
    "implied_live_book": null,
    "p25": null,
-   "p75": null,
-   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20\u201380% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $1.00)=0.740, P(above max strike $1.00)=0.740); no extrapolation",
-   "strikes_quoted": 1,
+   "p75": 1.1725352112676055,
+   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20–80% (need at least 2)",
+   "strikes_quoted": 2,
    "volume_usd": 4905.110000000001,
    "open_interest_usd": 2581.49,
    "wow_abs": null,
@@ -4630,7 +4630,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live bid (15); spread 0.94 > 0.20 (1); no live ask (1))",
+   "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live bid (15); no live ask (2))",
    "strikes_quoted": 0,
    "volume_usd": 6566.18,
    "open_interest_usd": 1639.76,
@@ -4678,7 +4678,7 @@
    "implied_live_book": null,
    "p25": null,
    "p75": null,
-   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20\u201380% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $0.75)=0.070, P(above max strike $2.00)=0.050); no extrapolation",
+   "live_status": "not enough quoted strikes: only 0 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $0.75)=0.065, P(above max strike $2.00)=0.050); no extrapolation",
    "strikes_quoted": 6,
    "volume_usd": 57702.49999999999,
    "open_interest_usd": 18242.599999999995,
@@ -4696,8 +4696,8 @@
    "p75": null,
    "live_status": "not enough quoted strikes: no usable two-sided bid/ask quotes (no live ask (2); no live bid (6))",
    "strikes_quoted": 0,
-   "volume_usd": 33290.11,
-   "open_interest_usd": 4931.469999999999,
+   "volume_usd": 33290.62,
+   "open_interest_usd": 4931.98,
    "wow_abs": null,
    "wow_pct": null,
    "hist_status_7d": "WoW not computed for Kalshi (no implied price either date)",
@@ -4708,9 +4708,9 @@
    "chip": "RTX 5090",
    "month": "2027-01",
    "implied_live_book": null,
-   "p25": 0.5716783216783217,
-   "p75": 0.7465034965034965,
-   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20\u201380% (need at least 2)",
+   "p25": null,
+   "p75": null,
+   "live_status": "not enough quoted strikes: only 1 two-sided quote(s) with probability in 20–80% (need at least 2); 50% bracket is outside the listed strikes (P(above min strike $0.75)=0.235, P(above max strike $1.50)=0.030); no extrapolation",
    "strikes_quoted": 3,
    "volume_usd": 20523.399999999998,
    "open_interest_usd": 2846.99,
@@ -5289,7 +5289,6 @@
  "notes": [
   "Kalshi KXH100MS KXH100MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXH100MS KXH100MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV",
-  "Kalshi markets KXB200MS page 1: HTTP 429 too many requests (try 7/7)",
   "Kalshi KXB200MS KXB200MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXH200MS KXH200MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
@@ -5297,7 +5296,6 @@
   "Kalshi KXA100MS KXA100MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXA100MS KXA100MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXRTX5090MS KXRTX5090MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
-  "Kalshi KXRTX5090MS KXRTX5090MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV",
-  "7-day-ago ladders that are flat (all strikes at the same seeded price, i.e. not yet trading) are treated as n/a for WoW."
+  "Kalshi KXRTX5090MS KXRTX5090MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV"
  ]
 }
