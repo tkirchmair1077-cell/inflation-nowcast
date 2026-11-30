@@ -1,5266 +1,7 @@
 {
- "built": "2026-11-30T08:22+01:00",
+ "built": "2026-11-30T09:27+01:00",
  "fetched": "2026-11-30T08:20+01:00",
  "series": {
-  "ramp_tsm_weekly": {
-   "title": "Ramp TSM weekly token volume and spend",
-   "quality": "(d)",
-   "source_url": "https://ramp.com/data/ai-index",
-   "retrieved": "2026-10-18",
-   "points": [
-    {
-     "week_start": "2025-01-06",
-     "token_volume": 536602990618.0,
-     "token_spend_usd": 508628.76139326533,
-     "usd_per_mtok": 0.9478679215102452
-    },
-    {
-     "week_start": "2025-01-13",
-     "token_volume": 561645145202.0,
-     "token_spend_usd": 554788.2248941832,
-     "usd_per_mtok": 0.9877913654797983
-    },
-    {
-     "week_start": "2025-01-20",
-     "token_volume": 538959510108.0,
-     "token_spend_usd": 668330.341075219,
-     "usd_per_mtok": 1.2400381263173088
-    },
-    {
-     "week_start": "2025-01-27",
-     "token_volume": 583937018766.0,
-     "token_spend_usd": 699707.5777172399,
-     "usd_per_mtok": 1.1982586395976247
-    },
-    {
-     "week_start": "2025-02-03",
-     "token_volume": 616460468634.0,
-     "token_spend_usd": 655573.9874725273,
-     "usd_per_mtok": 1.0634485434649168
-    },
-    {
-     "week_start": "2025-02-10",
-     "token_volume": 723965764348.0,
-     "token_spend_usd": 715052.192765421,
-     "usd_per_mtok": 0.9876878548385412
-    },
-    {
-     "week_start": "2025-02-17",
-     "token_volume": 734898598330.0,
-     "token_spend_usd": 824920.3408558582,
-     "usd_per_mtok": 1.1224954609117852
-    },
-    {
-     "week_start": "2025-02-24",
-     "token_volume": 927886006534.0,
-     "token_spend_usd": 925439.6758986061,
-     "usd_per_mtok": 0.9973635439933706
-    },
-    {
-     "week_start": "2025-03-03",
-     "token_volume": 836161238196.0,
-     "token_spend_usd": 986103.7441793549,
-     "usd_per_mtok": 1.1793224788879866
-    },
-    {
-     "week_start": "2025-03-10",
-     "token_volume": 821524575812.0,
-     "token_spend_usd": 921822.8991517834,
-     "usd_per_mtok": 1.1220880376471367
-    },
-    {
-     "week_start": "2025-03-17",
-     "token_volume": 832896320203.0,
-     "token_spend_usd": 1070386.3537864545,
-     "usd_per_mtok": 1.2851375709350854
-    },
-    {
-     "week_start": "2025-03-24",
-     "token_volume": 818567732057.0,
-     "token_spend_usd": 1137964.1683362534,
-     "usd_per_mtok": 1.3901893805130014
-    },
-    {
-     "week_start": "2025-03-31",
-     "token_volume": 898352354333.0,
-     "token_spend_usd": 1207545.8270289951,
-     "usd_per_mtok": 1.344178396377179
-    },
-    {
-     "week_start": "2025-04-07",
-     "token_volume": 834580075030.0,
-     "token_spend_usd": 1162044.0322836621,
-     "usd_per_mtok": 1.3923697282635115
-    },
-    {
-     "week_start": "2025-04-14",
-     "token_volume": 804478294838.0,
-     "token_spend_usd": 1117338.6374802575,
-     "usd_per_mtok": 1.3888984260355453
-    },
-    {
-     "week_start": "2025-04-21",
-     "token_volume": 1041435838472.0,
-     "token_spend_usd": 1367695.4054466928,
-     "usd_per_mtok": 1.3132786052891963
-    },
-    {
-     "week_start": "2025-04-28",
-     "token_volume": 1012475223220.0,
-     "token_spend_usd": 1337617.69587982,
-     "usd_per_mtok": 1.3211362265495854
-    },
-    {
-     "week_start": "2025-05-05",
-     "token_volume": 1072212410556.0,
-     "token_spend_usd": 1336119.5714033707,
-     "usd_per_mtok": 1.2461332831528416
-    },
-    {
-     "week_start": "2025-05-12",
-     "token_volume": 1122442645116.0,
-     "token_spend_usd": 1412293.0828435894,
-     "usd_per_mtok": 1.2582318472919696
-    },
-    {
-     "week_start": "2025-05-19",
-     "token_volume": 1185083806256.0,
-     "token_spend_usd": 1411159.55707245,
-     "usd_per_mtok": 1.190767732731649
-    },
-    {
-     "week_start": "2025-05-26",
-     "token_volume": 1146396522585.0,
-     "token_spend_usd": 1436620.5412617216,
-     "usd_per_mtok": 1.2531619844958166
-    },
-    {
-     "week_start": "2025-06-02",
-     "token_volume": 1228416200833.0,
-     "token_spend_usd": 1527405.1400555403,
-     "usd_per_mtok": 1.2433938424288065
-    },
-    {
-     "week_start": "2025-06-09",
-     "token_volume": 1234758152051.0,
-     "token_spend_usd": 1608045.0825075621,
-     "usd_per_mtok": 1.3023158258453387
-    },
-    {
-     "week_start": "2025-06-16",
-     "token_volume": 1405970300534.0,
-     "token_spend_usd": 1646061.2384094142,
-     "usd_per_mtok": 1.1707652983738175
-    },
-    {
-     "week_start": "2025-06-23",
-     "token_volume": 1599192722622.0,
-     "token_spend_usd": 1742569.9579444856,
-     "usd_per_mtok": 1.0896560078683997
-    },
-    {
-     "week_start": "2025-06-30",
-     "token_volume": 1566931251494.0,
-     "token_spend_usd": 1786839.0488600242,
-     "usd_per_mtok": 1.1403429774958869
-    },
-    {
-     "week_start": "2025-07-07",
-     "token_volume": 2019547106567.0,
-     "token_spend_usd": 2050207.9802685322,
-     "usd_per_mtok": 1.0151820542347498
-    },
-    {
-     "week_start": "2025-07-14",
-     "token_volume": 2157865717066.0,
-     "token_spend_usd": 2451196.702048016,
-     "usd_per_mtok": 1.1359356991781913
-    },
-    {
-     "week_start": "2025-07-21",
-     "token_volume": 2120468527124.0,
-     "token_spend_usd": 2319890.794484718,
-     "usd_per_mtok": 1.0940463226922756
-    },
-    {
-     "week_start": "2025-07-28",
-     "token_volume": 2061992265739.0,
-     "token_spend_usd": 2230783.110141529,
-     "usd_per_mtok": 1.0818581365250832
-    },
-    {
-     "week_start": "2025-08-04",
-     "token_volume": 1940793221445.0,
-     "token_spend_usd": 2541250.568215685,
-     "usd_per_mtok": 1.3093875947915872
-    },
-    {
-     "week_start": "2025-08-11",
-     "token_volume": 2058882696174.0,
-     "token_spend_usd": 2559788.0905176713,
-     "usd_per_mtok": 1.2432899141240532
-    },
-    {
-     "week_start": "2025-08-18",
-     "token_volume": 2290298268873.0,
-     "token_spend_usd": 2577353.8407083973,
-     "usd_per_mtok": 1.1253354533497728
-    },
-    {
-     "week_start": "2025-08-25",
-     "token_volume": 2731184000814.0,
-     "token_spend_usd": 2604229.345481853,
-     "usd_per_mtok": 0.9535166230856985
-    },
-    {
-     "week_start": "2025-09-01",
-     "token_volume": 2678277871887.0,
-     "token_spend_usd": 2707066.3194006295,
-     "usd_per_mtok": 1.010748865088202
-    },
-    {
-     "week_start": "2025-09-08",
-     "token_volume": 2810974838551.0,
-     "token_spend_usd": 2776736.2071565455,
-     "usd_per_mtok": 0.9878196592424484
-    },
-    {
-     "week_start": "2025-09-15",
-     "token_volume": 3424518266906.0,
-     "token_spend_usd": 3344036.270495545,
-     "usd_per_mtok": 0.9764983013265778
-    },
-    {
-     "week_start": "2025-09-22",
-     "token_volume": 3342623187407.0,
-     "token_spend_usd": 3440094.7942393245,
-     "usd_per_mtok": 1.0291602138103808
-    },
-    {
-     "week_start": "2025-09-29",
-     "token_volume": 4167248543786.0,
-     "token_spend_usd": 4141064.923085197,
-     "usd_per_mtok": 0.9937168084826985
-    },
-    {
-     "week_start": "2025-10-06",
-     "token_volume": 4681704631796.0,
-     "token_spend_usd": 4861202.091998663,
-     "usd_per_mtok": 1.0383401932244076
-    },
-    {
-     "week_start": "2025-10-13",
-     "token_volume": 4695904456119.0,
-     "token_spend_usd": 4823612.435618933,
-     "usd_per_mtok": 1.0271956085762186
-    },
-    {
-     "week_start": "2025-10-20",
-     "token_volume": 4563751750184.0,
-     "token_spend_usd": 4577442.679317496,
-     "usd_per_mtok": 1.002999928541894
-    },
-    {
-     "week_start": "2025-10-27",
-     "token_volume": 4774399103891.0,
-     "token_spend_usd": 4789593.46867257,
-     "usd_per_mtok": 1.0031824664111526
-    },
-    {
-     "week_start": "2025-11-03",
-     "token_volume": 5171726925662.0,
-     "token_spend_usd": 5118704.48852985,
-     "usd_per_mtok": 0.9897476340312839
-    },
-    {
-     "week_start": "2025-11-10",
-     "token_volume": 5112267429588.0,
-     "token_spend_usd": 4988889.07458439,
-     "usd_per_mtok": 0.9758662165657571
-    },
-    {
-     "week_start": "2025-11-17",
-     "token_volume": 4964785960002.0,
-     "token_spend_usd": 5084698.62547779,
-     "usd_per_mtok": 1.0241526354694537
-    },
-    {
-     "week_start": "2025-11-24",
-     "token_volume": 4667790893571.0,
-     "token_spend_usd": 4797228.958623983,
-     "usd_per_mtok": 1.027730047897231
-    },
-    {
-     "week_start": "2025-12-01",
-     "token_volume": 5940823255649.0,
-     "token_spend_usd": 6010810.900524912,
-     "usd_per_mtok": 1.0117807990347738
-    },
-    {
-     "week_start": "2025-12-08",
-     "token_volume": 5894220929938.0,
-     "token_spend_usd": 5967506.581818329,
-     "usd_per_mtok": 1.012433475560459
-    },
-    {
-     "week_start": "2025-12-15",
-     "token_volume": 5651130864406.0,
-     "token_spend_usd": 5399618.5374173615,
-     "usd_per_mtok": 0.9554934520145686
-    },
-    {
-     "week_start": "2025-12-22",
-     "token_volume": 3961563697278.0,
-     "token_spend_usd": 3562602.727248405,
-     "usd_per_mtok": 0.8992920471520571
-    },
-    {
-     "week_start": "2025-12-29",
-     "token_volume": 3983924682639.0,
-     "token_spend_usd": 3409507.2237680675,
-     "usd_per_mtok": 0.8558161851367051
-    },
-    {
-     "week_start": "2026-01-05",
-     "token_volume": 5921047046596.0,
-     "token_spend_usd": 5482412.270790939,
-     "usd_per_mtok": 0.9259193902103461
-    },
-    {
-     "week_start": "2026-01-12",
-     "token_volume": 6589886041810.0,
-     "token_spend_usd": 6119311.153677262,
-     "usd_per_mtok": 0.9285913466261568
-    },
-    {
-     "week_start": "2026-01-19",
-     "token_volume": 7156267868487.0,
-     "token_spend_usd": 6835807.001650686,
-     "usd_per_mtok": 0.9552195540013978
-    },
-    {
-     "week_start": "2026-01-26",
-     "token_volume": 7967809471126.0,
-     "token_spend_usd": 7836593.975844822,
-     "usd_per_mtok": 0.9835317980736511
-    },
-    {
-     "week_start": "2026-02-02",
-     "token_volume": 8681039070002.0,
-     "token_spend_usd": 8524496.639800493,
-     "usd_per_mtok": 0.9819673164768429
-    },
-    {
-     "week_start": "2026-02-09",
-     "token_volume": 9241702496864.0,
-     "token_spend_usd": 9788260.360050729,
-     "usd_per_mtok": 1.059140387106401
-    },
-    {
-     "week_start": "2026-02-16",
-     "token_volume": 9385275568896.0,
-     "token_spend_usd": 10197189.602997314,
-     "usd_per_mtok": 1.086509344146708
-    },
-    {
-     "week_start": "2026-02-23",
-     "token_volume": 11427223872567.0,
-     "token_spend_usd": 12630138.991774738,
-     "usd_per_mtok": 1.1052674851409485
-    },
-    {
-     "week_start": "2026-03-02",
-     "token_volume": 12889580945001.0,
-     "token_spend_usd": 13452051.889621567,
-     "usd_per_mtok": 1.0436376440025934
-    },
-    {
-     "week_start": "2026-03-09",
-     "token_volume": 13170050800644.0,
-     "token_spend_usd": 14231566.421615688,
-     "usd_per_mtok": 1.080600723341157
-    },
-    {
-     "week_start": "2026-03-16",
-     "token_volume": 13086670989136.0,
-     "token_spend_usd": 12956741.20384829,
-     "usd_per_mtok": 0.9900715938075029
-    },
-    {
-     "week_start": "2026-03-23",
-     "token_volume": 14070453429041.0,
-     "token_spend_usd": 12747926.824411776,
-     "usd_per_mtok": 0.9060068240658422
-    },
-    {
-     "week_start": "2026-03-30",
-     "token_volume": 14449299663547.0,
-     "token_spend_usd": 12875676.268731026,
-     "usd_per_mtok": 0.8910934487166915
-    },
-    {
-     "week_start": "2026-04-06",
-     "token_volume": 15516624193231.0,
-     "token_spend_usd": 13156736.934341863,
-     "usd_per_mtok": 0.8479123274817328
-    },
-    {
-     "week_start": "2026-04-13",
-     "token_volume": 17518262878416.0,
-     "token_spend_usd": 14021387.649700388,
-     "usd_per_mtok": 0.80038687323136
-    },
-    {
-     "week_start": "2026-04-20",
-     "token_volume": 19853187286424.0,
-     "token_spend_usd": 15384695.711009415,
-     "usd_per_mtok": 0.7749232145475086
-    },
-    {
-     "week_start": "2026-04-27",
-     "token_volume": 20658146552346.0,
-     "token_spend_usd": 16146945.048320245,
-     "usd_per_mtok": 0.7816260286180684
-    },
-    {
-     "week_start": "2026-05-04",
-     "token_volume": 21635431839574.0,
-     "token_spend_usd": 16570320.359865267,
-     "usd_per_mtok": 0.7658881266033253
-    },
-    {
-     "week_start": "2026-05-11",
-     "token_volume": 23010849301723.0,
-     "token_spend_usd": 18468787.560810458,
-     "usd_per_mtok": 0.8026121643162278
-    },
-    {
-     "week_start": "2026-05-18",
-     "token_volume": 24078054566717.0,
-     "token_spend_usd": 18254575.50662852,
-     "usd_per_mtok": 0.7581416287618913
-    },
-    {
-     "week_start": "2026-05-25",
-     "token_volume": 23256748182650.0,
-     "token_spend_usd": 17711732.473279554,
-     "usd_per_mtok": 0.7615739025154369
-    },
-    {
-     "week_start": "2026-06-01",
-     "token_volume": 27237084816645.0,
-     "token_spend_usd": 20545788.99189103,
-     "usd_per_mtok": 0.7543314246073495
-    },
-    {
-     "week_start": "2026-06-08",
-     "token_volume": 27162183939285.0,
-     "token_spend_usd": 21043286.725823272,
-     "usd_per_mtok": 0.7747273478767703
-    },
-    {
-     "week_start": "2026-06-15",
-     "token_volume": 26961560980017.0,
-     "token_spend_usd": 19674991.392472215,
-     "usd_per_mtok": 0.7297422952274408
-    },
-    {
-     "week_start": "2026-06-22",
-     "token_volume": 30834003797597.0,
-     "token_spend_usd": 21608833.995467268,
-     "usd_per_mtok": 0.7008118094981658
-    },
-    {
-     "week_start": "2026-06-29",
-     "token_volume": 27029348031085.0,
-     "token_spend_usd": 20188228.63181662,
-     "usd_per_mtok": 0.7469003177064879
-    },
-    {
-     "week_start": "2026-07-06",
-     "token_volume": 35067262855653.0,
-     "token_spend_usd": 27259697.81737439,
-     "usd_per_mtok": 0.77735459221848
-    },
-    {
-     "week_start": "2026-07-13",
-     "token_volume": 35642861961102.0,
-     "token_spend_usd": 27944164.237618312,
-     "usd_per_mtok": 0.784004501886367
-    },
-    {
-     "week_start": "2026-07-20",
-     "token_volume": 38170482660559.0,
-     "token_spend_usd": 31155491.65444971,
-     "usd_per_mtok": 0.816219483822305
-    },
-    {
-     "week_start": "2026-07-27",
-     "token_volume": 44055657064741.0,
-     "token_spend_usd": 33156563.355842557,
-     "usd_per_mtok": 0.7526062613733822
-    },
-    {
-     "week_start": "2026-08-03",
-     "token_volume": 45454802295195.0,
-     "token_spend_usd": 31612881.95296489,
-     "usd_per_mtok": 0.6954794731624357
-    },
-    {
-     "week_start": "2026-08-10",
-     "token_volume": 46426062985310.0,
-     "token_spend_usd": 30322563.427282874,
-     "usd_per_mtok": 0.6531366537989114
-    },
-    {
-     "week_start": "2026-08-17",
-     "token_volume": 48131010939706.0,
-     "token_spend_usd": 29640440.261831477,
-     "usd_per_mtok": 0.6158283336072503
-    },
-    {
-     "week_start": "2026-08-24",
-     "token_volume": 50213765056990.0,
-     "token_spend_usd": 28439201.6552029,
-     "usd_per_mtok": 0.5663626621689469
-    },
-    {
-     "week_start": "2026-08-31",
-     "token_volume": 51321010587440.0,
-     "token_spend_usd": 28872191.436346583,
-     "usd_per_mtok": 0.5625803370951661
-    },
-    {
-     "week_start": "2026-09-07",
-     "token_volume": 47566733336863.0,
-     "token_spend_usd": 27358077.37569063,
-     "usd_per_mtok": 0.5751514862696872
-    },
-    {
-     "week_start": "2026-09-14",
-     "token_volume": 56099863178868.0,
-     "token_spend_usd": 32294544.67245353,
-     "usd_per_mtok": 0.5756617368118362
-    },
-    {
-     "week_start": "2026-09-21",
-     "token_volume": 59177584339642.0,
-     "token_spend_usd": 30727573.848036334,
-     "usd_per_mtok": 0.5192434633978881
-    },
-    {
-     "week_start": "2026-09-28",
-     "token_volume": 64807041823209.0,
-     "token_spend_usd": 29247702.554933503,
-     "usd_per_mtok": 0.45130439119131616
-    },
-    {
-     "week_start": "2026-10-05",
-     "token_volume": 72511167139027.0,
-     "token_spend_usd": 33662423.56375468,
-     "usd_per_mtok": 0.4642377842189892
-    }
-   ]
-  },
-  "ramp_tsm_daily_7d": {
-   "title": "Ramp TSM daily rolling-7-day tokens vs spend",
-   "quality": "V",
-   "source_url": "https://ramp.com/data/ai-index",
-   "retrieved": "2026-10-18",
-   "points": [
-    {
-     "date": "2026-07-01",
-     "tokens_tn": 22.6171,
-     "spend_usd": 20873634.5
-    },
-    {
-     "date": "2026-07-02",
-     "tokens_tn": 22.2295,
-     "spend_usd": 20948959.74
-    },
-    {
-     "date": "2026-07-03",
-     "tokens_tn": 20.767,
-     "spend_usd": 20126941.04
-    },
-    {
-     "date": "2026-07-04",
-     "tokens_tn": 19.7601,
-     "spend_usd": 19892468.73
-    },
-    {
-     "date": "2026-07-05",
-     "tokens_tn": 18.9675,
-     "spend_usd": 19737455.8
-    },
-    {
-     "date": "2026-07-06",
-     "tokens_tn": 19.009,
-     "spend_usd": 20025596.15
-    },
-    {
-     "date": "2026-07-07",
-     "tokens_tn": 19.4091,
-     "spend_usd": 20460528.19
-    },
-    {
-     "date": "2026-07-08",
-     "tokens_tn": 20.2374,
-     "spend_usd": 21593878.51
-    },
-    {
-     "date": "2026-07-09",
-     "tokens_tn": 21.125,
-     "spend_usd": 22638871.58
-    },
-    {
-     "date": "2026-07-10",
-     "tokens_tn": 22.9885,
-     "spend_usd": 24831928.52
-    },
-    {
-     "date": "2026-07-11",
-     "tokens_tn": 24.0929,
-     "spend_usd": 26249826.16
-    },
-    {
-     "date": "2026-07-12",
-     "tokens_tn": 24.2324,
-     "spend_usd": 26741083.91
-    },
-    {
-     "date": "2026-07-13",
-     "tokens_tn": 24.4133,
-     "spend_usd": 27256433.89
-    },
-    {
-     "date": "2026-07-14",
-     "tokens_tn": 24.8703,
-     "spend_usd": 27960781.1
-    },
-    {
-     "date": "2026-07-15",
-     "tokens_tn": 24.9341,
-     "spend_usd": 28071770.92
-    },
-    {
-     "date": "2026-07-16",
-     "tokens_tn": 24.9345,
-     "spend_usd": 28285189.96
-    },
-    {
-     "date": "2026-07-17",
-     "tokens_tn": 24.5176,
-     "spend_usd": 27972041.95
-    },
-    {
-     "date": "2026-07-18",
-     "tokens_tn": 23.9181,
-     "spend_usd": 27321721.68
-    },
-    {
-     "date": "2026-07-19",
-     "tokens_tn": 24.0194,
-     "spend_usd": 27429609.16
-    },
-    {
-     "date": "2026-07-20",
-     "tokens_tn": 24.0343,
-     "spend_usd": 27767804.95
-    },
-    {
-     "date": "2026-07-21",
-     "tokens_tn": 24.1132,
-     "spend_usd": 27968906.57
-    },
-    {
-     "date": "2026-07-22",
-     "tokens_tn": 24.6341,
-     "spend_usd": 28491822.87
-    },
-    {
-     "date": "2026-07-23",
-     "tokens_tn": 25.1376,
-     "spend_usd": 29237742.62
-    },
-    {
-     "date": "2026-07-24",
-     "tokens_tn": 25.3412,
-     "spend_usd": 29473279.46
-    },
-    {
-     "date": "2026-07-25",
-     "tokens_tn": 25.6989,
-     "spend_usd": 29898660.14
-    },
-    {
-     "date": "2026-07-26",
-     "tokens_tn": 26.184,
-     "spend_usd": 30574899.61
-    },
-    {
-     "date": "2026-07-27",
-     "tokens_tn": 27.0073,
-     "spend_usd": 31187655.44
-    },
-    {
-     "date": "2026-07-28",
-     "tokens_tn": 27.9229,
-     "spend_usd": 31955118.45
-    },
-    {
-     "date": "2026-07-29",
-     "tokens_tn": 28.5901,
-     "spend_usd": 32601155.74
-    },
-    {
-     "date": "2026-07-30",
-     "tokens_tn": 28.9664,
-     "spend_usd": 32487799.68
-    },
-    {
-     "date": "2026-07-31",
-     "tokens_tn": 29.8535,
-     "spend_usd": 33140155.92
-    },
-    {
-     "date": "2026-08-01",
-     "tokens_tn": 29.951,
-     "spend_usd": 32893501.15
-    },
-    {
-     "date": "2026-08-02",
-     "tokens_tn": 29.9821,
-     "spend_usd": 32494594.63
-    },
-    {
-     "date": "2026-08-03",
-     "tokens_tn": 30.2588,
-     "spend_usd": 32193359.38
-    },
-    {
-     "date": "2026-08-04",
-     "tokens_tn": 30.5702,
-     "spend_usd": 31954688.44
-    },
-    {
-     "date": "2026-08-05",
-     "tokens_tn": 30.7926,
-     "spend_usd": 31480689.4
-    },
-    {
-     "date": "2026-08-06",
-     "tokens_tn": 30.8967,
-     "spend_usd": 30942083.73
-    },
-    {
-     "date": "2026-08-07",
-     "tokens_tn": 30.8205,
-     "spend_usd": 30418720.29
-    },
-    {
-     "date": "2026-08-08",
-     "tokens_tn": 30.953,
-     "spend_usd": 30579395.62
-    },
-    {
-     "date": "2026-08-09",
-     "tokens_tn": 30.9966,
-     "spend_usd": 30783907.73
-    },
-    {
-     "date": "2026-08-10",
-     "tokens_tn": 31.0149,
-     "spend_usd": 30662404.1
-    },
-    {
-     "date": "2026-08-11",
-     "tokens_tn": 30.9465,
-     "spend_usd": 30321179.72
-    },
-    {
-     "date": "2026-08-12",
-     "tokens_tn": 30.8412,
-     "spend_usd": 29923127.3
-    },
-    {
-     "date": "2026-08-13",
-     "tokens_tn": 31.4221,
-     "spend_usd": 30127935.78
-    },
-    {
-     "date": "2026-08-14",
-     "tokens_tn": 31.4687,
-     "spend_usd": 30007812.12
-    },
-    {
-     "date": "2026-08-15",
-     "tokens_tn": 31.3391,
-     "spend_usd": 29808988.24
-    },
-    {
-     "date": "2026-08-16",
-     "tokens_tn": 31.3577,
-     "spend_usd": 29493781.57
-    },
-    {
-     "date": "2026-08-17",
-     "tokens_tn": 31.3901,
-     "spend_usd": 29349022.49
-    },
-    {
-     "date": "2026-08-18",
-     "tokens_tn": 31.3493,
-     "spend_usd": 29256767.05
-    },
-    {
-     "date": "2026-08-19",
-     "tokens_tn": 31.5953,
-     "spend_usd": 29350847.74
-    },
-    {
-     "date": "2026-08-20",
-     "tokens_tn": 31.3585,
-     "spend_usd": 28985571.13
-    },
-    {
-     "date": "2026-08-21",
-     "tokens_tn": 31.5322,
-     "spend_usd": 28807875.09
-    },
-    {
-     "date": "2026-08-22",
-     "tokens_tn": 31.6999,
-     "spend_usd": 28571006.07
-    },
-    {
-     "date": "2026-08-23",
-     "tokens_tn": 31.8923,
-     "spend_usd": 28580750.06
-    },
-    {
-     "date": "2026-08-24",
-     "tokens_tn": 32.0914,
-     "spend_usd": 28311618.3
-    },
-    {
-     "date": "2026-08-25",
-     "tokens_tn": 32.5605,
-     "spend_usd": 28111260.81
-    },
-    {
-     "date": "2026-08-26",
-     "tokens_tn": 32.3819,
-     "spend_usd": 27555201.19
-    },
-    {
-     "date": "2026-08-27",
-     "tokens_tn": 32.9075,
-     "spend_usd": 27558929.15
-    },
-    {
-     "date": "2026-08-28",
-     "tokens_tn": 33.0926,
-     "spend_usd": 27515379.41
-    },
-    {
-     "date": "2026-08-29",
-     "tokens_tn": 33.1748,
-     "spend_usd": 27530973.79
-    },
-    {
-     "date": "2026-08-30",
-     "tokens_tn": 33.0752,
-     "spend_usd": 27265786.52
-    },
-    {
-     "date": "2026-08-31",
-     "tokens_tn": 33.0514,
-     "spend_usd": 27141938.78
-    },
-    {
-     "date": "2026-09-01",
-     "tokens_tn": 32.8406,
-     "spend_usd": 26958662.3
-    },
-    {
-     "date": "2026-09-02",
-     "tokens_tn": 33.1405,
-     "spend_usd": 27113941.56
-    },
-    {
-     "date": "2026-09-03",
-     "tokens_tn": 32.9894,
-     "spend_usd": 27067068.01
-    },
-    {
-     "date": "2026-09-04",
-     "tokens_tn": 33.0586,
-     "spend_usd": 27337397.52
-    },
-    {
-     "date": "2026-09-05",
-     "tokens_tn": 32.9878,
-     "spend_usd": 27547680.91
-    },
-    {
-     "date": "2026-09-06",
-     "tokens_tn": 32.9359,
-     "spend_usd": 27703315.29
-    },
-    {
-     "date": "2026-09-07",
-     "tokens_tn": 31.2286,
-     "spend_usd": 26354703.22
-    },
-    {
-     "date": "2026-09-08",
-     "tokens_tn": 30.7311,
-     "spend_usd": 26063162.67
-    },
-    {
-     "date": "2026-09-09",
-     "tokens_tn": 30.5419,
-     "spend_usd": 26012098.07
-    },
-    {
-     "date": "2026-09-10",
-     "tokens_tn": 30.3773,
-     "spend_usd": 26201381.93
-    },
-    {
-     "date": "2026-09-11",
-     "tokens_tn": 30.331,
-     "spend_usd": 26050590.86
-    },
-    {
-     "date": "2026-09-12",
-     "tokens_tn": 30.575,
-     "spend_usd": 26239103.47
-    },
-    {
-     "date": "2026-09-13",
-     "tokens_tn": 30.6651,
-     "spend_usd": 26312898.79
-    },
-    {
-     "date": "2026-09-14",
-     "tokens_tn": 32.5421,
-     "spend_usd": 28007718.65
-    },
-    {
-     "date": "2026-09-15",
-     "tokens_tn": 33.6037,
-     "spend_usd": 29100685.51
-    },
-    {
-     "date": "2026-09-16",
-     "tokens_tn": 34.4396,
-     "spend_usd": 30022147.73
-    },
-    {
-     "date": "2026-09-17",
-     "tokens_tn": 35.2014,
-     "spend_usd": 30455483.34
-    },
-    {
-     "date": "2026-09-18",
-     "tokens_tn": 35.8183,
-     "spend_usd": 30637291.09
-    },
-    {
-     "date": "2026-09-19",
-     "tokens_tn": 36.1088,
-     "spend_usd": 30697316.12
-    },
-    {
-     "date": "2026-09-20",
-     "tokens_tn": 36.5896,
-     "spend_usd": 31058613.86
-    },
-    {
-     "date": "2026-09-21",
-     "tokens_tn": 37.1,
-     "spend_usd": 31237697.43
-    },
-    {
-     "date": "2026-09-22",
-     "tokens_tn": 37.4071,
-     "spend_usd": 31076812.63
-    },
-    {
-     "date": "2026-09-23",
-     "tokens_tn": 37.5672,
-     "spend_usd": 30386246.0
-    },
-    {
-     "date": "2026-09-24",
-     "tokens_tn": 37.6608,
-     "spend_usd": 29590404.48
-    },
-    {
-     "date": "2026-09-25",
-     "tokens_tn": 38.1991,
-     "spend_usd": 29453073.17
-    },
-    {
-     "date": "2026-09-26",
-     "tokens_tn": 38.6365,
-     "spend_usd": 29331474.54
-    },
-    {
-     "date": "2026-09-27",
-     "tokens_tn": 39.0158,
-     "spend_usd": 29360368.03
-    },
-    {
-     "date": "2026-09-28",
-     "tokens_tn": 39.8346,
-     "spend_usd": 29227203.42
-    },
-    {
-     "date": "2026-09-29",
-     "tokens_tn": 40.5263,
-     "spend_usd": 28538681.51
-    },
-    {
-     "date": "2026-09-30",
-     "tokens_tn": 40.9927,
-     "spend_usd": 28155474.08
-    },
-    {
-     "date": "2026-10-01",
-     "tokens_tn": 41.88,
-     "spend_usd": 28312608.44
-    },
-    {
-     "date": "2026-10-02",
-     "tokens_tn": 42.5676,
-     "spend_usd": 28252320.82
-    },
-    {
-     "date": "2026-10-03",
-     "tokens_tn": 42.8555,
-     "spend_usd": 28126542.93
-    },
-    {
-     "date": "2026-10-04",
-     "tokens_tn": 43.1828,
-     "spend_usd": 28012163.14
-    },
-    {
-     "date": "2026-10-05",
-     "tokens_tn": 43.4977,
-     "spend_usd": 27780082.74
-    },
-    {
-     "date": "2026-10-06",
-     "tokens_tn": 44.5718,
-     "spend_usd": 28451191.62
-    },
-    {
-     "date": "2026-10-07",
-     "tokens_tn": 46.4627,
-     "spend_usd": 29629807.68
-    },
-    {
-     "date": "2026-10-08",
-     "tokens_tn": 47.8924,
-     "spend_usd": 30497422.36
-    },
-    {
-     "date": "2026-10-09",
-     "tokens_tn": 48.731,
-     "spend_usd": 30980097.38
-    },
-    {
-     "date": "2026-10-10",
-     "tokens_tn": 49.7622,
-     "spend_usd": 31811666.08
-    },
-    {
-     "date": "2026-10-11",
-     "tokens_tn": 50.7165,
-     "spend_usd": 32465455.31
-    }
-   ]
-  },
-  "ramp_tsm_ppm_daily": {
-   "title": "Ramp TSM effective price, daily rolling 7 days",
-   "quality": "V",
-   "source_url": "https://ramp.com/data/ai-index",
-   "retrieved": "2026-10-18",
-   "points": [
-    {
-     "date": "2025-03-01",
-     "usd_per_mtok": 1.1631
-    },
-    {
-     "date": "2025-03-02",
-     "usd_per_mtok": 1.1816
-    },
-    {
-     "date": "2025-03-03",
-     "usd_per_mtok": 1.1851
-    },
-    {
-     "date": "2025-03-04",
-     "usd_per_mtok": 1.2829
-    },
-    {
-     "date": "2025-03-05",
-     "usd_per_mtok": 1.4003
-    },
-    {
-     "date": "2025-03-06",
-     "usd_per_mtok": 1.4493
-    },
-    {
-     "date": "2025-03-07",
-     "usd_per_mtok": 1.455
-    },
-    {
-     "date": "2025-03-08",
-     "usd_per_mtok": 1.4495
-    },
-    {
-     "date": "2025-03-09",
-     "usd_per_mtok": 1.4437
-    },
-    {
-     "date": "2025-03-10",
-     "usd_per_mtok": 1.4429
-    },
-    {
-     "date": "2025-03-11",
-     "usd_per_mtok": 1.3961
-    },
-    {
-     "date": "2025-03-12",
-     "usd_per_mtok": 1.3662
-    },
-    {
-     "date": "2025-03-13",
-     "usd_per_mtok": 1.3465
-    },
-    {
-     "date": "2025-03-14",
-     "usd_per_mtok": 1.3292
-    },
-    {
-     "date": "2025-03-15",
-     "usd_per_mtok": 1.3554
-    },
-    {
-     "date": "2025-03-16",
-     "usd_per_mtok": 1.3605
-    },
-    {
-     "date": "2025-03-17",
-     "usd_per_mtok": 1.3784
-    },
-    {
-     "date": "2025-03-18",
-     "usd_per_mtok": 1.4179
-    },
-    {
-     "date": "2025-03-19",
-     "usd_per_mtok": 1.4222
-    },
-    {
-     "date": "2025-03-20",
-     "usd_per_mtok": 1.4519
-    },
-    {
-     "date": "2025-03-21",
-     "usd_per_mtok": 1.4828
-    },
-    {
-     "date": "2025-03-22",
-     "usd_per_mtok": 1.4649
-    },
-    {
-     "date": "2025-03-23",
-     "usd_per_mtok": 1.459
-    },
-    {
-     "date": "2025-03-24",
-     "usd_per_mtok": 1.4766
-    },
-    {
-     "date": "2025-03-25",
-     "usd_per_mtok": 1.5015
-    },
-    {
-     "date": "2025-03-26",
-     "usd_per_mtok": 1.5124
-    },
-    {
-     "date": "2025-03-27",
-     "usd_per_mtok": 1.4997
-    },
-    {
-     "date": "2025-03-28",
-     "usd_per_mtok": 1.4839
-    },
-    {
-     "date": "2025-03-29",
-     "usd_per_mtok": 1.4983
-    },
-    {
-     "date": "2025-03-30",
-     "usd_per_mtok": 1.5055
-    },
-    {
-     "date": "2025-03-31",
-     "usd_per_mtok": 1.4869
-    },
-    {
-     "date": "2025-04-01",
-     "usd_per_mtok": 1.4665
-    },
-    {
-     "date": "2025-04-02",
-     "usd_per_mtok": 1.4763
-    },
-    {
-     "date": "2025-04-03",
-     "usd_per_mtok": 1.4485
-    },
-    {
-     "date": "2025-04-04",
-     "usd_per_mtok": 1.4383
-    },
-    {
-     "date": "2025-04-05",
-     "usd_per_mtok": 1.4358
-    },
-    {
-     "date": "2025-04-06",
-     "usd_per_mtok": 1.4328
-    },
-    {
-     "date": "2025-04-07",
-     "usd_per_mtok": 1.4414
-    },
-    {
-     "date": "2025-04-08",
-     "usd_per_mtok": 1.4477
-    },
-    {
-     "date": "2025-04-09",
-     "usd_per_mtok": 1.4369
-    },
-    {
-     "date": "2025-04-10",
-     "usd_per_mtok": 1.4582
-    },
-    {
-     "date": "2025-04-11",
-     "usd_per_mtok": 1.4884
-    },
-    {
-     "date": "2025-04-12",
-     "usd_per_mtok": 1.4955
-    },
-    {
-     "date": "2025-04-13",
-     "usd_per_mtok": 1.4984
-    },
-    {
-     "date": "2025-04-14",
-     "usd_per_mtok": 1.493
-    },
-    {
-     "date": "2025-04-15",
-     "usd_per_mtok": 1.4926
-    },
-    {
-     "date": "2025-04-16",
-     "usd_per_mtok": 1.5105
-    },
-    {
-     "date": "2025-04-17",
-     "usd_per_mtok": 1.5254
-    },
-    {
-     "date": "2025-04-18",
-     "usd_per_mtok": 1.4965
-    },
-    {
-     "date": "2025-04-19",
-     "usd_per_mtok": 1.4886
-    },
-    {
-     "date": "2025-04-20",
-     "usd_per_mtok": 1.4654
-    },
-    {
-     "date": "2025-04-21",
-     "usd_per_mtok": 1.4227
-    },
-    {
-     "date": "2025-04-22",
-     "usd_per_mtok": 1.406
-    },
-    {
-     "date": "2025-04-23",
-     "usd_per_mtok": 1.386
-    },
-    {
-     "date": "2025-04-24",
-     "usd_per_mtok": 1.3694
-    },
-    {
-     "date": "2025-04-25",
-     "usd_per_mtok": 1.3868
-    },
-    {
-     "date": "2025-04-26",
-     "usd_per_mtok": 1.3507
-    },
-    {
-     "date": "2025-04-27",
-     "usd_per_mtok": 1.3568
-    },
-    {
-     "date": "2025-04-28",
-     "usd_per_mtok": 1.3763
-    },
-    {
-     "date": "2025-04-29",
-     "usd_per_mtok": 1.3714
-    },
-    {
-     "date": "2025-04-30",
-     "usd_per_mtok": 1.3798
-    },
-    {
-     "date": "2025-05-01",
-     "usd_per_mtok": 1.3707
-    },
-    {
-     "date": "2025-05-02",
-     "usd_per_mtok": 1.3524
-    },
-    {
-     "date": "2025-05-03",
-     "usd_per_mtok": 1.3655
-    },
-    {
-     "date": "2025-05-04",
-     "usd_per_mtok": 1.3704
-    },
-    {
-     "date": "2025-05-05",
-     "usd_per_mtok": 1.3782
-    },
-    {
-     "date": "2025-05-06",
-     "usd_per_mtok": 1.3669
-    },
-    {
-     "date": "2025-05-07",
-     "usd_per_mtok": 1.3447
-    },
-    {
-     "date": "2025-05-08",
-     "usd_per_mtok": 1.3556
-    },
-    {
-     "date": "2025-05-09",
-     "usd_per_mtok": 1.3465
-    },
-    {
-     "date": "2025-05-10",
-     "usd_per_mtok": 1.3434
-    },
-    {
-     "date": "2025-05-11",
-     "usd_per_mtok": 1.3289
-    },
-    {
-     "date": "2025-05-12",
-     "usd_per_mtok": 1.3065
-    },
-    {
-     "date": "2025-05-13",
-     "usd_per_mtok": 1.3036
-    },
-    {
-     "date": "2025-05-14",
-     "usd_per_mtok": 1.2806
-    },
-    {
-     "date": "2025-05-15",
-     "usd_per_mtok": 1.281
-    },
-    {
-     "date": "2025-05-16",
-     "usd_per_mtok": 1.2963
-    },
-    {
-     "date": "2025-05-17",
-     "usd_per_mtok": 1.2995
-    },
-    {
-     "date": "2025-05-18",
-     "usd_per_mtok": 1.3052
-    },
-    {
-     "date": "2025-05-19",
-     "usd_per_mtok": 1.2999
-    },
-    {
-     "date": "2025-05-20",
-     "usd_per_mtok": 1.3031
-    },
-    {
-     "date": "2025-05-21",
-     "usd_per_mtok": 1.2872
-    },
-    {
-     "date": "2025-05-22",
-     "usd_per_mtok": 1.2542
-    },
-    {
-     "date": "2025-05-23",
-     "usd_per_mtok": 1.2366
-    },
-    {
-     "date": "2025-05-24",
-     "usd_per_mtok": 1.2405
-    },
-    {
-     "date": "2025-05-25",
-     "usd_per_mtok": 1.24
-    },
-    {
-     "date": "2025-05-26",
-     "usd_per_mtok": 1.2422
-    },
-    {
-     "date": "2025-05-27",
-     "usd_per_mtok": 1.2361
-    },
-    {
-     "date": "2025-05-28",
-     "usd_per_mtok": 1.2567
-    },
-    {
-     "date": "2025-05-29",
-     "usd_per_mtok": 1.2787
-    },
-    {
-     "date": "2025-05-30",
-     "usd_per_mtok": 1.3122
-    },
-    {
-     "date": "2025-05-31",
-     "usd_per_mtok": 1.2988
-    },
-    {
-     "date": "2025-06-01",
-     "usd_per_mtok": 1.3055
-    },
-    {
-     "date": "2025-06-02",
-     "usd_per_mtok": 1.328
-    },
-    {
-     "date": "2025-06-03",
-     "usd_per_mtok": 1.3457
-    },
-    {
-     "date": "2025-06-04",
-     "usd_per_mtok": 1.3254
-    },
-    {
-     "date": "2025-06-05",
-     "usd_per_mtok": 1.3243
-    },
-    {
-     "date": "2025-06-06",
-     "usd_per_mtok": 1.3039
-    },
-    {
-     "date": "2025-06-07",
-     "usd_per_mtok": 1.3072
-    },
-    {
-     "date": "2025-06-08",
-     "usd_per_mtok": 1.2934
-    },
-    {
-     "date": "2025-06-09",
-     "usd_per_mtok": 1.2769
-    },
-    {
-     "date": "2025-06-10",
-     "usd_per_mtok": 1.2913
-    },
-    {
-     "date": "2025-06-11",
-     "usd_per_mtok": 1.3522
-    },
-    {
-     "date": "2025-06-12",
-     "usd_per_mtok": 1.3583
-    },
-    {
-     "date": "2025-06-13",
-     "usd_per_mtok": 1.3629
-    },
-    {
-     "date": "2025-06-14",
-     "usd_per_mtok": 1.3672
-    },
-    {
-     "date": "2025-06-15",
-     "usd_per_mtok": 1.3746
-    },
-    {
-     "date": "2025-06-16",
-     "usd_per_mtok": 1.3762
-    },
-    {
-     "date": "2025-06-17",
-     "usd_per_mtok": 1.3593
-    },
-    {
-     "date": "2025-06-18",
-     "usd_per_mtok": 1.3187
-    },
-    {
-     "date": "2025-06-19",
-     "usd_per_mtok": 1.278
-    },
-    {
-     "date": "2025-06-20",
-     "usd_per_mtok": 1.2474
-    },
-    {
-     "date": "2025-06-21",
-     "usd_per_mtok": 1.2364
-    },
-    {
-     "date": "2025-06-22",
-     "usd_per_mtok": 1.2279
-    },
-    {
-     "date": "2025-06-23",
-     "usd_per_mtok": 1.2127
-    },
-    {
-     "date": "2025-06-24",
-     "usd_per_mtok": 1.1794
-    },
-    {
-     "date": "2025-06-25",
-     "usd_per_mtok": 1.1505
-    },
-    {
-     "date": "2025-06-26",
-     "usd_per_mtok": 1.1714
-    },
-    {
-     "date": "2025-06-27",
-     "usd_per_mtok": 1.1731
-    },
-    {
-     "date": "2025-06-28",
-     "usd_per_mtok": 1.1538
-    },
-    {
-     "date": "2025-06-29",
-     "usd_per_mtok": 1.1548
-    },
-    {
-     "date": "2025-06-30",
-     "usd_per_mtok": 1.1657
-    },
-    {
-     "date": "2025-07-01",
-     "usd_per_mtok": 1.1657
-    },
-    {
-     "date": "2025-07-02",
-     "usd_per_mtok": 1.1942
-    },
-    {
-     "date": "2025-07-03",
-     "usd_per_mtok": 1.1569
-    },
-    {
-     "date": "2025-07-04",
-     "usd_per_mtok": 1.1817
-    },
-    {
-     "date": "2025-07-05",
-     "usd_per_mtok": 1.2075
-    },
-    {
-     "date": "2025-07-06",
-     "usd_per_mtok": 1.1994
-    },
-    {
-     "date": "2025-07-07",
-     "usd_per_mtok": 1.1837
-    },
-    {
-     "date": "2025-07-08",
-     "usd_per_mtok": 1.188
-    },
-    {
-     "date": "2025-07-09",
-     "usd_per_mtok": 1.1381
-    },
-    {
-     "date": "2025-07-10",
-     "usd_per_mtok": 1.1793
-    },
-    {
-     "date": "2025-07-11",
-     "usd_per_mtok": 1.1498
-    },
-    {
-     "date": "2025-07-12",
-     "usd_per_mtok": 1.0684
-    },
-    {
-     "date": "2025-07-13",
-     "usd_per_mtok": 1.059
-    },
-    {
-     "date": "2025-07-14",
-     "usd_per_mtok": 1.0621
-    },
-    {
-     "date": "2025-07-15",
-     "usd_per_mtok": 1.0738
-    },
-    {
-     "date": "2025-07-16",
-     "usd_per_mtok": 1.1022
-    },
-    {
-     "date": "2025-07-17",
-     "usd_per_mtok": 1.0939
-    },
-    {
-     "date": "2025-07-18",
-     "usd_per_mtok": 1.1024
-    },
-    {
-     "date": "2025-07-19",
-     "usd_per_mtok": 1.1772
-    },
-    {
-     "date": "2025-07-20",
-     "usd_per_mtok": 1.1963
-    },
-    {
-     "date": "2025-07-21",
-     "usd_per_mtok": 1.2062
-    },
-    {
-     "date": "2025-07-22",
-     "usd_per_mtok": 1.1756
-    },
-    {
-     "date": "2025-07-23",
-     "usd_per_mtok": 1.1797
-    },
-    {
-     "date": "2025-07-24",
-     "usd_per_mtok": 1.2018
-    },
-    {
-     "date": "2025-07-25",
-     "usd_per_mtok": 1.197
-    },
-    {
-     "date": "2025-07-26",
-     "usd_per_mtok": 1.1734
-    },
-    {
-     "date": "2025-07-27",
-     "usd_per_mtok": 1.1425
-    },
-    {
-     "date": "2025-07-28",
-     "usd_per_mtok": 1.1161
-    },
-    {
-     "date": "2025-07-29",
-     "usd_per_mtok": 1.139
-    },
-    {
-     "date": "2025-07-30",
-     "usd_per_mtok": 1.1143
-    },
-    {
-     "date": "2025-07-31",
-     "usd_per_mtok": 1.0734
-    },
-    {
-     "date": "2025-08-01",
-     "usd_per_mtok": 1.0866
-    },
-    {
-     "date": "2025-08-02",
-     "usd_per_mtok": 1.0996
-    },
-    {
-     "date": "2025-08-03",
-     "usd_per_mtok": 1.1298
-    },
-    {
-     "date": "2025-08-04",
-     "usd_per_mtok": 1.1682
-    },
-    {
-     "date": "2025-08-05",
-     "usd_per_mtok": 1.2029
-    },
-    {
-     "date": "2025-08-06",
-     "usd_per_mtok": 1.2625
-    },
-    {
-     "date": "2025-08-07",
-     "usd_per_mtok": 1.297
-    },
-    {
-     "date": "2025-08-08",
-     "usd_per_mtok": 1.3221
-    },
-    {
-     "date": "2025-08-09",
-     "usd_per_mtok": 1.3465
-    },
-    {
-     "date": "2025-08-10",
-     "usd_per_mtok": 1.3622
-    },
-    {
-     "date": "2025-08-11",
-     "usd_per_mtok": 1.3708
-    },
-    {
-     "date": "2025-08-12",
-     "usd_per_mtok": 1.3624
-    },
-    {
-     "date": "2025-08-13",
-     "usd_per_mtok": 1.3595
-    },
-    {
-     "date": "2025-08-14",
-     "usd_per_mtok": 1.3445
-    },
-    {
-     "date": "2025-08-15",
-     "usd_per_mtok": 1.3269
-    },
-    {
-     "date": "2025-08-16",
-     "usd_per_mtok": 1.2996
-    },
-    {
-     "date": "2025-08-17",
-     "usd_per_mtok": 1.2741
-    },
-    {
-     "date": "2025-08-18",
-     "usd_per_mtok": 1.2473
-    },
-    {
-     "date": "2025-08-19",
-     "usd_per_mtok": 1.2244
-    },
-    {
-     "date": "2025-08-20",
-     "usd_per_mtok": 1.2078
-    },
-    {
-     "date": "2025-08-21",
-     "usd_per_mtok": 1.2046
-    },
-    {
-     "date": "2025-08-22",
-     "usd_per_mtok": 1.1835
-    },
-    {
-     "date": "2025-08-23",
-     "usd_per_mtok": 1.1592
-    },
-    {
-     "date": "2025-08-24",
-     "usd_per_mtok": 1.1396
-    },
-    {
-     "date": "2025-08-25",
-     "usd_per_mtok": 1.1
-    },
-    {
-     "date": "2025-08-26",
-     "usd_per_mtok": 1.0604
-    },
-    {
-     "date": "2025-08-27",
-     "usd_per_mtok": 0.9992
-    },
-    {
-     "date": "2025-08-28",
-     "usd_per_mtok": 0.9774
-    },
-    {
-     "date": "2025-08-29",
-     "usd_per_mtok": 0.9681
-    },
-    {
-     "date": "2025-08-30",
-     "usd_per_mtok": 0.9707
-    },
-    {
-     "date": "2025-08-31",
-     "usd_per_mtok": 0.9646
-    },
-    {
-     "date": "2025-09-01",
-     "usd_per_mtok": 0.9631
-    },
-    {
-     "date": "2025-09-02",
-     "usd_per_mtok": 0.969
-    },
-    {
-     "date": "2025-09-03",
-     "usd_per_mtok": 1.0009
-    },
-    {
-     "date": "2025-09-04",
-     "usd_per_mtok": 1.0018
-    },
-    {
-     "date": "2025-09-05",
-     "usd_per_mtok": 1.0029
-    },
-    {
-     "date": "2025-09-06",
-     "usd_per_mtok": 1.0065
-    },
-    {
-     "date": "2025-09-07",
-     "usd_per_mtok": 1.0211
-    },
-    {
-     "date": "2025-09-08",
-     "usd_per_mtok": 1.0327
-    },
-    {
-     "date": "2025-09-09",
-     "usd_per_mtok": 1.0348
-    },
-    {
-     "date": "2025-09-10",
-     "usd_per_mtok": 1.0345
-    },
-    {
-     "date": "2025-09-11",
-     "usd_per_mtok": 1.0414
-    },
-    {
-     "date": "2025-09-12",
-     "usd_per_mtok": 1.0327
-    },
-    {
-     "date": "2025-09-13",
-     "usd_per_mtok": 1.02
-    },
-    {
-     "date": "2025-09-14",
-     "usd_per_mtok": 1.0016
-    },
-    {
-     "date": "2025-09-15",
-     "usd_per_mtok": 1.0117
-    },
-    {
-     "date": "2025-09-16",
-     "usd_per_mtok": 1.0236
-    },
-    {
-     "date": "2025-09-17",
-     "usd_per_mtok": 1.0239
-    },
-    {
-     "date": "2025-09-18",
-     "usd_per_mtok": 0.9897
-    },
-    {
-     "date": "2025-09-19",
-     "usd_per_mtok": 0.9748
-    },
-    {
-     "date": "2025-09-20",
-     "usd_per_mtok": 0.9785
-    },
-    {
-     "date": "2025-09-21",
-     "usd_per_mtok": 0.99
-    },
-    {
-     "date": "2025-09-22",
-     "usd_per_mtok": 0.9747
-    },
-    {
-     "date": "2025-09-23",
-     "usd_per_mtok": 0.9588
-    },
-    {
-     "date": "2025-09-24",
-     "usd_per_mtok": 0.9511
-    },
-    {
-     "date": "2025-09-25",
-     "usd_per_mtok": 0.9898
-    },
-    {
-     "date": "2025-09-26",
-     "usd_per_mtok": 1.04
-    },
-    {
-     "date": "2025-09-27",
-     "usd_per_mtok": 1.0489
-    },
-    {
-     "date": "2025-09-28",
-     "usd_per_mtok": 1.0408
-    },
-    {
-     "date": "2025-09-29",
-     "usd_per_mtok": 1.0338
-    },
-    {
-     "date": "2025-09-30",
-     "usd_per_mtok": 1.027
-    },
-    {
-     "date": "2025-10-01",
-     "usd_per_mtok": 1.033
-    },
-    {
-     "date": "2025-10-02",
-     "usd_per_mtok": 1.0145
-    },
-    {
-     "date": "2025-10-03",
-     "usd_per_mtok": 0.985
-    },
-    {
-     "date": "2025-10-04",
-     "usd_per_mtok": 0.9922
-    },
-    {
-     "date": "2025-10-05",
-     "usd_per_mtok": 1.0031
-    },
-    {
-     "date": "2025-10-06",
-     "usd_per_mtok": 1.0165
-    },
-    {
-     "date": "2025-10-07",
-     "usd_per_mtok": 1.0265
-    },
-    {
-     "date": "2025-10-08",
-     "usd_per_mtok": 1.0202
-    },
-    {
-     "date": "2025-10-09",
-     "usd_per_mtok": 1.03
-    },
-    {
-     "date": "2025-10-10",
-     "usd_per_mtok": 1.0373
-    },
-    {
-     "date": "2025-10-11",
-     "usd_per_mtok": 1.0345
-    },
-    {
-     "date": "2025-10-12",
-     "usd_per_mtok": 1.047
-    },
-    {
-     "date": "2025-10-13",
-     "usd_per_mtok": 1.0529
-    },
-    {
-     "date": "2025-10-14",
-     "usd_per_mtok": 1.0498
-    },
-    {
-     "date": "2025-10-15",
-     "usd_per_mtok": 1.0658
-    },
-    {
-     "date": "2025-10-16",
-     "usd_per_mtok": 1.0703
-    },
-    {
-     "date": "2025-10-17",
-     "usd_per_mtok": 1.0675
-    },
-    {
-     "date": "2025-10-18",
-     "usd_per_mtok": 1.0552
-    },
-    {
-     "date": "2025-10-19",
-     "usd_per_mtok": 1.0349
-    },
-    {
-     "date": "2025-10-20",
-     "usd_per_mtok": 1.0287
-    },
-    {
-     "date": "2025-10-21",
-     "usd_per_mtok": 1.0367
-    },
-    {
-     "date": "2025-10-22",
-     "usd_per_mtok": 1.0217
-    },
-    {
-     "date": "2025-10-23",
-     "usd_per_mtok": 1.0169
-    },
-    {
-     "date": "2025-10-24",
-     "usd_per_mtok": 1.0142
-    },
-    {
-     "date": "2025-10-25",
-     "usd_per_mtok": 1.0147
-    },
-    {
-     "date": "2025-10-26",
-     "usd_per_mtok": 1.0136
-    },
-    {
-     "date": "2025-10-27",
-     "usd_per_mtok": 1.0079
-    },
-    {
-     "date": "2025-10-28",
-     "usd_per_mtok": 1.0044
-    },
-    {
-     "date": "2025-10-29",
-     "usd_per_mtok": 1.0046
-    },
-    {
-     "date": "2025-10-30",
-     "usd_per_mtok": 1.0091
-    },
-    {
-     "date": "2025-10-31",
-     "usd_per_mtok": 1.0102
-    },
-    {
-     "date": "2025-11-01",
-     "usd_per_mtok": 1.0105
-    },
-    {
-     "date": "2025-11-02",
-     "usd_per_mtok": 1.0116
-    },
-    {
-     "date": "2025-11-03",
-     "usd_per_mtok": 1.0145
-    },
-    {
-     "date": "2025-11-04",
-     "usd_per_mtok": 1.0238
-    },
-    {
-     "date": "2025-11-05",
-     "usd_per_mtok": 1.0251
-    },
-    {
-     "date": "2025-11-06",
-     "usd_per_mtok": 1.0254
-    },
-    {
-     "date": "2025-11-07",
-     "usd_per_mtok": 1.0135
-    },
-    {
-     "date": "2025-11-08",
-     "usd_per_mtok": 1.0043
-    },
-    {
-     "date": "2025-11-09",
-     "usd_per_mtok": 1.0036
-    },
-    {
-     "date": "2025-11-10",
-     "usd_per_mtok": 1.003
-    },
-    {
-     "date": "2025-11-11",
-     "usd_per_mtok": 0.9834
-    },
-    {
-     "date": "2025-11-12",
-     "usd_per_mtok": 0.9923
-    },
-    {
-     "date": "2025-11-13",
-     "usd_per_mtok": 0.9811
-    },
-    {
-     "date": "2025-11-14",
-     "usd_per_mtok": 0.9907
-    },
-    {
-     "date": "2025-11-15",
-     "usd_per_mtok": 0.998
-    },
-    {
-     "date": "2025-11-16",
-     "usd_per_mtok": 0.9925
-    },
-    {
-     "date": "2025-11-17",
-     "usd_per_mtok": 0.9953
-    },
-    {
-     "date": "2025-11-18",
-     "usd_per_mtok": 1.0105
-    },
-    {
-     "date": "2025-11-19",
-     "usd_per_mtok": 1.0057
-    },
-    {
-     "date": "2025-11-20",
-     "usd_per_mtok": 1.019
-    },
-    {
-     "date": "2025-11-21",
-     "usd_per_mtok": 1.0238
-    },
-    {
-     "date": "2025-11-22",
-     "usd_per_mtok": 1.0298
-    },
-    {
-     "date": "2025-11-23",
-     "usd_per_mtok": 1.0365
-    },
-    {
-     "date": "2025-11-24",
-     "usd_per_mtok": 1.0397
-    },
-    {
-     "date": "2025-11-25",
-     "usd_per_mtok": 1.0431
-    },
-    {
-     "date": "2025-11-26",
-     "usd_per_mtok": 1.0432
-    },
-    {
-     "date": "2025-11-27",
-     "usd_per_mtok": 1.0378
-    },
-    {
-     "date": "2025-11-28",
-     "usd_per_mtok": 1.0371
-    },
-    {
-     "date": "2025-11-29",
-     "usd_per_mtok": 1.0375
-    },
-    {
-     "date": "2025-11-30",
-     "usd_per_mtok": 1.038
-    },
-    {
-     "date": "2025-12-01",
-     "usd_per_mtok": 1.0334
-    },
-    {
-     "date": "2025-12-02",
-     "usd_per_mtok": 1.0271
-    },
-    {
-     "date": "2025-12-03",
-     "usd_per_mtok": 1.0374
-    },
-    {
-     "date": "2025-12-04",
-     "usd_per_mtok": 1.0432
-    },
-    {
-     "date": "2025-12-05",
-     "usd_per_mtok": 1.0335
-    },
-    {
-     "date": "2025-12-06",
-     "usd_per_mtok": 1.0271
-    },
-    {
-     "date": "2025-12-07",
-     "usd_per_mtok": 1.0246
-    },
-    {
-     "date": "2025-12-08",
-     "usd_per_mtok": 1.0211
-    },
-    {
-     "date": "2025-12-09",
-     "usd_per_mtok": 1.0174
-    },
-    {
-     "date": "2025-12-10",
-     "usd_per_mtok": 1.0118
-    },
-    {
-     "date": "2025-12-11",
-     "usd_per_mtok": 1.0111
-    },
-    {
-     "date": "2025-12-12",
-     "usd_per_mtok": 1.0264
-    },
-    {
-     "date": "2025-12-13",
-     "usd_per_mtok": 1.0333
-    },
-    {
-     "date": "2025-12-14",
-     "usd_per_mtok": 1.0267
-    },
-    {
-     "date": "2025-12-15",
-     "usd_per_mtok": 1.0285
-    },
-    {
-     "date": "2025-12-16",
-     "usd_per_mtok": 1.0264
-    },
-    {
-     "date": "2025-12-17",
-     "usd_per_mtok": 1.0176
-    },
-    {
-     "date": "2025-12-18",
-     "usd_per_mtok": 0.9988
-    },
-    {
-     "date": "2025-12-19",
-     "usd_per_mtok": 0.9742
-    },
-    {
-     "date": "2025-12-20",
-     "usd_per_mtok": 0.9653
-    },
-    {
-     "date": "2025-12-21",
-     "usd_per_mtok": 0.9695
-    },
-    {
-     "date": "2025-12-22",
-     "usd_per_mtok": 0.9597
-    },
-    {
-     "date": "2025-12-23",
-     "usd_per_mtok": 0.9551
-    },
-    {
-     "date": "2025-12-24",
-     "usd_per_mtok": 0.9516
-    },
-    {
-     "date": "2025-12-25",
-     "usd_per_mtok": 0.9465
-    },
-    {
-     "date": "2025-12-26",
-     "usd_per_mtok": 0.9492
-    },
-    {
-     "date": "2025-12-27",
-     "usd_per_mtok": 0.9309
-    },
-    {
-     "date": "2025-12-28",
-     "usd_per_mtok": 0.9155
-    },
-    {
-     "date": "2025-12-29",
-     "usd_per_mtok": 0.9037
-    },
-    {
-     "date": "2025-12-30",
-     "usd_per_mtok": 0.8837
-    },
-    {
-     "date": "2025-12-31",
-     "usd_per_mtok": 0.8553
-    },
-    {
-     "date": "2026-01-01",
-     "usd_per_mtok": 0.8403
-    },
-    {
-     "date": "2026-01-02",
-     "usd_per_mtok": 0.8451
-    },
-    {
-     "date": "2026-01-03",
-     "usd_per_mtok": 0.8626
-    },
-    {
-     "date": "2026-01-04",
-     "usd_per_mtok": 0.8778
-    },
-    {
-     "date": "2026-01-05",
-     "usd_per_mtok": 0.9007
-    },
-    {
-     "date": "2026-01-06",
-     "usd_per_mtok": 0.9244
-    },
-    {
-     "date": "2026-01-07",
-     "usd_per_mtok": 0.9538
-    },
-    {
-     "date": "2026-01-08",
-     "usd_per_mtok": 0.9733
-    },
-    {
-     "date": "2026-01-09",
-     "usd_per_mtok": 0.9662
-    },
-    {
-     "date": "2026-01-10",
-     "usd_per_mtok": 0.9621
-    },
-    {
-     "date": "2026-01-11",
-     "usd_per_mtok": 0.9611
-    },
-    {
-     "date": "2026-01-12",
-     "usd_per_mtok": 0.9612
-    },
-    {
-     "date": "2026-01-13",
-     "usd_per_mtok": 0.9612
-    },
-    {
-     "date": "2026-01-14",
-     "usd_per_mtok": 0.9569
-    },
-    {
-     "date": "2026-01-15",
-     "usd_per_mtok": 0.9568
-    },
-    {
-     "date": "2026-01-16",
-     "usd_per_mtok": 0.9685
-    },
-    {
-     "date": "2026-01-17",
-     "usd_per_mtok": 0.9686
-    },
-    {
-     "date": "2026-01-18",
-     "usd_per_mtok": 0.9694
-    },
-    {
-     "date": "2026-01-19",
-     "usd_per_mtok": 0.9647
-    },
-    {
-     "date": "2026-01-20",
-     "usd_per_mtok": 0.9681
-    },
-    {
-     "date": "2026-01-21",
-     "usd_per_mtok": 0.9737
-    },
-    {
-     "date": "2026-01-22",
-     "usd_per_mtok": 0.9803
-    },
-    {
-     "date": "2026-01-23",
-     "usd_per_mtok": 0.9928
-    },
-    {
-     "date": "2026-01-24",
-     "usd_per_mtok": 0.997
-    },
-    {
-     "date": "2026-01-25",
-     "usd_per_mtok": 0.9957
-    },
-    {
-     "date": "2026-01-26",
-     "usd_per_mtok": 1.0027
-    },
-    {
-     "date": "2026-01-27",
-     "usd_per_mtok": 1.014
-    },
-    {
-     "date": "2026-01-28",
-     "usd_per_mtok": 1.025
-    },
-    {
-     "date": "2026-01-29",
-     "usd_per_mtok": 1.0335
-    },
-    {
-     "date": "2026-01-30",
-     "usd_per_mtok": 1.027
-    },
-    {
-     "date": "2026-01-31",
-     "usd_per_mtok": 1.0318
-    },
-    {
-     "date": "2026-02-01",
-     "usd_per_mtok": 1.0311
-    },
-    {
-     "date": "2026-02-02",
-     "usd_per_mtok": 1.0355
-    },
-    {
-     "date": "2026-02-03",
-     "usd_per_mtok": 1.037
-    },
-    {
-     "date": "2026-02-04",
-     "usd_per_mtok": 1.0308
-    },
-    {
-     "date": "2026-02-05",
-     "usd_per_mtok": 1.0278
-    },
-    {
-     "date": "2026-02-06",
-     "usd_per_mtok": 1.0305
-    },
-    {
-     "date": "2026-02-07",
-     "usd_per_mtok": 1.0295
-    },
-    {
-     "date": "2026-02-08",
-     "usd_per_mtok": 1.035
-    },
-    {
-     "date": "2026-02-09",
-     "usd_per_mtok": 1.0449
-    },
-    {
-     "date": "2026-02-10",
-     "usd_per_mtok": 1.0645
-    },
-    {
-     "date": "2026-02-11",
-     "usd_per_mtok": 1.0677
-    },
-    {
-     "date": "2026-02-12",
-     "usd_per_mtok": 1.0844
-    },
-    {
-     "date": "2026-02-13",
-     "usd_per_mtok": 1.1002
-    },
-    {
-     "date": "2026-02-14",
-     "usd_per_mtok": 1.1072
-    },
-    {
-     "date": "2026-02-15",
-     "usd_per_mtok": 1.1321
-    },
-    {
-     "date": "2026-02-16",
-     "usd_per_mtok": 1.1263
-    },
-    {
-     "date": "2026-02-17",
-     "usd_per_mtok": 1.1141
-    },
-    {
-     "date": "2026-02-18",
-     "usd_per_mtok": 1.1441
-    },
-    {
-     "date": "2026-02-19",
-     "usd_per_mtok": 1.1588
-    },
-    {
-     "date": "2026-02-20",
-     "usd_per_mtok": 1.1744
-    },
-    {
-     "date": "2026-02-21",
-     "usd_per_mtok": 1.1804
-    },
-    {
-     "date": "2026-02-22",
-     "usd_per_mtok": 1.1758
-    },
-    {
-     "date": "2026-02-23",
-     "usd_per_mtok": 1.2029
-    },
-    {
-     "date": "2026-02-24",
-     "usd_per_mtok": 1.2169
-    },
-    {
-     "date": "2026-02-25",
-     "usd_per_mtok": 1.2138
-    },
-    {
-     "date": "2026-02-26",
-     "usd_per_mtok": 1.2118
-    },
-    {
-     "date": "2026-02-27",
-     "usd_per_mtok": 1.2087
-    },
-    {
-     "date": "2026-02-28",
-     "usd_per_mtok": 1.2076
-    },
-    {
-     "date": "2026-03-01",
-     "usd_per_mtok": 1.2044
-    },
-    {
-     "date": "2026-03-02",
-     "usd_per_mtok": 1.1941
-    },
-    {
-     "date": "2026-03-03",
-     "usd_per_mtok": 1.1898
-    },
-    {
-     "date": "2026-03-04",
-     "usd_per_mtok": 1.1843
-    },
-    {
-     "date": "2026-03-05",
-     "usd_per_mtok": 1.1805
-    },
-    {
-     "date": "2026-03-06",
-     "usd_per_mtok": 1.1658
-    },
-    {
-     "date": "2026-03-07",
-     "usd_per_mtok": 1.1569
-    },
-    {
-     "date": "2026-03-08",
-     "usd_per_mtok": 1.1447
-    },
-    {
-     "date": "2026-03-09",
-     "usd_per_mtok": 1.1394
-    },
-    {
-     "date": "2026-03-10",
-     "usd_per_mtok": 1.1407
-    },
-    {
-     "date": "2026-03-11",
-     "usd_per_mtok": 1.1407
-    },
-    {
-     "date": "2026-03-12",
-     "usd_per_mtok": 1.1375
-    },
-    {
-     "date": "2026-03-13",
-     "usd_per_mtok": 1.1523
-    },
-    {
-     "date": "2026-03-14",
-     "usd_per_mtok": 1.1778
-    },
-    {
-     "date": "2026-03-15",
-     "usd_per_mtok": 1.2025
-    },
-    {
-     "date": "2026-03-16",
-     "usd_per_mtok": 1.2094
-    },
-    {
-     "date": "2026-03-17",
-     "usd_per_mtok": 1.2054
-    },
-    {
-     "date": "2026-03-18",
-     "usd_per_mtok": 1.2034
-    },
-    {
-     "date": "2026-03-19",
-     "usd_per_mtok": 1.1889
-    },
-    {
-     "date": "2026-03-20",
-     "usd_per_mtok": 1.1778
-    },
-    {
-     "date": "2026-03-21",
-     "usd_per_mtok": 1.1536
-    },
-    {
-     "date": "2026-03-22",
-     "usd_per_mtok": 1.1323
-    },
-    {
-     "date": "2026-03-23",
-     "usd_per_mtok": 1.1156
-    },
-    {
-     "date": "2026-03-24",
-     "usd_per_mtok": 1.0996
-    },
-    {
-     "date": "2026-03-25",
-     "usd_per_mtok": 1.0855
-    },
-    {
-     "date": "2026-03-26",
-     "usd_per_mtok": 1.0859
-    },
-    {
-     "date": "2026-03-27",
-     "usd_per_mtok": 1.0706
-    },
-    {
-     "date": "2026-03-28",
-     "usd_per_mtok": 1.0709
-    },
-    {
-     "date": "2026-03-29",
-     "usd_per_mtok": 1.0733
-    },
-    {
-     "date": "2026-03-30",
-     "usd_per_mtok": 1.0779
-    },
-    {
-     "date": "2026-03-31",
-     "usd_per_mtok": 1.0769
-    },
-    {
-     "date": "2026-04-01",
-     "usd_per_mtok": 1.0712
-    },
-    {
-     "date": "2026-04-02",
-     "usd_per_mtok": 1.0692
-    },
-    {
-     "date": "2026-04-03",
-     "usd_per_mtok": 1.0756
-    },
-    {
-     "date": "2026-04-04",
-     "usd_per_mtok": 1.0796
-    },
-    {
-     "date": "2026-04-05",
-     "usd_per_mtok": 1.0775
-    },
-    {
-     "date": "2026-04-06",
-     "usd_per_mtok": 1.0736
-    },
-    {
-     "date": "2026-04-07",
-     "usd_per_mtok": 1.0761
-    },
-    {
-     "date": "2026-04-08",
-     "usd_per_mtok": 1.0766
-    },
-    {
-     "date": "2026-04-09",
-     "usd_per_mtok": 1.0779
-    },
-    {
-     "date": "2026-04-10",
-     "usd_per_mtok": 1.0721
-    },
-    {
-     "date": "2026-04-11",
-     "usd_per_mtok": 1.0673
-    },
-    {
-     "date": "2026-04-12",
-     "usd_per_mtok": 1.0618
-    },
-    {
-     "date": "2026-04-13",
-     "usd_per_mtok": 1.0542
-    },
-    {
-     "date": "2026-04-14",
-     "usd_per_mtok": 1.0471
-    },
-    {
-     "date": "2026-04-15",
-     "usd_per_mtok": 1.0485
-    },
-    {
-     "date": "2026-04-16",
-     "usd_per_mtok": 1.041
-    },
-    {
-     "date": "2026-04-17",
-     "usd_per_mtok": 1.0322
-    },
-    {
-     "date": "2026-04-18",
-     "usd_per_mtok": 1.0186
-    },
-    {
-     "date": "2026-04-19",
-     "usd_per_mtok": 1.0056
-    },
-    {
-     "date": "2026-04-20",
-     "usd_per_mtok": 0.9894
-    },
-    {
-     "date": "2026-04-21",
-     "usd_per_mtok": 0.9801
-    },
-    {
-     "date": "2026-04-22",
-     "usd_per_mtok": 0.9657
-    },
-    {
-     "date": "2026-04-23",
-     "usd_per_mtok": 0.9587
-    },
-    {
-     "date": "2026-04-24",
-     "usd_per_mtok": 0.9609
-    },
-    {
-     "date": "2026-04-25",
-     "usd_per_mtok": 0.9711
-    },
-    {
-     "date": "2026-04-26",
-     "usd_per_mtok": 0.9724
-    },
-    {
-     "date": "2026-04-27",
-     "usd_per_mtok": 0.9798
-    },
-    {
-     "date": "2026-04-28",
-     "usd_per_mtok": 0.9888
-    },
-    {
-     "date": "2026-04-29",
-     "usd_per_mtok": 1.002
-    },
-    {
-     "date": "2026-04-30",
-     "usd_per_mtok": 1.0107
-    },
-    {
-     "date": "2026-05-01",
-     "usd_per_mtok": 1.0147
-    },
-    {
-     "date": "2026-05-02",
-     "usd_per_mtok": 1.01
-    },
-    {
-     "date": "2026-05-03",
-     "usd_per_mtok": 1.0135
-    },
-    {
-     "date": "2026-05-04",
-     "usd_per_mtok": 1.0177
-    },
-    {
-     "date": "2026-05-05",
-     "usd_per_mtok": 1.0089
-    },
-    {
-     "date": "2026-05-06",
-     "usd_per_mtok": 0.9993
-    },
-    {
-     "date": "2026-05-07",
-     "usd_per_mtok": 0.9945
-    },
-    {
-     "date": "2026-05-08",
-     "usd_per_mtok": 0.9981
-    },
-    {
-     "date": "2026-05-09",
-     "usd_per_mtok": 1.0028
-    },
-    {
-     "date": "2026-05-10",
-     "usd_per_mtok": 1.0096
-    },
-    {
-     "date": "2026-05-11",
-     "usd_per_mtok": 1.0205
-    },
-    {
-     "date": "2026-05-12",
-     "usd_per_mtok": 1.0356
-    },
-    {
-     "date": "2026-05-13",
-     "usd_per_mtok": 1.0535
-    },
-    {
-     "date": "2026-05-14",
-     "usd_per_mtok": 1.07
-    },
-    {
-     "date": "2026-05-15",
-     "usd_per_mtok": 1.0671
-    },
-    {
-     "date": "2026-05-16",
-     "usd_per_mtok": 1.0719
-    },
-    {
-     "date": "2026-05-17",
-     "usd_per_mtok": 1.0737
-    },
-    {
-     "date": "2026-05-18",
-     "usd_per_mtok": 1.0604
-    },
-    {
-     "date": "2026-05-19",
-     "usd_per_mtok": 1.0554
-    },
-    {
-     "date": "2026-05-20",
-     "usd_per_mtok": 1.0482
-    },
-    {
-     "date": "2026-05-21",
-     "usd_per_mtok": 1.0331
-    },
-    {
-     "date": "2026-05-22",
-     "usd_per_mtok": 1.0312
-    },
-    {
-     "date": "2026-05-23",
-     "usd_per_mtok": 1.0215
-    },
-    {
-     "date": "2026-05-24",
-     "usd_per_mtok": 1.0118
-    },
-    {
-     "date": "2026-05-25",
-     "usd_per_mtok": 1.002
-    },
-    {
-     "date": "2026-05-26",
-     "usd_per_mtok": 0.9918
-    },
-    {
-     "date": "2026-05-27",
-     "usd_per_mtok": 0.9826
-    },
-    {
-     "date": "2026-05-28",
-     "usd_per_mtok": 0.9972
-    },
-    {
-     "date": "2026-05-29",
-     "usd_per_mtok": 1.0056
-    },
-    {
-     "date": "2026-05-30",
-     "usd_per_mtok": 1.0091
-    },
-    {
-     "date": "2026-05-31",
-     "usd_per_mtok": 1.0156
-    },
-    {
-     "date": "2026-06-01",
-     "usd_per_mtok": 1.0336
-    },
-    {
-     "date": "2026-06-02",
-     "usd_per_mtok": 1.0455
-    },
-    {
-     "date": "2026-06-03",
-     "usd_per_mtok": 1.0482
-    },
-    {
-     "date": "2026-06-04",
-     "usd_per_mtok": 1.0406
-    },
-    {
-     "date": "2026-06-05",
-     "usd_per_mtok": 1.0255
-    },
-    {
-     "date": "2026-06-06",
-     "usd_per_mtok": 1.033
-    },
-    {
-     "date": "2026-06-07",
-     "usd_per_mtok": 1.0266
-    },
-    {
-     "date": "2026-06-08",
-     "usd_per_mtok": 1.0154
-    },
-    {
-     "date": "2026-06-09",
-     "usd_per_mtok": 1.0188
-    },
-    {
-     "date": "2026-06-10",
-     "usd_per_mtok": 1.0367
-    },
-    {
-     "date": "2026-06-11",
-     "usd_per_mtok": 1.0474
-    },
-    {
-     "date": "2026-06-12",
-     "usd_per_mtok": 1.0694
-    },
-    {
-     "date": "2026-06-13",
-     "usd_per_mtok": 1.0603
-    },
-    {
-     "date": "2026-06-14",
-     "usd_per_mtok": 1.0533
-    },
-    {
-     "date": "2026-06-15",
-     "usd_per_mtok": 1.0603
-    },
-    {
-     "date": "2026-06-16",
-     "usd_per_mtok": 1.0555
-    },
-    {
-     "date": "2026-06-17",
-     "usd_per_mtok": 1.0389
-    },
-    {
-     "date": "2026-06-18",
-     "usd_per_mtok": 0.9786
-    },
-    {
-     "date": "2026-06-19",
-     "usd_per_mtok": 0.9602
-    },
-    {
-     "date": "2026-06-20",
-     "usd_per_mtok": 0.9614
-    },
-    {
-     "date": "2026-06-21",
-     "usd_per_mtok": 0.9757
-    },
-    {
-     "date": "2026-06-22",
-     "usd_per_mtok": 0.9603
-    },
-    {
-     "date": "2026-06-23",
-     "usd_per_mtok": 0.962
-    },
-    {
-     "date": "2026-06-24",
-     "usd_per_mtok": 0.9612
-    },
-    {
-     "date": "2026-06-25",
-     "usd_per_mtok": 0.9985
-    },
-    {
-     "date": "2026-06-26",
-     "usd_per_mtok": 0.9743
-    },
-    {
-     "date": "2026-06-27",
-     "usd_per_mtok": 0.9437
-    },
-    {
-     "date": "2026-06-28",
-     "usd_per_mtok": 0.9139
-    },
-    {
-     "date": "2026-06-29",
-     "usd_per_mtok": 0.9156
-    },
-    {
-     "date": "2026-06-30",
-     "usd_per_mtok": 0.9159
-    },
-    {
-     "date": "2026-07-01",
-     "usd_per_mtok": 0.9229
-    },
-    {
-     "date": "2026-07-02",
-     "usd_per_mtok": 0.9424
-    },
-    {
-     "date": "2026-07-03",
-     "usd_per_mtok": 0.9692
-    },
-    {
-     "date": "2026-07-04",
-     "usd_per_mtok": 1.0067
-    },
-    {
-     "date": "2026-07-05",
-     "usd_per_mtok": 1.0406
-    },
-    {
-     "date": "2026-07-06",
-     "usd_per_mtok": 1.0535
-    },
-    {
-     "date": "2026-07-07",
-     "usd_per_mtok": 1.0542
-    },
-    {
-     "date": "2026-07-08",
-     "usd_per_mtok": 1.067
-    },
-    {
-     "date": "2026-07-09",
-     "usd_per_mtok": 1.0717
-    },
-    {
-     "date": "2026-07-10",
-     "usd_per_mtok": 1.0802
-    },
-    {
-     "date": "2026-07-11",
-     "usd_per_mtok": 1.0895
-    },
-    {
-     "date": "2026-07-12",
-     "usd_per_mtok": 1.1035
-    },
-    {
-     "date": "2026-07-13",
-     "usd_per_mtok": 1.1165
-    },
-    {
-     "date": "2026-07-14",
-     "usd_per_mtok": 1.1243
-    },
-    {
-     "date": "2026-07-15",
-     "usd_per_mtok": 1.1258
-    },
-    {
-     "date": "2026-07-16",
-     "usd_per_mtok": 1.1344
-    },
-    {
-     "date": "2026-07-17",
-     "usd_per_mtok": 1.1409
-    },
-    {
-     "date": "2026-07-18",
-     "usd_per_mtok": 1.1423
-    },
-    {
-     "date": "2026-07-19",
-     "usd_per_mtok": 1.142
-    },
-    {
-     "date": "2026-07-20",
-     "usd_per_mtok": 1.1553
-    },
-    {
-     "date": "2026-07-21",
-     "usd_per_mtok": 1.1599
-    },
-    {
-     "date": "2026-07-22",
-     "usd_per_mtok": 1.1566
-    },
-    {
-     "date": "2026-07-23",
-     "usd_per_mtok": 1.1631
-    },
-    {
-     "date": "2026-07-24",
-     "usd_per_mtok": 1.1631
-    },
-    {
-     "date": "2026-07-25",
-     "usd_per_mtok": 1.1634
-    },
-    {
-     "date": "2026-07-26",
-     "usd_per_mtok": 1.1677
-    },
-    {
-     "date": "2026-07-27",
-     "usd_per_mtok": 1.1548
-    },
-    {
-     "date": "2026-07-28",
-     "usd_per_mtok": 1.1444
-    },
-    {
-     "date": "2026-07-29",
-     "usd_per_mtok": 1.1403
-    },
-    {
-     "date": "2026-07-30",
-     "usd_per_mtok": 1.1216
-    },
-    {
-     "date": "2026-07-31",
-     "usd_per_mtok": 1.1101
-    },
-    {
-     "date": "2026-08-01",
-     "usd_per_mtok": 1.0982
-    },
-    {
-     "date": "2026-08-02",
-     "usd_per_mtok": 1.0838
-    },
-    {
-     "date": "2026-08-03",
-     "usd_per_mtok": 1.0639
-    },
-    {
-     "date": "2026-08-04",
-     "usd_per_mtok": 1.0453
-    },
-    {
-     "date": "2026-08-05",
-     "usd_per_mtok": 1.0223
-    },
-    {
-     "date": "2026-08-06",
-     "usd_per_mtok": 1.0015
-    },
-    {
-     "date": "2026-08-07",
-     "usd_per_mtok": 0.987
-    },
-    {
-     "date": "2026-08-08",
-     "usd_per_mtok": 0.9879
-    },
-    {
-     "date": "2026-08-09",
-     "usd_per_mtok": 0.9931
-    },
-    {
-     "date": "2026-08-10",
-     "usd_per_mtok": 0.9886
-    },
-    {
-     "date": "2026-08-11",
-     "usd_per_mtok": 0.9798
-    },
-    {
-     "date": "2026-08-12",
-     "usd_per_mtok": 0.9702
-    },
-    {
-     "date": "2026-08-13",
-     "usd_per_mtok": 0.9588
-    },
-    {
-     "date": "2026-08-14",
-     "usd_per_mtok": 0.9536
-    },
-    {
-     "date": "2026-08-15",
-     "usd_per_mtok": 0.9512
-    },
-    {
-     "date": "2026-08-16",
-     "usd_per_mtok": 0.9406
-    },
-    {
-     "date": "2026-08-17",
-     "usd_per_mtok": 0.935
-    },
-    {
-     "date": "2026-08-18",
-     "usd_per_mtok": 0.9333
-    },
-    {
-     "date": "2026-08-19",
-     "usd_per_mtok": 0.929
-    },
-    {
-     "date": "2026-08-20",
-     "usd_per_mtok": 0.9243
-    },
-    {
-     "date": "2026-08-21",
-     "usd_per_mtok": 0.9136
-    },
-    {
-     "date": "2026-08-22",
-     "usd_per_mtok": 0.9013
-    },
-    {
-     "date": "2026-08-23",
-     "usd_per_mtok": 0.8962
-    },
-    {
-     "date": "2026-08-24",
-     "usd_per_mtok": 0.8822
-    },
-    {
-     "date": "2026-08-25",
-     "usd_per_mtok": 0.8634
-    },
-    {
-     "date": "2026-08-26",
-     "usd_per_mtok": 0.8509
-    },
-    {
-     "date": "2026-08-27",
-     "usd_per_mtok": 0.8375
-    },
-    {
-     "date": "2026-08-28",
-     "usd_per_mtok": 0.8315
-    },
-    {
-     "date": "2026-08-29",
-     "usd_per_mtok": 0.8299
-    },
-    {
-     "date": "2026-08-30",
-     "usd_per_mtok": 0.8244
-    },
-    {
-     "date": "2026-08-31",
-     "usd_per_mtok": 0.8212
-    },
-    {
-     "date": "2026-09-01",
-     "usd_per_mtok": 0.8209
-    },
-    {
-     "date": "2026-09-02",
-     "usd_per_mtok": 0.8182
-    },
-    {
-     "date": "2026-09-03",
-     "usd_per_mtok": 0.8205
-    },
-    {
-     "date": "2026-09-04",
-     "usd_per_mtok": 0.8269
-    },
-    {
-     "date": "2026-09-05",
-     "usd_per_mtok": 0.8351
-    },
-    {
-     "date": "2026-09-06",
-     "usd_per_mtok": 0.8411
-    },
-    {
-     "date": "2026-09-07",
-     "usd_per_mtok": 0.8439
-    },
-    {
-     "date": "2026-09-08",
-     "usd_per_mtok": 0.8481
-    },
-    {
-     "date": "2026-09-09",
-     "usd_per_mtok": 0.8517
-    },
-    {
-     "date": "2026-09-10",
-     "usd_per_mtok": 0.8625
-    },
-    {
-     "date": "2026-09-11",
-     "usd_per_mtok": 0.8589
-    },
-    {
-     "date": "2026-09-12",
-     "usd_per_mtok": 0.8582
-    },
-    {
-     "date": "2026-09-13",
-     "usd_per_mtok": 0.8581
-    },
-    {
-     "date": "2026-09-14",
-     "usd_per_mtok": 0.8607
-    },
-    {
-     "date": "2026-09-15",
-     "usd_per_mtok": 0.866
-    },
-    {
-     "date": "2026-09-16",
-     "usd_per_mtok": 0.8717
-    },
-    {
-     "date": "2026-09-17",
-     "usd_per_mtok": 0.8652
-    },
-    {
-     "date": "2026-09-18",
-     "usd_per_mtok": 0.8554
-    },
-    {
-     "date": "2026-09-19",
-     "usd_per_mtok": 0.8501
-    },
-    {
-     "date": "2026-09-20",
-     "usd_per_mtok": 0.8488
-    },
-    {
-     "date": "2026-09-21",
-     "usd_per_mtok": 0.842
-    },
-    {
-     "date": "2026-09-22",
-     "usd_per_mtok": 0.8308
-    },
-    {
-     "date": "2026-09-23",
-     "usd_per_mtok": 0.8089
-    },
-    {
-     "date": "2026-09-24",
-     "usd_per_mtok": 0.7857
-    },
-    {
-     "date": "2026-09-25",
-     "usd_per_mtok": 0.771
-    },
-    {
-     "date": "2026-09-26",
-     "usd_per_mtok": 0.7592
-    },
-    {
-     "date": "2026-09-27",
-     "usd_per_mtok": 0.7525
-    },
-    {
-     "date": "2026-09-28",
-     "usd_per_mtok": 0.7337
-    },
-    {
-     "date": "2026-09-29",
-     "usd_per_mtok": 0.7042
-    },
-    {
-     "date": "2026-09-30",
-     "usd_per_mtok": 0.6868
-    },
-    {
-     "date": "2026-10-01",
-     "usd_per_mtok": 0.676
-    },
-    {
-     "date": "2026-10-02",
-     "usd_per_mtok": 0.6637
-    },
-    {
-     "date": "2026-10-03",
-     "usd_per_mtok": 0.6563
-    },
-    {
-     "date": "2026-10-04",
-     "usd_per_mtok": 0.6487
-    },
-    {
-     "date": "2026-10-05",
-     "usd_per_mtok": 0.6387
-    },
-    {
-     "date": "2026-10-06",
-     "usd_per_mtok": 0.6383
-    },
-    {
-     "date": "2026-10-07",
-     "usd_per_mtok": 0.6377
-    },
-    {
-     "date": "2026-10-08",
-     "usd_per_mtok": 0.6368
-    },
-    {
-     "date": "2026-10-09",
-     "usd_per_mtok": 0.6357
-    },
-    {
-     "date": "2026-10-10",
-     "usd_per_mtok": 0.6393
-    },
-    {
-     "date": "2026-10-11",
-     "usd_per_mtok": 0.6401
-    }
-   ]
-  },
-  "vercel_open_weight_traffic": {
-   "title": "Vercel AI Gateway open-weight share of traffic",
-   "quality": "V",
-   "source_url": "https://vercel.com/ai-gateway/leaderboards/models",
-   "retrieved": "2026-10-18",
-   "points": [
-    {
-     "date": "2026-04-01",
-     "tokens_daily": 7.91,
-     "cost_daily": 2.66,
-     "requests_daily": 6.67,
-     "tokens_7d": null,
-     "cost_7d": null,
-     "requests_7d": null
-    },
-    {
-     "date": "2026-04-02",
-     "tokens_daily": 8.65,
-     "cost_daily": 2.46,
-     "requests_daily": 7.25,
-     "tokens_7d": null,
-     "cost_7d": null,
-     "requests_7d": null
-    },
-    {
-     "date": "2026-04-03",
-     "tokens_daily": 7.78,
-     "cost_daily": 1.6,
-     "requests_daily": 6.99,
-     "tokens_7d": null,
-     "cost_7d": null,
-     "requests_7d": null
-    },
-    {
-     "date": "2026-04-04",
-     "tokens_daily": 8.66,
-     "cost_daily": 1.98,
-     "requests_daily": 7.0,
-     "tokens_7d": null,
-     "cost_7d": null,
-     "requests_7d": null
-    },
-    {
-     "date": "2026-04-05",
-     "tokens_daily": 10.48,
-     "cost_daily": 2.77,
-     "requests_daily": 8.0,
-     "tokens_7d": null,
-     "cost_7d": null,
-     "requests_7d": null
-    },
-    {
-     "date": "2026-04-06",
-     "tokens_daily": 9.05,
-     "cost_daily": 2.22,
-     "requests_daily": 7.03,
-     "tokens_7d": null,
-     "cost_7d": null,
-     "requests_7d": null
-    },
-    {
-     "date": "2026-04-07",
-     "tokens_daily": 8.36,
-     "cost_daily": 1.97,
-     "requests_daily": 6.48,
-     "tokens_7d": 8.7,
-     "cost_7d": 2.24,
-     "requests_7d": 7.06
-    },
-    {
-     "date": "2026-04-08",
-     "tokens_daily": 11.84,
-     "cost_daily": 2.49,
-     "requests_daily": 7.52,
-     "tokens_7d": 9.26,
-     "cost_7d": 2.21,
-     "requests_7d": 7.18
-    },
-    {
-     "date": "2026-04-09",
-     "tokens_daily": 9.69,
-     "cost_daily": 2.17,
-     "requests_daily": 6.65,
-     "tokens_7d": 9.41,
-     "cost_7d": 2.17,
-     "requests_7d": 7.1
-    },
-    {
-     "date": "2026-04-10",
-     "tokens_daily": 9.95,
-     "cost_daily": 2.28,
-     "requests_daily": 7.4,
-     "tokens_7d": 9.72,
-     "cost_7d": 2.27,
-     "requests_7d": 7.16
-    },
-    {
-     "date": "2026-04-11",
-     "tokens_daily": 11.92,
-     "cost_daily": 2.73,
-     "requests_daily": 7.61,
-     "tokens_7d": 10.18,
-     "cost_7d": 2.37,
-     "requests_7d": 7.24
-    },
-    {
-     "date": "2026-04-12",
-     "tokens_daily": 11.44,
-     "cost_daily": 2.69,
-     "requests_daily": 7.58,
-     "tokens_7d": 10.32,
-     "cost_7d": 2.36,
-     "requests_7d": 7.18
-    },
-    {
-     "date": "2026-04-13",
-     "tokens_daily": 9.98,
-     "cost_daily": 2.57,
-     "requests_daily": 6.77,
-     "tokens_7d": 10.45,
-     "cost_7d": 2.41,
-     "requests_7d": 7.14
-    },
-    {
-     "date": "2026-04-14",
-     "tokens_daily": 10.01,
-     "cost_daily": 2.35,
-     "requests_daily": 6.33,
-     "tokens_7d": 10.69,
-     "cost_7d": 2.47,
-     "requests_7d": 7.12
-    },
-    {
-     "date": "2026-04-15",
-     "tokens_daily": 10.65,
-     "cost_daily": 2.56,
-     "requests_daily": 7.42,
-     "tokens_7d": 10.52,
-     "cost_7d": 2.48,
-     "requests_7d": 7.11
-    },
-    {
-     "date": "2026-04-16",
-     "tokens_daily": 12.99,
-     "cost_daily": 2.84,
-     "requests_daily": 7.22,
-     "tokens_7d": 10.99,
-     "cost_7d": 2.57,
-     "requests_7d": 7.19
-    },
-    {
-     "date": "2026-04-17",
-     "tokens_daily": 10.68,
-     "cost_daily": 2.73,
-     "requests_daily": 7.42,
-     "tokens_7d": 11.09,
-     "cost_7d": 2.64,
-     "requests_7d": 7.19
-    },
-    {
-     "date": "2026-04-18",
-     "tokens_daily": 13.31,
-     "cost_daily": 3.81,
-     "requests_daily": 9.24,
-     "tokens_7d": 11.29,
-     "cost_7d": 2.79,
-     "requests_7d": 7.43
-    },
-    {
-     "date": "2026-04-19",
-     "tokens_daily": 13.37,
-     "cost_daily": 4.03,
-     "requests_daily": 8.63,
-     "tokens_7d": 11.57,
-     "cost_7d": 2.99,
-     "requests_7d": 7.58
-    },
-    {
-     "date": "2026-04-20",
-     "tokens_daily": 9.76,
-     "cost_daily": 2.8,
-     "requests_daily": 7.15,
-     "tokens_7d": 11.54,
-     "cost_7d": 3.02,
-     "requests_7d": 7.63
-    },
-    {
-     "date": "2026-04-21",
-     "tokens_daily": 10.13,
-     "cost_daily": 2.69,
-     "requests_daily": 7.12,
-     "tokens_7d": 11.55,
-     "cost_7d": 3.07,
-     "requests_7d": 7.74
-    },
-    {
-     "date": "2026-04-22",
-     "tokens_daily": 10.57,
-     "cost_daily": 3.17,
-     "requests_daily": 6.37,
-     "tokens_7d": 11.54,
-     "cost_7d": 3.15,
-     "requests_7d": 7.59
-    },
-    {
-     "date": "2026-04-23",
-     "tokens_daily": 22.05,
-     "cost_daily": 9.01,
-     "requests_daily": 10.21,
-     "tokens_7d": 12.84,
-     "cost_7d": 4.03,
-     "requests_7d": 8.02
-    },
-    {
-     "date": "2026-04-24",
-     "tokens_daily": 17.6,
-     "cost_daily": 6.08,
-     "requests_daily": 10.96,
-     "tokens_7d": 13.83,
-     "cost_7d": 4.51,
-     "requests_7d": 8.52
-    },
-    {
-     "date": "2026-04-25",
-     "tokens_daily": 18.85,
-     "cost_daily": 6.74,
-     "requests_daily": 13.18,
-     "tokens_7d": 14.62,
-     "cost_7d": 4.93,
-     "requests_7d": 9.09
-    },
-    {
-     "date": "2026-04-26",
-     "tokens_daily": 16.08,
-     "cost_daily": 5.47,
-     "requests_daily": 9.3,
-     "tokens_7d": 15.01,
-     "cost_7d": 5.14,
-     "requests_7d": 9.18
-    },
-    {
-     "date": "2026-04-27",
-     "tokens_daily": 15.23,
-     "cost_daily": 4.35,
-     "requests_daily": 9.49,
-     "tokens_7d": 15.79,
-     "cost_7d": 5.36,
-     "requests_7d": 9.52
-    },
-    {
-     "date": "2026-04-28",
-     "tokens_daily": 14.0,
-     "cost_daily": 3.52,
-     "requests_daily": 9.26,
-     "tokens_7d": 16.34,
-     "cost_7d": 5.48,
-     "requests_7d": 9.82
-    },
-    {
-     "date": "2026-04-29",
-     "tokens_daily": 18.85,
-     "cost_daily": 5.05,
-     "requests_daily": 11.25,
-     "tokens_7d": 17.52,
-     "cost_7d": 5.75,
-     "requests_7d": 10.52
-    },
-    {
-     "date": "2026-04-30",
-     "tokens_daily": 15.59,
-     "cost_daily": 4.1,
-     "requests_daily": 10.07,
-     "tokens_7d": 16.6,
-     "cost_7d": 5.05,
-     "requests_7d": 10.5
-    },
-    {
-     "date": "2026-05-01",
-     "tokens_daily": 13.01,
-     "cost_daily": 3.65,
-     "requests_daily": 10.5,
-     "tokens_7d": 15.94,
-     "cost_7d": 4.7,
-     "requests_7d": 10.43
-    },
-    {
-     "date": "2026-05-02",
-     "tokens_daily": 14.33,
-     "cost_daily": 4.44,
-     "requests_daily": 10.27,
-     "tokens_7d": 15.3,
-     "cost_7d": 4.37,
-     "requests_7d": 10.02
-    },
-    {
-     "date": "2026-05-03",
-     "tokens_daily": 12.87,
-     "cost_daily": 3.87,
-     "requests_daily": 8.46,
-     "tokens_7d": 14.84,
-     "cost_7d": 4.14,
-     "requests_7d": 9.9
-    },
-    {
-     "date": "2026-05-04",
-     "tokens_daily": 11.03,
-     "cost_daily": 2.96,
-     "requests_daily": 8.15,
-     "tokens_7d": 14.24,
-     "cost_7d": 3.94,
-     "requests_7d": 9.71
-    },
-    {
-     "date": "2026-05-05",
-     "tokens_daily": 14.41,
-     "cost_daily": 3.17,
-     "requests_daily": 9.34,
-     "tokens_7d": 14.3,
-     "cost_7d": 3.89,
-     "requests_7d": 9.72
-    },
-    {
-     "date": "2026-05-06",
-     "tokens_daily": 14.91,
-     "cost_daily": 3.06,
-     "requests_daily": 9.85,
-     "tokens_7d": 13.73,
-     "cost_7d": 3.61,
-     "requests_7d": 9.52
-    },
-    {
-     "date": "2026-05-07",
-     "tokens_daily": 14.87,
-     "cost_daily": 2.58,
-     "requests_daily": 9.69,
-     "tokens_7d": 13.63,
-     "cost_7d": 3.39,
-     "requests_7d": 9.47
-    },
-    {
-     "date": "2026-05-08",
-     "tokens_daily": 14.54,
-     "cost_daily": 2.22,
-     "requests_daily": 10.07,
-     "tokens_7d": 13.85,
-     "cost_7d": 3.19,
-     "requests_7d": 9.4
-    },
-    {
-     "date": "2026-05-09",
-     "tokens_daily": 19.23,
-     "cost_daily": 2.8,
-     "requests_daily": 11.78,
-     "tokens_7d": 14.55,
-     "cost_7d": 2.95,
-     "requests_7d": 9.62
-    },
-    {
-     "date": "2026-05-10",
-     "tokens_daily": 19.18,
-     "cost_daily": 2.75,
-     "requests_daily": 10.92,
-     "tokens_7d": 15.45,
-     "cost_7d": 2.79,
-     "requests_7d": 9.97
-    },
-    {
-     "date": "2026-05-11",
-     "tokens_daily": 14.46,
-     "cost_daily": 2.21,
-     "requests_daily": 10.28,
-     "tokens_7d": 15.94,
-     "cost_7d": 2.68,
-     "requests_7d": 10.27
-    },
-    {
-     "date": "2026-05-12",
-     "tokens_daily": 17.85,
-     "cost_daily": 2.35,
-     "requests_daily": 9.61,
-     "tokens_7d": 16.44,
-     "cost_7d": 2.57,
-     "requests_7d": 10.31
-    },
-    {
-     "date": "2026-05-13",
-     "tokens_daily": 20.6,
-     "cost_daily": 2.29,
-     "requests_daily": 9.76,
-     "tokens_7d": 17.25,
-     "cost_7d": 2.46,
-     "requests_7d": 10.3
-    },
-    {
-     "date": "2026-05-14",
-     "tokens_daily": 22.5,
-     "cost_daily": 2.45,
-     "requests_daily": 10.84,
-     "tokens_7d": 18.34,
-     "cost_7d": 2.44,
-     "requests_7d": 10.46
-    },
-    {
-     "date": "2026-05-15",
-     "tokens_daily": 23.52,
-     "cost_daily": 2.36,
-     "requests_daily": 11.46,
-     "tokens_7d": 19.62,
-     "cost_7d": 2.46,
-     "requests_7d": 10.66
-    },
-    {
-     "date": "2026-05-16",
-     "tokens_daily": 28.24,
-     "cost_daily": 3.23,
-     "requests_daily": 13.6,
-     "tokens_7d": 20.91,
-     "cost_7d": 2.52,
-     "requests_7d": 10.92
-    },
-    {
-     "date": "2026-05-17",
-     "tokens_daily": 27.56,
-     "cost_daily": 3.09,
-     "requests_daily": 13.08,
-     "tokens_7d": 22.1,
-     "cost_7d": 2.57,
-     "requests_7d": 11.23
-    },
-    {
-     "date": "2026-05-18",
-     "tokens_daily": 25.05,
-     "cost_daily": 2.55,
-     "requests_daily": 12.57,
-     "tokens_7d": 23.62,
-     "cost_7d": 2.62,
-     "requests_7d": 11.56
-    },
-    {
-     "date": "2026-05-19",
-     "tokens_daily": 24.46,
-     "cost_daily": 2.63,
-     "requests_daily": 13.44,
-     "tokens_7d": 24.56,
-     "cost_7d": 2.66,
-     "requests_7d": 12.11
-    },
-    {
-     "date": "2026-05-20",
-     "tokens_daily": 25.34,
-     "cost_daily": 2.48,
-     "requests_daily": 13.8,
-     "tokens_7d": 25.24,
-     "cost_7d": 2.68,
-     "requests_7d": 12.68
-    },
-    {
-     "date": "2026-05-21",
-     "tokens_daily": 25.25,
-     "cost_daily": 2.39,
-     "requests_daily": 13.51,
-     "tokens_7d": 25.63,
-     "cost_7d": 2.68,
-     "requests_7d": 13.07
-    },
-    {
-     "date": "2026-05-22",
-     "tokens_daily": 26.98,
-     "cost_daily": 2.46,
-     "requests_daily": 13.83,
-     "tokens_7d": 26.13,
-     "cost_7d": 2.69,
-     "requests_7d": 13.4
-    },
-    {
-     "date": "2026-05-23",
-     "tokens_daily": 28.25,
-     "cost_daily": 2.96,
-     "requests_daily": 13.62,
-     "tokens_7d": 26.13,
-     "cost_7d": 2.65,
-     "requests_7d": 13.41
-    },
-    {
-     "date": "2026-05-24",
-     "tokens_daily": 26.88,
-     "cost_daily": 2.94,
-     "requests_daily": 13.97,
-     "tokens_7d": 26.03,
-     "cost_7d": 2.63,
-     "requests_7d": 13.54
-    },
-    {
-     "date": "2026-05-25",
-     "tokens_daily": 26.02,
-     "cost_daily": 2.58,
-     "requests_daily": 14.97,
-     "tokens_7d": 26.17,
-     "cost_7d": 2.63,
-     "requests_7d": 13.88
-    },
-    {
-     "date": "2026-05-26",
-     "tokens_daily": 23.95,
-     "cost_daily": 2.23,
-     "requests_daily": 14.29,
-     "tokens_7d": 26.1,
-     "cost_7d": 2.58,
-     "requests_7d": 14.0
-    },
-    {
-     "date": "2026-05-27",
-     "tokens_daily": 24.54,
-     "cost_daily": 2.18,
-     "requests_daily": 13.96,
-     "tokens_7d": 25.98,
-     "cost_7d": 2.54,
-     "requests_7d": 14.02
-    },
-    {
-     "date": "2026-05-28",
-     "tokens_daily": 27.84,
-     "cost_daily": 2.79,
-     "requests_daily": 15.57,
-     "tokens_7d": 26.35,
-     "cost_7d": 2.59,
-     "requests_7d": 14.32
-    },
-    {
-     "date": "2026-05-29",
-     "tokens_daily": 32.63,
-     "cost_daily": 3.6,
-     "requests_daily": 18.5,
-     "tokens_7d": 27.16,
-     "cost_7d": 2.76,
-     "requests_7d": 14.98
-    },
-    {
-     "date": "2026-05-30",
-     "tokens_daily": 33.7,
-     "cost_daily": 3.22,
-     "requests_daily": 18.19,
-     "tokens_7d": 27.94,
-     "cost_7d": 2.79,
-     "requests_7d": 15.64
-    },
-    {
-     "date": "2026-05-31",
-     "tokens_daily": 34.43,
-     "cost_daily": 4.27,
-     "requests_daily": 21.13,
-     "tokens_7d": 29.02,
-     "cost_7d": 2.98,
-     "requests_7d": 16.66
-    },
-    {
-     "date": "2026-06-01",
-     "tokens_daily": 26.79,
-     "cost_daily": 3.42,
-     "requests_daily": 19.74,
-     "tokens_7d": 29.13,
-     "cost_7d": 3.1,
-     "requests_7d": 17.34
-    },
-    {
-     "date": "2026-06-02",
-     "tokens_daily": 28.82,
-     "cost_daily": 3.36,
-     "requests_daily": 25.71,
-     "tokens_7d": 29.82,
-     "cost_7d": 3.26,
-     "requests_7d": 18.97
-    },
-    {
-     "date": "2026-06-03",
-     "tokens_daily": 29.91,
-     "cost_daily": 3.48,
-     "requests_daily": 20.73,
-     "tokens_7d": 30.59,
-     "cost_7d": 3.45,
-     "requests_7d": 19.94
-    },
-    {
-     "date": "2026-06-04",
-     "tokens_daily": 32.14,
-     "cost_daily": 3.46,
-     "requests_daily": 21.61,
-     "tokens_7d": 31.2,
-     "cost_7d": 3.54,
-     "requests_7d": 20.8
-    },
-    {
-     "date": "2026-06-05",
-     "tokens_daily": 32.53,
-     "cost_daily": 4.24,
-     "requests_daily": 23.96,
-     "tokens_7d": 31.19,
-     "cost_7d": 3.63,
-     "requests_7d": 21.58
-    },
-    {
-     "date": "2026-06-06",
-     "tokens_daily": 43.85,
-     "cost_daily": 6.66,
-     "requests_daily": 26.11,
-     "tokens_7d": 32.64,
-     "cost_7d": 4.13,
-     "requests_7d": 22.71
-    },
-    {
-     "date": "2026-06-07",
-     "tokens_daily": 42.34,
-     "cost_daily": 6.38,
-     "requests_daily": 23.31,
-     "tokens_7d": 33.77,
-     "cost_7d": 4.43,
-     "requests_7d": 23.02
-    },
-    {
-     "date": "2026-06-08",
-     "tokens_daily": 35.07,
-     "cost_daily": 4.09,
-     "requests_daily": 21.52,
-     "tokens_7d": 34.95,
-     "cost_7d": 4.52,
-     "requests_7d": 23.28
-    },
-    {
-     "date": "2026-06-09",
-     "tokens_daily": 36.27,
-     "cost_daily": 3.73,
-     "requests_daily": 23.68,
-     "tokens_7d": 36.02,
-     "cost_7d": 4.58,
-     "requests_7d": 22.99
-    },
-    {
-     "date": "2026-06-10",
-     "tokens_daily": 33.22,
-     "cost_daily": 3.13,
-     "requests_daily": 24.27,
-     "tokens_7d": 36.49,
-     "cost_7d": 4.53,
-     "requests_7d": 23.49
-    },
-    {
-     "date": "2026-06-11",
-     "tokens_daily": 34.26,
-     "cost_daily": 3.76,
-     "requests_daily": 25.69,
-     "tokens_7d": 36.79,
-     "cost_7d": 4.57,
-     "requests_7d": 24.08
-    },
-    {
-     "date": "2026-06-12",
-     "tokens_daily": 36.2,
-     "cost_daily": 3.98,
-     "requests_daily": 27.18,
-     "tokens_7d": 37.32,
-     "cost_7d": 4.53,
-     "requests_7d": 24.54
-    },
-    {
-     "date": "2026-06-13",
-     "tokens_daily": 44.51,
-     "cost_daily": 5.42,
-     "requests_daily": 30.56,
-     "tokens_7d": 37.41,
-     "cost_7d": 4.36,
-     "requests_7d": 25.17
-    },
-    {
-     "date": "2026-06-14",
-     "tokens_daily": 41.53,
-     "cost_daily": 6.87,
-     "requests_daily": 28.24,
-     "tokens_7d": 37.29,
-     "cost_7d": 4.43,
-     "requests_7d": 25.88
-    },
-    {
-     "date": "2026-06-15",
-     "tokens_daily": 33.58,
-     "cost_daily": 3.57,
-     "requests_daily": 25.75,
-     "tokens_7d": 37.08,
-     "cost_7d": 4.35,
-     "requests_7d": 26.48
-    },
-    {
-     "date": "2026-06-16",
-     "tokens_daily": 38.18,
-     "cost_daily": 4.25,
-     "requests_daily": 25.87,
-     "tokens_7d": 37.35,
-     "cost_7d": 4.43,
-     "requests_7d": 26.79
-    },
-    {
-     "date": "2026-06-17",
-     "tokens_daily": 38.37,
-     "cost_daily": 5.12,
-     "requests_daily": 23.01,
-     "tokens_7d": 38.09,
-     "cost_7d": 4.71,
-     "requests_7d": 26.61
-    },
-    {
-     "date": "2026-06-18",
-     "tokens_daily": 29.77,
-     "cost_daily": 3.64,
-     "requests_daily": 21.38,
-     "tokens_7d": 37.45,
-     "cost_7d": 4.69,
-     "requests_7d": 26.0
-    },
-    {
-     "date": "2026-06-19",
-     "tokens_daily": 26.8,
-     "cost_daily": 3.59,
-     "requests_daily": 26.18,
-     "tokens_7d": 36.11,
-     "cost_7d": 4.64,
-     "requests_7d": 25.86
-    },
-    {
-     "date": "2026-06-20",
-     "tokens_daily": 29.96,
-     "cost_daily": 4.17,
-     "requests_daily": 26.09,
-     "tokens_7d": 34.03,
-     "cost_7d": 4.46,
-     "requests_7d": 25.22
-    },
-    {
-     "date": "2026-06-21",
-     "tokens_daily": 29.86,
-     "cost_daily": 6.27,
-     "requests_daily": 26.62,
-     "tokens_7d": 32.36,
-     "cost_7d": 4.37,
-     "requests_7d": 24.99
-    },
-    {
-     "date": "2026-06-22",
-     "tokens_daily": 30.81,
-     "cost_daily": 5.05,
-     "requests_daily": 25.55,
-     "tokens_7d": 31.97,
-     "cost_7d": 4.58,
-     "requests_7d": 24.96
-    },
-    {
-     "date": "2026-06-23",
-     "tokens_daily": 30.85,
-     "cost_daily": 4.21,
-     "requests_daily": 24.57,
-     "tokens_7d": 30.92,
-     "cost_7d": 4.58,
-     "requests_7d": 24.77
-    },
-    {
-     "date": "2026-06-24",
-     "tokens_daily": 28.42,
-     "cost_daily": 4.6,
-     "requests_daily": 20.52,
-     "tokens_7d": 29.5,
-     "cost_7d": 4.5,
-     "requests_7d": 24.42
-    },
-    {
-     "date": "2026-06-25",
-     "tokens_daily": 30.22,
-     "cost_daily": 5.78,
-     "requests_daily": 25.23,
-     "tokens_7d": 29.56,
-     "cost_7d": 4.81,
-     "requests_7d": 24.97
-    },
-    {
-     "date": "2026-06-26",
-     "tokens_daily": 33.04,
-     "cost_daily": 6.44,
-     "requests_daily": 27.12,
-     "tokens_7d": 30.45,
-     "cost_7d": 5.22,
-     "requests_7d": 25.1
-    },
-    {
-     "date": "2026-06-27",
-     "tokens_daily": 38.27,
-     "cost_daily": 6.48,
-     "requests_daily": 29.54,
-     "tokens_7d": 31.64,
-     "cost_7d": 5.55,
-     "requests_7d": 25.59
-    },
-    {
-     "date": "2026-06-28",
-     "tokens_daily": 35.64,
-     "cost_daily": 5.72,
-     "requests_daily": 31.44,
-     "tokens_7d": 32.46,
-     "cost_7d": 5.47,
-     "requests_7d": 26.28
-    },
-    {
-     "date": "2026-06-29",
-     "tokens_daily": 34.87,
-     "cost_daily": 5.8,
-     "requests_daily": 26.88,
-     "tokens_7d": 33.04,
-     "cost_7d": 5.58,
-     "requests_7d": 26.47
-    },
-    {
-     "date": "2026-06-30",
-     "tokens_daily": 34.1,
-     "cost_daily": 6.25,
-     "requests_daily": 25.54,
-     "tokens_7d": 33.51,
-     "cost_7d": 5.87,
-     "requests_7d": 26.61
-    },
-    {
-     "date": "2026-07-01",
-     "tokens_daily": 27.5,
-     "cost_daily": 4.38,
-     "requests_daily": 23.43,
-     "tokens_7d": 33.38,
-     "cost_7d": 5.84,
-     "requests_7d": 27.03
-    },
-    {
-     "date": "2026-07-02",
-     "tokens_daily": 31.32,
-     "cost_daily": 4.35,
-     "requests_daily": 25.91,
-     "tokens_7d": 33.53,
-     "cost_7d": 5.63,
-     "requests_7d": 27.12
-    },
-    {
-     "date": "2026-07-03",
-     "tokens_daily": 41.37,
-     "cost_daily": 8.55,
-     "requests_daily": 29.11,
-     "tokens_7d": 34.72,
-     "cost_7d": 5.93,
-     "requests_7d": 27.41
-    },
-    {
-     "date": "2026-07-04",
-     "tokens_daily": 43.02,
-     "cost_daily": 7.8,
-     "requests_daily": 30.45,
-     "tokens_7d": 35.4,
-     "cost_7d": 6.12,
-     "requests_7d": 27.54
-    },
-    {
-     "date": "2026-07-05",
-     "tokens_daily": 46.61,
-     "cost_daily": 9.58,
-     "requests_daily": 32.24,
-     "tokens_7d": 36.97,
-     "cost_7d": 6.67,
-     "requests_7d": 27.65
-    },
-    {
-     "date": "2026-07-06",
-     "tokens_daily": 44.64,
-     "cost_daily": 7.96,
-     "requests_daily": 30.58,
-     "tokens_7d": 38.37,
-     "cost_7d": 6.98,
-     "requests_7d": 28.18
-    },
-    {
-     "date": "2026-07-07",
-     "tokens_daily": 46.72,
-     "cost_daily": 10.36,
-     "requests_daily": 30.39,
-     "tokens_7d": 40.17,
-     "cost_7d": 7.57,
-     "requests_7d": 28.87
-    },
-    {
-     "date": "2026-07-08",
-     "tokens_daily": 44.17,
-     "cost_daily": 8.1,
-     "requests_daily": 30.34,
-     "tokens_7d": 42.55,
-     "cost_7d": 8.1,
-     "requests_7d": 29.86
-    },
-    {
-     "date": "2026-07-09",
-     "tokens_daily": 46.3,
-     "cost_daily": 9.28,
-     "requests_daily": 32.09,
-     "tokens_7d": 44.69,
-     "cost_7d": 8.81,
-     "requests_7d": 30.74
-    },
-    {
-     "date": "2026-07-10",
-     "tokens_daily": 46.53,
-     "cost_daily": 10.29,
-     "requests_daily": 31.83,
-     "tokens_7d": 45.43,
-     "cost_7d": 9.05,
-     "requests_7d": 31.13
-    },
-    {
-     "date": "2026-07-11",
-     "tokens_daily": 50.71,
-     "cost_daily": 10.61,
-     "requests_daily": 32.64,
-     "tokens_7d": 46.53,
-     "cost_7d": 9.45,
-     "requests_7d": 31.44
-    },
-    {
-     "date": "2026-07-12",
-     "tokens_daily": 49.83,
-     "cost_daily": 9.43,
-     "requests_daily": 33.28,
-     "tokens_7d": 46.98,
-     "cost_7d": 9.43,
-     "requests_7d": 31.59
-    },
-    {
-     "date": "2026-07-13",
-     "tokens_daily": 46.4,
-     "cost_daily": 8.55,
-     "requests_daily": 31.74,
-     "tokens_7d": 47.24,
-     "cost_7d": 9.52,
-     "requests_7d": 31.76
-    },
-    {
-     "date": "2026-07-14",
-     "tokens_daily": 49.02,
-     "cost_daily": 11.13,
-     "requests_daily": 31.07,
-     "tokens_7d": 47.56,
-     "cost_7d": 9.63,
-     "requests_7d": 31.86
-    },
-    {
-     "date": "2026-07-15",
-     "tokens_daily": 45.71,
-     "cost_daily": 9.74,
-     "requests_daily": 28.59,
-     "tokens_7d": 47.78,
-     "cost_7d": 9.86,
-     "requests_7d": 31.6
-    },
-    {
-     "date": "2026-07-16",
-     "tokens_daily": 44.45,
-     "cost_daily": 11.21,
-     "requests_daily": 22.95,
-     "tokens_7d": 47.52,
-     "cost_7d": 10.14,
-     "requests_7d": 30.3
-    },
-    {
-     "date": "2026-07-17",
-     "tokens_daily": 42.61,
-     "cost_daily": 8.42,
-     "requests_daily": 21.36,
-     "tokens_7d": 46.96,
-     "cost_7d": 9.87,
-     "requests_7d": 28.8
-    },
-    {
-     "date": "2026-07-18",
-     "tokens_daily": 46.29,
-     "cost_daily": 10.18,
-     "requests_daily": 22.11,
-     "tokens_7d": 46.33,
-     "cost_7d": 9.81,
-     "requests_7d": 27.3
-    },
-    {
-     "date": "2026-07-19",
-     "tokens_daily": 49.6,
-     "cost_daily": 12.41,
-     "requests_daily": 23.96,
-     "tokens_7d": 46.3,
-     "cost_7d": 10.24,
-     "requests_7d": 25.97
-    },
-    {
-     "date": "2026-07-20",
-     "tokens_daily": 49.07,
-     "cost_daily": 10.55,
-     "requests_daily": 25.45,
-     "tokens_7d": 46.68,
-     "cost_7d": 10.52,
-     "requests_7d": 25.07
-    },
-    {
-     "date": "2026-07-21",
-     "tokens_daily": 51.02,
-     "cost_daily": 12.84,
-     "requests_daily": 25.07,
-     "tokens_7d": 46.96,
-     "cost_7d": 10.77,
-     "requests_7d": 24.21
-    },
-    {
-     "date": "2026-07-22",
-     "tokens_daily": 40.57,
-     "cost_daily": 8.94,
-     "requests_daily": 19.92,
-     "tokens_7d": 46.23,
-     "cost_7d": 10.65,
-     "requests_7d": 22.97
-    },
-    {
-     "date": "2026-07-23",
-     "tokens_daily": 42.18,
-     "cost_daily": 9.19,
-     "requests_daily": 21.84,
-     "tokens_7d": 45.9,
-     "cost_7d": 10.36,
-     "requests_7d": 22.81
-    },
-    {
-     "date": "2026-07-24",
-     "tokens_daily": 49.04,
-     "cost_daily": 8.89,
-     "requests_daily": 25.44,
-     "tokens_7d": 46.82,
-     "cost_7d": 10.43,
-     "requests_7d": 23.4
-    },
-    {
-     "date": "2026-07-25",
-     "tokens_daily": 49.28,
-     "cost_daily": 10.41,
-     "requests_daily": 26.39,
-     "tokens_7d": 47.25,
-     "cost_7d": 10.46,
-     "requests_7d": 24.01
-    },
-    {
-     "date": "2026-07-26",
-     "tokens_daily": 54.12,
-     "cost_daily": 14.69,
-     "requests_daily": 29.93,
-     "tokens_7d": 47.9,
-     "cost_7d": 10.79,
-     "requests_7d": 24.86
-    },
-    {
-     "date": "2026-07-27",
-     "tokens_daily": 48.33,
-     "cost_daily": 9.9,
-     "requests_daily": 28.27,
-     "tokens_7d": 47.79,
-     "cost_7d": 10.7,
-     "requests_7d": 25.27
-    },
-    {
-     "date": "2026-07-28",
-     "tokens_daily": 47.57,
-     "cost_daily": 8.89,
-     "requests_daily": 27.41,
-     "tokens_7d": 47.3,
-     "cost_7d": 10.13,
-     "requests_7d": 25.6
-    },
-    {
-     "date": "2026-07-29",
-     "tokens_daily": 45.39,
-     "cost_daily": 8.84,
-     "requests_daily": 24.01,
-     "tokens_7d": 47.99,
-     "cost_7d": 10.12,
-     "requests_7d": 26.19
-    },
-    {
-     "date": "2026-07-30",
-     "tokens_daily": 50.05,
-     "cost_daily": 12.66,
-     "requests_daily": 25.84,
-     "tokens_7d": 49.11,
-     "cost_7d": 10.61,
-     "requests_7d": 26.76
-    },
-    {
-     "date": "2026-07-31",
-     "tokens_daily": 45.8,
-     "cost_daily": 11.52,
-     "requests_daily": 22.72,
-     "tokens_7d": 48.65,
-     "cost_7d": 10.99,
-     "requests_7d": 26.37
-    },
-    {
-     "date": "2026-08-01",
-     "tokens_daily": 52.79,
-     "cost_daily": 13.87,
-     "requests_daily": 24.09,
-     "tokens_7d": 49.15,
-     "cost_7d": 11.48,
-     "requests_7d": 26.04
-    },
-    {
-     "date": "2026-08-02",
-     "tokens_daily": 53.5,
-     "cost_daily": 14.64,
-     "requests_daily": 21.75,
-     "tokens_7d": 49.06,
-     "cost_7d": 11.47,
-     "requests_7d": 24.87
-    },
-    {
-     "date": "2026-08-03",
-     "tokens_daily": 48.99,
-     "cost_daily": 12.04,
-     "requests_daily": 23.7,
-     "tokens_7d": 49.16,
-     "cost_7d": 11.78,
-     "requests_7d": 24.22
-    },
-    {
-     "date": "2026-08-04",
-     "tokens_daily": 47.99,
-     "cost_daily": 11.77,
-     "requests_daily": 20.44,
-     "tokens_7d": 49.22,
-     "cost_7d": 12.19,
-     "requests_7d": 23.22
-    },
-    {
-     "date": "2026-08-05",
-     "tokens_daily": 48.59,
-     "cost_daily": 11.94,
-     "requests_daily": 23.48,
-     "tokens_7d": 49.67,
-     "cost_7d": 12.63,
-     "requests_7d": 23.14
-    },
-    {
-     "date": "2026-08-06",
-     "tokens_daily": 54.07,
-     "cost_daily": 14.04,
-     "requests_daily": 23.33,
-     "tokens_7d": 50.25,
-     "cost_7d": 12.83,
-     "requests_7d": 22.79
-    },
-    {
-     "date": "2026-08-07",
-     "tokens_daily": 56.67,
-     "cost_daily": 17.63,
-     "requests_daily": 24.63,
-     "tokens_7d": 51.8,
-     "cost_7d": 13.7,
-     "requests_7d": 23.06
-    },
-    {
-     "date": "2026-08-08",
-     "tokens_daily": 61.43,
-     "cost_daily": 18.35,
-     "requests_daily": 26.47,
-     "tokens_7d": 53.03,
-     "cost_7d": 14.34,
-     "requests_7d": 23.4
-    },
-    {
-     "date": "2026-08-09",
-     "tokens_daily": 60.18,
-     "cost_daily": 20.87,
-     "requests_daily": 24.55,
-     "tokens_7d": 53.99,
-     "cost_7d": 15.23,
-     "requests_7d": 23.8
-    },
-    {
-     "date": "2026-08-10",
-     "tokens_daily": 54.01,
-     "cost_daily": 15.07,
-     "requests_daily": 23.65,
-     "tokens_7d": 54.71,
-     "cost_7d": 15.67,
-     "requests_7d": 23.79
-    },
-    {
-     "date": "2026-08-11",
-     "tokens_daily": 53.65,
-     "cost_daily": 15.54,
-     "requests_daily": 24.71,
-     "tokens_7d": 55.51,
-     "cost_7d": 16.2,
-     "requests_7d": 24.4
-    },
-    {
-     "date": "2026-08-12",
-     "tokens_daily": 50.55,
-     "cost_daily": 11.26,
-     "requests_daily": 24.03,
-     "tokens_7d": 55.79,
-     "cost_7d": 16.11,
-     "requests_7d": 24.48
-    },
-    {
-     "date": "2026-08-13",
-     "tokens_daily": 52.7,
-     "cost_daily": 12.15,
-     "requests_daily": 26.23,
-     "tokens_7d": 55.6,
-     "cost_7d": 15.84,
-     "requests_7d": 24.9
-    },
-    {
-     "date": "2026-08-14",
-     "tokens_daily": 52.33,
-     "cost_daily": 12.2,
-     "requests_daily": 25.85,
-     "tokens_7d": 54.98,
-     "cost_7d": 15.06,
-     "requests_7d": 25.07
-    },
-    {
-     "date": "2026-08-15",
-     "tokens_daily": 50.82,
-     "cost_daily": 12.9,
-     "requests_daily": 25.82,
-     "tokens_7d": 53.46,
-     "cost_7d": 14.28,
-     "requests_7d": 24.98
-    },
-    {
-     "date": "2026-08-16",
-     "tokens_daily": 55.78,
-     "cost_daily": 10.36,
-     "requests_daily": 24.39,
-     "tokens_7d": 52.83,
-     "cost_7d": 12.78,
-     "requests_7d": 24.95
-    },
-    {
-     "date": "2026-08-17",
-     "tokens_daily": 52.4,
-     "cost_daily": 13.27,
-     "requests_daily": 25.69,
-     "tokens_7d": 52.6,
-     "cost_7d": 12.52,
-     "requests_7d": 25.25
-    },
-    {
-     "date": "2026-08-18",
-     "tokens_daily": 51.76,
-     "cost_daily": 10.3,
-     "requests_daily": 25.71,
-     "tokens_7d": 52.33,
-     "cost_7d": 11.78,
-     "requests_7d": 25.39
-    },
-    {
-     "date": "2026-08-19",
-     "tokens_daily": 56.36,
-     "cost_daily": 15.54,
-     "requests_daily": 30.61,
-     "tokens_7d": 53.16,
-     "cost_7d": 12.39,
-     "requests_7d": 26.33
-    },
-    {
-     "date": "2026-08-20",
-     "tokens_daily": 56.56,
-     "cost_daily": 15.73,
-     "requests_daily": 31.29,
-     "tokens_7d": 53.71,
-     "cost_7d": 12.9,
-     "requests_7d": 27.05
-    },
-    {
-     "date": "2026-08-21",
-     "tokens_daily": 56.84,
-     "cost_daily": 17.03,
-     "requests_daily": 31.59,
-     "tokens_7d": 54.36,
-     "cost_7d": 13.59,
-     "requests_7d": 27.87
-    },
-    {
-     "date": "2026-08-22",
-     "tokens_daily": 61.62,
-     "cost_daily": 19.27,
-     "requests_daily": 46.59,
-     "tokens_7d": 55.9,
-     "cost_7d": 14.5,
-     "requests_7d": 30.84
-    },
-    {
-     "date": "2026-08-23",
-     "tokens_daily": 60.7,
-     "cost_daily": 12.13,
-     "requests_daily": 43.45,
-     "tokens_7d": 56.6,
-     "cost_7d": 14.75,
-     "requests_7d": 33.56
-    },
-    {
-     "date": "2026-08-24",
-     "tokens_daily": 50.13,
-     "cost_daily": 11.89,
-     "requests_daily": 28.6,
-     "tokens_7d": 56.28,
-     "cost_7d": 14.56,
-     "requests_7d": 33.98
-    },
-    {
-     "date": "2026-08-25",
-     "tokens_daily": 52.54,
-     "cost_daily": 14.82,
-     "requests_daily": 37.37,
-     "tokens_7d": 56.39,
-     "cost_7d": 15.2,
-     "requests_7d": 35.64
-    },
-    {
-     "date": "2026-08-26",
-     "tokens_daily": 57.55,
-     "cost_daily": 17.48,
-     "requests_daily": 38.03,
-     "tokens_7d": 56.56,
-     "cost_7d": 15.48,
-     "requests_7d": 36.7
-    },
-    {
-     "date": "2026-08-27",
-     "tokens_daily": 60.09,
-     "cost_daily": 11.77,
-     "requests_daily": 35.48,
-     "tokens_7d": 57.07,
-     "cost_7d": 14.91,
-     "requests_7d": 37.3
-    },
-    {
-     "date": "2026-08-28",
-     "tokens_daily": 62.58,
-     "cost_daily": 11.12,
-     "requests_daily": 37.0,
-     "tokens_7d": 57.89,
-     "cost_7d": 14.07,
-     "requests_7d": 38.07
-    },
-    {
-     "date": "2026-08-29",
-     "tokens_daily": 69.88,
-     "cost_daily": 13.8,
-     "requests_daily": 45.52,
-     "tokens_7d": 59.07,
-     "cost_7d": 13.28,
-     "requests_7d": 37.92
-    },
-    {
-     "date": "2026-08-30",
-     "tokens_daily": 71.3,
-     "cost_daily": 18.49,
-     "requests_daily": 43.29,
-     "tokens_7d": 60.58,
-     "cost_7d": 14.19,
-     "requests_7d": 37.9
-    },
-    {
-     "date": "2026-08-31",
-     "tokens_daily": 61.77,
-     "cost_daily": 11.58,
-     "requests_daily": 36.48,
-     "tokens_7d": 62.24,
-     "cost_7d": 14.15,
-     "requests_7d": 39.03
-    },
-    {
-     "date": "2026-09-01",
-     "tokens_daily": 61.3,
-     "cost_daily": 15.57,
-     "requests_daily": 38.28,
-     "tokens_7d": 63.49,
-     "cost_7d": 14.26,
-     "requests_7d": 39.16
-    },
-    {
-     "date": "2026-09-02",
-     "tokens_daily": 60.99,
-     "cost_daily": 19.11,
-     "requests_daily": 34.71,
-     "tokens_7d": 63.99,
-     "cost_7d": 14.49,
-     "requests_7d": 38.68
-    },
-    {
-     "date": "2026-09-03",
-     "tokens_daily": 60.94,
-     "cost_daily": 25.36,
-     "requests_daily": 34.7,
-     "tokens_7d": 64.11,
-     "cost_7d": 16.43,
-     "requests_7d": 38.57
-    },
-    {
-     "date": "2026-09-04",
-     "tokens_daily": 58.9,
-     "cost_daily": 19.64,
-     "requests_daily": 33.41,
-     "tokens_7d": 63.58,
-     "cost_7d": 17.65,
-     "requests_7d": 38.05
-    },
-    {
-     "date": "2026-09-05",
-     "tokens_daily": 67.3,
-     "cost_daily": 25.27,
-     "requests_daily": 39.15,
-     "tokens_7d": 63.21,
-     "cost_7d": 19.29,
-     "requests_7d": 37.14
-    },
-    {
-     "date": "2026-09-06",
-     "tokens_daily": 65.27,
-     "cost_daily": 13.84,
-     "requests_daily": 37.05,
-     "tokens_7d": 62.35,
-     "cost_7d": 18.62,
-     "requests_7d": 36.25
-    },
-    {
-     "date": "2026-09-07",
-     "tokens_daily": 61.76,
-     "cost_daily": 13.47,
-     "requests_daily": 35.48,
-     "tokens_7d": 62.35,
-     "cost_7d": 18.9,
-     "requests_7d": 36.11
-    },
-    {
-     "date": "2026-09-08",
-     "tokens_daily": 57.98,
-     "cost_daily": 13.0,
-     "requests_daily": 33.58,
-     "tokens_7d": 61.88,
-     "cost_7d": 18.53,
-     "requests_7d": 35.44
-    },
-    {
-     "date": "2026-09-09",
-     "tokens_daily": 56.02,
-     "cost_daily": 12.14,
-     "requests_daily": 30.42,
-     "tokens_7d": 61.17,
-     "cost_7d": 17.53,
-     "requests_7d": 34.83
-    },
-    {
-     "date": "2026-09-10",
-     "tokens_daily": 66.35,
-     "cost_daily": 12.02,
-     "requests_daily": 35.39,
-     "tokens_7d": 61.94,
-     "cost_7d": 15.63,
-     "requests_7d": 34.93
-    },
-    {
-     "date": "2026-09-11",
-     "tokens_daily": 73.35,
-     "cost_daily": 19.94,
-     "requests_daily": 41.35,
-     "tokens_7d": 64.0,
-     "cost_7d": 15.67,
-     "requests_7d": 36.06
-    },
-    {
-     "date": "2026-09-12",
-     "tokens_daily": 78.0,
-     "cost_daily": 21.41,
-     "requests_daily": 43.59,
-     "tokens_7d": 65.53,
-     "cost_7d": 15.12,
-     "requests_7d": 36.69
-    },
-    {
-     "date": "2026-09-13",
-     "tokens_daily": 79.51,
-     "cost_daily": 17.29,
-     "requests_daily": 42.28,
-     "tokens_7d": 67.57,
-     "cost_7d": 15.61,
-     "requests_7d": 37.44
-    },
-    {
-     "date": "2026-09-14",
-     "tokens_daily": 72.62,
-     "cost_daily": 15.73,
-     "requests_daily": 38.46,
-     "tokens_7d": 69.12,
-     "cost_7d": 15.93,
-     "requests_7d": 37.87
-    },
-    {
-     "date": "2026-09-15",
-     "tokens_daily": 74.8,
-     "cost_daily": 25.77,
-     "requests_daily": 42.79,
-     "tokens_7d": 71.52,
-     "cost_7d": 17.76,
-     "requests_7d": 39.18
-    },
-    {
-     "date": "2026-09-16",
-     "tokens_daily": 74.86,
-     "cost_daily": 16.29,
-     "requests_daily": 38.25,
-     "tokens_7d": 74.21,
-     "cost_7d": 18.35,
-     "requests_7d": 40.3
-    },
-    {
-     "date": "2026-09-17",
-     "tokens_daily": 76.3,
-     "cost_daily": 19.26,
-     "requests_daily": 38.9,
-     "tokens_7d": 75.63,
-     "cost_7d": 19.38,
-     "requests_7d": 40.8
-    },
-    {
-     "date": "2026-09-18",
-     "tokens_daily": 78.37,
-     "cost_daily": 24.74,
-     "requests_daily": 39.44,
-     "tokens_7d": 76.35,
-     "cost_7d": 20.07,
-     "requests_7d": 40.53
-    },
-    {
-     "date": "2026-09-19",
-     "tokens_daily": 80.05,
-     "cost_daily": 24.21,
-     "requests_daily": 33.38,
-     "tokens_7d": 76.64,
-     "cost_7d": 20.47,
-     "requests_7d": 39.07
-    },
-    {
-     "date": "2026-09-20",
-     "tokens_daily": 80.61,
-     "cost_daily": 23.05,
-     "requests_daily": 32.11,
-     "tokens_7d": 76.8,
-     "cost_7d": 21.29,
-     "requests_7d": 37.62
-    },
-    {
-     "date": "2026-09-21",
-     "tokens_daily": 76.43,
-     "cost_daily": 25.62,
-     "requests_daily": 35.17,
-     "tokens_7d": 77.34,
-     "cost_7d": 22.71,
-     "requests_7d": 37.15
-    },
-    {
-     "date": "2026-09-22",
-     "tokens_daily": 77.1,
-     "cost_daily": 32.6,
-     "requests_daily": 37.5,
-     "tokens_7d": 77.67,
-     "cost_7d": 23.68,
-     "requests_7d": 36.39
-    },
-    {
-     "date": "2026-09-23",
-     "tokens_daily": 75.39,
-     "cost_daily": 28.52,
-     "requests_daily": 32.36,
-     "tokens_7d": 77.75,
-     "cost_7d": 25.43,
-     "requests_7d": 35.55
-    },
-    {
-     "date": "2026-09-24",
-     "tokens_daily": 73.09,
-     "cost_daily": 25.34,
-     "requests_daily": 29.74,
-     "tokens_7d": 77.29,
-     "cost_7d": 26.3,
-     "requests_7d": 34.24
-    },
-    {
-     "date": "2026-09-25",
-     "tokens_daily": 70.05,
-     "cost_daily": 23.71,
-     "requests_daily": 28.61,
-     "tokens_7d": 76.1,
-     "cost_7d": 26.15,
-     "requests_7d": 32.7
-    },
-    {
-     "date": "2026-09-26",
-     "tokens_daily": 77.74,
-     "cost_daily": 26.56,
-     "requests_daily": 34.58,
-     "tokens_7d": 75.77,
-     "cost_7d": 26.48,
-     "requests_7d": 32.87
-    },
-    {
-     "date": "2026-09-27",
-     "tokens_daily": 75.49,
-     "cost_daily": 30.16,
-     "requests_daily": 33.05,
-     "tokens_7d": 75.04,
-     "cost_7d": 27.5,
-     "requests_7d": 33.0
-    },
-    {
-     "date": "2026-09-28",
-     "tokens_daily": 56.72,
-     "cost_daily": 21.94,
-     "requests_daily": 25.15,
-     "tokens_7d": 72.23,
-     "cost_7d": 26.98,
-     "requests_7d": 31.57
-    },
-    {
-     "date": "2026-09-29",
-     "tokens_daily": 58.75,
-     "cost_daily": 28.42,
-     "requests_daily": 24.78,
-     "tokens_7d": 69.61,
-     "cost_7d": 26.38,
-     "requests_7d": 29.75
-    },
-    {
-     "date": "2026-09-30",
-     "tokens_daily": 61.25,
-     "cost_daily": 30.27,
-     "requests_daily": 24.91,
-     "tokens_7d": 67.59,
-     "cost_7d": 26.63,
-     "requests_7d": 28.69
-    },
-    {
-     "date": "2026-10-01",
-     "tokens_daily": 55.84,
-     "cost_daily": 17.14,
-     "requests_daily": 22.38,
-     "tokens_7d": 65.12,
-     "cost_7d": 25.46,
-     "requests_7d": 27.64
-    },
-    {
-     "date": "2026-10-02",
-     "tokens_daily": 46.17,
-     "cost_daily": 16.16,
-     "requests_daily": 20.95,
-     "tokens_7d": 61.71,
-     "cost_7d": 24.38,
-     "requests_7d": 26.54
-    },
-    {
-     "date": "2026-10-03",
-     "tokens_daily": 57.51,
-     "cost_daily": 23.21,
-     "requests_daily": 24.31,
-     "tokens_7d": 58.82,
-     "cost_7d": 23.9,
-     "requests_7d": 25.08
-    },
-    {
-     "date": "2026-10-04",
-     "tokens_daily": 62.7,
-     "cost_daily": 26.89,
-     "requests_daily": 26.23,
-     "tokens_7d": 56.99,
-     "cost_7d": 23.43,
-     "requests_7d": 24.1
-    },
-    {
-     "date": "2026-10-05",
-     "tokens_daily": 51.82,
-     "cost_daily": 19.04,
-     "requests_daily": 23.52,
-     "tokens_7d": 56.29,
-     "cost_7d": 23.02,
-     "requests_7d": 23.87
-    },
-    {
-     "date": "2026-10-06",
-     "tokens_daily": 50.43,
-     "cost_daily": 21.66,
-     "requests_daily": 23.38,
-     "tokens_7d": 55.1,
-     "cost_7d": 22.05,
-     "requests_7d": 23.67
-    },
-    {
-     "date": "2026-10-07",
-     "tokens_daily": 51.45,
-     "cost_daily": 21.4,
-     "requests_daily": 21.58,
-     "tokens_7d": 53.7,
-     "cost_7d": 20.78,
-     "requests_7d": 23.19
-    },
-    {
-     "date": "2026-10-08",
-     "tokens_daily": 53.03,
-     "cost_daily": 22.17,
-     "requests_daily": 22.8,
-     "tokens_7d": 53.3,
-     "cost_7d": 21.5,
-     "requests_7d": 23.25
-    },
-    {
-     "date": "2026-10-09",
-     "tokens_daily": 55.17,
-     "cost_daily": 24.22,
-     "requests_daily": 24.46,
-     "tokens_7d": 54.59,
-     "cost_7d": 22.65,
-     "requests_7d": 23.76
-    },
-    {
-     "date": "2026-10-10",
-     "tokens_daily": 61.27,
-     "cost_daily": 29.97,
-     "requests_daily": 25.44,
-     "tokens_7d": 55.12,
-     "cost_7d": 23.62,
-     "requests_7d": 23.92
-    },
-    {
-     "date": "2026-10-11",
-     "tokens_daily": 63.4,
-     "cost_daily": 32.32,
-     "requests_daily": 27.64,
-     "tokens_7d": 55.22,
-     "cost_7d": 24.4,
-     "requests_7d": 24.12
-    },
-    {
-     "date": "2026-10-12",
-     "tokens_daily": 57.1,
-     "cost_daily": 27.18,
-     "requests_daily": 28.32,
-     "tokens_7d": 55.98,
-     "cost_7d": 25.56,
-     "requests_7d": 24.8
-    },
-    {
-     "date": "2026-10-13",
-     "tokens_daily": 56.25,
-     "cost_daily": 35.32,
-     "requests_daily": 26.01,
-     "tokens_7d": 56.81,
-     "cost_7d": 27.51,
-     "requests_7d": 25.18
-    },
-    {
-     "date": "2026-10-14",
-     "tokens_daily": 52.19,
-     "cost_daily": 31.67,
-     "requests_daily": 25.1,
-     "tokens_7d": 56.91,
-     "cost_7d": 28.98,
-     "requests_7d": 25.68
-    },
-    {
-     "date": "2026-10-15",
-     "tokens_daily": 49.28,
-     "cost_daily": 33.72,
-     "requests_daily": 23.6,
-     "tokens_7d": 56.38,
-     "cost_7d": 30.63,
-     "requests_7d": 25.8
-    },
-    {
-     "date": "2026-10-16",
-     "tokens_daily": 55.01,
-     "cost_daily": 33.04,
-     "requests_daily": 25.39,
-     "tokens_7d": 56.36,
-     "cost_7d": 31.89,
-     "requests_7d": 25.93
-    },
-    {
-     "date": "2026-10-17",
-     "tokens_daily": 60.77,
-     "cost_daily": 36.08,
-     "requests_daily": 27.47,
-     "tokens_7d": 56.29,
-     "cost_7d": 32.76,
-     "requests_7d": 26.22
-    }
-   ]
-  },
   "portkey_weekly": {
    "title": "Portkey AI Gateway weekly tokens and cost",
    "quality": "(d)",
@@ -7204,94 +1945,1028 @@
     }
    ]
   },
-  "openrouter_token_vs_spend_share": {
-   "title": "OpenRouter 7-day token share vs last published spend share",
+  "openrouter_token_share_7d": {
+   "title": "OpenRouter 7-day token share by author",
    "quality": "V",
    "source_url": "https://openrouter.ai/rankings",
    "retrieved": "2026-11-30T08:20+01:00",
    "window_end": "2026-11-29",
    "prior_window_end": "2026-11-21",
-   "last_spend_window_end": "2026-10-10",
    "points": [
     {
      "author": "deepseek",
      "token_share_pct": 47.6,
-     "prior_token_share_pct": 41.55,
-     "last_spend_share_pct": 9.09
+     "prior_token_share_pct": 41.55
     },
     {
      "author": "tencent",
      "token_share_pct": 11.01,
-     "prior_token_share_pct": 3.54,
-     "last_spend_share_pct": 0.5
+     "prior_token_share_pct": 3.54
     },
     {
      "author": "z-ai",
      "token_share_pct": 6.96,
-     "prior_token_share_pct": 7.96,
-     "last_spend_share_pct": 8.77
+     "prior_token_share_pct": 7.96
     },
     {
      "author": "openai",
      "token_share_pct": 6.47,
-     "prior_token_share_pct": 8.65,
-     "last_spend_share_pct": 20.47
+     "prior_token_share_pct": 8.65
     },
     {
      "author": "anthropic",
      "token_share_pct": 5.79,
-     "prior_token_share_pct": 7.23,
-     "last_spend_share_pct": 35.79
+     "prior_token_share_pct": 7.23
     },
     {
      "author": "google",
      "token_share_pct": 4.4,
-     "prior_token_share_pct": 4.55,
-     "last_spend_share_pct": 11.21
+     "prior_token_share_pct": 4.55
     },
     {
      "author": "nvidia",
      "token_share_pct": 3.11,
-     "prior_token_share_pct": 4.16,
-     "last_spend_share_pct": 0.05
+     "prior_token_share_pct": 4.16
     },
     {
      "author": "typesafe",
      "token_share_pct": 2.4,
-     "prior_token_share_pct": 2.54,
-     "last_spend_share_pct": 0.47
+     "prior_token_share_pct": 2.54
     },
     {
      "author": "moonshotai",
      "token_share_pct": 2.23,
-     "prior_token_share_pct": 2.49,
-     "last_spend_share_pct": 5.31
+     "prior_token_share_pct": 2.49
     },
     {
      "author": "minimax",
      "token_share_pct": 2.05,
-     "prior_token_share_pct": 2.34,
-     "last_spend_share_pct": 0.2
+     "prior_token_share_pct": 2.34
     },
     {
      "author": "meta",
      "token_share_pct": 1.92,
-     "prior_token_share_pct": 2.13,
-     "last_spend_share_pct": 1.12
+     "prior_token_share_pct": 2.13
     },
     {
      "author": "qwen",
      "token_share_pct": 1.41,
-     "prior_token_share_pct": 2.45,
-     "last_spend_share_pct": 1.98
+     "prior_token_share_pct": 2.45
     }
    ]
   },
   "ramp_tokenomics": {
-   "week_ending": "2026-11-15",
-   "compare": "2026-10-18",
-   "volume_change": "+27.2%",
-   "spend_change": "+12.0%"
+   "title": "Ramp AI Index Tokenomics table (latest complete week vs same week last month)",
+   "quality": "V",
+   "measured": true,
+   "source_url": "https://ramp.com/data/ai-index",
+   "retrieved": "2026-11-22",
+   "history_from": "2026-10-25",
+   "checked": "2026-11-30",
+   "points": [
+    {
+     "week_ending": "2026-09-13",
+     "price_blended": 0.86,
+     "price_openai": 0.73,
+     "price_anthropic": 1.0,
+     "spend_share_anthropic": 53.8,
+     "spend_share_openai": 42.4,
+     "volume_share_anthropic": 57.7,
+     "volume_share_openai": 38.9
+    },
+    {
+     "week_ending": "2026-09-25",
+     "price_blended": 0.76,
+     "price_openai": 0.8,
+     "price_anthropic": 0.73,
+     "spend_share_anthropic": 51.3,
+     "spend_share_openai": 44.2,
+     "volume_share_anthropic": 56.1,
+     "volume_share_openai": 40.2
+    },
+    {
+     "week_ending": "2026-10-04",
+     "price_blended": 0.62,
+     "price_openai": 0.61,
+     "price_anthropic": 0.63,
+     "spend_share_anthropic": 53.2,
+     "spend_share_openai": 42.3,
+     "volume_share_anthropic": 56.8,
+     "volume_share_openai": 39.9
+    },
+    {
+     "week_ending": "2026-10-11",
+     "price_blended": 0.64,
+     "price_openai": 0.48,
+     "price_anthropic": 0.8,
+     "spend_share_anthropic": 60.1,
+     "spend_share_openai": 36.4,
+     "volume_share_anthropic": 58.9,
+     "volume_share_openai": 38.2
+    },
+    {
+     "week_ending": "2026-10-18",
+     "price_blended": 0.51,
+     "price_openai": 0.45,
+     "price_anthropic": 0.55,
+     "spend_share_anthropic": 56.9,
+     "spend_share_openai": 38.5,
+     "volume_share_anthropic": 57.5,
+     "volume_share_openai": 39.6
+    },
+    {
+     "week_ending": "2026-10-23",
+     "price_blended": 0.56,
+     "price_openai": 0.46,
+     "price_anthropic": 0.61,
+     "spend_share_anthropic": 60.5,
+     "spend_share_openai": 35.1,
+     "volume_share_anthropic": 59.8,
+     "volume_share_openai": 37.2
+    },
+    {
+     "week_ending": "2026-11-01",
+     "price_blended": 0.53,
+     "price_openai": 0.5,
+     "price_anthropic": 0.55,
+     "spend_share_anthropic": 49.3,
+     "spend_share_openai": 46.1,
+     "volume_share_anthropic": 55.1,
+     "volume_share_openai": 41.4
+    },
+    {
+     "week_ending": "2026-11-15",
+     "price_blended": 0.45,
+     "price_openai": 0.38,
+     "price_anthropic": 0.5,
+     "spend_share_anthropic": 58.7,
+     "spend_share_openai": 37.2,
+     "volume_share_anthropic": 59.4,
+     "volume_share_openai": 37.7
+    }
+   ],
+   "changes": [
+    {
+     "week_ending": "2026-10-11",
+     "compare": "2026-09-13",
+     "retrieved": "2026-10-25",
+     "spend_change_pct": 23.0,
+     "volume_change_pct": 52.4
+    },
+    {
+     "week_ending": "2026-10-23",
+     "compare": "2026-09-25",
+     "retrieved": "2026-11-01",
+     "spend_change_pct": 8.9,
+     "volume_change_pct": 37.1
+    },
+    {
+     "week_ending": "2026-11-01",
+     "compare": "2026-10-04",
+     "retrieved": "2026-11-15",
+     "spend_change_pct": 10.5,
+     "volume_change_pct": 29.0
+    },
+    {
+     "week_ending": "2026-11-15",
+     "compare": "2026-10-18",
+     "retrieved": "2026-11-22",
+     "spend_change_pct": 12.0,
+     "volume_change_pct": 27.2
+    }
+   ]
+  },
+  "vercel_open_weight_top10": {
+   "title": "Vercel AI Gateway open-weight share - Top-10 Untergrenze, Proxy",
+   "quality": "(d)",
+   "proxy": true,
+   "source_url": "https://vercel.com/ai-gateway/leaderboards/models",
+   "retrieved": "2026-11-30",
+   "validation": {
+    "overlap_days": 47,
+    "from": "2026-09-01",
+    "to": "2026-10-17",
+    "corr_cost": 0.99,
+    "mean_measured_cost": 23.4,
+    "mean_proxy_cost": 17.3
+   },
+   "unknown_names_30d": [
+    "Beam 1.0",
+    "Glyph Cluster",
+    "Jev"
+   ],
+   "points": [
+    {
+     "date": "2026-09-01",
+     "cost_open": 8.24,
+     "cost_open_7d": null,
+     "cost_covered": 44.6,
+     "tokens_open": 20.16,
+     "tokens_open_plus_unknown": 20.16,
+     "tokens_covered": 26.0
+    },
+    {
+     "date": "2026-09-02",
+     "cost_open": 12.15,
+     "cost_open_7d": null,
+     "cost_covered": 45.4,
+     "tokens_open": 19.06,
+     "tokens_open_plus_unknown": 19.08,
+     "tokens_covered": 26.1
+    },
+    {
+     "date": "2026-09-03",
+     "cost_open": 18.26,
+     "cost_open_7d": null,
+     "cost_covered": 50.4,
+     "tokens_open": 19.51,
+     "tokens_open_plus_unknown": 21.33,
+     "tokens_covered": 27.9
+    },
+    {
+     "date": "2026-09-04",
+     "cost_open": 12.28,
+     "cost_open_7d": 12.73,
+     "cost_covered": 51.4,
+     "tokens_open": 17.98,
+     "tokens_open_plus_unknown": 21.06,
+     "tokens_covered": 27.4
+    },
+    {
+     "date": "2026-09-05",
+     "cost_open": 17.15,
+     "cost_open_7d": 13.62,
+     "cost_covered": 57.1,
+     "tokens_open": 18.85,
+     "tokens_open_plus_unknown": 22.69,
+     "tokens_covered": 28.2
+    },
+    {
+     "date": "2026-09-06",
+     "cost_open": 4.76,
+     "cost_open_7d": 12.14,
+     "cost_covered": 53.0,
+     "tokens_open": 15.34,
+     "tokens_open_plus_unknown": 20.07,
+     "tokens_covered": 26.3
+    },
+    {
+     "date": "2026-09-07",
+     "cost_open": 4.33,
+     "cost_open_7d": 11.02,
+     "cost_covered": 49.0,
+     "tokens_open": 16.21,
+     "tokens_open_plus_unknown": 20.76,
+     "tokens_covered": 27.2
+    },
+    {
+     "date": "2026-09-08",
+     "cost_open": 4.77,
+     "cost_open_7d": 10.53,
+     "cost_covered": 49.7,
+     "tokens_open": 17.74,
+     "tokens_open_plus_unknown": 21.8,
+     "tokens_covered": 29.2
+    },
+    {
+     "date": "2026-09-09",
+     "cost_open": 4.22,
+     "cost_open_7d": 9.4,
+     "cost_covered": 47.8,
+     "tokens_open": 17.18,
+     "tokens_open_plus_unknown": 21.39,
+     "tokens_covered": 29.0
+    },
+    {
+     "date": "2026-09-10",
+     "cost_open": 5.35,
+     "cost_open_7d": 7.55,
+     "cost_covered": 49.7,
+     "tokens_open": 49.07,
+     "tokens_open_plus_unknown": 51.14,
+     "tokens_covered": 56.9
+    },
+    {
+     "date": "2026-09-11",
+     "cost_open": 12.43,
+     "cost_open_7d": 7.57,
+     "cost_covered": 55.6,
+     "tokens_open": 64.05,
+     "tokens_open_plus_unknown": 65.45,
+     "tokens_covered": 70.3
+    },
+    {
+     "date": "2026-09-12",
+     "cost_open": 16.28,
+     "cost_open_7d": 7.45,
+     "cost_covered": 63.3,
+     "tokens_open": 71.14,
+     "tokens_open_plus_unknown": 73.14,
+     "tokens_covered": 77.2
+    },
+    {
+     "date": "2026-09-13",
+     "cost_open": 10.31,
+     "cost_open_7d": 8.24,
+     "cost_covered": 53.6,
+     "tokens_open": 72.97,
+     "tokens_open_plus_unknown": 75.26,
+     "tokens_covered": 79.5
+    },
+    {
+     "date": "2026-09-14",
+     "cost_open": 9.48,
+     "cost_open_7d": 8.98,
+     "cost_covered": 47.5,
+     "tokens_open": 65.92,
+     "tokens_open_plus_unknown": 68.34,
+     "tokens_covered": 73.1
+    },
+    {
+     "date": "2026-09-15",
+     "cost_open": 18.83,
+     "cost_open_7d": 10.98,
+     "cost_covered": 51.8,
+     "tokens_open": 68.45,
+     "tokens_open_plus_unknown": 70.73,
+     "tokens_covered": 75.9
+    },
+    {
+     "date": "2026-09-16",
+     "cost_open": 9.85,
+     "cost_open_7d": 11.79,
+     "cost_covered": 45.9,
+     "tokens_open": 69.14,
+     "tokens_open_plus_unknown": 71.29,
+     "tokens_covered": 76.3
+    },
+    {
+     "date": "2026-09-17",
+     "cost_open": 13.48,
+     "cost_open_7d": 12.95,
+     "cost_covered": 49.5,
+     "tokens_open": 70.98,
+     "tokens_open_plus_unknown": 73.36,
+     "tokens_covered": 77.7
+    },
+    {
+     "date": "2026-09-18",
+     "cost_open": 18.21,
+     "cost_open_7d": 13.78,
+     "cost_covered": 54.7,
+     "tokens_open": 73.19,
+     "tokens_open_plus_unknown": 75.94,
+     "tokens_covered": 80.0
+    },
+    {
+     "date": "2026-09-19",
+     "cost_open": 19.46,
+     "cost_open_7d": 14.23,
+     "cost_covered": 68.4,
+     "tokens_open": 74.79,
+     "tokens_open_plus_unknown": 78.67,
+     "tokens_covered": 82.4
+    },
+    {
+     "date": "2026-09-20",
+     "cost_open": 18.97,
+     "cost_open_7d": 15.47,
+     "cost_covered": 70.4,
+     "tokens_open": 75.81,
+     "tokens_open_plus_unknown": 79.78,
+     "tokens_covered": 83.4
+    },
+    {
+     "date": "2026-09-21",
+     "cost_open": 20.27,
+     "cost_open_7d": 17.01,
+     "cost_covered": 59.8,
+     "tokens_open": 71.22,
+     "tokens_open_plus_unknown": 74.98,
+     "tokens_covered": 79.2
+    },
+    {
+     "date": "2026-09-22",
+     "cost_open": 24.34,
+     "cost_open_7d": 17.8,
+     "cost_covered": 55.9,
+     "tokens_open": 69.79,
+     "tokens_open_plus_unknown": 73.25,
+     "tokens_covered": 78.1
+    },
+    {
+     "date": "2026-09-23",
+     "cost_open": 20.41,
+     "cost_open_7d": 19.3,
+     "cost_covered": 56.5,
+     "tokens_open": 68.1,
+     "tokens_open_plus_unknown": 71.38,
+     "tokens_covered": 78.0
+    },
+    {
+     "date": "2026-09-24",
+     "cost_open": 18.51,
+     "cost_open_7d": 20.02,
+     "cost_covered": 59.5,
+     "tokens_open": 66.12,
+     "tokens_open_plus_unknown": 69.47,
+     "tokens_covered": 77.5
+    },
+    {
+     "date": "2026-09-25",
+     "cost_open": 17.01,
+     "cost_open_7d": 19.85,
+     "cost_covered": 53.8,
+     "tokens_open": 63.22,
+     "tokens_open_plus_unknown": 67.16,
+     "tokens_covered": 76.3
+    },
+    {
+     "date": "2026-09-26",
+     "cost_open": 21.22,
+     "cost_open_7d": 20.1,
+     "cost_covered": 64.3,
+     "tokens_open": 72.3,
+     "tokens_open_plus_unknown": 75.77,
+     "tokens_covered": 82.5
+    },
+    {
+     "date": "2026-09-27",
+     "cost_open": 25.15,
+     "cost_open_7d": 20.99,
+     "cost_covered": 64.4,
+     "tokens_open": 70.23,
+     "tokens_open_plus_unknown": 73.69,
+     "tokens_covered": 81.1
+    },
+    {
+     "date": "2026-09-28",
+     "cost_open": 15.72,
+     "cost_open_7d": 20.34,
+     "cost_covered": 57.3,
+     "tokens_open": 47.7,
+     "tokens_open_plus_unknown": 52.43,
+     "tokens_covered": 67.4
+    },
+    {
+     "date": "2026-09-29",
+     "cost_open": 23.32,
+     "cost_open_7d": 20.19,
+     "cost_covered": 62.0,
+     "tokens_open": 50.66,
+     "tokens_open_plus_unknown": 55.26,
+     "tokens_covered": 71.3
+    },
+    {
+     "date": "2026-09-30",
+     "cost_open": 24.16,
+     "cost_open_7d": 20.73,
+     "cost_covered": 63.9,
+     "tokens_open": 52.18,
+     "tokens_open_plus_unknown": 55.97,
+     "tokens_covered": 71.9
+    },
+    {
+     "date": "2026-10-01",
+     "cost_open": 10.76,
+     "cost_open_7d": 19.62,
+     "cost_covered": 58.7,
+     "tokens_open": 46.11,
+     "tokens_open_plus_unknown": 50.2,
+     "tokens_covered": 69.4
+    },
+    {
+     "date": "2026-10-02",
+     "cost_open": 10.7,
+     "cost_open_7d": 18.72,
+     "cost_covered": 59.1,
+     "tokens_open": 36.48,
+     "tokens_open_plus_unknown": 40.68,
+     "tokens_covered": 65.6
+    },
+    {
+     "date": "2026-10-03",
+     "cost_open": 17.43,
+     "cost_open_7d": 18.18,
+     "cost_covered": 54.2,
+     "tokens_open": 48.03,
+     "tokens_open_plus_unknown": 52.41,
+     "tokens_covered": 67.4
+    },
+    {
+     "date": "2026-10-04",
+     "cost_open": 21.31,
+     "cost_open_7d": 17.63,
+     "cost_covered": 62.8,
+     "tokens_open": 52.57,
+     "tokens_open_plus_unknown": 57.29,
+     "tokens_covered": 71.9
+    },
+    {
+     "date": "2026-10-05",
+     "cost_open": 11.65,
+     "cost_open_7d": 17.05,
+     "cost_covered": 61.5,
+     "tokens_open": 39.07,
+     "tokens_open_plus_unknown": 43.64,
+     "tokens_covered": 66.8
+    },
+    {
+     "date": "2026-10-06",
+     "cost_open": 15.32,
+     "cost_open_7d": 15.9,
+     "cost_covered": 66.7,
+     "tokens_open": 38.24,
+     "tokens_open_plus_unknown": 43.04,
+     "tokens_covered": 67.7
+    },
+    {
+     "date": "2026-10-07",
+     "cost_open": 14.48,
+     "cost_open_7d": 14.52,
+     "cost_covered": 65.5,
+     "tokens_open": 39.74,
+     "tokens_open_plus_unknown": 45.3,
+     "tokens_covered": 69.0
+    },
+    {
+     "date": "2026-10-08",
+     "cost_open": 16.25,
+     "cost_open_7d": 15.3,
+     "cost_covered": 68.4,
+     "tokens_open": 43.36,
+     "tokens_open_plus_unknown": 49.78,
+     "tokens_covered": 72.3
+    },
+    {
+     "date": "2026-10-09",
+     "cost_open": 18.82,
+     "cost_open_7d": 16.47,
+     "cost_covered": 70.9,
+     "tokens_open": 46.92,
+     "tokens_open_plus_unknown": 52.79,
+     "tokens_covered": 76.1
+    },
+    {
+     "date": "2026-10-10",
+     "cost_open": 24.74,
+     "cost_open_7d": 17.51,
+     "cost_covered": 72.7,
+     "tokens_open": 54.72,
+     "tokens_open_plus_unknown": 61.76,
+     "tokens_covered": 81.3
+    },
+    {
+     "date": "2026-10-11",
+     "cost_open": 27.22,
+     "cost_open_7d": 18.35,
+     "cost_covered": 73.6,
+     "tokens_open": 57.03,
+     "tokens_open_plus_unknown": 61.26,
+     "tokens_covered": 80.2
+    },
+    {
+     "date": "2026-10-12",
+     "cost_open": 22.3,
+     "cost_open_7d": 19.88,
+     "cost_covered": 70.2,
+     "tokens_open": 50.32,
+     "tokens_open_plus_unknown": 54.34,
+     "tokens_covered": 78.1
+    },
+    {
+     "date": "2026-10-13",
+     "cost_open": 31.77,
+     "cost_open_7d": 22.23,
+     "cost_covered": 73.5,
+     "tokens_open": 49.66,
+     "tokens_open_plus_unknown": 54.3,
+     "tokens_covered": 78.5
+    },
+    {
+     "date": "2026-10-14",
+     "cost_open": 28.03,
+     "cost_open_7d": 24.16,
+     "cost_covered": 68.5,
+     "tokens_open": 42.53,
+     "tokens_open_plus_unknown": 47.54,
+     "tokens_covered": 74.8
+    },
+    {
+     "date": "2026-10-15",
+     "cost_open": 30.98,
+     "cost_open_7d": 26.27,
+     "cost_covered": 70.4,
+     "tokens_open": 41.1,
+     "tokens_open_plus_unknown": 46.69,
+     "tokens_covered": 75.3
+    },
+    {
+     "date": "2026-10-16",
+     "cost_open": 30.67,
+     "cost_open_7d": 27.96,
+     "cost_covered": 72.3,
+     "tokens_open": 48.71,
+     "tokens_open_plus_unknown": 52.98,
+     "tokens_covered": 78.0
+    },
+    {
+     "date": "2026-10-17",
+     "cost_open": 33.84,
+     "cost_open_7d": 29.26,
+     "cost_covered": 71.8,
+     "tokens_open": 54.45,
+     "tokens_open_plus_unknown": 62.24,
+     "tokens_covered": 80.0
+    },
+    {
+     "date": "2026-10-18",
+     "cost_open": 37.13,
+     "cost_open_7d": 30.67,
+     "cost_covered": 72.8,
+     "tokens_open": 58.62,
+     "tokens_open_plus_unknown": 68.17,
+     "tokens_covered": 84.1
+    },
+    {
+     "date": "2026-10-19",
+     "cost_open": 32.8,
+     "cost_open_7d": 32.17,
+     "cost_covered": 70.9,
+     "tokens_open": 56.9,
+     "tokens_open_plus_unknown": 64.3,
+     "tokens_covered": 83.8
+    },
+    {
+     "date": "2026-10-20",
+     "cost_open": 29.94,
+     "cost_open_7d": 31.91,
+     "cost_covered": 74.7,
+     "tokens_open": 55.61,
+     "tokens_open_plus_unknown": 64.5,
+     "tokens_covered": 86.1
+    },
+    {
+     "date": "2026-10-21",
+     "cost_open": 24.45,
+     "cost_open_7d": 31.4,
+     "cost_covered": 73.2,
+     "tokens_open": 46.15,
+     "tokens_open_plus_unknown": 56.34,
+     "tokens_covered": 77.4
+    },
+    {
+     "date": "2026-10-22",
+     "cost_open": 25.47,
+     "cost_open_7d": 30.61,
+     "cost_covered": 71.9,
+     "tokens_open": 46.62,
+     "tokens_open_plus_unknown": 57.27,
+     "tokens_covered": 78.8
+    },
+    {
+     "date": "2026-10-23",
+     "cost_open": 30.02,
+     "cost_open_7d": 30.52,
+     "cost_covered": 72.3,
+     "tokens_open": 54.1,
+     "tokens_open_plus_unknown": 65.57,
+     "tokens_covered": 86.3
+    },
+    {
+     "date": "2026-10-24",
+     "cost_open": 39.94,
+     "cost_open_7d": 31.39,
+     "cost_covered": 75.7,
+     "tokens_open": 62.8,
+     "tokens_open_plus_unknown": 75.06,
+     "tokens_covered": 90.0
+    },
+    {
+     "date": "2026-10-25",
+     "cost_open": 36.65,
+     "cost_open_7d": 31.32,
+     "cost_covered": 77.5,
+     "tokens_open": 57.75,
+     "tokens_open_plus_unknown": 72.24,
+     "tokens_covered": 87.9
+    },
+    {
+     "date": "2026-10-26",
+     "cost_open": 25.39,
+     "cost_open_7d": 30.27,
+     "cost_covered": 70.4,
+     "tokens_open": 52.02,
+     "tokens_open_plus_unknown": 65.36,
+     "tokens_covered": 85.0
+    },
+    {
+     "date": "2026-10-27",
+     "cost_open": 22.26,
+     "cost_open_7d": 29.17,
+     "cost_covered": 74.9,
+     "tokens_open": 49.0,
+     "tokens_open_plus_unknown": 65.21,
+     "tokens_covered": 86.1
+    },
+    {
+     "date": "2026-10-28",
+     "cost_open": 27.38,
+     "cost_open_7d": 29.59,
+     "cost_covered": 76.1,
+     "tokens_open": 47.96,
+     "tokens_open_plus_unknown": 68.45,
+     "tokens_covered": 88.6
+    },
+    {
+     "date": "2026-10-29",
+     "cost_open": 25.3,
+     "cost_open_7d": 29.56,
+     "cost_covered": 76.0,
+     "tokens_open": 42.54,
+     "tokens_open_plus_unknown": 66.43,
+     "tokens_covered": 87.2
+    },
+    {
+     "date": "2026-10-30",
+     "cost_open": 24.09,
+     "cost_open_7d": 28.72,
+     "cost_covered": 79.5,
+     "tokens_open": 45.27,
+     "tokens_open_plus_unknown": 68.81,
+     "tokens_covered": 89.0
+    },
+    {
+     "date": "2026-10-31",
+     "cost_open": 31.3,
+     "cost_open_7d": 27.48,
+     "cost_covered": 79.3,
+     "tokens_open": 48.74,
+     "tokens_open_plus_unknown": 74.95,
+     "tokens_covered": 90.2
+    },
+    {
+     "date": "2026-11-01",
+     "cost_open": 24.3,
+     "cost_open_7d": 25.72,
+     "cost_covered": 75.8,
+     "tokens_open": 49.25,
+     "tokens_open_plus_unknown": 71.91,
+     "tokens_covered": 88.5
+    },
+    {
+     "date": "2026-11-02",
+     "cost_open": 14.5,
+     "cost_open_7d": 24.16,
+     "cost_covered": 77.1,
+     "tokens_open": 46.37,
+     "tokens_open_plus_unknown": 63.89,
+     "tokens_covered": 87.6
+    },
+    {
+     "date": "2026-11-03",
+     "cost_open": 17.37,
+     "cost_open_7d": 23.46,
+     "cost_covered": 77.0,
+     "tokens_open": 40.31,
+     "tokens_open_plus_unknown": 59.22,
+     "tokens_covered": 85.3
+    },
+    {
+     "date": "2026-11-04",
+     "cost_open": 16.66,
+     "cost_open_7d": 21.93,
+     "cost_covered": 69.1,
+     "tokens_open": 35.47,
+     "tokens_open_plus_unknown": 58.77,
+     "tokens_covered": 83.4
+    },
+    {
+     "date": "2026-11-05",
+     "cost_open": 26.84,
+     "cost_open_7d": 22.15,
+     "cost_covered": 73.9,
+     "tokens_open": 38.35,
+     "tokens_open_plus_unknown": 61.32,
+     "tokens_covered": 84.2
+    },
+    {
+     "date": "2026-11-06",
+     "cost_open": 19.3,
+     "cost_open_7d": 21.47,
+     "cost_covered": 71.7,
+     "tokens_open": 39.62,
+     "tokens_open_plus_unknown": 62.89,
+     "tokens_covered": 85.5
+    },
+    {
+     "date": "2026-11-07",
+     "cost_open": 29.13,
+     "cost_open_7d": 21.16,
+     "cost_covered": 74.8,
+     "tokens_open": 45.78,
+     "tokens_open_plus_unknown": 72.5,
+     "tokens_covered": 88.2
+    },
+    {
+     "date": "2026-11-08",
+     "cost_open": 15.0,
+     "cost_open_7d": 19.83,
+     "cost_covered": 65.2,
+     "tokens_open": 27.66,
+     "tokens_open_plus_unknown": 67.44,
+     "tokens_covered": 85.5
+    },
+    {
+     "date": "2026-11-09",
+     "cost_open": 19.51,
+     "cost_open_7d": 20.54,
+     "cost_covered": 70.9,
+     "tokens_open": 33.78,
+     "tokens_open_plus_unknown": 62.83,
+     "tokens_covered": 84.6
+    },
+    {
+     "date": "2026-11-10",
+     "cost_open": 24.79,
+     "cost_open_7d": 21.6,
+     "cost_covered": 72.3,
+     "tokens_open": 37.03,
+     "tokens_open_plus_unknown": 64.33,
+     "tokens_covered": 83.9
+    },
+    {
+     "date": "2026-11-11",
+     "cost_open": 25.51,
+     "cost_open_7d": 22.87,
+     "cost_covered": 73.6,
+     "tokens_open": 38.7,
+     "tokens_open_plus_unknown": 62.78,
+     "tokens_covered": 83.6
+    },
+    {
+     "date": "2026-11-12",
+     "cost_open": 34.73,
+     "cost_open_7d": 23.99,
+     "cost_covered": 79.3,
+     "tokens_open": 41.16,
+     "tokens_open_plus_unknown": 63.35,
+     "tokens_covered": 82.7
+    },
+    {
+     "date": "2026-11-13",
+     "cost_open": 31.56,
+     "cost_open_7d": 25.75,
+     "cost_covered": 80.1,
+     "tokens_open": 42.22,
+     "tokens_open_plus_unknown": 66.43,
+     "tokens_covered": 86.0
+    },
+    {
+     "date": "2026-11-14",
+     "cost_open": 27.31,
+     "cost_open_7d": 25.49,
+     "cost_covered": 79.2,
+     "tokens_open": 43.13,
+     "tokens_open_plus_unknown": 70.05,
+     "tokens_covered": 85.9
+    },
+    {
+     "date": "2026-11-15",
+     "cost_open": 22.65,
+     "cost_open_7d": 26.58,
+     "cost_covered": 71.2,
+     "tokens_open": 36.75,
+     "tokens_open_plus_unknown": 67.73,
+     "tokens_covered": 81.2
+    },
+    {
+     "date": "2026-11-16",
+     "cost_open": 22.55,
+     "cost_open_7d": 27.01,
+     "cost_covered": 73.1,
+     "tokens_open": 39.35,
+     "tokens_open_plus_unknown": 66.7,
+     "tokens_covered": 83.3
+    },
+    {
+     "date": "2026-11-17",
+     "cost_open": 26.94,
+     "cost_open_7d": 27.32,
+     "cost_covered": 74.2,
+     "tokens_open": 42.47,
+     "tokens_open_plus_unknown": 65.72,
+     "tokens_covered": 82.2
+    },
+    {
+     "date": "2026-11-18",
+     "cost_open": 31.28,
+     "cost_open_7d": 28.14,
+     "cost_covered": 77.0,
+     "tokens_open": 44.74,
+     "tokens_open_plus_unknown": 66.9,
+     "tokens_covered": 83.3
+    },
+    {
+     "date": "2026-11-19",
+     "cost_open": 21.45,
+     "cost_open_7d": 26.25,
+     "cost_covered": 80.8,
+     "tokens_open": 37.56,
+     "tokens_open_plus_unknown": 59.92,
+     "tokens_covered": 79.4
+    },
+    {
+     "date": "2026-11-20",
+     "cost_open": 25.31,
+     "cost_open_7d": 25.36,
+     "cost_covered": 81.4,
+     "tokens_open": 41.02,
+     "tokens_open_plus_unknown": 64.65,
+     "tokens_covered": 83.9
+    },
+    {
+     "date": "2026-11-21",
+     "cost_open": 35.32,
+     "cost_open_7d": 26.5,
+     "cost_covered": 82.5,
+     "tokens_open": 48.41,
+     "tokens_open_plus_unknown": 71.3,
+     "tokens_covered": 85.8
+    },
+    {
+     "date": "2026-11-22",
+     "cost_open": 26.49,
+     "cost_open_7d": 27.05,
+     "cost_covered": 71.4,
+     "tokens_open": 50.57,
+     "tokens_open_plus_unknown": 68.78,
+     "tokens_covered": 81.0
+    },
+    {
+     "date": "2026-11-23",
+     "cost_open": 15.95,
+     "cost_open_7d": 26.11,
+     "cost_covered": 69.1,
+     "tokens_open": 49.12,
+     "tokens_open_plus_unknown": 62.77,
+     "tokens_covered": 79.4
+    },
+    {
+     "date": "2026-11-24",
+     "cost_open": 25.75,
+     "cost_open_7d": 25.94,
+     "cost_covered": 72.7,
+     "tokens_open": 45.75,
+     "tokens_open_plus_unknown": 59.5,
+     "tokens_covered": 75.3
+    },
+    {
+     "date": "2026-11-25",
+     "cost_open": 18.08,
+     "cost_open_7d": 24.05,
+     "cost_covered": 70.4,
+     "tokens_open": 44.34,
+     "tokens_open_plus_unknown": 60.36,
+     "tokens_covered": 77.3
+    },
+    {
+     "date": "2026-11-26",
+     "cost_open": 12.63,
+     "cost_open_7d": 22.79,
+     "cost_covered": 72.0,
+     "tokens_open": 46.38,
+     "tokens_open_plus_unknown": 61.31,
+     "tokens_covered": 79.3
+    },
+    {
+     "date": "2026-11-27",
+     "cost_open": 13.82,
+     "cost_open_7d": 21.15,
+     "cost_covered": 71.2,
+     "tokens_open": 49.78,
+     "tokens_open_plus_unknown": 63.76,
+     "tokens_covered": 81.5
+    },
+    {
+     "date": "2026-11-28",
+     "cost_open": 15.32,
+     "cost_open_7d": 18.29,
+     "cost_covered": 72.1,
+     "tokens_open": 48.06,
+     "tokens_open_plus_unknown": 66.2,
+     "tokens_covered": 82.6
+    },
+    {
+     "date": "2026-11-29",
+     "cost_open": 4.8,
+     "cost_open_7d": 15.2,
+     "cost_covered": 67.1,
+     "tokens_open": 41.76,
+     "tokens_open_plus_unknown": 61.38,
+     "tokens_covered": 79.9
+    }
+   ]
   }
  }
 }
