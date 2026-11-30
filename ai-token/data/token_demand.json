@@ -5,65 +5,65 @@
     "name": "Token Demand Bot",
     "id": "1ff4ca99-21f4-48d1-a702-c2ad3bc5fe5d"
   },
-  "as_of": "2026-11-24T06:10:00+01:00",
+  "as_of": "2026-11-30T06:11:00+01:00",
   "timezone": "Europe/Zurich",
   "edition": "2026-11-12",
   "title": "AI Token Demand Monitor, as of Thu 12 Nov 2026 (Europe/Zurich)",
-  "sources_retrieved": "2026-11-24T06:10:00+01:00",
-  "bottom_line": "View: after OpenRouter's 22 Nov restatement the complete week of 16 Nov (210.1T tokens, d) is a new series high, +8.4% vs the restated week of 9 Nov (193.9T) and +11.8% over four weeks (vs 19 Oct, d). Contrary: Tencent Hy4 flash is 10.2T of that week; excluding it the week is 199.9T, +3.1% WoW (d). The earlier 211.3T reading for 9 Nov was restated down to 193.9T. Ramp's Tokenomics table (V, 22 Nov) shows week to 15 Nov volume +27.2% vs spend +12.0% against 18 Oct, blended price -11.2% (d). CoreWeave backlog $132.5bn (V, IR 10 Nov). View: token volume still supports the capex trajectory; financing terms, not demand, remain the binding transmission risk.",
+  "sources_retrieved": "2026-11-30T06:11:00+01:00",
+  "bottom_line": "View: OpenRouter's complete week of 23 Nov is 252.2T (d), +18.5% vs the week of 16 Nov (212.8T) and +42.0% over four weeks, within the 24 Nov restated vintage; it is launch-driven (Tencent 11.0% of the 7-day window) and OpenRouter flags five models as significant BYOK, so the growth is not a broad demand signal. Ramp's Tokenomics table (V, 22 Nov; unchanged at the 29 Nov check) shows week to 15 Nov volume +27.2% vs spend +12.0% against 18 Oct, blended price -11.2% (d). Ornn H100 rental $3.13/GPU-hour on 28 Nov, +8.3% WoW (d, vendor data). CoreWeave backlog $132.5bn (V, IR 10 Nov). View: token volume still supports the capex trajectory; financing terms, not demand, remain the binding transmission risk.",
   "readings": [
     {
       "id": "openrouter_complete_week",
-      "label": "OpenRouter weekly tokens (complete week of 16 Nov)",
-      "value": 210.1,
+      "label": "OpenRouter weekly tokens (complete week of 23 Nov)",
+      "value": 252.2,
       "unit": "trillion tokens",
       "quality": "(d)",
-      "wow_pct": 8.4,
-      "g4_pct": 11.8,
-      "note": "Complete week 16-22 Nov, 210.1T (d), +8.4% vs the restated week of 9 Nov (193.9T) and +11.8% vs the week of 19 Oct (188.0T, 4 weeks, d). Contrary: the week includes Tencent Hy4 flash (10.2T, flagged by OpenRouter as significant BYOK); excluding it the week is 199.9T, +3.1% vs 193.9T (d). OpenRouter restated history on 22 Nov: the 2 Nov week fell from 209.5T to 197.0T and the 9 Nov week from 211.3T to 193.9T, so the earlier 'new high' of 211.3T is superseded. Fetched 23 Nov 06:06 Europe/Zurich, OpenRouter weekly chart (top-9 models + Others).",
+      "wow_pct": 18.5,
+      "g4_pct": 42.0,
+      "note": "Complete week 23-29 Nov, 252.2T (d), +18.5% vs the week of 16 Nov (212.8T) and +42.0% vs the week of 26 Oct (177.6T, 4 weeks), all in the same 24 Nov restated vintage still served on 30 Nov (d). Contrary: the week is launch-driven; per the 7-day endpoint Tencent (hy4-flash) alone is 27.8T (11.0% of the window, d), and OpenRouter flags five models (Tencent hy3, hy4-flash, hy4-preview; Xiaomi mimo-v2.5, mimo-v2.6-flash) as significant BYOK, so the growth is not a broad demand signal. Weeks of 2/9/16 Nov re-based to 185.1T/183.4T/212.8T (restated 24 Nov); the earlier 210.1T for 16 Nov is superseded. Fetched 30 Nov 06:10 Europe/Zurich, OpenRouter weekly chart.",
       "source_url": "https://openrouter.ai/rankings",
-      "as_of": "2026-11-16"
+      "as_of": "2026-11-23"
     },
     {
       "id": "openrouter_partial_week",
-      "label": "OpenRouter week of 23 Nov (partial)",
-      "value": 5.6,
+      "label": "OpenRouter week of 30 Nov (partial)",
+      "value": 6.7,
       "unit": "trillion tokens",
       "quality": "(d)",
-      "note": "23 Nov 06:06 Europe/Zurich fetch: first partial day of the week of 23 Nov, 5.6T (d). Not a reading.",
+      "note": "30 Nov 06:10 Europe/Zurich fetch: first, partial day of the week of 30 Nov, 6.7T (d). Not a reading.",
       "source_url": "https://openrouter.ai/rankings",
-      "as_of": "2026-11-23T06:06:00+01:00"
+      "as_of": "2026-11-30T06:10:00+01:00"
     },
     {
       "id": "openrouter_trailing7d",
-      "label": "OpenRouter 7 days to 22 Nov",
-      "value": 210.1,
+      "label": "OpenRouter 7 days to 29 Nov",
+      "value": 252.2,
       "unit": "trillion tokens",
       "quality": "(d)",
       "wow_pct": null,
-      "note": "Window equals the complete week of 16 Nov. Paid 195.5T (variant free excluded), free 14.6T (7.0% of the window) (d). No headline 7-day comparison: earlier saved windows predate the 22 Nov restatement; see the weekly comparison (+8.4% WoW, +3.1% ex Hy4 flash, d).",
+      "note": "Window 23-29 Nov equals the complete week of 23 Nov. Paid 240.0T (variant free excluded), free 12.2T (4.8% of the window) (d). No headline 7-day comparison against windows before the restatements; see the weekly comparison (+18.5% WoW, d).",
       "source_url": "https://openrouter.ai/rankings",
-      "as_of": "2026-11-22"
+      "as_of": "2026-11-29"
     },
     {
       "id": "openrouter_deepseek_share",
       "label": "DeepSeek share of OpenRouter 7-day tokens",
-      "value": 41.3,
+      "value": 47.6,
       "unit": "%",
       "quality": "(d)",
-      "note": "7 days to 22 Nov (d); 41.55% at the 21 Nov window in the 22 Nov pack, 38.8% to 15 Nov (pre-restatement). Tencent 5.3%. Spend shares unpublished since the 7 days to 10 Oct.",
+      "note": "7 days to 29 Nov (d); 41.3% to 22 Nov. Tencent 11.0% (22 Nov: 5.3%). Spend shares unpublished since the 7 days to 10 Oct.",
       "source_url": "https://openrouter.ai/rankings",
-      "as_of": "2026-11-22"
+      "as_of": "2026-11-29"
     },
     {
       "id": "openrouter_frontier_trio_share",
       "label": "Anthropic + OpenAI + Google share of OpenRouter 7-day tokens",
-      "value": 19.9,
+      "value": 16.7,
       "unit": "%",
       "quality": "(d)",
-      "note": "7 days to 22 Nov (d): OpenAI 8.36%, Anthropic 6.98%, Google 4.60%. 18.9% to 15 Nov (pre-restatement).",
+      "note": "7 days to 29 Nov (d): OpenAI 6.47%, Anthropic 5.79%, Google 4.40%. 19.9% to 22 Nov.",
       "source_url": "https://openrouter.ai/rankings",
-      "as_of": "2026-11-22"
+      "as_of": "2026-11-29"
     },
     {
       "id": "portkey_week",
@@ -110,13 +110,13 @@
     },
     {
       "id": "npm_claude_code",
-      "label": "npm @anthropic-ai/claude-code downloads, Mon–Sat 2–7 Nov vs prior week",
-      "value": 10.3,
+      "label": "npm @anthropic-ai/claude-code downloads, Mon–Sat 23–28 Nov vs prior week",
+      "value": -49.2,
       "unit": "% change",
       "quality": "(d)",
-      "note": "12,920,219 vs 11,714,793. Indicative only; includes CI installs. @openai/codex −7.2% in the same window. Not refreshed on 12 Nov.",
-      "source_url": "https://api.npmjs.org/downloads/range/2026-07-01:2026-11-08/@anthropic-ai/claude-code",
-      "as_of": "2026-11-08"
+      "note": "10,690,225 vs 21,033,896 (d). Thanksgiving week, so holiday-depressed; do not read as a demand fall. @openai/codex -5.0% (23,861,199 vs 25,104,881) in the same window. Indicative only; includes CI installs. From the saved 29 Nov pack, not re-fetched on 30 Nov.",
+      "source_url": "https://api.npmjs.org/downloads/range/2026-07-01:2026-11-28/@anthropic-ai/claude-code",
+      "as_of": "2026-11-28"
     },
     {
       "id": "anthropic_q3_unit_econ",
@@ -137,6 +137,18 @@
       "note": "From CoreWeave's 10 Nov IR press release (saved in this bot's 11 Nov commentary file; primary). 2026 capex guide $37–39bn (low end raised from $35bn) and revenue guide $13.0–13.3bn are from the same release (V). June comparison $104bn is U (CNBC, 10 Nov, not from a CoreWeave filing opened for this figure). Implied change vs June is +27.4% (d; 132.5/104 − 1). CFO comments on parent-level unsecured debt are U via CNBC and are not a reading.",
       "source_url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx",
       "as_of": "2026-11-10"
+    },
+    {
+      "id": "ornn_gpu_rental",
+      "label": "Ornn H100 SXM GPU rental index (28 Nov)",
+      "value": 3.13,
+      "unit": "USD per GPU-hour",
+      "quality": "(d)",
+      "wow_pct": 8.3,
+      "g4_pct": 4.3,
+      "note": "Ornn OCPI-H100 $3.13/GPU-hour on 28 Nov, +8.3% vs 21 Nov and +4.3% vs 31 Oct (d, own arithmetic on daily settles; 2dp API values). OCPI-B200 $9.53 (+4.8% WoW, -0.1% over 4 weeks, d). Vendor data, 3-month public window (min/max H100 $2.46-$3.53); a different measure from token prices and not comparable with other GPU indices. From the saved 29 Nov pack (first captured there), not re-fetched on 30 Nov.",
+      "source_url": "https://data.ornn.com/",
+      "as_of": "2026-11-28"
     }
   ],
   "crack_watch": [
@@ -144,7 +156,7 @@
       "id": 1,
       "title": "Volume stall",
       "status": "Eased",
-      "text": "The complete week of 16 Nov was 210.1T, +8.4% WoW on the restated base (193.9T) and a new series high (d); excluding Tencent Hy4 flash (10.2T) it is 199.9T, +3.1% (d). After the 22 Nov restatement the weeks of 2 Nov (197.0T) and 9 Nov (193.9T) were lower than first shown, so the earlier growth path was overstated. Spend unpublished since the 7 days to 10 Oct. No stall."
+      "text": "The complete week of 23 Nov was 252.2T, +18.5% WoW and +42.0% over four weeks, all within the 24 Nov restated vintage (d). Launch-driven: Tencent 11.0% of the 7-day window and five models flagged as significant BYOK, so not read as broad acceleration. Spend unpublished since the 7 days to 10 Oct. No stall."
     },
     {
       "id": 2,
@@ -162,13 +174,13 @@
       "id": 4,
       "title": "Cheap / open-weight share",
       "status": "Flag",
-      "text": "DeepSeek 41.3% of OpenRouter 7-day tokens to 22 Nov; Tencent 5.3%; frontier trio 19.9% (d). Contrary: Anthropic 58.7% of Ramp Tokenomics spend, week to 15 Nov (V, 22 Nov)."
+      "text": "DeepSeek 47.6% of OpenRouter 7-day tokens to 29 Nov; Tencent 11.0%; frontier trio 16.7% (d). Contrary: Anthropic 58.7% of Ramp Tokenomics spend, week to 15 Nov (V, 22 Nov)."
     },
     {
       "id": 5,
       "title": "Developer vs enterprise",
       "status": "Watch",
-      "text": "npm mixed in the last published windows (claude-code +10.3%, codex −7.2%, Mon–Sat 2–7 Nov); not refreshed on 12 Nov. Enterprise adoption data stale (Ramp adoption through Sep)."
+      "text": "npm claude-code -49.2% and codex -5.0%, Mon-Sat 23-28 Nov vs the prior week (d, Thanksgiving week, holiday-depressed; 29 Nov pack); OpenRouter tokens rose. Enterprise adoption data stale (Ramp adoption through Sep)."
     },
     {
       "id": 6,
@@ -190,8 +202,8 @@
       "unit": "trillion tokens",
       "quality": "(d)",
       "source_url": "https://openrouter.ai/rankings",
-      "retrieved": "2026-11-24T06:10:00+01:00",
-      "notes": "Derived from OpenRouter weekly chart snapshots. History uses, per week, the retrieval with the largest weekly total. Orange/free is stealth or free models named in that week's top-9 only. Spend unpublished in the API since 14 Oct. The week of 9 Nov is now complete (211.3T at the 16 Nov fetch; the 15 Nov pack showed it partial at 204.2T). The week of 16 Nov has only just opened. 23 Nov update (fetch 23 Nov 06:06 Europe/Zurich, chart cachedAt 2026-11-23): OpenRouter restated history (new field significantByokSeries flags tencent/hy4-flash-20261116); the weeks of 2 Nov (now 197.0T, earlier 209.5T) and 9 Nov (now 193.9T, earlier 211.3T) were cut back, so earlier readings are superseded. The week of 16 Nov is complete at 210.1T.",
+      "retrieved": "2026-11-30T06:11:00+01:00",
+      "notes": "Derived from OpenRouter weekly chart snapshots. History uses, per week, the retrieval with the largest weekly total. Orange/free is stealth or free models named in that week's top-9 only. Spend unpublished in the API since 14 Oct. The week of 9 Nov is now complete (211.3T at the 16 Nov fetch; the 15 Nov pack showed it partial at 204.2T). The week of 16 Nov has only just opened. 23 Nov update (fetch 23 Nov 06:06 Europe/Zurich, chart cachedAt 2026-11-23): OpenRouter restated history (new field significantByokSeries flags tencent/hy4-flash-20261116); the weeks of 2 Nov (now 197.0T, earlier 209.5T) and 9 Nov (now 193.9T, earlier 211.3T) were cut back, so earlier readings are superseded. The week of 16 Nov is complete at 210.1T. 30 Nov update (fetch 30 Nov 06:10 Europe/Zurich, chart cachedAt 30 Nov, latest vintage only): weeks of 2 Nov (185.1T), 9 Nov (183.4T) and 16 Nov (212.8T) are re-based to the 24 Nov restated vintage that the chart still shows (same five significantByokSeries models), and the week of 23 Nov is complete at 252.2T (d). WoW and 4-week changes are computed within this one vintage; weeks before 2 Nov in this series are older vintages and are not spliced into the new comparisons.",
       "points": [
         {
           "week_start": "2025-10-06",
@@ -755,44 +767,54 @@
         },
         {
           "week_start": "2026-11-02",
-          "total_tn": 197.041957398169,
+          "total_tn": 185.073068204545,
           "free_tn": 4.264207944532,
-          "paid_tn": 192.777749453637,
-          "wow_pct": 1.7863524158273414,
-          "g4_pct": 14.667088307493149,
+          "paid_tn": 180.808860260013,
+          "wow_pct": 4.195429131437667,
+          "g4_pct": 23.73246446508972,
           "complete": true,
-          "paid_wow_pct": -0.41641788927793133
+          "paid_wow_pct": 1.7946963776307223
         },
         {
           "week_start": "2026-11-09",
-          "total_tn": 193.858311623472,
+          "total_tn": 183.448902913042,
           "free_tn": 0.0,
-          "paid_tn": 193.858311623472,
-          "wow_pct": -1.6157197262630207,
-          "g4_pct": 18.32845236769929,
+          "paid_tn": 183.448902913042,
+          "wow_pct": -0.8775805725055319,
+          "g4_pct": 34.73663696940002,
           "complete": true,
-          "paid_wow_pct": 0.5605222453823
+          "paid_wow_pct": 1.4601290275445988
         },
         {
           "week_start": "2026-11-16",
-          "total_tn": 210.109582356064,
+          "total_tn": 212.825894713557,
           "free_tn": 3.925205838529,
-          "paid_tn": 206.18437651753501,
-          "wow_pct": 8.383066269635432,
-          "g4_pct": 11.75318708094315,
+          "paid_tn": 208.900688875028,
+          "wow_pct": 16.013718988791247,
+          "g4_pct": 24.183821255733218,
           "complete": true,
-          "paid_wow_pct": 6.358285487394388
+          "paid_wow_pct": 13.8740464280948
+        },
+        {
+          "week_start": "2026-11-23",
+          "total_tn": 252.183759339086,
+          "free_tn": 0.0,
+          "paid_tn": 252.183759339086,
+          "wow_pct": 18.49298680430822,
+          "g4_pct": 41.97849141007528,
+          "complete": true,
+          "paid_wow_pct": 20.719448412135932
         }
       ],
       "partial_week": {
-        "week_start": "2026-11-23",
-        "total_tn": 42.639900125443,
+        "week_start": "2026-11-30",
+        "total_tn": 6.74068386608,
         "free_tn": null,
         "paid_tn": null,
         "wow_pct": null,
         "g4_pct": null,
         "complete": false,
-        "note": "Partial week at the 24 Nov 06:07 Europe/Zurich fetch: only the first day of the week of 23 Nov, not a reading (U, d)."
+        "note": "Partial week at the 30 Nov 2026 06:10 Europe/Zurich fetch: only the first day (30 Nov, partly in progress) of the week of 30 Nov, not a reading (U, d)."
       }
     },
     "openrouter_trailing7d_paid_free": {
@@ -801,8 +823,8 @@
       "unit": "trillion tokens",
       "quality": "(d)",
       "source_url": "https://openrouter.ai/rankings",
-      "retrieved": "2026-11-23T06:06:00+01:00",
-      "notes": "Free = variant=='free' or stealth/ prefix. Consecutive daily runs overlap 6 of 7 days. Windows through 7 Nov as recorded in the 8 Nov pack; 10 Nov from the 11 Nov snapshot; 11 Nov from this run. The comparison used in the headline reading is the non-overlapping 7 days to 3 Nov (no snapshot ends on 4 Nov). The 15 Nov window (9-15 Nov) is from the 16 Nov fetch and equals the complete week of 9 Nov; it is compared with the 7 days to 7 Nov (non-overlapping). The 16 Nov window (10-16 Nov, 213.8T total, from the 17 Nov 06:07 fetch of the models view=week API; free = variant free only, paid = standard + batch) is shown without a headline comparison: no non-overlapping 7-day snapshot ending 8 Nov exists in the saved history. The 17 Nov window (11-17 Nov, 235.9T total, from the 18 Nov 06:06 fetch of the models view=week API; free = variant free only) is shown without a headline comparison and is about 10% above the 16 Nov window, a jump not yet confirmed by a second fetch. The 19 Nov window (13-19 Nov, 280.2T total, from the 20 Nov 06:05 fetch of the models view=week API, d) is shown without a headline comparison; launch-driven (Tencent Hy4 flash). The 22 Nov window (16-22 Nov, 210.1T total, from the 23 Nov 06:06 fetch of the models view=week API, d) equals the complete week of 16 Nov after OpenRouter's restatement; earlier windows to 17-19 Nov were fetched before the restatement and are overstated (Tencent Hy4 flash tokens were cut back), so they are not comparable.",
+      "retrieved": "2026-11-30T06:11:00+01:00",
+      "notes": "Free = variant=='free' or stealth/ prefix. Consecutive daily runs overlap 6 of 7 days. Windows through 7 Nov as recorded in the 8 Nov pack; 10 Nov from the 11 Nov snapshot; 11 Nov from this run. The comparison used in the headline reading is the non-overlapping 7 days to 3 Nov (no snapshot ends on 4 Nov). The 15 Nov window (9-15 Nov) is from the 16 Nov fetch and equals the complete week of 9 Nov; it is compared with the 7 days to 7 Nov (non-overlapping). The 16 Nov window (10-16 Nov, 213.8T total, from the 17 Nov 06:07 fetch of the models view=week API; free = variant free only, paid = standard + batch) is shown without a headline comparison: no non-overlapping 7-day snapshot ending 8 Nov exists in the saved history. The 17 Nov window (11-17 Nov, 235.9T total, from the 18 Nov 06:06 fetch of the models view=week API; free = variant free only) is shown without a headline comparison and is about 10% above the 16 Nov window, a jump not yet confirmed by a second fetch. The 19 Nov window (13-19 Nov, 280.2T total, from the 20 Nov 06:05 fetch of the models view=week API, d) is shown without a headline comparison; launch-driven (Tencent Hy4 flash). The 22 Nov window (16-22 Nov, 210.1T total, from the 23 Nov 06:06 fetch of the models view=week API, d) equals the complete week of 16 Nov after OpenRouter's restatement; earlier windows to 17-19 Nov were fetched before the restatement and are overstated (Tencent Hy4 flash tokens were cut back), so they are not comparable. The 29 Nov window (23-29 Nov, 252.2T total, from the 30 Nov 06:10 fetch of the models view=week API, d) equals the complete week of 23 Nov in the 24 Nov restated vintage; it is not compared with windows before the 22 Nov restatement.",
       "points": [
         {
           "window_end": "2026-10-20",
@@ -893,543 +915,555 @@
           "paid_tn": 195.479,
           "free_tn": 14.631,
           "total_tn": 210.11
+        },
+        {
+          "window_end": "2026-11-29",
+          "paid_tn": 239.962,
+          "free_tn": 12.222,
+          "total_tn": 252.184
         }
       ]
     },
     "openrouter_author_share_7d": {
       "id": "openrouter_author_share_7d",
-      "title": "OpenRouter token share by author, 7 days to 22 Nov",
+      "title": "OpenRouter token share by author, 7 days to 29 Nov",
       "unit": "% of tokens",
       "quality": "(d)",
       "source_url": "https://openrouter.ai/rankings",
-      "retrieved": "2026-11-23T06:06:00+01:00",
-      "window_end": "2026-11-22",
+      "retrieved": "2026-11-30T06:11:00+01:00",
+      "window_end": "2026-11-29",
       "notes": "Spend shares are empty: OpenRouter has not published spend since the 7 days to 10 Oct.",
       "points": [
         {
           "author": "deepseek",
-          "tokens": 86735072778171,
-          "token_share_pct": 41.28087854214464,
-          "spend_share_pct": null
-        },
-        {
-          "author": "openai",
-          "tokens": 17559510317840,
-          "token_share_pct": 8.357311402092009,
-          "spend_share_pct": null
-        },
-        {
-          "author": "z-ai",
-          "tokens": 16882523146533,
-          "token_share_pct": 8.035104660364944,
-          "spend_share_pct": null
-        },
-        {
-          "author": "anthropic",
-          "tokens": 14656626447148,
-          "token_share_pct": 6.975706560478891,
+          "tokens": 120032656539471,
+          "token_share_pct": 47.597298435889854,
           "spend_share_pct": null
         },
         {
           "author": "tencent",
-          "tokens": 11167207776374,
-          "token_share_pct": 5.314945074761131,
+          "tokens": 27775054279593,
+          "token_share_pct": 11.013815620952297,
+          "spend_share_pct": null
+        },
+        {
+          "author": "z-ai",
+          "tokens": 17547905608283,
+          "token_share_pct": 6.958380529448808,
+          "spend_share_pct": null
+        },
+        {
+          "author": "openai",
+          "tokens": 16316580913602,
+          "token_share_pct": 6.470115663420952,
+          "spend_share_pct": null
+        },
+        {
+          "author": "anthropic",
+          "tokens": 14605180873404,
+          "token_share_pct": 5.791483524427079,
           "spend_share_pct": null
         },
         {
           "author": "google",
-          "tokens": 9666166658556,
-          "token_share_pct": 4.600536311539286,
+          "tokens": 11097700489553,
+          "token_share_pct": 4.40064043721033,
           "spend_share_pct": null
         },
         {
           "author": "nvidia",
-          "tokens": 8700913933346,
-          "token_share_pct": 4.141131837252657,
-          "spend_share_pct": null
-        },
-        {
-          "author": "moonshotai",
-          "tokens": 5265429932331,
-          "token_share_pct": 2.5060401351670194,
+          "tokens": 7838092798711,
+          "token_share_pct": 3.1080878559558265,
           "spend_share_pct": null
         },
         {
           "author": "typesafe",
-          "tokens": 5177501531042,
-          "token_share_pct": 2.4641913012668106,
+          "tokens": 6062311730512,
+          "token_share_pct": 2.4039263061189526,
           "spend_share_pct": null
         },
         {
-          "author": "qwen",
-          "tokens": 5000498531579,
-          "token_share_pct": 2.3799481100364885,
+          "author": "moonshotai",
+          "tokens": 5623222182029,
+          "token_share_pct": 2.2298113870481333,
           "spend_share_pct": null
         },
         {
           "author": "minimax",
-          "tokens": 4868225959716,
-          "token_share_pct": 2.316994015474319,
-          "spend_share_pct": null
-        },
-        {
-          "author": "xiaomi",
-          "tokens": 4562184367644,
-          "token_share_pct": 2.171335916777844,
+          "tokens": 5163275325248,
+          "token_share_pct": 2.04742578934493,
           "spend_share_pct": null
         },
         {
           "author": "meta",
-          "tokens": 4376965448918,
-          "token_share_pct": 2.083182423124932,
+          "tokens": 4836688050587,
+          "token_share_pct": 1.9179220990530141,
+          "spend_share_pct": null
+        },
+        {
+          "author": "qwen",
+          "tokens": 3545838779239,
+          "token_share_pct": 1.4060535811393267,
           "spend_share_pct": null
         },
         {
           "author": "baidu",
-          "tokens": 3472637312113,
-          "token_share_pct": 1.6527745295019203,
+          "tokens": 2972936057845,
+          "token_share_pct": 1.1788768894699493,
           "spend_share_pct": null
         },
         {
-          "author": "stepfun",
-          "tokens": 3245887339328,
-          "token_share_pct": 1.5448546559588157,
+          "author": "xiaomi",
+          "tokens": 2292553034689,
+          "token_share_pct": 0.9090803629453535,
           "spend_share_pct": null
         },
         {
           "author": "thinkingmachines",
-          "tokens": 1650119337310,
-          "token_share_pct": 0.7853613741439318,
-          "spend_share_pct": null
-        },
-        {
-          "author": "upstage",
-          "tokens": 1428490776909,
-          "token_share_pct": 0.679878996711874,
-          "spend_share_pct": null
-        },
-        {
-          "author": "particle-ai",
-          "tokens": 1084351876279,
-          "token_share_pct": 0.5160887824018262,
+          "tokens": 1204520265878,
+          "token_share_pct": 0.4776359385849282,
           "spend_share_pct": null
         },
         {
           "author": "perplexity",
-          "tokens": 776813852395,
-          "token_share_pct": 0.369718468705131,
-          "spend_share_pct": null
-        },
-        {
-          "author": "dots-studio",
-          "tokens": 769895559217,
-          "token_share_pct": 0.366425761254128,
-          "spend_share_pct": null
-        },
-        {
-          "author": "mistralai",
-          "tokens": 572040902260,
-          "token_share_pct": 0.2722583869587416,
-          "spend_share_pct": null
-        },
-        {
-          "author": "x-ai",
-          "tokens": 526934042568,
-          "token_share_pct": 0.25079013038478,
+          "tokens": 1131275362959,
+          "token_share_pct": 0.4485916801001798,
           "spend_share_pct": null
         },
         {
           "author": "liquid",
-          "tokens": 494698550296,
-          "token_share_pct": 0.2354479003202474,
+          "tokens": 764898122600,
+          "token_share_pct": 0.3033098263760589,
           "spend_share_pct": null
         },
         {
-          "author": "inclusionai",
-          "tokens": 382956941378,
-          "token_share_pct": 0.18226535676436412,
+          "author": "particle-ai",
+          "tokens": 700075396366,
+          "token_share_pct": 0.2776052661760345,
           "spend_share_pct": null
         },
         {
-          "author": "voyageai",
-          "tokens": 163956791257,
-          "token_share_pct": 0.07803395061822538,
+          "author": "mistralai",
+          "tokens": 676378663328,
+          "token_share_pct": 0.2682086527303061,
+          "spend_share_pct": null
+        },
+        {
+          "author": "x-ai",
+          "tokens": 396043781729,
+          "token_share_pct": 0.15704571252603147,
+          "spend_share_pct": null
+        },
+        {
+          "author": "upstage",
+          "tokens": 371348441793,
+          "token_share_pct": 0.1472531152546129,
           "spend_share_pct": null
         },
         {
           "author": "recursive",
-          "tokens": 160897592750,
-          "token_share_pct": 0.07657794904978535,
+          "tokens": 189632183016,
+          "token_share_pct": 0.07519603304867098,
           "spend_share_pct": null
         },
         {
-          "author": "cohere",
-          "tokens": 124796024570,
-          "token_share_pct": 0.0593956904376198,
+          "author": "inclusionai",
+          "tokens": 189431497027,
+          "token_share_pct": 0.07511645378094733,
           "spend_share_pct": null
         },
         {
-          "author": "reflection",
-          "tokens": 94904376671,
-          "token_share_pct": 0.04516899474441313,
+          "author": "voyageai",
+          "tokens": 148970309758,
+          "token_share_pct": 0.0590721266700187,
           "spend_share_pct": null
         },
         {
-          "author": "meta-llama",
-          "tokens": 80981775223,
-          "token_share_pct": 0.03854264163307728,
-          "spend_share_pct": null
-        },
-        {
-          "author": "nace-ai",
-          "tokens": 80083709597,
-          "token_share_pct": 0.03811521433242122,
-          "spend_share_pct": null
-        },
-        {
-          "author": "baai",
-          "tokens": 56871423807,
-          "token_share_pct": 0.027067508719338468,
-          "spend_share_pct": null
-        },
-        {
-          "author": "respan",
-          "tokens": 56233187589,
-          "token_share_pct": 0.026763745190323634,
-          "spend_share_pct": null
-        },
-        {
-          "author": "cloudflare",
-          "tokens": 43275154314,
-          "token_share_pct": 0.02059647074601177,
-          "spend_share_pct": null
-        },
-        {
-          "author": "scaledown",
-          "tokens": 32260138503,
-          "token_share_pct": 0.015353960245137056,
+          "author": "dots-studio",
+          "tokens": 125890712274,
+          "token_share_pct": 0.049920229837135344,
           "spend_share_pct": null
         },
         {
           "author": "microsoft",
-          "tokens": 31022179664,
-          "token_share_pct": 0.014764763431944378,
+          "tokens": 81568298682,
+          "token_share_pct": 0.032344786553968115,
           "spend_share_pct": null
         },
         {
-          "author": "amazon",
-          "tokens": 26749040991,
-          "token_share_pct": 0.012730996549601376,
+          "author": "meta-llama",
+          "tokens": 76621134141,
+          "token_share_pct": 0.030383056522674527,
+          "spend_share_pct": null
+        },
+        {
+          "author": "scaledown",
+          "tokens": 73908504495,
+          "token_share_pct": 0.029307400559297203,
           "spend_share_pct": null
         },
         {
           "author": "bytedance-seed",
-          "tokens": 20413472201,
-          "token_share_pct": 0.009715632206917449,
+          "tokens": 55918897233,
+          "token_share_pct": 0.022173869316386673,
+          "spend_share_pct": null
+        },
+        {
+          "author": "baai",
+          "tokens": 38401695999,
+          "token_share_pct": 0.015227664184102008,
+          "spend_share_pct": null
+        },
+        {
+          "author": "cloudflare",
+          "tokens": 28491903745,
+          "token_share_pct": 0.011298072413414148,
           "spend_share_pct": null
         },
         {
           "author": "baseten",
-          "tokens": 18920444295,
-          "token_share_pct": 0.009005037269097437,
+          "tokens": 27351775961,
+          "token_share_pct": 0.010845970427549551,
           "spend_share_pct": null
         },
         {
-          "author": "meituan",
-          "tokens": 16985536927,
-          "token_share_pct": 0.008084133262329703,
+          "author": "reflection",
+          "tokens": 26086182989,
+          "token_share_pct": 0.01034411694764394,
+          "spend_share_pct": null
+        },
+        {
+          "author": "respan",
+          "tokens": 21501285640,
+          "token_share_pct": 0.008526038986947369,
+          "spend_share_pct": null
+        },
+        {
+          "author": "stepfun",
+          "tokens": 17786171174,
+          "token_share_pct": 0.0070528614612667155,
+          "spend_share_pct": null
+        },
+        {
+          "author": "amazon",
+          "tokens": 17325867608,
+          "token_share_pct": 0.006870334415430638,
+          "spend_share_pct": null
+        },
+        {
+          "author": "nace-ai",
+          "tokens": 17251459324,
+          "token_share_pct": 0.006840828834185038,
+          "spend_share_pct": null
+        },
+        {
+          "author": "cohere",
+          "tokens": 13613151230,
+          "token_share_pct": 0.005398107818551381,
           "spend_share_pct": null
         },
         {
           "author": "nex-agi",
-          "tokens": 13288800727,
-          "token_share_pct": 0.006324700622377437,
-          "spend_share_pct": null
-        },
-        {
-          "author": "ricursiveai",
-          "tokens": 7734931779,
-          "token_share_pct": 0.003681380196881954,
-          "spend_share_pct": null
-        },
-        {
-          "author": "aion-labs",
-          "tokens": 7581881533,
-          "token_share_pct": 0.0036085371310540155,
-          "spend_share_pct": null
-        },
-        {
-          "author": "unbiased",
-          "tokens": 6870607113,
-          "token_share_pct": 0.003270011641864087,
+          "tokens": 13473637090,
+          "token_share_pct": 0.005342785405892598,
           "spend_share_pct": null
         },
         {
           "author": "ibm-granite",
-          "tokens": 6683506723,
-          "token_share_pct": 0.003180962676694812,
+          "tokens": 13110653514,
+          "token_share_pct": 0.00519884926307702,
+          "spend_share_pct": null
+        },
+        {
+          "author": "aion-labs",
+          "tokens": 7878048613,
+          "token_share_pct": 0.003123931784364902,
           "spend_share_pct": null
         },
         {
           "author": "heygen",
-          "tokens": 5163169246,
-          "token_share_pct": 0.00245736996245773,
-          "spend_share_pct": null
-        },
-        {
-          "author": "sao10k",
-          "tokens": 5120116116,
-          "token_share_pct": 0.002436879162444976,
-          "spend_share_pct": null
-        },
-        {
-          "author": "thedrummer",
-          "tokens": 2804902709,
-          "token_share_pct": 0.0013349714751366712,
-          "spend_share_pct": null
-        },
-        {
-          "author": "black-forest-labs",
-          "tokens": 2024866302,
-          "token_share_pct": 0.0009637192568077328,
-          "spend_share_pct": null
-        },
-        {
-          "author": "intfloat",
-          "tokens": 1976144387,
-          "token_share_pct": 0.0009405304429746063,
-          "spend_share_pct": null
-        },
-        {
-          "author": "recraft",
-          "tokens": 1936430362,
-          "token_share_pct": 0.0009216288638332868,
-          "spend_share_pct": null
-        },
-        {
-          "author": "morph",
-          "tokens": 1749173469,
-          "token_share_pct": 0.0008325054122869609,
+          "tokens": 6069480073,
+          "token_share_pct": 0.00240676881370421,
           "spend_share_pct": null
         },
         {
           "author": "radixark",
-          "tokens": 1737045971,
-          "token_share_pct": 0.0008267334246016736,
+          "tokens": 6061994522,
+          "token_share_pct": 0.002403800521447953,
+          "spend_share_pct": null
+        },
+        {
+          "author": "sao10k",
+          "tokens": 5200776072,
+          "token_share_pct": 0.002062296194501186,
+          "spend_share_pct": null
+        },
+        {
+          "author": "intfloat",
+          "tokens": 2402909996,
+          "token_share_pct": 0.0009528408975651164,
+          "spend_share_pct": null
+        },
+        {
+          "author": "recraft",
+          "tokens": 2335877470,
+          "token_share_pct": 0.000926260071672253,
+          "spend_share_pct": null
+        },
+        {
+          "author": "black-forest-labs",
+          "tokens": 2221063383,
+          "token_share_pct": 0.0008807321251855718,
           "spend_share_pct": null
         },
         {
           "author": "venice",
-          "tokens": 1638641035,
-          "token_share_pct": 0.0007798983660625184,
+          "tokens": 2190420216,
+          "token_share_pct": 0.000868580998927359,
           "spend_share_pct": null
         },
         {
-          "author": "sentence-transformers",
-          "tokens": 1482359669,
-          "token_share_pct": 0.0007055174739781099,
-          "spend_share_pct": null
-        },
-        {
-          "author": "nousresearch",
-          "tokens": 1147537408,
-          "token_share_pct": 0.0005461614413280073,
-          "spend_share_pct": null
-        },
-        {
-          "author": "perceptron",
-          "tokens": 1018894678,
-          "token_share_pct": 0.0004849349415700406,
-          "spend_share_pct": null
-        },
-        {
-          "author": "jaredpalmer",
-          "tokens": 885759545,
-          "token_share_pct": 0.00042157031779066847,
-          "spend_share_pct": null
-        },
-        {
-          "author": "sakana",
-          "tokens": 754262744,
-          "token_share_pct": 0.000358985445294571,
-          "spend_share_pct": null
-        },
-        {
-          "author": "inference-net",
-          "tokens": 655316524,
-          "token_share_pct": 0.00031189276687518643,
-          "spend_share_pct": null
-        },
-        {
-          "author": "gryphe",
-          "tokens": 621156367,
-          "token_share_pct": 0.0002956345077081693,
-          "spend_share_pct": null
-        },
-        {
-          "author": "togethercomputer",
-          "tokens": 579270973,
-          "token_share_pct": 0.0002756994824984016,
-          "spend_share_pct": null
-        },
-        {
-          "author": "parallel",
-          "tokens": 544955284,
-          "token_share_pct": 0.0002593671990941785,
-          "spend_share_pct": null
-        },
-        {
-          "author": "kt",
-          "tokens": 544844853,
-          "token_share_pct": 0.0002593146403246719,
+          "author": "thedrummer",
+          "tokens": 2059434940,
+          "token_share_pct": 0.0008166405899401657,
           "spend_share_pct": null
         },
         {
           "author": "fireworks",
-          "tokens": 519307048,
-          "token_share_pct": 0.0002471601220580625,
+          "tokens": 2005542194,
+          "token_share_pct": 0.000795270163017655,
           "spend_share_pct": null
         },
         {
-          "author": "elorian",
-          "tokens": 457419811,
-          "token_share_pct": 0.00021770537633553528,
+          "author": "sentence-transformers",
+          "tokens": 1758227652,
+          "token_share_pct": 0.0006972009841584957,
           "spend_share_pct": null
         },
         {
-          "author": "rekaai",
-          "tokens": 347606955,
-          "token_share_pct": 0.00016544080762414656,
+          "author": "morph",
+          "tokens": 1697532199,
+          "token_share_pct": 0.0006731330373727596,
           "spend_share_pct": null
         },
         {
-          "author": "prism-ml",
-          "tokens": 299309440,
-          "token_share_pct": 0.00014245398364693546,
+          "author": "nousresearch",
+          "tokens": 1541375476,
+          "token_share_pct": 0.0006112112374086184,
           "spend_share_pct": null
         },
         {
-          "author": "bytedance",
-          "tokens": 256309662,
-          "token_share_pct": 0.00012198857610070555,
+          "author": "unbiased",
+          "tokens": 1105092543,
+          "token_share_pct": 0.00043820924309169874,
+          "spend_share_pct": null
+        },
+        {
+          "author": "ricursiveai",
+          "tokens": 1098365919,
+          "token_share_pct": 0.0004355418928953067,
           "spend_share_pct": null
         },
         {
           "author": "motif-technologies",
-          "tokens": 241652501,
-          "token_share_pct": 0.00011501261512398359,
+          "tokens": 994895145,
+          "token_share_pct": 0.0003945119811075007,
           "spend_share_pct": null
         },
         {
-          "author": "anthracite-org",
-          "tokens": 170488976,
-          "token_share_pct": 8.114289278375841e-05,
+          "author": "sakana",
+          "tokens": 970405762,
+          "token_share_pct": 0.00038480105322531634,
           "spend_share_pct": null
         },
         {
-          "author": "undi95",
-          "tokens": 133272712,
-          "token_share_pct": 6.343010342684395e-05,
+          "author": "jaredpalmer",
+          "tokens": 664712734,
+          "token_share_pct": 0.0002635826889654016,
           "spend_share_pct": null
         },
         {
-          "author": "elevenlabs",
-          "tokens": 108974768,
-          "token_share_pct": 5.1865687292056626e-05,
+          "author": "gryphe",
+          "tokens": 599008834,
+          "token_share_pct": 0.00023752871143243345,
+          "spend_share_pct": null
+        },
+        {
+          "author": "prism-ml",
+          "tokens": 495698002,
+          "token_share_pct": 0.00019656222244410475,
+          "spend_share_pct": null
+        },
+        {
+          "author": "parallel",
+          "tokens": 358663506,
+          "token_share_pct": 0.0001422230784963997,
+          "spend_share_pct": null
+        },
+        {
+          "author": "kt",
+          "tokens": 358260456,
+          "token_share_pct": 0.000142063254564416,
+          "spend_share_pct": null
+        },
+        {
+          "author": "elorian",
+          "tokens": 353301075,
+          "token_share_pct": 0.00014009668026439078,
+          "spend_share_pct": null
+        },
+        {
+          "author": "togethercomputer",
+          "tokens": 310687236,
+          "token_share_pct": 0.0001231987487276095,
+          "spend_share_pct": null
+        },
+        {
+          "author": "bytedance",
+          "tokens": 293769122,
+          "token_share_pct": 0.00011649010339519858,
+          "spend_share_pct": null
+        },
+        {
+          "author": "inference-net",
+          "tokens": 263632206,
+          "token_share_pct": 0.00010453972400558928,
+          "spend_share_pct": null
+        },
+        {
+          "author": "rekaai",
+          "tokens": 259476050,
+          "token_share_pct": 0.00010289165752783817,
+          "spend_share_pct": null
+        },
+        {
+          "author": "perceptron",
+          "tokens": 232650245,
+          "token_share_pct": 9.22542536481022e-05,
           "spend_share_pct": null
         },
         {
           "author": "krea",
-          "tokens": 95112493,
-          "token_share_pct": 4.526804608114353e-05,
+          "tokens": 211997097,
+          "token_share_pct": 8.406453197287339e-05,
           "spend_share_pct": null
         },
         {
-          "author": "writer",
-          "tokens": 74967381,
-          "token_share_pct": 3.56801378099788e-05,
+          "author": "anthracite-org",
+          "tokens": 189489039,
+          "token_share_pct": 7.513927125862742e-05,
+          "spend_share_pct": null
+        },
+        {
+          "author": "undi95",
+          "tokens": 121482082,
+          "token_share_pct": 4.817204815979261e-05,
+          "spend_share_pct": null
+        },
+        {
+          "author": "elevenlabs",
+          "tokens": 94591354,
+          "token_share_pct": 3.750889995767434e-05,
+          "spend_share_pct": null
+        },
+        {
+          "author": "antdigital",
+          "tokens": 87674799,
+          "token_share_pct": 3.476623523646999e-05,
           "spend_share_pct": null
         },
         {
           "author": "sourceful",
-          "tokens": 66827495,
-          "token_share_pct": 3.1806022823388606e-05,
+          "tokens": 76372626,
+          "token_share_pct": 3.0284514038554503e-05,
           "spend_share_pct": null
         },
         {
-          "author": "thenlper",
-          "tokens": 63893030,
-          "token_share_pct": 3.0409387190638414e-05,
+          "author": "tngtech",
+          "tokens": 58760976,
+          "token_share_pct": 2.330085654762171e-05,
           "spend_share_pct": null
         },
         {
           "author": "fish-audio",
-          "tokens": 53099724,
-          "token_share_pct": 2.5272397737781964e-05,
-          "spend_share_pct": null
-        },
-        {
-          "author": "relace",
-          "tokens": 42162743,
-          "token_share_pct": 2.0067027294000294e-05,
+          "tokens": 50624937,
+          "token_share_pct": 2.0074622224950564e-05,
           "spend_share_pct": null
         },
         {
           "author": "hexgrad",
-          "tokens": 40782471,
-          "token_share_pct": 1.9410097646487927e-05,
+          "tokens": 50228738,
+          "token_share_pct": 1.9917514962754797e-05,
+          "spend_share_pct": null
+        },
+        {
+          "author": "writer",
+          "tokens": 49603848,
+          "token_share_pct": 1.9669723431040903e-05,
           "spend_share_pct": null
         },
         {
           "author": "moondream",
-          "tokens": 23933537,
-          "token_share_pct": 1.1390979477330636e-05,
+          "tokens": 42268960,
+          "token_share_pct": 1.6761174514479816e-05,
+          "spend_share_pct": null
+        },
+        {
+          "author": "relace",
+          "tokens": 32342588,
+          "token_share_pct": 1.2825008273634382e-05,
+          "spend_share_pct": null
+        },
+        {
+          "author": "thenlper",
+          "tokens": 22816040,
+          "token_share_pct": 9.047386738858777e-06,
           "spend_share_pct": null
         },
         {
           "author": "mancer",
-          "tokens": 14348810,
-          "token_share_pct": 6.829203733410427e-06,
+          "tokens": 14887803,
+          "token_share_pct": 5.903553440164986e-06,
           "spend_share_pct": null
         },
         {
           "author": "speechify",
-          "tokens": 1889463,
-          "token_share_pct": 8.992751157580918e-07,
+          "tokens": 2074179,
+          "token_share_pct": 8.224871440714234e-07,
           "spend_share_pct": null
         },
         {
           "author": "deepgram",
-          "tokens": 670870,
-          "token_share_pct": 3.192953219558314e-07,
+          "tokens": 503986,
+          "token_share_pct": 1.9984871401744036e-07,
           "spend_share_pct": null
         },
         {
           "author": "canopylabs",
-          "tokens": 218577,
-          "token_share_pct": 1.0403001116034368e-07,
+          "tokens": 140956,
+          "token_share_pct": 5.5894162403404705e-08,
           "spend_share_pct": null
         },
         {
           "author": "assemblyai",
-          "tokens": 215220,
-          "token_share_pct": 1.0243227330382046e-07,
+          "tokens": 133500,
+          "token_share_pct": 5.293758818960901e-08,
           "spend_share_pct": null
         },
         {
           "author": "sesame",
-          "tokens": 26533,
-          "token_share_pct": 1.2628173532061464e-08,
+          "tokens": 25618,
+          "token_share_pct": 1.015846542502924e-08,
           "spend_share_pct": null
         },
         {
-          "author": "alibaba",
+          "author": "tbc",
           "tokens": 0,
           "token_share_pct": 0.0,
           "spend_share_pct": null
         },
         {
-          "author": "kwaivgi",
+          "author": "alibaba",
           "tokens": 0,
           "token_share_pct": 0.0,
           "spend_share_pct": null
@@ -1441,7 +1475,13 @@
           "spend_share_pct": null
         },
         {
-          "author": "tbc",
+          "author": "kwaivgi",
+          "tokens": 0,
+          "token_share_pct": 0.0,
+          "spend_share_pct": null
+        },
+        {
+          "author": "meituan",
           "tokens": 0,
           "token_share_pct": 0.0,
           "spend_share_pct": null
@@ -2284,8 +2324,8 @@
       "title": "npm coding-agent download windows",
       "quality": "(d)",
       "source_url": "https://api.npmjs.org/downloads/range/2026-07-01:2026-11-08/@anthropic-ai/claude-code",
-      "retrieved": "2026-11-08",
-      "notes": "Indicative developer-activity proxy. Includes CI installs. Last calendar day of a fetch is often 0/partial and is excluded from these windows. Not refreshed on 12 Nov.",
+      "retrieved": "2026-11-29",
+      "notes": "Indicative developer-activity proxy. Includes CI installs. Last calendar day of a fetch is often 0/partial and is excluded from these windows. Not refreshed on 12 Nov. 29 Nov pack adds Mon-Sat 23-28 Nov vs 16-21 Nov (US Thanksgiving week, holiday-depressed).",
       "points": [
         {
           "package": "@anthropic-ai/claude-code",
@@ -2322,6 +2362,24 @@
           "compare_downloads": 25613321,
           "change_pct": 8.689802466458762,
           "method": "derived: sum of daily npm downloads (api.npmjs.org range 2026-07-01:2026-11-08, retrieved 2026-11-08); no zero days in either window; indicative (CI installs included)"
+        },
+        {
+          "package": "@anthropic-ai/claude-code",
+          "window": "Mon-Sat 23-28 Nov 2026",
+          "downloads": 10690225,
+          "compare_window": "Mon-Sat 16-21 Nov 2026",
+          "compare_downloads": 21033896,
+          "change_pct": -49.176201118423336,
+          "method": "derived: sum of daily npm downloads from the saved 29 Nov pack (derived_npm_coding_agent_windows.csv, retrieved 29 Nov 2026); no zero days; indicative (CI installs included); 23-28 Nov spans the US Thanksgiving week"
+        },
+        {
+          "package": "@openai/codex",
+          "window": "Mon-Sat 23-28 Nov 2026",
+          "downloads": 23861199,
+          "compare_window": "Mon-Sat 16-21 Nov 2026",
+          "compare_downloads": 25104881,
+          "change_pct": -4.953945011728999,
+          "method": "derived: sum of daily npm downloads from the saved 29 Nov pack (derived_npm_coding_agent_windows.csv, retrieved 29 Nov 2026); no zero days; indicative (CI installs included); 23-28 Nov spans the US Thanksgiving week"
         }
       ]
     },
@@ -8811,7 +8869,8 @@
     "23 Nov update (d): OpenRouter restated its history on 22 Nov (tencent/hy4-flash-20261116 and hy4-20261104 flagged as significant BYOK, tokens cut back). Weekly points for 2 Nov, 9 Nov and 16 Nov, the 7-day window to 22 Nov and author shares were replaced from the 23 Nov 06:06 fetch. Trailing-7-day points up to 19 Nov (235.9-280.2T) predate the restatement and are overstated. Ramp reading is from the 22 Nov page read; Portkey, Vercel, npm and the other readings were not refreshed on 23 Nov. Chart captions in section 3 are not redrawn.",
     "24 Nov 06:07 Europe/Zurich fetch: OpenRouter restated the weekly chart again versus the 22/23 Nov vintage: week of 2 Nov 185.1T (was 197.0T), 9 Nov 183.4T (was 193.9T), 16 Nov 212.8T (was 210.1T) (V as fetched, totals summed from the chart API). The weekly points, readings, shares and bottom_line above still show the earlier vintage and are not yet re-based; read the week-over-week changes with caution until the next pack. Partial week of 23 Nov: 42.6T for the first day (d, not a reading).",
     "US close vs Hyperliquid: last official cash-session close in this refresh is 2026-11-25 (Nasdaq.com historical, V). Hyperliquid marks are later HIP-3 perpetual quotes, not equity closes. The premium/discount is (mark ÷ close) − 1 (d).",
-    "xyz:XYZ100 is not a licensed Nasdaq-100 contract (trade.xyz describes a modified 100-stock US large-cap technology and growth index). No live Hyperliquid perp officially tracks the Nasdaq-100. io:ANTH is a valuation contract and is not compared with the ANT share price."
+    "xyz:XYZ100 is not a licensed Nasdaq-100 contract (trade.xyz describes a modified 100-stock US large-cap technology and growth index). No live Hyperliquid perp officially tracks the Nasdaq-100. io:ANTH is a valuation contract and is not compared with the ANT share price.",
+    "30 Nov 06:10 Europe/Zurich fetch (d): OpenRouter chart and 7-day APIs, latest vintage only. The restatement of 24 Nov (five significantByokSeries models) is still in force: weeks of 2/9/16 Nov are re-based to 185.1T/183.4T/212.8T and the earlier 197.0T/193.9T/210.1T points are superseded; the weeks of 23 Nov (252.2T, complete) and the partial first day of 30 Nov (6.7T, not a reading) are new. The 7-day author shares to 29 Nov come from the 7-day endpoint, which flags a different set of models than the chart. Ornn GPU rental (vendor data, 3-month window) and npm 23-28 Nov (Thanksgiving week) come from the saved 29 Nov pack and were not re-fetched; Ramp Tokenomics unchanged since 22 Nov, Portkey stale since the week of 8 Nov (not advanced since 15 Nov), Vercel split frozen at 17 Oct. Chart captions in section 3 are not redrawn."
   ],
   "excluded": [
     {

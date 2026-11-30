@@ -5,15 +5,15 @@
     "name": "AI Circular Financing Alert Bot",
     "id": "eb77e684-7673-4ac6-b399-3377e0af4258"
   },
-  "as_of": "2026-11-27T06:00:00+01:00",
+  "as_of": "2026-11-30T05:50:00+01:00",
   "timezone": "Europe/Zurich",
   "title": "Circular Financing Watch, as of Fri 20 Nov 2026 ~09:50 Europe/Zurich",
   "status": {
-    "current_user_alert": "Elevated (20 Nov, updated 27 Nov): Citi and JPMorgan are reported to be marketing AI loan portfolios, partly via synthetic risk transfer (26 Nov, U). The Fed's 13 Nov FSR and Gov. Barr (16 Nov) flag circular financing and >$3tn of off-balance-sheet AI obligations (V). S&P CreditWatch Negative on Nvidia (25 Nov, V) stands. SoftBank +7.3% on 26 Nov (V). Critical not met.",
-    "current_user_alert_as_of": "2026-11-27T06:00:00+01:00",
-    "summary": "Banks including Citi and JPMorgan are reported to be marketing portfolios of AI-related loans, in some cases through synthetic risk transfers that keep the loans on balance sheet and shift loss risk to investors; the single press source says some banks do it to free room for more lending (Semafor, 26 Nov, U). The Federal Reserve's 13 Nov Financial Stability Report puts advanced-computing borrowing at about 31% of 2026 nonfinancial investment-grade issuance and outstanding public advanced-computing debt above $1.1 trillion, and Governor Barr said on 16 Nov that off-balance-sheet AI obligations such as leases and residual value guarantees exceed $3 trillion in maximum nominal value, naming circular financing as an amplifier (V, Federal Reserve). S&P's 25 Nov CreditWatch Negative on Nvidia's AA ratings over governance risk stands (V, S&P). SoftBank Group, the main listed OpenAI proxy, rebounded 7.3% to 2,894 yen in Tokyo on 26 Nov after its 14.8% drop the day before (V, Yahoo historical; change d), and US markets were closed on 26 Nov for Thanksgiving. No dated vendor CDS close after 20 Nov and no OpenAI funding friction have been verified, so the alert stays Elevated, not Critical.",
-    "last_scan": "2026-11-27T06:00:00+01:00",
-    "last_independent_check": "2026-11-27T05:41:00+01:00",
+    "current_user_alert": "Elevated (20 Nov, last updated 27 Nov): unchanged. Scan 30 Nov: no new verified Watch-or-higher signal. Two new unverified items: CoreWeave and Nebius face possible Nasdaq-100 removal on 30 Nov closing prices (U), and Nvidia reportedly sets customer-disclosure and reclaim conditions on neocloud GPU allocations (U). Critical not met.",
+    "current_user_alert_as_of": "2026-11-30T05:50:00+01:00",
+    "summary": "The last US session was the shortened 27 Nov session, when CoreWeave closed at $44.15, Oracle at $107.13 and Nvidia at $150.49 (V, Yahoo historical), still well below their October levels. CoreWeave and Nebius go into today's Nasdaq-100 ranking date with reported market caps of about $24.6bn and $26.2bn, below a reported ~$27.5bn cut line; a removal would be announced on 11 Dec and take effect on 21 Dec (market caps U, press reports of 29 Nov; CoreWeave figure reproduced from 10-Q share counts, d; ranking date and top-125 rule V, Nasdaq methodology). Nvidia is reported to require neoclouds to disclose customer lists and per-customer GPU needs before allocating chips, with a right to reclaim hardware if a project slips (U, single paywalled press report of 29 Nov; no second outlet or company statement found). The Federal Reserve's 13 Nov Financial Stability Report names circular financing as an amplifier of AI-related risk and points to off-balance-sheet obligations such as take-or-pay contracts and residual value guarantees (V, Federal Reserve), and S&P's 25 Nov CreditWatch Negative on Nvidia stands (V, S&P). OpenAI's last reported funding step is a first ~$11bn close at a $1.25tn valuation in early November, with the rest of a round of up to $20bn unconfirmed (U); no OpenAI funding friction and no dated vendor CDS close after 20 Nov have been verified, so the alert stays Elevated, not Critical.",
+    "last_scan": "2026-11-30T05:50:00+01:00",
+    "last_independent_check": "2026-11-30T05:36:00+01:00",
     "outstanding_watches": [
       {
         "date": "2026-11-24",
@@ -172,11 +172,222 @@
     ]
   },
   "summary": {
-    "text": "Banks including Citi and JPMorgan are reported to be marketing portfolios of AI-related loans, in some cases through synthetic risk transfers that keep the loans on balance sheet and shift loss risk to investors; the single press source says some banks do it to free room for more lending (Semafor, 26 Nov, U). The Federal Reserve's 13 Nov Financial Stability Report puts advanced-computing borrowing at about 31% of 2026 nonfinancial investment-grade issuance and outstanding public advanced-computing debt above $1.1 trillion, and Governor Barr said on 16 Nov that off-balance-sheet AI obligations such as leases and residual value guarantees exceed $3 trillion in undiscounted maximum nominal value, naming circular financing as an amplifier (V, Federal Reserve). S&P's 25 Nov CreditWatch Negative on Nvidia's AA ratings over governance risk stands (V, S&P). SoftBank Group, the main listed OpenAI proxy, rebounded 7.3% to 2,894 yen in Tokyo on 26 Nov after its 14.8% drop the day before (V, Yahoo historical; change d), and US markets were closed on 26 Nov for Thanksgiving. No dated vendor CDS close after 20 Nov and no OpenAI funding friction have been verified, so the alert stays Elevated, not Critical.",
-    "as_of": "2026-11-27T06:00:00+01:00",
-    "source": "AI ALERT Bot morning scan 27 Nov 2026; Federal Reserve Board (FSR 13 Nov, Barr speech 16 Nov), Yahoo Finance historical prices, press report (U); independently checked by Recherche-Spezialist on 27 Nov 2026"
+    "text": "The last US session was the shortened 27 Nov session, when CoreWeave closed at $44.15, Oracle at $107.13 and Nvidia at $150.49 (V, Yahoo historical), still well below their October levels. CoreWeave and Nebius go into today's Nasdaq-100 ranking date with reported market caps of about $24.6bn and $26.2bn, below a reported ~$27.5bn cut line; a removal would be announced on 11 Dec and take effect on 21 Dec (market caps U, press reports of 29 Nov; CoreWeave figure reproduced from 10-Q share counts, d; ranking date and top-125 rule V, Nasdaq methodology). Nvidia is reported to require neoclouds to disclose customer lists and per-customer GPU needs before allocating chips, with a right to reclaim hardware if a project slips (U, single paywalled press report of 29 Nov; no second outlet or company statement found). The Federal Reserve's 13 Nov Financial Stability Report names circular financing as an amplifier of AI-related risk and points to off-balance-sheet obligations such as take-or-pay contracts and residual value guarantees (V, Federal Reserve), and S&P's 25 Nov CreditWatch Negative on Nvidia stands (V, S&P). OpenAI's last reported funding step is a first ~$11bn close at a $1.25tn valuation in early November, with the rest of a round of up to $20bn unconfirmed (U); no OpenAI funding friction and no dated vendor CDS close after 20 Nov have been verified, so the alert stays Elevated, not Critical.",
+    "as_of": "2026-11-30T05:50:00+01:00",
+    "source": "AI ALERT Bot morning scan 30 Nov 2026; Yahoo Finance historical prices, Nasdaq-100 methodology, CoreWeave 10-Q, Federal Reserve Board, S&P, press reports (U); independently checked by Recherche-Spezialist on 30 Nov 2026"
   },
   "items": [
+    {
+      "id": "neocloud-nasdaq100-ranking-2026-11-30",
+      "node": "CoreWeave, Nebius (neoclouds) / Nvidia as equity holder",
+      "type": "market_reaction",
+      "title": "CoreWeave and Nebius go into the 30 Nov Nasdaq-100 ranking date below the reported ~$27.5bn top-125 cut line (U); removal would be announced 11 Dec, effective 21 Dec (rule and dates checked)",
+      "as_of": "2026-11-30",
+      "event_time": "2026-11-30T22:00:00+01:00",
+      "tier_relevance": "Pending equity-mark event inside the 20 Nov Elevated alert, not a new tier signal. The ranking uses 30 Nov closing prices, so the outcome is unknown at scan time. Elevated kept; Critical not met (no verified OpenAI funding friction, no verified dated vendor CDS close after 20 Nov).",
+      "tone": "negative",
+      "tone_source": "bot",
+      "relationship": "Index removal would trigger passive selling of the two Nvidia-backed neoclouds and lower their equity marks. Lower equity values raise their cost of funding the GPU capacity they buy from Nvidia and rent to labs, and mark down Nvidia's equity stakes in them.",
+      "counterparties": [
+        "CoreWeave",
+        "Nebius",
+        "Nvidia",
+        "Nasdaq"
+      ],
+      "figures": [
+        {
+          "label": "CoreWeave market cap, 27 Nov close",
+          "value": "24.55",
+          "unit": "USD bn",
+          "quality": "U",
+          "note": "Press report of 29 Nov citing FactSet (U). Independent check (d): 465.8m Class A + 90.3m Class B shares (10-Q cover) x $44.15 = $24.55bn; Class A alone = $20.6bn. Which share base Nasdaq uses is U."
+        },
+        {
+          "label": "Nebius market cap, 27 Nov close",
+          "value": "26.2",
+          "unit": "USD bn",
+          "quality": "U",
+          "note": "Same press report (U); $26.2bn (d) rests on a share count not independently verified"
+        },
+        {
+          "label": "Approximate top-125 cut line",
+          "value": "27.5",
+          "unit": "USD bn",
+          "quality": "U",
+          "note": "Press estimate (U). Rule V (Nasdaq-100 methodology): ranking on the last trading day of November; members outside the top 125 are removed, and members added since the last reconstitution ranked 101-125 are kept"
+        },
+        {
+          "label": "Gain needed on 30 Nov to reach the cut line",
+          "value": "CRWV ~11.8%, NBIS ~5.0%",
+          "unit": "%",
+          "quality": "U",
+          "note": "Press arithmetic on the figures above"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Nasdaq-100 Index methodology (effective 1 May 2026)",
+          "url": "https://indexes.nasdaqomx.com/docs/Methodology_NDX_Effective_May_1_2026.pdf",
+          "kind": "primary"
+        },
+        {
+          "title": "Investor's Business Daily, 29 Nov 2026: CoreWeave and Nebius face Nasdaq 100 axe",
+          "url": "https://www.investors.com/news/coreweave-nebius-nasdaq-100-reconstitution-nvidia-anthropic-gm-strategy/",
+          "kind": "secondary"
+        },
+        {
+          "title": "Stocktwits, 29/30 Nov 2026: Nebius, CoreWeave risk removal from Nasdaq-100",
+          "url": "https://stocktwits.com/news-articles/markets/equity/nebius-core-weave-risk-being-booted-out-of-nasdaq-100-as-neocloud-selloff-deepens/cNREUsUR9no",
+          "kind": "secondary"
+        }
+      ],
+      "notes": "Scan 30 Nov ~05:45 CET, before the US session. Independently checked by Recherche-Spezialist on 30 Nov: ranking date (30 Nov) and top-125 rule V from the methodology; announcement 11 Dec and effective 21 Dec derived from the methodology (d); CoreWeave market cap reproduced from 10-Q share counts (d), Nebius share count unverified, cut line U. Watch item: 30 Nov closes and the Nasdaq announcement on 11 Dec."
+    },
+    {
+      "id": "nvidia-neocloud-allocation-conditions-2026-11-29",
+      "node": "Nvidia / CoreWeave, Nebius and other neoclouds",
+      "type": "contingent_exposure",
+      "title": "Nvidia reportedly requires neoclouds to disclose customer lists and per-customer GPU needs before allocating chips, and may reclaim hardware if a data-center project is delayed (U)",
+      "as_of": "2026-11-29",
+      "event_time": "2026-11-29T20:21:00+01:00",
+      "tier_relevance": "Single-node, single-source report (U); no Watch alert until confirmed by Nvidia or a second independent outlet. If confirmed, it shows the supplier tightening conditions on its most dependent customers, which would fit the existing Elevated alert.",
+      "tone": "neutral",
+      "tone_source": "bot",
+      "relationship": "Nvidia is both supplier and investor/backstop for several neoclouds. Asking for end-customer detail before allocation lowers Nvidia's risk of shipping into capacity without real end demand (less endogenous demand). A reclaim right on delayed projects shifts timing risk onto neoclouds and their lenders.",
+      "counterparties": [
+        "Nvidia",
+        "CoreWeave",
+        "Nebius"
+      ],
+      "figures": [
+        {
+          "label": "Reported allocation condition",
+          "value": "customer list plus GPU capacity per customer before allocation; hardware reclaim if a project slips",
+          "unit": "policy",
+          "quality": "U",
+          "note": "Single paywalled press report of 29 Nov, relayed by others; independent check found no second independent outlet and no Nvidia or neocloud statement (U, source claim)"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Crypto Briefing, 29 Nov 2026: Nvidia reportedly makes neoclouds disclose customer demand before GPU allocations",
+          "url": "https://cryptobriefing.com/nvidia-neoclouds-disclose-customer-demand-gpus/",
+          "kind": "secondary"
+        }
+      ],
+      "notes": "Relay of a single paywalled original; independently checked by Recherche-Spezialist on 30 Nov: no second independent outlet, no Nvidia or neocloud statement; evidence low to medium. Watch items: Nvidia or neocloud comment, any 8-K or contract change."
+    },
+    {
+      "id": "loop-rebound-bank-loan-sales-2026-11-27",
+      "node": "Loop-wide equities (Nvidia, Oracle, CoreWeave, Nebius, AMD, Anthropic, SoftBank) / bank lenders to Oracle-linked campuses",
+      "type": "market_reaction",
+      "title": "Loop names rebound in the shortened 27 Nov US session (CoreWeave +3.7%, Oracle +3.1%, Anthropic +11.0%); earlier bank sales of Oracle/Stargate construction-loan slices newly recorded (U)",
+      "as_of": "2026-11-27",
+      "event_time": "2026-11-27T19:00:00+01:00",
+      "tier_relevance": "Partial easing within the 20 Nov Elevated alert: equity marks of the loop recovered part of the 24-25 Nov losses (V). The bank loan-sale reports (U) add detail to the 26 Nov item but are older (sale several weeks before 16 Nov) and not independently confirmed. Elevated kept, no tier change. Critical not met: no verified OpenAI funding friction and no verified dated vendor CDS close after 20 Nov.",
+      "tone": "neutral",
+      "tone_source": "bot",
+      "relationship": "Equity marks of suppliers and neoclouds feed back into their capacity to fund customers (equity stakes, backstops, vendor financing). Construction loans for Oracle-linked campuses built for OpenAI capacity are the debt layer of the loop; secondary sales of slices below par show where lenders price that risk.",
+      "counterparties": [
+        "Nvidia",
+        "Oracle",
+        "CoreWeave",
+        "Nebius",
+        "AMD",
+        "Anthropic",
+        "SoftBank",
+        "OpenAI",
+        "HSBC",
+        "ING",
+        "Societe Generale"
+      ],
+      "figures": [
+        {
+          "label": "CRWV close 27 Nov",
+          "value": "44.15 (+3.71% vs 42.57)",
+          "unit": "USD",
+          "quality": "V",
+          "note": "Yahoo historical; change d vs 25 Nov (US closed 26 Nov); shortened session"
+        },
+        {
+          "label": "ORCL close 27 Nov",
+          "value": "107.13 (+3.13% vs 103.88)",
+          "unit": "USD",
+          "quality": "V",
+          "note": "Yahoo historical; change d"
+        },
+        {
+          "label": "NVDA close 27 Nov",
+          "value": "150.49 (+0.80% vs 149.30)",
+          "unit": "USD",
+          "quality": "V",
+          "note": "Yahoo historical; change d. Intraday dip of nearly 2% on a report that Blackwell servers appeared at a Shanghai data center (U) was reversed"
+        },
+        {
+          "label": "NBIS close 27 Nov",
+          "value": "89.46 (+5.26% vs 84.99)",
+          "unit": "USD",
+          "quality": "V",
+          "note": "Yahoo historical; change d"
+        },
+        {
+          "label": "AMD close 27 Nov",
+          "value": "424.54 (+4.56% vs 406.03)",
+          "unit": "USD",
+          "quality": "V",
+          "note": "Yahoo historical; change d"
+        },
+        {
+          "label": "ANT (Anthropic) close 27 Nov",
+          "value": "91.88 (+10.98% vs 82.79)",
+          "unit": "USD",
+          "quality": "V",
+          "note": "Yahoo historical; change d"
+        },
+        {
+          "label": "SoftBank 9984.T close 27 Nov",
+          "value": "2,984.50 (+3.13% vs 2,894.00)",
+          "unit": "JPY",
+          "quality": "V",
+          "note": "Yahoo historical; change d"
+        },
+        {
+          "label": "HSBC sale of Project Jupiter (New Mexico, Oracle-linked) construction-loan slice",
+          "value": "about $300m of an $18bn package, sold in the mid-80s (cents on the dollar), several weeks before 16 Nov",
+          "unit": "USD",
+          "quality": "U",
+          "note": "Bloomberg 16 Nov, anonymous sources; Quartz and Reuters Breakingviews only re-cite it, no independent second source. Oracle force-majeure notice to the Blue Owl unit STACK Infrastructure is V (Bloomberg and Reuters, 24 Sep 2026); exact notice date not disclosed (U)."
+        },
+        {
+          "label": "Other bank sales marketed",
+          "value": "ING: about $500m BWIC of about a dozen data-center loans (incl. a $25m Project Jupiter slice); the auction stalled on low bids and loans are now sold individually (Bloomberg, 20 Nov). Societe Generale: about $300m of Oracle-linked Lighthouse (WI) and Frontier (TX) loans, quoted above 90c (FT, 17 Nov)",
+          "unit": "USD",
+          "quality": "U",
+          "note": "Press reports citing anonymous sources; no clearing prices disclosed. ING story is from Bloomberg, not CNBC (corrected after independent check)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Yahoo Finance historical prices (NVDA, ORCL, CRWV, NBIS, AMD, ANT, 9984.T)",
+          "url": "https://finance.yahoo.com/quote/CRWV/history/",
+          "kind": "primary"
+        },
+        {
+          "title": "Bloomberg, 16 Nov 2026: HSBC sold $300 million troubled data center loan at discount",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-16/hsbc-sold-300-million-troubled-data-center-loan-at-discount",
+          "kind": "secondary"
+        },
+        {
+          "title": "Bloomberg, 5/6 Nov and 20 Nov 2026: ING data-center loan portfolio (BWIC) and stalled auction",
+          "kind": "secondary"
+        },
+        {
+          "title": "Financial Times, 17 Nov 2026: Societe Generale markets Lighthouse/Frontier project loans",
+          "kind": "secondary"
+        }
+      ],
+      "notes": "27 Nov was a shortened US session after Thanksgiving; low volume limits the signal. The rebound does not reverse the November drawdown. No new OpenAI funding news found in the last 30 hours. A press-cited CoreWeave 5y CDS level of about 1,314bp (24-25 Nov) is already on record as unverified; no fresh dated CDS print was verified in this scan. Independently checked by Recherche-Spezialist on 28 Nov (~05:39 CET): closes V; bank loan-sale figures U; ING source corrected to Bloomberg. CDS levels remain [CONFLICTING] across vendors and dates and are not published as closes."
+    },
     {
       "id": "banks-shop-ai-loan-portfolios-srt-2026-11-26",
       "node": "Bank lenders to the AI build-out / CoreWeave and neoclouds (credit risk transfer)",
@@ -2947,7 +3158,9 @@
     "Call quotes use the official CoreWeave IR transcript. Press paraphrases that say 'financing' instead of 'capital', or that collapse two different 75% denominators, are not used.",
     "This page is a research compilation, not an investment recommendation, a credit rating or a trading signal. Times are Europe/Zurich.",
     "Saved review packs include screenshots of third-party documents or sites and charts built on credit-terminal or licensed prints; those images are not shown. Official-flag figures appear as a table.",
-    "Item tone (positive / neutral / negative) is a derived classification of circular-financing risk for this page (positive = de-risking or healthy financing; negative = rising circularity, stress or credit risk; neutral = mixed or informational). It is not a credit rating."
+    "Item tone (positive / neutral / negative) is a derived classification of circular-financing risk for this page (positive = de-risking or healthy financing; negative = rising circularity, stress or credit risk; neutral = mixed or informational). It is not a credit rating.",
+    "29 Nov: Independent check by Recherche-Spezialist. (a) The GMT Eight 'OpenAI bridge up to $30bn' item reads as a recycle of CNBC 22 Oct; flagged as stale, no current signing or friction news found (U). (b) CoreWeave gross debt $47,505m at 30 Sep 2026 is V (10-Q XBRL); unrestricted cash $4.122bn is from a search extract (U), restricted cash makes total $6.404bn, so X recaps compare gross debt with unrestricted cash only. (c) Latest post-25 Nov CDS print found (CRWV 1,334bp, ORCL 348bp on 27 Nov) is from an aggregator (U); CDS prints from different vendors and methods are not mixed into one series. (d) The '$599bn AI debt issuance in 2026' figure traces to Bloomberg/JPMorgan data relayed on 28 Nov (U, original not opened) and is not a Federal Reserve figure; the Fed's ~$680bn advanced-computing debt through October uses a different definition and is not comparable. (e) Jensen Huang appears 1 Dec in a closed-door transcribed interview before House committees (V, House Select Committee on the CCP, 17 Nov), not a public hearing.",
+    "30 Nov: Independent check by Recherche-Spezialist. CDS after 25 Nov remain U only: the 27 Nov CRWV 1,334bp / ORCL 348bp prints are an aggregator's own conversion of ICE settlement prices, other press-relayed ORCL levels are above 370bp, so ORCL levels conflict across sources; nothing for NVDA. OpenAI: no new funding step, signing or friction since mid-November; a 12 Nov $15bn figure is U via relays and may include the ~$11bn first close."
   ],
   "excluded": [
     {
