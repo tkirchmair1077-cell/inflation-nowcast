@@ -1,0 +1,703 @@
+{
+ "feed": "token_demand",
+ "as_of": "2026-11-30T06:11:00+01:00",
+ "timezone": "Europe/Zurich",
+ "readings": [
+  {
+   "id": "openrouter_complete_week",
+   "label": "OpenRouter weekly tokens (complete week of 23 Nov)",
+   "value": 252.2,
+   "unit": "trillion tokens",
+   "quality": "(d)",
+   "wow_pct": 18.5,
+   "g4_pct": 42.0,
+   "as_of": "2026-11-23"
+  },
+  {
+   "id": "openrouter_partial_week",
+   "label": "OpenRouter week of 30 Nov (partial)",
+   "value": 6.7,
+   "unit": "trillion tokens",
+   "quality": "(d)",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-11-30T06:10:00+01:00"
+  },
+  {
+   "id": "openrouter_trailing7d",
+   "label": "OpenRouter 7 days to 29 Nov",
+   "value": 252.2,
+   "unit": "trillion tokens",
+   "quality": "(d)",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-11-29"
+  },
+  {
+   "id": "openrouter_deepseek_share",
+   "label": "DeepSeek share of OpenRouter 7-day tokens",
+   "value": 47.6,
+   "unit": "%",
+   "quality": "(d)",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-11-29"
+  },
+  {
+   "id": "openrouter_frontier_trio_share",
+   "label": "Anthropic + OpenAI + Google share of OpenRouter 7-day tokens",
+   "value": 16.7,
+   "unit": "%",
+   "quality": "(d)",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-11-29"
+  },
+  {
+   "id": "portkey_week",
+   "label": "Portkey weekly tokens (week of 1 Nov)",
+   "value": 52.3,
+   "unit": "trillion tokens",
+   "quality": "(d)",
+   "wow_pct": 15.3,
+   "g4_pct": null,
+   "as_of": "2026-11-01"
+  },
+  {
+   "id": "ramp_tokenomics",
+   "label": "Ramp Tokenomics table (week to 15 Nov vs 18 Oct)",
+   "value": null,
+   "unit": null,
+   "quality": "V",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-11-15"
+  },
+  {
+   "id": "ramp_tsm_charts",
+   "label": "Ramp TSM sample, week of 5 Oct (chart vintage 18 Oct)",
+   "value": 72.5,
+   "unit": "trillion tokens",
+   "quality": "(d)",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-10-05"
+  },
+  {
+   "id": "vercel_frozen_split",
+   "label": "Vercel AI Gateway open-weight share of tokens (frozen)",
+   "value": 56.3,
+   "unit": "% of tokens (7-day average)",
+   "quality": "V",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-10-17"
+  },
+  {
+   "id": "npm_claude_code",
+   "label": "npm @anthropic-ai/claude-code downloads, Mon–Sat 23–28 Nov vs prior week",
+   "value": -49.2,
+   "unit": "% change",
+   "quality": "(d)",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-11-28"
+  },
+  {
+   "id": "anthropic_q3_unit_econ",
+   "label": "Anthropic Q3 compute / revenue",
+   "value": 58.2,
+   "unit": "%",
+   "quality": "(d)",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-11-02"
+  },
+  {
+   "id": "coreweave_q3_backlog",
+   "label": "CoreWeave revenue backlog at 30 Sep 2026 (Q3 release, 10 Nov)",
+   "value": 132.5,
+   "unit": "USD billion",
+   "quality": "V",
+   "wow_pct": null,
+   "g4_pct": null,
+   "as_of": "2026-11-10"
+  },
+  {
+   "id": "ornn_gpu_rental",
+   "label": "Ornn H100 SXM GPU rental index (28 Nov)",
+   "value": 3.13,
+   "unit": "USD per GPU-hour",
+   "quality": "(d)",
+   "wow_pct": 8.3,
+   "g4_pct": 4.3,
+   "as_of": "2026-11-28"
+  }
+ ],
+ "crack_watch": [
+  {
+   "id": 1,
+   "title": "Volume stall",
+   "status": "Eased",
+   "text": "The complete week of 23 Nov was 252.2T, +18.5% WoW and +42.0% over four weeks, all within the 24 Nov restated vintage (d). Launch-driven: Tencent 11.0% of the 7-day window and five models flagged as significant BYOK, so not read as broad acceleration. Spend unpublished since the 7 days to 10 Oct. No stall."
+  },
+  {
+   "id": 2,
+   "title": "Volume up, spend lags",
+   "status": "Flag",
+   "text": "Ramp Tokenomics (V, 22 Nov): week to 15 Nov vs 18 Oct volume +27.2% vs spend +12.0%, blended OpenAI & Anthropic price -11.2% (d). OpenRouter spend unpublished since the 7 days to 10 Oct. Portkey not updated since the week of 1 Nov (chart to 8 Nov unchanged on 22 Nov)."
+  },
+  {
+   "id": 3,
+   "title": "Heavy users / adoption",
+   "status": "Watch",
+   "text": "No new Ramp adoption month after Sep 2026. Ramp was not re-fetched on 12 Nov; the table was unchanged at the 11 Nov check."
+  },
+  {
+   "id": 4,
+   "title": "Cheap / open-weight share",
+   "status": "Flag",
+   "text": "DeepSeek 47.6% of OpenRouter 7-day tokens to 29 Nov; Tencent 11.0%; frontier trio 16.7% (d). Contrary: Anthropic 58.7% of Ramp Tokenomics spend, week to 15 Nov (V, 22 Nov)."
+  },
+  {
+   "id": 5,
+   "title": "Developer vs enterprise",
+   "status": "Watch",
+   "text": "npm claude-code -49.2% and codex -5.0%, Mon-Sat 23-28 Nov vs the prior week (d, Thanksgiving week, holiday-depressed; 29 Nov pack); OpenRouter tokens rose. Enterprise adoption data stale (Ramp adoption through Sep)."
+  },
+  {
+   "id": 6,
+   "title": "Unit economics",
+   "status": "Flag",
+   "text": "Anthropic compute/revenue 58% in Q3 vs 48% in Q2 (d, S-1/A filed 2 Nov). Contrary: Portkey cost +18.5% since week of 27 Sep, tokens +81.4% (d); not refreshed on 12 Nov."
+  },
+  {
+   "id": 7,
+   "title": "Financing and power",
+   "status": "Flag",
+   "text": "CoreWeave backlog $132.5bn at 30 Sep (V, IR 10 Nov) versus $104bn in June (U, CNBC), +27.4% (d; 132.5/104 − 1). 2026 capex guide $37–39bn (V, same IR). CFO: no new parent-level unsecured debt at current yields through 2027 (U, CNBC). Anthropic is buying 1.7 GW of gas generators for $3.4bn (U, Fortune citing the FT; FT not fetched)."
+  }
+ ],
+ "bottom_line": "View: OpenRouter's complete week of 23 Nov is 252.2T (d), +18.5% vs the week of 16 Nov (212.8T) and +42.0% over four weeks, within the 24 Nov restated vintage; it is launch-driven (Tencent 11.0% of the 7-day window) and OpenRouter flags five models as significant BYOK, so the growth is not a broad demand signal. Ramp's Tokenomics table (V, 22 Nov; unchanged at the 29 Nov check) shows week to 15 Nov volume +27.2% vs spend +12.0% against 18 Oct, blended price -11.2% (d). Ornn H100 rental $3.13/GPU-hour on 28 Nov, +8.3% WoW (d, vendor data). CoreWeave backlog $132.5bn (V, IR 10 Nov). View: token volume still supports the capex trajectory; financing terms, not demand, remain the binding transmission risk.",
+ "series": {
+  "openrouter_weekly": {
+   "quality": "(d)",
+   "points": [
+    {
+     "week_start": "2025-10-06",
+     "total_tn": 1.19736631358,
+     "wow_pct": null,
+     "complete": true
+    },
+    {
+     "week_start": "2025-10-13",
+     "total_tn": 4.644497398186,
+     "wow_pct": 287.89277312299185,
+     "complete": true
+    },
+    {
+     "week_start": "2025-10-20",
+     "total_tn": 4.886312194357,
+     "wow_pct": 5.206479311743095,
+     "complete": true
+    },
+    {
+     "week_start": "2025-10-27",
+     "total_tn": 5.511159006188,
+     "wow_pct": 12.787697285339439,
+     "complete": true
+    },
+    {
+     "week_start": "2025-11-03",
+     "total_tn": 5.828207285497,
+     "wow_pct": 5.752842169006822,
+     "complete": true
+    },
+    {
+     "week_start": "2025-11-10",
+     "total_tn": 5.927714421614,
+     "wow_pct": 1.7073369432932584,
+     "complete": true
+    },
+    {
+     "week_start": "2025-11-17",
+     "total_tn": 6.271832101668,
+     "wow_pct": 5.805233781156138,
+     "complete": true
+    },
+    {
+     "week_start": "2025-11-24",
+     "total_tn": 7.184885909341,
+     "wow_pct": 14.558007817686525,
+     "complete": true
+    },
+    {
+     "week_start": "2025-12-01",
+     "total_tn": 6.183689082546,
+     "wow_pct": -13.93476304882384,
+     "complete": true
+    },
+    {
+     "week_start": "2025-12-08",
+     "total_tn": 5.772746635719,
+     "wow_pct": -6.645587146140974,
+     "complete": true
+    },
+    {
+     "week_start": "2025-12-15",
+     "total_tn": 5.840500610903,
+     "wow_pct": 1.1736869718960152,
+     "complete": true
+    },
+    {
+     "week_start": "2025-12-22",
+     "total_tn": 5.6649492085,
+     "wow_pct": -3.005759507588812,
+     "complete": true
+    },
+    {
+     "week_start": "2025-12-29",
+     "total_tn": 5.566541388683,
+     "wow_pct": -1.7371350773868088,
+     "complete": true
+    },
+    {
+     "week_start": "2026-01-05",
+     "total_tn": 6.419683711082,
+     "wow_pct": 15.326254900996016,
+     "complete": true
+    },
+    {
+     "week_start": "2026-01-12",
+     "total_tn": 7.643272557692,
+     "wow_pct": 19.05995531365159,
+     "complete": true
+    },
+    {
+     "week_start": "2026-01-19",
+     "total_tn": 7.493679593018,
+     "wow_pct": -1.9571847470420622,
+     "complete": true
+    },
+    {
+     "week_start": "2026-01-26",
+     "total_tn": 8.249934351918,
+     "wow_pct": 10.091901441911343,
+     "complete": true
+    },
+    {
+     "week_start": "2026-02-02",
+     "total_tn": 9.804326929861,
+     "wow_pct": 18.84127208335451,
+     "complete": true
+    },
+    {
+     "week_start": "2026-02-09",
+     "total_tn": 13.014630127221,
+     "wow_pct": 32.743738762753736,
+     "complete": true
+    },
+    {
+     "week_start": "2026-02-16",
+     "total_tn": 13.947727801492,
+     "wow_pct": 7.169605783258959,
+     "complete": true
+    },
+    {
+     "week_start": "2026-02-23",
+     "total_tn": 13.615671189056,
+     "wow_pct": -2.38072191515295,
+     "complete": true
+    },
+    {
+     "week_start": "2026-03-02",
+     "total_tn": 14.788910154996,
+     "wow_pct": 8.616827989229247,
+     "complete": true
+    },
+    {
+     "week_start": "2026-03-09",
+     "total_tn": 16.874474880619,
+     "wow_pct": 14.102220540696543,
+     "complete": true
+    },
+    {
+     "week_start": "2026-03-16",
+     "total_tn": 20.296794834531,
+     "wow_pct": 20.281045651042252,
+     "complete": true
+    },
+    {
+     "week_start": "2026-03-23",
+     "total_tn": 22.639924441575,
+     "wow_pct": 11.54433311341172,
+     "complete": true
+    },
+    {
+     "week_start": "2026-03-30",
+     "total_tn": 27.005556400914,
+     "wow_pct": 19.282891029981243,
+     "complete": true
+    },
+    {
+     "week_start": "2026-04-06",
+     "total_tn": 20.990845815775,
+     "wow_pct": -22.272122432313346,
+     "complete": true
+    },
+    {
+     "week_start": "2026-04-13",
+     "total_tn": 20.469273117201,
+     "wow_pct": -2.4847626586920524,
+     "complete": true
+    },
+    {
+     "week_start": "2026-04-20",
+     "total_tn": 21.883269650188,
+     "wow_pct": 6.907898120714284,
+     "complete": true
+    },
+    {
+     "week_start": "2026-04-27",
+     "total_tn": 23.79775681357,
+     "wow_pct": 8.748633974656306,
+     "complete": true
+    },
+    {
+     "week_start": "2026-05-04",
+     "total_tn": 25.731788579578,
+     "wow_pct": 8.126949868254707,
+     "complete": true
+    },
+    {
+     "week_start": "2026-05-11",
+     "total_tn": 26.905682372472,
+     "wow_pct": 4.562037299753263,
+     "complete": true
+    },
+    {
+     "week_start": "2026-05-18",
+     "total_tn": 28.920204910828,
+     "wow_pct": 7.487349737009907,
+     "complete": true
+    },
+    {
+     "week_start": "2026-05-25",
+     "total_tn": 31.807747787522,
+     "wow_pct": 9.984517349020837,
+     "complete": true
+    },
+    {
+     "week_start": "2026-06-01",
+     "total_tn": 36.126105262907,
+     "wow_pct": 13.576432711400788,
+     "complete": true
+    },
+    {
+     "week_start": "2026-06-08",
+     "total_tn": 44.60581202287,
+     "wow_pct": 23.472518552033517,
+     "complete": true
+    },
+    {
+     "week_start": "2026-06-15",
+     "total_tn": 46.647905566215,
+     "wow_pct": 4.578088483845999,
+     "complete": true
+    },
+    {
+     "week_start": "2026-06-22",
+     "total_tn": 46.720348192435,
+     "wow_pct": 0.1552966319509519,
+     "complete": true
+    },
+    {
+     "week_start": "2026-06-29",
+     "total_tn": 46.719738264038,
+     "wow_pct": -0.0013054876956131167,
+     "complete": true
+    },
+    {
+     "week_start": "2026-07-06",
+     "total_tn": 52.619668699308,
+     "wow_pct": 12.62834650726501,
+     "complete": true
+    },
+    {
+     "week_start": "2026-07-13",
+     "total_tn": 62.773944339618,
+     "wow_pct": 19.297490636697102,
+     "complete": true
+    },
+    {
+     "week_start": "2026-07-20",
+     "total_tn": 58.04149741598,
+     "wow_pct": -7.5388713795562,
+     "complete": true
+    },
+    {
+     "week_start": "2026-07-27",
+     "total_tn": 56.788588911921,
+     "wow_pct": -2.158642626118812,
+     "complete": true
+    },
+    {
+     "week_start": "2026-08-03",
+     "total_tn": 69.046537847932,
+     "wow_pct": 21.585232475177452,
+     "complete": true
+    },
+    {
+     "week_start": "2026-08-10",
+     "total_tn": 75.340581084831,
+     "wow_pct": 9.115653634597853,
+     "complete": true
+    },
+    {
+     "week_start": "2026-08-17",
+     "total_tn": 93.377577206324,
+     "wow_pct": 23.940611901020436,
+     "complete": true
+    },
+    {
+     "week_start": "2026-08-24",
+     "total_tn": 112.996824136069,
+     "wow_pct": 21.010661784889706,
+     "complete": true
+    },
+    {
+     "week_start": "2026-08-31",
+     "total_tn": 115.463303706156,
+     "wow_pct": 2.1827866304604315,
+     "complete": true
+    },
+    {
+     "week_start": "2026-09-07",
+     "total_tn": 126.763022044183,
+     "wow_pct": 9.786415229191615,
+     "complete": true
+    },
+    {
+     "week_start": "2026-09-14",
+     "total_tn": 128.895269979077,
+     "wow_pct": 1.6820740784728283,
+     "complete": true
+    },
+    {
+     "week_start": "2026-09-21",
+     "total_tn": 145.845105335054,
+     "wow_pct": 13.150083287562374,
+     "complete": true
+    },
+    {
+     "week_start": "2026-09-28",
+     "total_tn": 165.856049857563,
+     "wow_pct": 13.720682964668086,
+     "complete": true
+    },
+    {
+     "week_start": "2026-10-05",
+     "total_tn": 171.842501724714,
+     "wow_pct": 3.6094262900220775,
+     "complete": true
+    },
+    {
+     "week_start": "2026-10-12",
+     "total_tn": 164.043985914931,
+     "wow_pct": -4.538176371684788,
+     "complete": true
+    },
+    {
+     "week_start": "2026-10-19",
+     "total_tn": 188.039304051712,
+     "wow_pct": 14.627368387174133,
+     "complete": true
+    },
+    {
+     "week_start": "2026-10-26",
+     "total_tn": 193.593270018919,
+     "wow_pct": 2.9536197207364667,
+     "complete": true
+    },
+    {
+     "week_start": "2026-11-02",
+     "total_tn": 185.073068204545,
+     "wow_pct": 4.195429131437667,
+     "complete": true
+    },
+    {
+     "week_start": "2026-11-09",
+     "total_tn": 183.448902913042,
+     "wow_pct": -0.8775805725055319,
+     "complete": true
+    },
+    {
+     "week_start": "2026-11-16",
+     "total_tn": 212.825894713557,
+     "wow_pct": 16.013718988791247,
+     "complete": true
+    },
+    {
+     "week_start": "2026-11-23",
+     "total_tn": 252.183759339086,
+     "wow_pct": 18.49298680430822,
+     "complete": true
+    }
+   ]
+  },
+  "openrouter_weekly_author_share": {
+   "quality": "V",
+   "points": [
+    {
+     "week_start": "2026-11-09",
+     "complete": true,
+     "shares_pct": {
+      "deepseek": 35.39,
+      "tencent": 8.578,
+      "z-ai": 7.412,
+      "openai": 3.716,
+      "xiaomi": 2.001,
+      "stealth": 0.0,
+      "nvidia": 0.0,
+      "anthropic": 3.305,
+      "stepfun": 3.034,
+      "minimax": 0.0,
+      "google": 0.0,
+      "moonshotai": 0.0,
+      "Others": 36.564
+     }
+    }
+   ]
+  },
+  "portkey_weekly": {
+   "quality": "(d)",
+   "points": [
+    {
+     "week_start": "2026-11-01",
+     "tokens_tn": 52.307820251469,
+     "cost_usd": 25392289.809999984,
+     "requests": 2687451258.0,
+     "usd_per_mtok": 0.4854396472253472
+    }
+   ]
+  },
+  "ramp_tsm_weekly": {
+   "quality": "(d)",
+   "points": [
+    {
+     "week_start": "2026-10-05",
+     "token_volume": 72511167139027.0,
+     "token_spend_usd": 33662423.56375468,
+     "usd_per_mtok": 0.4642377842189892
+    }
+   ]
+  },
+  "ramp_tokenomics_table": {
+   "quality": "V",
+   "points": [
+    {
+     "metric": "Blended price per million tokens: Anthropic",
+     "week_ending_latest": "2026-10-23",
+     "week_ending_compare": "2026-09-25",
+     "value_latest": "$0.61",
+     "value_compare": "$0.73",
+     "change": "-15.7%",
+     "source_url": "https://ramp.com/data/ai-index",
+     "retrieved": "2026-11-01"
+    }
+   ]
+  },
+  "ramp_adoption_monthly": {
+   "quality": "V",
+   "points": [
+    {
+     "month": "2026-09",
+     "total_pct": 55.86,
+     "mom_change_pp": 0.62,
+     "openai_pct": 40.63,
+     "anthropic_pct": 43.77
+    }
+   ]
+  },
+  "vercel_open_weight_preference": {
+   "quality": "V",
+   "points": [
+    {
+     "date": "2026-10-29",
+     "share_pct": 12.65,
+     "share_7d": 13.26
+    }
+   ]
+  }
+ },
+ "caveats": [
+  "OpenRouter: no spend in the API since 14 Oct; the last published spend window is the 7 days to 10 Oct. The week of 9 Nov is now complete (211.3T, fetched 16 Nov 06:10 Europe/Zurich); the week of 16 Nov has only just opened and is not used as a reading. OpenRouter excludes first-party apps. Changes, shares and ratios are derived (d). Weekly totals use, per week, the retrieval with the largest weekly total.",
+  "OpenRouter trailing-7-day comparison: the 7 days to 15 Nov are compared with the non-overlapping 7 days to 7 Nov (d; a one-day gap sits between the windows). Consecutive daily 7-day windows overlap 6 of 7 days.",
+  "Ramp: Tokenomics table unchanged since the 1 Nov vintage (week to 23 Oct vs 25 Sep); confirmed unchanged at the 4, 8 and 11 Nov checks. Not re-fetched on 12 Nov. Weekly chart series end at the week of 5 Oct (18 Oct vintage). Chart and table are different cuts and are not spliced. Ramp is a US-corporate, API-heavy sample whose composition can change.",
+  "Vercel: open/closed traffic split stopped on 17 Oct; team-preference series stuck at 29 Oct (12.65%). The two measures are not comparable and are not spliced. Not refreshed on 12 Nov.",
+  "Portkey: chart-array sums do not match the page headline cards (weekly card spend was −0.0% vs chart +4.4%). Use within-series changes only. Not refreshed on 12 Nov; last complete week in this feed is the week of 1 Nov.",
+  "npm includes CI installs and was not refreshed on 12 Nov (last windows through 7/8 Nov). A modelled public aggregate last updated 16 Jul 2026 is not shown.",
+  "CoreWeave backlog $132.5bn, capex guide $37–39bn and revenue guide $13.0–13.3bn are V from the company's 10 Nov IR press release, as recorded in this bot's 11 Nov commentary file (the IR page was not re-opened on 12 Nov). The June $104bn comparison is U (CNBC, 10 Nov). The +27.4% change is derived (132.5/104 − 1). CFO comments on parent-level debt are U via CNBC and were not checked against a call transcript.",
+  "Anthropic gas-generator figures (1.7 GW, $3.4bn) are U: Fortune, 10 Nov, citing the FT. The FT article was not fetched. They are not a headline reading.",
+  "This edition's bottom line on financing/credit uses the CoreWeave IR figures above, CNBC (U) for the June comparison and CFO comments, and the token series in this feed. Broker forecasts and terminal credit prints are excluded from this public page (see excluded). The bottom line is a view.",
+  "Charts in section 3 are Chart.js redraws of the 8 Nov 2026 pack from public OpenRouter, Ramp, Vercel and Portkey series. Those pack-chart captions were not redrawn for this mid-week feed update. Hyperliquid and prediction-market blocks were not refreshed on 12 Nov and keep their own as_of (11 Nov).",
+  "Hyperliquid figures are public HIP-3 perpetual marks from the official info API, not equity or IPO prices. Contract units and oracles differ by deployer (official docs). Implied fully diluted valuation is derived only where the official contract defines a price of $1 as $1 billion of fully diluted valuation. 24-hour change is versus the API previous-day reference, not an official equity close. Annualised funding is a simple 24×365 scaling of the hourly rate and is not a forecast. Some builder-deployed markets are thin. Not investment advice.",
+  "Prediction-market yes-probabilities are API-read contract prices from Polymarket and Kalshi, not forecasts. Resolution rules can differ from headlines. Thin markets are flagged. Not investment advice.",
+  "13 Nov refresh (d): only the OpenRouter partial week and the trailing 7-day total/paid/free were updated (windows to 12 Nov). Author shares, spend shares, CoreWeave and other readings remain as of 11-12 Nov; headline text was not rewritten.",
+  "17 Nov update: only the OpenRouter partial week of 16 Nov (40.9T, one day) and the 7-day window to 16 Nov (213.8T, d) were refreshed; headline readings, author shares, bottom line and crack watch still refer to the 7 days to 15 Nov. Ramp, Portkey, Vercel, npm not re-fetched.",
+  "18 Nov: the OpenRouter 7-day window to 17 Nov (235.9T, d) and the partial week of 16 Nov (98.5T, d) jumped sharply versus the prior fetch (213.8T). Single fetch, not cross-checked; bottom line, shares and crack watch are not changed on this basis.",
+  "OpenRouter 19 Nov update: the 7 days to 18 Nov total 258.9T (paid 244.2T, free 14.8T, d; fetched 19 Nov 06:06 Europe/Zurich), up from 235.9T to 17 Nov. The rise is concentrated in one newly launched model (Tencent Hy4 flash, about 52.6T in the window, d), so it is not a broad demand signal. No headline comparison is made; the headline readings stay at the 7 days to 15 Nov.",
+  "23 Nov update (d): OpenRouter restated its history on 22 Nov (tencent/hy4-flash-20261116 and hy4-20261104 flagged as significant BYOK, tokens cut back). Weekly points for 2 Nov, 9 Nov and 16 Nov, the 7-day window to 22 Nov and author shares were replaced from the 23 Nov 06:06 fetch. Trailing-7-day points up to 19 Nov (235.9-280.2T) predate the restatement and are overstated. Ramp reading is from the 22 Nov page read; Portkey, Vercel, npm and the other readings were not refreshed on 23 Nov. Chart captions in section 3 are not redrawn.",
+  "24 Nov 06:07 Europe/Zurich fetch: OpenRouter restated the weekly chart again versus the 22/23 Nov vintage: week of 2 Nov 185.1T (was 197.0T), 9 Nov 183.4T (was 193.9T), 16 Nov 212.8T (was 210.1T) (V as fetched, totals summed from the chart API). The weekly points, readings, shares and bottom_line above still show the earlier vintage and are not yet re-based; read the week-over-week changes with caution until the next pack. Partial week of 23 Nov: 42.6T for the first day (d, not a reading).",
+  "US close vs Hyperliquid: last official cash-session close in this refresh is 2026-11-25 (Nasdaq.com historical, V). Hyperliquid marks are later HIP-3 perpetual quotes, not equity closes. The premium/discount is (mark ÷ close) − 1 (d).",
+  "xyz:XYZ100 is not a licensed Nasdaq-100 contract (trade.xyz describes a modified 100-stock US large-cap technology and growth index). No live Hyperliquid perp officially tracks the Nasdaq-100. io:ANTH is a valuation contract and is not compared with the ANT share price.",
+  "30 Nov 06:10 Europe/Zurich fetch (d): OpenRouter chart and 7-day APIs, latest vintage only. The restatement of 24 Nov (five significantByokSeries models) is still in force: weeks of 2/9/16 Nov are re-based to 185.1T/183.4T/212.8T and the earlier 197.0T/193.9T/210.1T points are superseded; the weeks of 23 Nov (252.2T, complete) and the partial first day of 30 Nov (6.7T, not a reading) are new. The 7-day author shares to 29 Nov come from the 7-day endpoint, which flags a different set of models than the chart. Ornn GPU rental (vendor data, 3-month window) and npm 23-28 Nov (Thanksgiving week) come from the saved 29 Nov pack and were not re-fetched; Ramp Tokenomics unchanged since 22 Nov, Portkey stale since the week of 8 Nov (not advanced since 15 Nov), Vercel split frozen at 17 Oct. Chart captions in section 3 are not redrawn."
+ ],
+ "author_share_7d": {
+  "window_end": "2026-11-29",
+  "quality": "(d)",
+  "top": [
+   {
+    "author": "deepseek",
+    "share": 47.597298435889854
+   },
+   {
+    "author": "tencent",
+    "share": 11.013815620952297
+   },
+   {
+    "author": "z-ai",
+    "share": 6.958380529448808
+   },
+   {
+    "author": "openai",
+    "share": 6.470115663420952
+   },
+   {
+    "author": "anthropic",
+    "share": 5.791483524427079
+   },
+   {
+    "author": "google",
+    "share": 4.40064043721033
+   },
+   {
+    "author": "nvidia",
+    "share": 3.1080878559558265
+   },
+   {
+    "author": "typesafe",
+    "share": 2.4039263061189526
+   },
+   {
+    "author": "moonshotai",
+    "share": 2.2298113870481333
+   },
+   {
+    "author": "minimax",
+    "share": 2.04742578934493
+   }
+  ],
+  "others": 7.98
+ }
+}
