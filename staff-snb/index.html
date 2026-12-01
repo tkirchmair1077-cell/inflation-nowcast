@@ -91,16 +91,17 @@ section{margin-bottom:44px;scroll-margin-top:84px}
 .ov-col .big small{font-size:13px;font-weight:500;color:var(--text-2);margin-left:3px;letter-spacing:0}
 .ov-col .yy{color:var(--text-2);font-size:12.5px;margin-top:6px;line-height:1.45}
 .legend-note{font-size:11.5px;color:var(--text-3);margin-top:10px}
-.tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);font-weight:650;text-align:left;padding:8px 12px;border-bottom:1px solid var(--border-strong);white-space:nowrap}
-td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-td.r,th.r{text-align:right;white-space:nowrap}
-td.num{font-weight:620;white-space:nowrap}
+.tbl-wrap{overflow-x:visible;max-width:100%}
+table{width:100%;max-width:100%;border-collapse:collapse;font-size:13px}
+table.data-tbl{table-layout:fixed}
+th{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3);font-weight:650;text-align:left;padding:7px 8px;border-bottom:1px solid var(--border-strong);white-space:normal;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
+td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+td.r,th.r{text-align:right;white-space:normal}
+td.num{font-weight:620;white-space:normal}
 tbody tr:last-child td{border-bottom:0}
-tr.group td{background:var(--surface-2);font-weight:650;color:var(--text-2);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px}
-.item-title{font-weight:620;color:var(--text)}
-.item-rel{color:var(--text-2);font-size:12px;margin-top:3px;max-width:46rem;white-space:normal}
+tr.group td{background:var(--surface-2);font-weight:650;color:var(--text-2);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:7px 8px}
+.item-title{font-weight:620;color:var(--text);overflow-wrap:anywhere;word-break:break-word}
+.item-rel{color:var(--text-2);font-size:12px;margin-top:3px;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 .notes{margin-top:10px;font-size:12px;color:var(--text-2);line-height:1.55}
 .state-card{border-left:3px solid var(--navy)}
 .state-card .state-text{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--text)}
@@ -137,7 +138,7 @@ footer{margin:10px 0 48px}
 .caveat .fine{margin-top:10px;font-size:11.5px;color:var(--text-2)}
 .notice{color:var(--text-2);font-size:13px;text-align:center;padding:16px}
 .muted{color:var(--text-2)}
-.pill{display:inline-flex;align-items:center;font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--neutral-bg);color:var(--text-2);white-space:nowrap}
+.pill{display:inline-flex;align-items:flex-start;font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--neutral-bg);color:var(--text-2);white-space:normal;max-width:100%;line-height:1.35;height:auto}
 .pill.pending{background:var(--amber-bg);color:var(--amber)}
 .pill.missing{background:var(--red-bg);color:var(--red)}
 .pill.stale{background:var(--red-bg);color:var(--red)}
@@ -172,6 +173,49 @@ footer{margin:10px 0 48px}
 .caveat-box li{margin:0 0 6px}
 .caveat-box li:last-child{margin:0}
 .next-releases{font-size:13px;color:var(--text-2);margin:0 0 18px;line-height:1.6}
+
+/* Layout 1 Dec 2026e: nowcast and following tables wrap, no horizontal scroll. */
+#nowcastTbl col.c-var{width:13%}
+#nowcastTbl col.c-val{width:11%}
+#nowcastTbl col.c-per{width:9%}
+#nowcastTbl col.c-sta{width:12%}
+#nowcastTbl col.c-int{width:8%}
+#nowcastTbl col.c-pri{width:11%}
+#nowcastTbl col.c-src{width:18%}
+#nowcastTbl col.c-rat{width:18%}
+#baselineTbl col.c-var{width:18%}
+#baselineTbl col.c-staff{width:13%}
+#baselineTbl col.c-prev{width:12%}
+#baselineTbl col.c-chg{width:12%}
+#baselineTbl col.c-off{width:16%}
+#baselineTbl col.c-src{width:29%}
+#recentTbl col.c-rel{width:24%}
+#recentTbl col.c-act{width:22%}
+#recentTbl col.c-pri{width:18%}
+#recentTbl col.c-why{width:36%}
+#calTbl col.c-date{width:16%}
+#calTbl col.c-evt{width:32%}
+#calTbl col.c-time{width:16%}
+#calTbl col.c-why{width:36%}
+#taylorTbl col.c-lab{width:36%}
+#taylorTbl col.c-in{width:40%}
+#taylorTbl col.c-out{width:24%}
+@media (max-width:900px){
+  .tbl-wrap{overflow-x:visible;max-width:100%}
+  .tbl-wrap table.data-tbl{table-layout:auto;border:0;width:100%}
+  .tbl-wrap table.data-tbl thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .tbl-wrap table.data-tbl, .tbl-wrap table.data-tbl tbody, .tbl-wrap table.data-tbl tr, .tbl-wrap table.data-tbl td{display:block;width:100%;max-width:100%}
+  .tbl-wrap table.data-tbl colgroup, .tbl-wrap table.data-tbl col{display:none}
+  .tbl-wrap table.data-tbl tbody tr{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:0 0 10px;padding:6px 8px;box-shadow:var(--shadow)}
+  .tbl-wrap table.data-tbl tbody tr.group{background:transparent;border:0;border-radius:0;padding:10px 2px 4px;margin:8px 0 4px;box-shadow:none}
+  .tbl-wrap table.data-tbl tbody tr.group td{padding:4px 2px;border:0}
+  .tbl-wrap table.data-tbl tbody tr.group td::before,
+  .tbl-wrap table.data-tbl td:not([data-label])::before{content:none;display:none}
+  .tbl-wrap table.data-tbl td{display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr);gap:8px;padding:6px 4px;border-bottom:1px solid var(--border);text-align:left !important;white-space:normal}
+  .tbl-wrap table.data-tbl td:last-child{border-bottom:0}
+  .tbl-wrap table.data-tbl td::before{content:attr(data-label);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);font-weight:650;padding-top:2px}
+  .tbl-wrap table.data-tbl td.r, .tbl-wrap table.data-tbl td.num{text-align:left !important}
+}
 </style>
 <!--STAFF_MOBILE:BEGIN-->
 <style id="staff-mobile">
@@ -223,8 +267,7 @@ footer{margin:10px 0 48px}
 
   .tbl-wrap, .fe-tblwrap, .br-tblwrap, .pc-tblwrap, .chart-stats,
   #taylorTbl, #nowcastTbl, #baselineTbl, #recentTbl, #calTbl, #releaseNote {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow-x: visible;
     max-width: 100%;
   }
   table { max-width: 100%; }
@@ -442,6 +485,19 @@ function qs(id){ return document.getElementById(id); }
 function esc(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 }
+function cell(inner, label, cls){
+  const a = [];
+  if (cls) a.push(`class="${cls}"`);
+  if (label) a.push(`data-label="${esc(label)}"`);
+  return `<td${a.length ? " " + a.join(" ") : ""}>${inner}</td>`;
+}
+function headCell(full, short, cls){
+  const text = short || full;
+  const c = cls ? ` class="${cls}"` : "";
+  const title = short && short !== full ? ` title="${esc(full)}"` : "";
+  return `<th${c}${title}>${esc(text)}</th>`;
+}
+
 function qClass(q){
   const t = String(q || "").trim();
   if (t === "V") return "V";
@@ -552,28 +608,31 @@ function renderNowcasts(data, L, lang){
   const rows = data.nowcasts || [];
   if (!rows.length) { qs("nowcastTbl").innerHTML = `<p class="notice">${esc(L.empty)}</p>`; return; }
   const groups = groupRows(rows, lang);
-  let html = `<table><thead><tr>
-    <th>${esc(L.colVariable)}</th>
-    <th class="r">${esc(L.colValue)}</th>
-    <th>${esc(L.colPeriod)}</th>
-    <th>${esc(L.colStatus)}</th>
-    <th>${esc(L.colInterval)}</th>
-    <th>${esc(L.colPrior)}</th>
-    <th>${esc(L.colSource)}</th>
-    <th>${esc(L.colRationale)}</th>
+  let html = `<table class="data-tbl nowcast-tbl"><colgroup>
+    <col class="c-var"><col class="c-val"><col class="c-per"><col class="c-sta">
+    <col class="c-int"><col class="c-pri"><col class="c-src"><col class="c-rat">
+  </colgroup><thead><tr>
+    ${headCell(L.colVariable)}
+    ${headCell(L.colValue, "Nowcast", "r")}
+    ${headCell(L.colPeriod)}
+    ${headCell(L.colStatus)}
+    ${headCell(L.colInterval)}
+    ${headCell(L.colPrior)}
+    ${headCell(L.colSource, "Source")}
+    ${headCell(L.colRationale)}
   </tr></thead><tbody>`;
   for (const g of groups) {
     if (g.label) html += `<tr class="group"><td colspan="8">${esc(g.label)}</td></tr>`;
     for (const r of g.rows) {
       html += `<tr>
-        <td><div class="item-title">${esc(r.variable)}</div></td>
-        <td class="num r">${esc(r.value)}${r.unit ? " " + esc(r.unit) : ""}${qBadge(r.quality)}</td>
-        <td>${esc(r.period || "–")}</td>
-        <td>${statusPill(r.status)}</td>
-        <td>${esc(r.interval || "–")}</td>
-        <td>${esc(r.prior || "–")}</td>
-        <td><div>${esc(r.source || "–")}</div><div class="item-rel">${esc(r.as_of || "")}</div></td>
-        <td><div class="item-rel">${esc(r.rationale || "")}</div></td>
+        ${cell(`<div class="item-title">${esc(r.variable)}</div>`, L.colVariable)}
+        ${cell(`${esc(r.value)}${r.unit ? " " + esc(r.unit) : ""}${qBadge(r.quality)}`, L.colValue, "num r")}
+        ${cell(esc(r.period || "–"), L.colPeriod)}
+        ${cell(statusPill(r.status), L.colStatus)}
+        ${cell(esc(r.interval || "–"), L.colInterval)}
+        ${cell(esc(r.prior || "–"), L.colPrior)}
+        ${cell(`<div>${esc(r.source || "–")}</div><div class="item-rel">${esc(r.as_of || "")}</div>`, L.colSource)}
+        ${cell(`<div class="item-rel">${esc(r.rationale || "")}</div>`, L.colRationale)}
       </tr>`;
     }
   }
@@ -590,22 +649,24 @@ function renderBaseline(data, L){
     qs("baselineNote").textContent = data.baseline_note || "";
     return;
   }
-  let html = `<table><thead><tr>
-    <th>${esc(L.colVariable)}</th>
-    <th class="r">${esc(L.colStaff)}</th>
-    <th class="r">${esc(L.colPrev)}</th>
-    <th class="r">${esc(L.colChange)}</th>
-    <th class="r">${esc(L.colOfficial)}</th>
-    <th>${esc(L.colSource)}</th>
+  let html = `<table class="data-tbl baseline-tbl"><colgroup>
+    <col class="c-var"><col class="c-staff"><col class="c-prev"><col class="c-chg"><col class="c-off"><col class="c-src">
+  </colgroup><thead><tr>
+    ${headCell(L.colVariable)}
+    ${headCell(L.colStaff, "Staff", "r")}
+    ${headCell(L.colPrev, null, "r")}
+    ${headCell(L.colChange, null, "r")}
+    ${headCell(L.colOfficial, "Official", "r")}
+    ${headCell(L.colSource, "Source")}
   </tr></thead><tbody>`;
   for (const r of rows) {
     html += `<tr>
-      <td><div class="item-title">${esc(r.variable)}</div></td>
-      <td class="num r">${esc(r.staff || "–")}${qBadge(r.quality || "d")}</td>
-      <td class="r">${esc(r.previous || "–")}</td>
-      <td class="r">${esc(r.change || "–")}</td>
-      <td class="r">${esc(r.official || "–")}</td>
-      <td><div>${esc(r.source || "–")}</div><div class="item-rel">${esc(r.as_of || "")}</div></td>
+      ${cell(`<div class="item-title">${esc(r.variable)}</div>`, L.colVariable)}
+      ${cell(`${esc(r.staff || "–")}${qBadge(r.quality || "d")}`, L.colStaff, "num r")}
+      ${cell(esc(r.previous || "–"), L.colPrev, "r")}
+      ${cell(esc(r.change || "–"), L.colChange, "r")}
+      ${cell(esc(r.official || "–"), L.colOfficial, "r")}
+      ${cell(`<div>${esc(r.source || "–")}</div><div class="item-rel">${esc(r.as_of || "")}</div>`, L.colSource)}
     </tr>`;
   }
   html += `</tbody></table>`;
@@ -616,18 +677,20 @@ function renderBaseline(data, L){
 function renderRecent(data, L){
   const rows = data.recent_data || [];
   if (!rows.length) { qs("recentTbl").innerHTML = `<p class="notice">${esc(L.empty)}</p>`; return; }
-  let html = `<table><thead><tr>
-    <th>${esc(L.colRelease)}</th>
-    <th>${esc(L.colActual)}</th>
-    <th>${esc(L.colPrior)}</th>
-    <th>${esc(L.colWhy)}</th>
+  let html = `<table class="data-tbl recent-tbl"><colgroup>
+    <col class="c-rel"><col class="c-act"><col class="c-pri"><col class="c-why">
+  </colgroup><thead><tr>
+    ${headCell(L.colRelease)}
+    ${headCell(L.colActual)}
+    ${headCell(L.colPrior)}
+    ${headCell(L.colWhy)}
   </tr></thead><tbody>`;
   for (const r of rows) {
     html += `<tr>
-      <td><div class="item-title">${esc(r.release)}</div><div class="item-rel">${esc(r.date || "")}${r.quality ? qBadge(r.quality) : ""}</div></td>
-      <td>${esc(r.actual || "–")}</td>
-      <td>${esc(r.prior || "–")}</td>
-      <td><div class="item-rel">${esc(r.why || "")}</div></td>
+      ${cell(`<div class="item-title">${esc(r.release)}</div><div class="item-rel">${esc(r.date || "")}${r.quality ? qBadge(r.quality) : ""}</div>`, L.colRelease)}
+      ${cell(esc(r.actual || "–"), L.colActual)}
+      ${cell(esc(r.prior || "–"), L.colPrior)}
+      ${cell(`<div class="item-rel">${esc(r.why || "")}</div>`, L.colWhy)}
     </tr>`;
   }
   html += `</tbody></table>`;
@@ -638,18 +701,20 @@ function renderRecent(data, L){
 function renderCal(data, L){
   const rows = data.calendar || [];
   if (!rows.length) { qs("calTbl").innerHTML = `<p class="notice">${esc(L.emptyCal)}</p>`; return; }
-  let html = `<table><thead><tr>
-    <th>${esc(L.colDate)}</th>
-    <th>${esc(L.colEvent)}</th>
-    <th>${esc(L.colTime)}</th>
-    <th>${esc(L.colFocus)}</th>
+  let html = `<table class="data-tbl cal-tbl"><colgroup>
+    <col class="c-date"><col class="c-evt"><col class="c-time"><col class="c-why">
+  </colgroup><thead><tr>
+    ${headCell(L.colDate)}
+    ${headCell(L.colEvent, "Event")}
+    ${headCell(L.colTime, "Time")}
+    ${headCell(L.colFocus)}
   </tr></thead><tbody>`;
   for (const r of rows) {
     html += `<tr>
-      <td class="num">${esc(r.date)}</td>
-      <td><div class="item-title">${esc(r.event)}</div></td>
-      <td>${esc(r.time || "–")}</td>
-      <td><div class="item-rel">${esc(r.why || "")}</div></td>
+      ${cell(esc(r.date), L.colDate, "num")}
+      ${cell(`<div class="item-title">${esc(r.event)}</div>`, L.colEvent)}
+      ${cell(esc(r.time || "–"), L.colTime)}
+      ${cell(`<div class="item-rel">${esc(r.why || "")}</div>`, L.colFocus)}
     </tr>`;
   }
   html += `</tbody></table>`;
@@ -668,10 +733,10 @@ function renderStaff(data){
   qs("staffBody").innerHTML = html || `<p class="muted">–</p>`;
   const t = sv.taylor;
   if (t && (t.rows || t.note || t.result)) {
-    let th = `<table><thead><tr><th>${esc(t.title || "Taylor-type diagnostic (d)")}</th><th>Assumptions / inputs</th><th class="r">Result</th></tr></thead><tbody>`;
+    let th = `<table class="data-tbl taylor-tbl"><colgroup><col class="c-lab"><col class="c-in"><col class="c-out"></colgroup><thead><tr>${headCell(t.title || "Taylor-type diagnostic (d)")}${headCell("Assumptions / inputs")}${headCell("Result", null, "r")}</tr></thead><tbody>`;
     const rows = t.rows || [{inputs: t.assumptions || "", result: t.result || ""}];
     for (const r of rows) {
-      th += `<tr><td>${esc(r.label || t.note || "Own calculation, not an optimal-policy estimate")}</td><td>${esc(r.inputs || t.assumptions || "")}</td><td class="r">${esc(r.result || t.result || "")}${qBadge("d")}</td></tr>`;
+      th += `<tr>${cell(esc(r.label || t.note || "Own calculation, not an optimal-policy estimate"), t.title || "Taylor-type diagnostic (d)")}${cell(esc(r.inputs || t.assumptions || ""), "Assumptions / inputs")}${cell(`${esc(r.result || t.result || "")}${qBadge("d")}`, "Result", "r")}</tr>`;
     }
     th += `</tbody></table>`;
     qs("taylorTbl").innerHTML = th;
