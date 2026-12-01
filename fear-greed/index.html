@@ -89,6 +89,31 @@ footer{padding:0 0 40px}
   .g-val{font-size:36px}
   .banner{padding:10px 16px}
 }
+
+.state-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:800px){.state-row{grid-template-columns:minmax(0,1fr)}}
+.state-box .k{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.state-box .v{display:block;font-size:18px;font-weight:650;margin-top:4px}
+.state-box .d{display:block;font-size:12px;color:var(--text-2);margin-top:4px}
+.pill-off{background:var(--neutral-bg);color:var(--text-2);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600}
+.verdict{background:var(--surface-2);border-left:3px solid var(--amber);padding:10px 14px;margin:0 0 14px}
+img.chart{max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+.cap{font-size:12px;color:var(--text-2);margin:6px 0 0}
+
+.orient-box{border-left:3px solid var(--accent)}
+.orient-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+@media (max-width:800px){.orient-grid{grid-template-columns:minmax(0,1fr)}}
+.orient-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+@media (max-width:900px){.orient-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.orient-box .caveat-line{margin:12px 0 0;font-size:12.5px;color:var(--text-2)}
+
+.orient-hero{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:800px){.orient-hero{grid-template-columns:minmax(0,1fr)}}
+.orient-box .g-val{font-size:36px}
+.orient-box .g-meta{max-width:280px;margin-left:auto;margin-right:auto}
+
+
+
 </style>
 <style>#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}#sitenav a:hover{background:#1e293b}#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}</style>
 </head>
@@ -138,6 +163,46 @@ footer{padding:0 0 40px}
       </div>
       <p class="note like-note">Not like-for-like: 19 Nov, 13 Nov and 21 Oct include the high-yield component; 25 Nov does not.</p>
     </article>
+
+    <article class="card orient-box" id="kurzfristigeOrientierung">
+      <div class="sec-head" style="padding:0 0 8px;border:0">
+        <h3 style="margin:0;font-size:16px">Kurzfristige Orientierung (1M)</h3>
+        <span class="hint">Entry into inversion · derived state only · US close 27 Nov 2026</span>
+      </div>
+      <div class="orient-hero">
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="-18 0 316 178" role="img" aria-label="Term structure zone: flach, as of 27 Nov 2026. Derived state only, no index levels.">
+  <path d="M 32.00 132.00 A 108.00 108.00 0 0 1 248.00 132.00" fill="none" stroke="#e2e7ee" stroke-width="16" stroke-linecap="butt"/>
+  <path d="M 32.00 132.00 A 108.00 108.00 0 0 1 86.00 38.47" fill="none" stroke="#c4514c" stroke-width="16" stroke-linecap="butt"/>
+  <path d="M 86.00 38.47 A 108.00 108.00 0 0 1 194.00 38.47" fill="none" stroke="#8a96a8" stroke-width="16" stroke-linecap="butt"/>
+  <path d="M 194.00 38.47 A 108.00 108.00 0 0 1 248.00 132.00" fill="none" stroke="#2e8b5a" stroke-width="16" stroke-linecap="butt"/>
+  <line x1="140.00" y1="132.00" x2="140.00" y2="34.00" stroke="#14305a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="140.00" cy="132.00" r="5.5" fill="#14305a"/>
+  <text x="29.1" y="72.0" text-anchor="middle" fill="#8391a6" font-size="8.5">Invertiert</text>
+  <text x="29.1" y="83.0" text-anchor="middle" fill="#8391a6" font-size="8.5">(Stress)</text>
+  <text x="140.0" y="12.0" text-anchor="middle" fill="#8391a6" font-size="8.5">flach</text>
+  <text x="250.9" y="72.0" text-anchor="middle" fill="#8391a6" font-size="8.5">Contango</text>
+  <text x="250.9" y="83.0" text-anchor="middle" fill="#8391a6" font-size="8.5">(ruhig)</text>
+</svg>
+          <div class="g-val">flach</div>
+          <div class="g-meta">Stand: Zone per 27 Nov 2026, Quelle Cboe (abgeleiteter Zustand)</div>
+        </div>
+        <div>
+      <div class="orient-grid">
+        <div class="state-box"><span class="k">Inverted?</span><span class="v">No</span><span class="d">VIX was not above VIX3M at the 27 Nov 2026 close. The barometer on the left shows the zone flach, not deep contango.</span></div>
+        <div class="state-box"><span class="k">Current state since</span><span class="v">27 Nov 2026</span><span class="d">One session in the current non-inverted state as of that close, after 7 inverted sessions.</span></div>
+        <div class="state-box"><span class="k">Last inversion entry</span><span class="v">17 Nov 2026</span><span class="d">First day of the most recent inversion (17–25 Nov, 7 sessions). The 1-month forward window from that entry is not yet complete.</span></div>
+      </div>
+      <div class="orient-stats">
+        <div class="state-box"><span class="k">Holdout, 1 month</span><span class="v">n = 21 · n eff. 21</span><span class="d">Enter inversion, 21 sessions, 30-calendar-day spacing. Windows do not overlap.</span></div>
+        <div class="state-box"><span class="k">Hit rate</span><span class="v">76.2%</span><span class="d">Against a 68.3% base rate. Binomial p = 0.49. Not statistically significant.</span></div>
+        <div class="state-box"><span class="k">Mean return</span><span class="v">+2.5%</span><span class="d">Against +1.3% unconditionally. iid-bootstrap p = 0.17 (t-test 0.18). Not statistically significant in the holdout.</span></div>
+        <div class="state-box"><span class="k">Status</span><span class="v">Exploratory</span><span class="d">Comparison rule, selected for this box after the holdout results were known. Not statistically significant.</span></div>
+      </div>
+        </div>
+      </div>
+      <p class="orient-box caveat-line"><b>Comparison rule, exploratory, not statistically significant in the holdout.</b> “Enter inversion” (first day with VIX/VIX3M &gt; 1) was a predeclared standalone comparator in the 1 Dec 2026 run, not a separately validated study. It was selected for this box after the holdout results were known (results at 07:42, box request at 07:50 Europe/Zurich). The 30-calendar-day spacing means the 21 one-month windows do not overlap (n effective = 21). The iid-bootstrap p-value for the mean is 0.17 (t-test 0.18); the binomial p-value for the hit rate is 0.49. A price-return backtest is not a trading recommendation. The barometer shows only the zone: Contango (ruhig) if the derived ratio is below 0.95; flach from 0.95 through 1.00 inclusive; invertiert (Stress) above 1, which is the predeclared backtest rule. The needle is drawn at the midpoint of the current zone, not at the numerical ratio. Raw VIX3M prints and the numerical ratio are omitted because Cboe historical index values generally require a data agreement for redistribution.</p>
+    </article>
   </section>
 
   <section aria-labelledby="hComp">
@@ -180,7 +245,7 @@ footer{padding:0 0 40px}
     <div class="sec-head"><h2 id="hBt">5 · What the backtests show</h2><span class="hint">Holdout from 1 Jan 2019 · backtests run 22 Nov 2026, data to 20 Nov 2026</span></div>
     <article class="card">
       <div class="prose">
-        <p><b>No statistically significant edge</b> for the predeclared trading rules: buy when the composite leaves Extreme Fear and measure the next 21 sessions; sell when it leaves Extreme Greed and measure the next 63 sessions. Signals use the close on day t, with a fictitious fill on the next close. The S&amp;P 500 price index is used (no dividends). In-sample ends 31 Dec 2018; the holdout starts 1 Jan 2019 and was not used to set thresholds. Backtests were run on 22 Nov 2026, on data through 20 Nov 2026.</p>
+        <p><b>No statistically significant edge</b> for the predeclared trading rules: buy when the composite leaves Extreme Fear and measure the next 21 sessions; sell when it leaves Extreme Greed and measure the next 63 sessions. Signals use the close on day t, with a fictitious fill on the next close. The S&amp;P 500 price index is used (no dividends). In-sample ends 31 Dec 2018; the holdout starts 1 Jan 2019 and was not used to set thresholds. Backtests were run on 22 Nov 2026, on data through 20 Nov 2026. The p-values in this section use that 22 Nov stationary block bootstrap with a short block length (seed 20261122) and therefore differ from the section 6 p-values, which use an iid bootstrap; for the buy rule, the mean p versus base is 0.133 here and 0.237 in section 6.</p>
         <p>Holdout, leave-Extreme-Fear <b>buy / 1 month</b>: 10 signals (9 Apr 2020 to 17 Mar 2026), hit ratio 70.0% against a 68.3% base rate (bootstrap p = 0.657); mean price return +3.0% against +1.3% (p vs base = 0.133). Holdout, leave-Extreme-Greed <b>sell / 3 months</b>: 22 signals (25 Feb 2019 to 29 May 2026). The sell hit ratio is the share of windows with a negative price return: 27.3% against 24.0% (p = 0.734). The mean 63-session return after those signals was still +2.8%, versus +3.7% unconditionally (p = 0.279).</p>
         <p>A second, also predeclared, test treats an <b>entry into Extreme Fear</b> (composite crossing below 25) as a portfolio filter on 3-month and 6-month horizons, on the S&amp;P 500 price index and on an investment-grade credit excess-return approximation (licensed source; raw series not shown). Holdout results for the official threshold, with no trend filter:</p>
       </div>
@@ -211,6 +276,55 @@ footer{padding:0 0 40px}
       <p class="note">Hit ratio is the share of signals with a positive forward return. p-values are two-sided stationary block-bootstrap tests (2,000 replications, seed 20261122) against the unconditional base rate in the same holdout window. n effective accounts for overlapping forward windows. None of these four official-threshold tests survives Holm–Bonferroni correction in the predeclared primary family (adjusted p = 1.00, 1.00, 0.819 and 1.00). An approximate White reality check on that family has p = 1.00. Inner thresholds at 20 and 15 produced some formal Holm survivors, but each had fewer than 10 holdout signals and is marked not interpretable. Use the composite as a <b>portfolio filter</b>, not as a trading signal.</p>
     </article>
   </section>
+
+  <section aria-labelledby="hTerm">
+    <div class="sec-head"><h2 id="hTerm">6 · Term structure and the combo backtest</h2><span class="hint">Rules frozen 1 Dec 2026 07:35 Europe/Zurich, before the run · holdout from 1 Jan 2019 · common sample from 18 Sep 2009</span></div>
+    <article class="card">
+      <div class="prose">
+        <p class="verdict"><b>No demonstrated incremental value</b> from filtering the existing Fear &amp; Greed signals on an inverted VIX/VIX3M term structure, under the predeclared holdout test. The buy filter leaves only three holdout cases (too few to test). The sell filter never triggers in the holdout (n = 0). Seven of the eleven holdout Extreme-Fear entries occurred on an inverted day; the combo list has n = 9 because the 30-calendar-day spacing is applied after the filter, which admits two later dates (26 Jan 2022 and 29 Sep 2022) that are not in the unfiltered Fear &amp; Greed list. The filtered means and hit rates do not beat Fear &amp; Greed alone. The standalone “enter inversion” comparator is <b>not statistically significant</b> in the holdout.</p>
+        <p>The combo keeps an existing F&amp;G signal only if the term structure is inverted (derived ratio &gt; 1) on signal day t; the 30-calendar-day spacing is then applied to the filtered list. Execution remains the next close; the S&amp;P 500 price index is used (no dividends). In-sample ends 31 Dec 2018; the holdout from 1 Jan 2019 was evaluated once. The common sample starts on 18 Sep 2009 (first Cboe VIX3M print) and, for this run, ends on 20 Nov 2026 (last composite used in the backtest). Inversion occurred on 330 of 4,321 common sessions (7.6%).</p>
+      </div>
+      <figure>
+        <img class="chart" src="charts/term_state_derived.png" alt="Fear and Greed composite with shaded sessions when the VIX to VIX3M term structure was inverted. No Cboe index levels are shown.">
+        <p class="cap">Derived state only: red shading marks sessions with an inverted term structure. The composite is the published staff series. The numerical VIX/VIX3M series is kept internal.</p>
+      </figure>
+      <div class="tblwrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Horizon</th>
+              <th class="num">n</th>
+              <th class="num">n eff.</th>
+              <th class="num">Hit</th>
+              <th class="num">Base hit</th>
+              <th class="num">p hit</th>
+              <th class="num">Mean</th>
+              <th class="num">Base mean</th>
+              <th class="num">p mean</th>
+              <th class="num">vs F&amp;G alone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>F&amp;G buy (leave Extreme Fear)</td><td>1 month (21)</td><td class="num">10</td><td class="num">10</td><td class="num">70.0%</td><td class="num">68.3%</td><td class="num">1.00</td><td class="num">+3.0%</td><td class="num">+1.3%</td><td class="num">0.237</td><td class="num">—</td></tr>
+            <tr><td>Combo buy (F&amp;G buy and inverted)</td><td>1 month (21)</td><td class="num">3</td><td class="num">3</td><td class="num">100%</td><td class="num">68.3%</td><td class="num">n&lt;5</td><td class="num">+6.0%</td><td class="num">+1.3%</td><td class="num">n&lt;5</td><td class="num">n&lt;5, descriptive only</td></tr>
+            <tr><td>Term alone (enter inversion)</td><td>1 month (21)</td><td class="num">21</td><td class="num">21</td><td class="num">76.2%</td><td class="num">68.3%</td><td class="num">0.49</td><td class="num">+2.5%</td><td class="num">+1.3%</td><td class="num">0.172</td><td class="num">comparator, exploratory; not significant</td></tr>
+            <tr><td>F&amp;G sell (leave Extreme Greed)</td><td>3 months (63)</td><td class="num">22</td><td class="num">14.5</td><td class="num">27.3%</td><td class="num">24.0%</td><td class="num">0.80</td><td class="num">+2.8%</td><td class="num">+3.7%</td><td class="num">0.405</td><td class="num">—</td></tr>
+            <tr><td>Combo sell (F&amp;G sell and inverted)</td><td>3 months (63)</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">24.0%</td><td class="num">—</td><td class="num">—</td><td class="num">+3.7%</td><td class="num">—</td><td class="num">n = 0; filter never fires</td></tr>
+            <tr><td>F&amp;G Extreme Fear entry</td><td>3 months (63)</td><td class="num">11</td><td class="num">8.6</td><td class="num">81.8%</td><td class="num">76.0%</td><td class="num">1.00</td><td class="num">+6.9%</td><td class="num">+3.7%</td><td class="num">0.147</td><td class="num">—</td></tr>
+            <tr><td>Combo Extreme Fear entry</td><td>3 months (63)</td><td class="num">9</td><td class="num">6.8</td><td class="num">77.8%</td><td class="num">76.0%</td><td class="num">1.00</td><td class="num">+6.4%</td><td class="num">+3.7%</td><td class="num">0.291</td><td class="num">mean −0.5 pp, hit −4.0 pp vs F&amp;G (iid p = 0.88 / Fisher 1.00)</td></tr>
+            <tr><td>F&amp;G Extreme Fear entry</td><td>6 months (126)</td><td class="num">11</td><td class="num">6.8</td><td class="num">72.7%</td><td class="num">78.4%</td><td class="num">0.71</td><td class="num">+10.0%</td><td class="num">+7.5%</td><td class="num">0.515</td><td class="num">—</td></tr>
+            <tr><td>Combo Extreme Fear entry</td><td>6 months (126)</td><td class="num">9</td><td class="num">5.7</td><td class="num">77.8%</td><td class="num">78.4%</td><td class="num">1.00</td><td class="num">+11.8%</td><td class="num">+7.5%</td><td class="num">0.278</td><td class="num">mean +1.8 pp, hit +5.1 pp vs F&amp;G (iid p = 0.72 / Fisher 1.00)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose" style="margin-top:14px">
+        <p>Hit rates for buy and Extreme-Fear rules are the share of windows with a positive price return; for the sell rule, the share with a negative return. The p-values in this table replace an earlier stationary block bootstrap whose block length equalled the forward horizon. That method understated uncertainty (the p-values in the previous version of this table, and the gap to the section 5 figures, were a consequence of the method, not of the random seed). The primary test for the mean is now an iid bootstrap of the n signal returns against the unconditional base (2,000 draws, seed 20261201, two-sided). A two-sided t-test is the cross-check: 0.305 (F&amp;G buy), 0.184 (enter inversion), 0.418 (F&amp;G sell), 0.196 / 0.327 (Extreme Fear 3M, F&amp;G / combo) and 0.526 / 0.305 (6M). Hit-rate p-values are exact two-sided binomial tests against the base rate. n effective uses a Bartlett kernel on the session distance of execution dates, as in section 5. The 21 one-month “enter inversion” windows do not overlap. The holdout point estimates for the unfiltered F&amp;G buy and sell rules still match the 22 Nov 2026 run (10 signals, 70.0%, +3.0%; 22 signals, 27.3%, +2.8%).</p>
+        <p>A predeclared sensitivity that treats a flat term structure (ratio exactly 1) as inverted produced the same holdout counts as the main rule on this sample. In-sample, the combo buy had n = 6, hit 66.7% and mean +3.4% against a +0.9% / 66.6% base; that is not used to retune the rule.</p>
+        <p>The standalone “enter inversion” comparator (n = 21, n effective = 21, 1-month) is shown in the Kurzfristige Orientierung (1M) box above. It was a predeclared comparator, not a separately validated rule, and it was selected for that box after the holdout results were known, so the display choice is exploratory. It is not statistically significant in the holdout (iid-bootstrap p = 0.172, t-test 0.184, binomial hit p = 0.49). A price-return backtest is not a trading recommendation.</p>
+      </div>
+    </article>
+  </section>
 </main>
 <footer class="wrap">
   <div class="caveat" id="caveat">
@@ -218,10 +332,13 @@ footer{padding:0 0 40px}
     <ul>
       <li><b>As of.</b> Composite 34.9 (Fear) at the US cash close on 25 Nov 2026. Retrieved 26 Nov 2026 06:45 Europe/Zurich. The 23 Nov 2026 US cash session had not closed; an incomplete Yahoo VIX bar for that date was dropped.</li>
       <li><b>Sources and lags.</b> VIX: FRED VIXCLS as the primary series, with one Yahoo VIX tail day after 19 Nov 2026 (overlap on 19 Nov, relative difference 1.88×10⁻⁸). S&amp;P 500: Yahoo ^GSPC for the latest close; FRED SP500 last official value 19 Nov 2026. IWM and SPY from Yahoo. A licensed high-yield credit spread via FRED is used in the composite when published; it was last available on 19 Nov 2026 and was not filled forward, so 25 Nov 2026 uses 4 of 5 live components. Official FRED VIX and S&amp;P 500 closes also lag the as-of date by one session.</li>
-      <li><b>Licensing.</b> The published number is a derived equal-weighted composite and is marked as such. Raw levels and the score series of the licensed high-yield component are not shown. The investment-grade excess-return backtest uses a licensed corporate spread series; that raw series is not shown. ETF put/call is permanently excluded because no free history was available at the 22 Nov 2026 method freeze.</li>
+      <li><b>Licensing.</b> The published number is a derived equal-weighted composite and is marked as such. Raw levels and the score series of the licensed high-yield component are not shown. The investment-grade excess-return backtest uses a licensed corporate spread series; that raw series is not shown. ETF put/call is permanently excluded because no free history was available at the 22 Nov 2026 method freeze. VIX3M is a Cboe index. End-of-day history is available from Cboe for personal or research use; Cboe’s North American data policies generally require a Data Agreement to redistribute historical index values, including in charts. This page therefore shows only a derived boolean state and duration, not VIX3M levels and not a reconstructable ratio series. VIX levels on this page remain the existing inverted 252-session percentile component, not a raw VIX time series.</li>
       <li><b>Returns.</b> Backtests use the S&amp;P 500 price index, so long returns omit dividends (typically about 0.1–0.2 percentage points per month, or roughly 0.6–2.0 points over the 3- and 6-month horizons). The credit test is an approximation with a fixed duration of 7, not an official index excess return; convexity, defaults and financing costs are not modelled. Results are gross of transaction costs.</li>
       <li><b>Comparisons.</b> Previous-close, 1-week, 1-month and 1-year readings are the official composites for those sessions. When the mix of components differs from the as-of date, that is noted. Alternative same-basket values are not published, because they could be used to recover a licensed component score.</li>
-      <li><b>Inference.</b> Forward windows overlap, so raw n overstates independent cases; n effective is also shown. Holdout samples are small (10 buy signals; 11 Extreme Fear entries). A price-return backtest is not a trading recommendation.</li>
+      <li><b>Inference.</b> Where forward windows overlap, raw n overstates independent cases and n effective is also shown (Bartlett kernel on execution-date distances). The 1-month enter-inversion and F&amp;G buy windows do not overlap (n effective = n). Holdout samples are small (10 buy signals; 11 Extreme Fear entries; 21 enter-inversion signals). A price-return backtest is not a trading recommendation.</li>
+      <li><b>Combo sample.</b> The section 6 backtest is restricted to days with both a valid composite and a valid VIX/VIX3M ratio. VIX is taken from the Cboe daily file and matches FRED VIXCLS on the overlap (median relative difference 0). VIX3M is taken from the Cboe daily file and matches FRED VXVCLS on the overlap (median relative difference 0). Forward returns use Yahoo ^GSPC. One holiday VIX print (26 Nov 2026) is dropped by aligning to the S&amp;P 500 session calendar. Signal dates, returns and counts were produced by executed code; three holdout combo-buy returns were hand-checked against the price file.</li>
+      <li><b>Inference, section 6.</b> The predeclared test for incremental value required a more favourable holdout hit rate and/or mean versus Fear &amp; Greed alone, and that the difference stand against uncertainty when both n ≥ 5. That bar is not met. Combo buy n = 3 and combo sell n = 0 are descriptive only. p-values for the mean are an iid bootstrap of the signal returns versus the base (2,000 draws, seed 20261201), with a t-test as cross-check; hit-rate p-values are exact binomial tests. These replace a block bootstrap whose block length equalled the horizon and which understated uncertainty — the earlier gap to the section 5 p-values was due to that method, not to the seed. The enter-inversion 1-month windows do not overlap (n effective = 21); Extreme Fear and sell windows do (n effective 5.7–14.5). The enter-inversion box was selected for display after the holdout results were known and is exploratory; that rule is not statistically significant in the holdout. Seven of eleven holdout Extreme-Fear entries coincided with inversion; the combo n = 9 is not the same set (spacing applied after the filter). A price-return backtest is not a trading recommendation. Audited 1 Dec 2026 (Auditor: YELLOW, p-values recomputed).</li>
+      <li><b>Term-structure barometer.</b> The gauge in the Kurzfristige Orientierung (1M) box shows only a derived zone, not a ratio reading. Zones: Contango (ruhig) if the derived VIX/VIX3M ratio is below 0.95; flach from 0.95 through 1.00 inclusive; invertiert (Stress) if the ratio is above 1 (the predeclared backtest inversion rule). The needle is placed at the visual midpoint of the active zone, not at the numerical ratio. No VIX or VIX3M levels, and no reconstructable ratio series, are shown.</li>
       <li><b>Quality.</b> Research construction. Not investment advice, not a trading signal, and not an official index.</li>
     </ul>
     <p class="fine">Times are Europe/Zurich unless a US close is named. Method frozen in the internal specification dated 22 Nov 2026, before evaluation. This page does not generate or randomise numbers.</p>
