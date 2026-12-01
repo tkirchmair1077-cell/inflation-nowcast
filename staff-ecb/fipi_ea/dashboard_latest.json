@@ -222,6 +222,28 @@
   "contrib_sum": 2.401,
   "statements": [
     {
+      "date": "2026-11-28",
+      "date_display": "28 Nov 2026",
+      "person": "Boris Vujčić",
+      "role": "Vice-President, ECB",
+      "quote": "Based on the current situation, I think market expectations are likely to prove accurate – as long as nothing unexpected happens between now and then.",
+      "link": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+      "source_label": "Official ECB interview page",
+      "vu": "V",
+      "flag": "hawkish"
+    },
+    {
+      "date": "2026-11-28",
+      "date_display": "28 Nov 2026",
+      "person": "Martin Kocher",
+      "role": "Governor, Oesterreichische Nationalbank; Governing Council member",
+      "quote": "The longer the period of higher energy prices lasts, the likelier it is that we will see second-round effects. We have to be prepared for this in our monetary policy. We can’t allow our interest rate decisions to be…",
+      "link": "https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
+      "source_label": "Official ECB interview page",
+      "vu": "V",
+      "flag": "hawkish"
+    },
+    {
       "date": "2026-11-18",
       "date_display": "18 Nov 2026",
       "person": "Joachim Nagel",
@@ -240,6 +262,17 @@
       "quote": "Indicators of underlying inflation have remained broadly stable, although the early stages of the pricing chain point to upward pressures.",
       "link": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261029~5c5ffe99e5.en.html",
       "source_label": "Official ECB press conference transcript",
+      "vu": "V",
+      "flag": "hawkish"
+    },
+    {
+      "date": "2026-10-29",
+      "date_display": "29 Oct 2026",
+      "person": "Governing Council (monetary policy account)",
+      "role": "Governing Council, via the official account of the 28–29 October 2026 meeting",
+      "quote": "A large number of members [...] could have supported raising interest rates at the current meeting. [...] without pre-committing to a rate hike, the direction of travel was clear, unless the inflation outlook improved…",
+      "link": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
+      "source_label": "Official ECB monetary policy account",
       "vu": "V",
       "flag": "hawkish"
     },
@@ -586,7 +619,7 @@
     }
   ],
   "flag_counts": {
-    "hawkish": 19,
+    "hawkish": 22,
     "dovish": 7,
     "neutral": 2,
     "neutral/unclear": 5
