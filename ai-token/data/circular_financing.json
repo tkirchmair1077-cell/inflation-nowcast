@@ -1,14 +1,14 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-11-30T05:50:00+01:00",
+ "as_of": "2026-12-01T05:55:00+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "The last US session was the shortened 27 Nov session, when CoreWeave closed at $44.15, Oracle at $107.13 and Nvidia at $150.49 (V, Yahoo historical), still well below their October levels. CoreWeave and Nebius go into today's Nasdaq-100 ranking date with reported market caps of about $24.6bn and $26.2bn, below a reported ~$27.5bn cut line; a removal would be announced on 11 Dec and take effect on 21 Dec (market caps U, press reports of 29 Nov; CoreWeave figure reproduced from 10-Q share counts, d; ranking date and top-125 rule V, Nasdaq methodology). Nvidia is reported to require neoclouds to disclose customer lists and per-customer GPU needs before allocating chips, with a right to reclaim hardware if a project slips (U, single paywalled press report of 29 Nov; no second outlet or company statement found). The Federal Reserve's 13 Nov Financial Stability Report names circular financing as an amplifier of AI-related risk and points to off-balance-sheet obligations such as take-or-pay contracts and residual value guarantees (V, Federal Reserve), and S&P's 25 Nov CreditWatch Negative on Nvidia stands (V, S&P). OpenAI's last reported funding step is a first ~$11bn close at a $1.25tn valuation in early November, with the rest of a round of up to $20bn unconfirmed (U); no OpenAI funding friction and no dated vendor CDS close after 20 Nov have been verified, so the alert stays Elevated, not Critical.",
-  "as_of": "2026-11-30T05:50:00+01:00"
+  "text": "Oracle's five-year CDS printed at 361bp on the public swap tape on 30 Nov, after 365bp on 24 Nov and 295bp on 13 Nov (V against irates.today, an aggregator of the DTCC/SEC swap data repository; not the raw tape and not a mark), even as its shares rose 3.1% to $110.44 (V). CoreWeave rose 8.6% to $47.96 and Nebius 6.6% to $95.33 on 30 Nov, the Nasdaq-100 ranking date (V, Yahoo historical). CoreWeave's full market cap is $26.67bn and Nebius's is $27.92bn (V, stockanalysis); against the ~$27.5bn top-125 cut line estimated by IBD/FactSet at the 27 Nov close (U, not an official Nasdaq figure), CoreWeave is below and Nebius slightly above (d). IBD after the 30 Nov close says CoreWeave is 'just short' and Nebius 'makes the cut'; the exact 30 Nov line is U (paywalled), and Nasdaq will announce any change on 11 Dec. Banks are syndicating a $4.3bn six-year CoreWeave loan secured by Nvidia GPUs and Meta's take-or-pay contract at SOFR+325bp and 98.50-99 (V as secondary reports of the Bloomberg launch); the expected investment-grade rating and a reported all-in yield of ~7.9-8% remain U. Its unsecured Oct 2031 notes were at 74.23 with a 17.91% yield on 25 Nov (V, Reuters citing Tradeweb). The Federal Reserve's 13 Nov Financial Stability Report names circular financing as an amplifier of AI-related risk (V), and S&P's 25 Nov CreditWatch Negative on Nvidia stands (V). OpenAI's last reported funding step is a first ~$11bn close at a $1.25tn valuation in early November, with the rest of a round of up to $20bn unconfirmed (U); with no new OpenAI funding friction verified, the alert stays Elevated, not Critical.",
+  "as_of": "2026-12-01T05:55:00+01:00"
  },
  "status": {
-  "current_user_alert": "Elevated (20 Nov, last updated 27 Nov): unchanged. Scan 30 Nov: no new verified Watch-or-higher signal. Two new unverified items: CoreWeave and Nebius face possible Nasdaq-100 removal on 30 Nov closing prices (U), and Nvidia reportedly sets customer-disclosure and reclaim conditions on neocloud GPU allocations (U). Critical not met.",
-  "current_user_alert_as_of": "2026-11-30T05:50:00+01:00",
+  "current_user_alert": "Elevated (20 Nov, last updated 27 Nov): unchanged after the 1 Dec independent check. Morning scan 1 Dec: no new Watch-or-higher signal. Oracle 5y CDS prints on the public swap tape (365bp 24 Nov, 361bp 30 Nov; V against an aggregator of the DTCC/SEC SDR) confirm the earlier press-reported widening; they back Elevated but do not start a new alert. CoreWeave's full market cap on 30 Nov is $26.67bn, not the earlier Class A-only ~$22.4bn figure; the name remains below the 27 Nov ~$27.5bn cut-line estimate (d). Critical not met.",
+  "current_user_alert_as_of": "2026-12-01T05:55:00+01:00",
   "outstanding_watches": [
    {
     "date": "2026-11-24",
@@ -97,6 +97,205 @@
   ]
  },
  "items": [
+  {
+   "id": "oracle-cds-public-tape-2026-11-30",
+   "tone": "negative",
+   "event_time": "2026-11-30T22:00:00+01:00",
+   "as_of": "2026-11-30",
+   "node": "Oracle (OpenAI-backlog compute supplier) / OpenAI as counterparty",
+   "title": "Oracle 5y CDS prints 361bp on the public swap tape on 30 Nov (single trade), up 44bp in a week and near its highest reading, while the shares rise 3.1% to $110.44 (V)",
+   "relationship": "Oracle's credit is the funding channel for its OpenAI-linked data-center build. Wider Oracle CDS raises the cost of the debt and leases that turn OpenAI's compute commitments into Oracle revenue, so any doubt about OpenAI's ability to pay shows up first in Oracle's credit.",
+   "figures": [
+    {
+     "label": "Oracle 5y CDS, 30 Nov",
+     "value": "361",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle 5y CDS, 24 Nov",
+     "value": "365",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Change vs one week / one month",
+     "value": "+44 / +68",
+     "unit": "bp",
+     "quality": "d"
+    },
+    {
+     "label": "Press-reported record level",
+     "value": "371",
+     "unit": "bp",
+     "quality": "U"
+    },
+    {
+     "label": "Oracle close 30 Nov",
+     "value": "110.44",
+     "unit": "USD",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "irates.today: Oracle CDS spread and shares on the public tape (SEC SBS tape via DTCC), read 1 Dec 2026",
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "Yahoo Finance, 30 Nov 2026: Oracle stock is crumbling as investors rush to insure against potential debt disaster",
+     "url": "https://finance.yahoo.com/technology/article/oracle-stock-is-crumbling-as-investors-rush-to-insure-against-potential-debt-disaster-183546044.html"
+    },
+    {
+     "title": "stockanalysis.com: ORCL price history",
+     "url": "https://stockanalysis.com/stocks/orcl/history/"
+    },
+    {
+     "title": "Yahoo Finance historical prices ORCL",
+     "url": "https://finance.yahoo.com/quote/ORCL/history/"
+    },
+    {
+     "title": "irates.today: CoreWeave CDS on the public tape, read 1 Dec 2026",
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": "irates.today: Nvidia CDS on the public tape, read 1 Dec 2026",
+     "url": "https://irates.today/name/nvidia.html"
+    }
+   ]
+  },
+  {
+   "id": "neocloud-nasdaq100-close-2026-11-30",
+   "tone": "neutral",
+   "event_time": "2026-11-30T22:00:00+01:00",
+   "as_of": "2026-11-30",
+   "node": "CoreWeave / Nebius (neoclouds) / Nvidia as shareholder",
+   "title": "30 Nov ranking-date closes: CoreWeave +8.6% to $47.96 (full market cap $26.67bn), Nebius +6.6% to $95.33 ($27.92bn); vs the ~$27.5bn cut line at the 27 Nov close, CoreWeave is below and Nebius slightly above (d)",
+   "relationship": "Nvidia holds equity in both CoreWeave and Nebius. A lower share price lowers Nvidia's marks and raises the cost of new equity for the neoclouds, which matters because they fund GPU purchases from Nvidia.",
+   "figures": [
+    {
+     "label": "CoreWeave close 30 Nov",
+     "value": "47.96",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave full market cap, 30 Nov",
+     "value": "26.67",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius close 30 Nov",
+     "value": "95.33",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius market cap, 30 Nov",
+     "value": "27.92",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Reported cut line (top-125 rule)",
+     "value": "~27.5",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Nvidia close 30 Nov",
+     "value": "152.55",
+     "unit": "USD",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance historical prices CRWV",
+     "url": "https://finance.yahoo.com/quote/CRWV/history/"
+    },
+    {
+     "title": "Yahoo Finance historical prices NBIS",
+     "url": "https://finance.yahoo.com/quote/NBIS/history/"
+    },
+    {
+     "title": "Yahoo Finance historical prices NVDA",
+     "url": "https://finance.yahoo.com/quote/NVDA/history/"
+    },
+    {
+     "title": "stockanalysis.com: CRWV market cap",
+     "url": "https://stockanalysis.com/stocks/crwv/market-cap/"
+    },
+    {
+     "title": "stockanalysis.com: NBIS market cap",
+     "url": "https://stockanalysis.com/stocks/nbis/market-cap/"
+    },
+    {
+     "title": "Investor's Business Daily, 29 Nov 2026: CoreWeave and Nebius face Nasdaq 100 axe (27 Nov cut-line estimate)",
+     "url": "https://www.investors.com/news/coreweave-nebius-nasdaq-100-reconstitution-nvidia-anthropic-gm-strategy/"
+    }
+   ]
+  },
+  {
+   "id": "coreweave-meta-loan-launch-2026-11-30",
+   "tone": "neutral",
+   "event_time": "2026-11-30T13:49:00+01:00",
+   "as_of": "2026-11-30",
+   "node": "CoreWeave (neocloud) / Meta as contract counterparty / Nvidia as GPU supplier",
+   "title": "Banks launch syndication of a $4.3bn six-year secured CoreWeave loan backed by GPUs and the Meta take-or-pay contract, talked at SOFR+325bp and 98.50-99 OID (V as secondary reports of the Bloomberg launch); expected investment-grade rating remains U",
+   "relationship": "CoreWeave funds Nvidia GPUs for Meta through debt secured on those GPUs and on Meta's take-or-pay payments. The loan's reported expected investment-grade rating rests on Meta's credit, not CoreWeave's, so the risk moves to the collateral value of the GPUs and to the Meta contract. CoreWeave's unsecured debt stays expensive.",
+   "figures": [
+    {
+     "label": "Loan size",
+     "value": "4.3",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Price talk",
+     "value": "SOFR+325bp, OID 98.50-99.00, 0% floor, six-year tenor",
+     "unit": "spread/price",
+     "quality": "V"
+    },
+    {
+     "label": "Expected investment-grade rating",
+     "value": "expected IG, not assigned",
+     "unit": "rating",
+     "quality": "U"
+    },
+    {
+     "label": "Reported all-in yield",
+     "value": "~7.9-8",
+     "unit": "%",
+     "quality": "U"
+    },
+    {
+     "label": "Comparison: CoreWeave unsecured Oct 2031 notes",
+     "value": "17.91",
+     "unit": "%",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Bloomberg, 30 Nov 2026: CoreWeave Kicks Off Sale of $4.3 Billion Loan Tied to Meta",
+     "url": "https://www.bloomberg.com/news/articles/2026-11-30/coreweave-kicks-off-sale-of-4-3-billion-chip-loan-tied-to-meta"
+    },
+    {
+     "title": "Investing.com, 30 Nov 2026: CoreWeave seeks $4.3 billion loan to finance GPU infrastructure for Meta contract",
+     "url": "https://www.investing.com/news/stock-market-news/coreweave-seeks-43-billion-loan-to-finance-gpu-infrastructure-for-meta-contract-5055625"
+    },
+    {
+     "title": "SEC EDGAR: CoreWeave (CIK 0001769628) 8-K filings; latest at check date is 10 Nov (items 2.02 and 9.01)",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001769628&type=8-K"
+    },
+    {
+     "title": "Reuters via Investing.com, 25 Nov 2026: Tradeweb data on CoreWeave Oct 2031 notes (74.23, 17.91% yield)",
+     "url": "https://www.investing.com/news/stock-market-news/ai-credit-default-swap-spreads-widen-on-unease-over-cash-flow-5049729"
+    }
+   ]
+  },
   {
    "id": "neocloud-nasdaq100-ranking-2026-11-30",
    "tone": "negative",
@@ -2299,6 +2498,8 @@
   }
  ],
  "caveats": [
+  "1 Dec AM, updated after the independent check (~05:46 CET): Oracle CDS levels are V against irates.today, which aggregates the DTCC/SEC swap data repository; they are not the raw tape and not a mark. The 371bp record is V only as a press citation, not a tape print; no public non-press close or mark was found. 30 Nov closes are V against Yahoo historical pages (matching stockanalysis). CoreWeave's full market cap is $26.67bn (556.13m shares, stockanalysis 30 Nov); the earlier ~$22.35bn MarketBeat figure is Class A only and has been replaced. Nebius is $27.92bn. The ~$27.5bn top-125 cut line is an IBD/FactSet estimate at the 27 Nov close, not an official Nasdaq figure; (d) CoreWeave is below that line and Nebius slightly above. IBD after the 30 Nov close says CoreWeave is 'just short' and Nebius 'makes the cut'; the exact 30 Nov line is U (paywalled). Nasdaq announces on 11 Dec.",
+  "30 Nov PM, updated after the 1 Dec independent check: no CoreWeave 8-K for the loan (latest EDGAR 8-K is 10 Nov, items 2.02 and 9.01). No Moody's, S&P or Fitch report found; 'expected investment grade' remains U (unnamed Bloomberg source). Loan terms ($4.3bn, six years, SOFR+325, issue price 98.50-99, 0% floor) are V only as secondary reports of the Bloomberg launch. The all-in yield of ~7.9-8% is U (earlier talk was 7-7.5% at the $4.5bn size). Unsecured 'near 18%' is V as Reuters citing Tradeweb on 25 Nov (Oct 2031 notes at 74.23, 17.91% yield). Intraday prices in the original scan are web snapshots (~10:15 ET, U), not closes.",
   "22 Nov AM: US closes for 20 Nov are Yahoo historical daily closes (V); changes are (d). CoreWeave 1,232.6bp, Oracle 327.9bp and Alphabet 93.7bp 5y CDS are intraday highs reported by the press citing ICE Data Services (U), not verified closing prints. CoreWeave 2031 notes near 80 cents are a press report citing TRACE (U). Oracle’s 20 Nov statement is V; vendor-financing amounts and counterparties are undisclosed. Reports that Nvidia may backstop Oracle leases are unconfirmed (U). Recherche-Spezialist has not yet checked this scan.",
   "20 Nov AM: full scan since 18 Nov 05:40 CET. Three items added (SoftBank 20 Nov Tokyo close; Anthropic 19 Nov debut plus loop sell-off; Anthropic 18 Nov IPO pricing) and the 18 Nov after-hours neocloud item updated with official 18 Nov regular-session closes. All US closes are from Nasdaq historical data (V); SoftBank 3,025 yen is the Yahoo historical Tokyo close after 07:30 CET (V); changes are (d). Anthropic pricing, share counts, net proceeds ($104.8bn / $117.0bn with option), Amazon 14.6% and Google 13.4% of outstanding capital stock, the $26.0bn placement split and the Google 2026 NPA reduction from $20.0bn to $10.0bn are V from the company release, FWP and 424B4. CNBC fully diluted market-cap figures (~$1.5tn at pricing, ~$1.8tn at the first close) are U and are not treated as V; the 424B4 does not define fully diluted market cap. A CNBC figure for SoftBank's 'invested' amount in OpenAI is not published here; SoftBank's last disclosed fair value remains $99.6bn (V, Q2). EDGAR through the morning of 20 Nov: no Nvidia Q3 FY27 10-Q; no CoreWeave 8-K on the reported ~$4bn Meta-secured loan; no Oracle 8-K after 4 Nov. No publishable dated CDS print after 13 Nov (U); unnamed-vendor model values are not used. ING data-centre loan bids were due 19 Nov; no results have been published (U). This scan was not independently checked by Recherche-Spezialist.",
   "18 Nov AM, updated after the independent check (~05:35 CET): Nvidia Q3 FY27 8-K (acc. 0001045810-26-000088, accepted 17 Nov 22:20 CET) figures hold and the Watch tier is unchanged; no errors found. Guarantees $118.0bn (V) include a new $9.5bn power-and-systems credit-support line whose counterparties and structure are not disclosed in the 8-K (U); the Q3 10-Q is not yet filed. The $32bn neocloud agreements are the same category formerly labelled 'AI cloud agreements' ($36bn at 26 Jul), so the comparison is valid (V, footnote); Q2's separate $20bn 'data center leases not commenced for third party' line is no longer shown separately in Q3. Commitments total $518bn (V), including supply $390bn (from $279bn) and cloud plus leases $102bn (from $74bn); the Q3 lease line of $74bn is not the same as last quarter's combined $74bn cloud-plus-leases figure. The $65.5bn figure is only the 'non-marketable securities' line, not all equity stakes. Two direct customers accounted for 18% and 17% of receivables (supplemental exhibit, V). Call quotes on staying 'disciplined and selective' and 'rigorously evaluating future investments, commitments, and guarantees' are V from a third-party transcript, not from the 8-K. After-hours last prices at ~01:59 CET (d, not closes): CRWV +9.0%, NBIS +11.2%, IREN +10.1%. The regular session of 18 Nov is the close that matters. Independently checked by Recherche-Spezialist.",
@@ -2319,6 +2520,7 @@
   "Saved review packs include screenshots of third-party documents or sites and charts built on credit-terminal or licensed prints; those images are not shown. Official-flag figures appear as a table.",
   "Item tone (positive / neutral / negative) is a derived classification of circular-financing risk for this page (positive = de-risking or healthy financing; negative = rising circularity, stress or credit risk; neutral = mixed or informational). It is not a credit rating.",
   "29 Nov: Independent check by Recherche-Spezialist. (a) The GMT Eight 'OpenAI bridge up to $30bn' item reads as a recycle of CNBC 22 Oct; flagged as stale, no current signing or friction news found (U). (b) CoreWeave gross debt $47,505m at 30 Sep 2026 is V (10-Q XBRL); unrestricted cash $4.122bn is from a search extract (U), restricted cash makes total $6.404bn, so X recaps compare gross debt with unrestricted cash only. (c) Latest post-25 Nov CDS print found (CRWV 1,334bp, ORCL 348bp on 27 Nov) is from an aggregator (U); CDS prints from different vendors and methods are not mixed into one series. (d) The '$599bn AI debt issuance in 2026' figure traces to Bloomberg/JPMorgan data relayed on 28 Nov (U, original not opened) and is not a Federal Reserve figure; the Fed's ~$680bn advanced-computing debt through October uses a different definition and is not comparable. (e) Jensen Huang appears 1 Dec in a closed-door transcribed interview before House committees (V, House Select Committee on the CCP, 17 Nov), not a public hearing.",
-  "30 Nov: Independent check by Recherche-Spezialist. CDS after 25 Nov remain U only: the 27 Nov CRWV 1,334bp / ORCL 348bp prints are an aggregator's own conversion of ICE settlement prices, other press-relayed ORCL levels are above 370bp, so ORCL levels conflict across sources; nothing for NVDA. OpenAI: no new funding step, signing or friction since mid-November; a 12 Nov $15bn figure is U via relays and may include the ~$11bn first close."
+  "30 Nov: Independent check by Recherche-Spezialist. CDS after 25 Nov remain U only: the 27 Nov CRWV 1,334bp / ORCL 348bp prints are an aggregator's own conversion of ICE settlement prices, other press-relayed ORCL levels are above 370bp, so ORCL levels conflict across sources; nothing for NVDA. OpenAI: no new funding step, signing or friction since mid-November; a 12 Nov $15bn figure is U via relays and may include the ~$11bn first close.",
+  "1 Dec: Independent check by Recherche-Spezialist. Confirms the 30 Nov Oracle, CoreWeave and Nvidia CDS prints on irates.today (V as aggregator of the DTCC/SEC SDR, not the raw tape and not a mark), the 30 Nov Yahoo closes, and a correction of CoreWeave's full market cap to $26.67bn (the earlier ~$22.35bn figure was Class A only). Open gaps: no raw DTCC tape, no official TRACE, Bloomberg and IBD paywalled, no rating-agency report on the CoreWeave loan."
  ]
 }

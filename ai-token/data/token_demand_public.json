@@ -74,16 +74,6 @@
    "as_of": "2026-11-15"
   },
   {
-   "id": "ramp_tsm_charts",
-   "label": "Ramp TSM sample, week of 5 Oct (chart vintage 18 Oct)",
-   "value": 72.5,
-   "unit": "trillion tokens",
-   "quality": "(d)",
-   "wow_pct": null,
-   "g4_pct": null,
-   "as_of": "2026-10-05"
-  },
-  {
    "id": "vercel_frozen_split",
    "label": "Vercel AI Gateway open-weight share of tokens (frozen)",
    "value": 56.3,
@@ -578,17 +568,6 @@
      "cost_usd": 25392289.809999984,
      "requests": 2687451258.0,
      "usd_per_mtok": 0.4854396472253472
-    }
-   ]
-  },
-  "ramp_tsm_weekly": {
-   "quality": "(d)",
-   "points": [
-    {
-     "week_start": "2026-10-05",
-     "token_volume": 72511167139027.0,
-     "token_spend_usd": 33662423.56375468,
-     "usd_per_mtok": 0.4642377842189892
     }
    ]
   },

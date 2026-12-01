@@ -22,14 +22,14 @@
     "status": "stale",
     "dot": "amber",
     "label": "Data refreshed 26 Nov 2026, 07:32 Europe/Zurich",
-    "banner": "<b>Data refreshed 26 Nov 2026, 07:32 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 8 Nov 2026, 09:00 Europe/Zurich.</span> <span class=\"commentary-older\">Commentary older than data – as of 8 Nov</span> This page has not been updated since then. Q3 and September GDP were scheduled for 12 Nov, 08:00 CET; labour-market data are due 17 Nov and October CPI on 18 Nov.",
+    "banner": "<b>Data refreshed 26 Nov 2026, 07:32 Europe/Zurich.</b> <span class=\"commentary-as-of\">Policy call as of 30 Nov 2026, 20:07 Europe/Zurich; other commentary as of 8 Nov 2026, 09:00 Europe/Zurich.</span> <span class=\"commentary-older\">Commentary older than data – as of 8 Nov (except policy call)</span> Q3 and September GDP (12 Nov), labour-market data (17 Nov) and October CPI (18 Nov) are not yet reflected in the other commentary.",
     "data_refreshed_at": "2026-11-26T07:32:31",
     "data_refreshed_display": "26 Nov 2026, 07:32 Europe/Zurich",
-    "commentary_older_badge": "Commentary older than data – as of 8 Nov"
+    "commentary_older_badge": "Commentary older than data – as of 8 Nov (except policy call, 30 Nov)"
   },
   "summary": {
     "heading": "Current state (as of 8 Nov — not updated for later releases)",
-    "text": "As of the 8 Nov cutoff, 09:00 CET: growth remains firm, but energy is lifting inflation while firms’ wage and price expectations remain broadly flat. The policy lean is hawkish following the November Bank Rate increase to 4.00%. Own nowcasts (approximate 68% judgment ranges, not calibrated model intervals): Q3 GDP +0.6% q/q (0.45–0.75; BoE staff 0.7% in the November MPR); October CPI 3.7% y/y (3.5–3.9, upside skew); July–September unemployment 4.8% (4.6–5.0); private regular pay 3.0% (2.7–3.3). No approved desk baseline has been established. Independent staff-style assessment, not official Bank of England projections.",
+    "text": "As of the 8 Nov cutoff, 09:00 CET: growth remains firm, but energy is lifting inflation while firms’ wage and price expectations remain broadly flat. Bank Rate is 4.00% after the November increase. Policy call for 17 Dec (staff expectation, 30 Nov): a 25bp increase to 4.25%, desk probability 65%. Own nowcasts (approximate 68% judgment ranges, not calibrated model intervals): Q3 GDP +0.6% q/q (0.45–0.75; BoE staff 0.7% in the November MPR); October CPI 3.7% y/y (3.5–3.9, upside skew); July–September unemployment 4.8% (4.6–5.0); private regular pay 3.0% (2.7–3.3). No approved desk baseline has been established. Independent staff-style assessment, not official Bank of England projections.",
     "as_of": "2026-11-08T09:00:00+01:00",
     "source": "BoE Staff Desk report, 8 Nov 2026"
   },
@@ -321,7 +321,7 @@
   ],
   "staff_hint": "Independent staff-style assessment, not official Bank of England projections. No policy recommendation.",
   "staff_view": {
-    "lead": "As of 8 Nov: growth remains firm, but energy is lifting inflation while firms’ wage and price expectations remain broadly flat. The policy lean is hawkish following the November rate increase.",
+    "lead": "As of 8 Nov: growth remains firm, but energy is lifting inflation while firms’ wage and price expectations remain broadly flat. Policy call for 17 Dec (staff expectation, 30 Nov): a 25bp increase to 4.25%, desk probability 65%.",
     "bullets": [
       "Energy raises near-term inflation and squeezes real household income.",
       "Firms’ own-price and wage expectations remain broadly flat; next year’s pay round is crucial.",
@@ -329,7 +329,7 @@
       "The Labour Force Survey is noisy; recent unemployment moves should not be over-interpreted.",
       "There is no approved desk baseline, and the consumption, investment, real-trade and productivity nowcast is incomplete in this test report."
     ],
-    "policy": "The policy lean is hawkish following the November Bank Rate increase to 4.00%. The November MPR conditions on a market path of 3.9% in Q4 2026 and 4.9% in Q4 2027; that is a forecast-conditioning assumption, not an MPC commitment. No policy recommendation is made. The difference between the two Taylor-type results illustrates sensitivity to the inflation measure, not a precise policy prescription.",
+    "policy": "Staff expectation for the 17 Dec MPC (as of 30 Nov 2026, 20:07 Europe/Zurich): a 25bp increase in Bank Rate to 4.25%, with a desk probability of 65% and 33% for no change (own estimate). Reason: activity has stayed resilient (Q3 GDP +0.7% q/q, ONS) and recent MPC remarks lean towards further tightening. Main counter-argument: October CPI was soft, with headline inflation at 3.6% and services and core inflation unchanged from September (ONS). The call will be re-derived after November CPI on 16 Dec. This is a staff expectation of the MPC decision, not a policy recommendation and not a Bank of England view. The difference between the two Taylor-type results illustrates sensitivity to the inflation measure, not a precise policy prescription.",
     "taylor": {
       "title": "Illustrative Taylor rule (own calculation, d)",
       "note": "Own calculation. Not a policy prescription.",
@@ -392,8 +392,8 @@
   ],
   "data_refresh": {
     "data_as_of": "2026-11-26",
-    "commentary_as_of": "8 Nov 2026, 09:00 Europe/Zurich",
-    "stamp": "Data refreshed 2026-11-26, commentary as of 8 Nov 2026, 09:00 Europe/Zurich",
+    "commentary_as_of": "Policy call 30 Nov 2026, 20:07 Europe/Zurich; other commentary 8 Nov 2026, 09:00 Europe/Zurich",
+    "stamp": "Data refreshed 2026-11-26, policy call as of 30 Nov 2026, 20:07 Europe/Zurich, other commentary as of 8 Nov 2026, 09:00 Europe/Zurich",
     "latest": "IHYQ Q3 0.7 (vintage 2026-11-12, date 2026-09-30); ECYX Sep 0.2 (vintage 2026-11-12, date 2026-09-01); MGSX July to September 2026 4.6 (vintage 2026-11-17, row 2026 AUG); boe:MGSX last 2026-08-01=4.6; ons:D7G7 last 2026-10-01=3.6; inflation breadth (d) data 2026-10"
   }
 }
