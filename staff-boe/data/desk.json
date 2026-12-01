@@ -332,15 +332,136 @@
     "policy": "Staff expectation for the 17 Dec MPC (as of 30 Nov 2026, 20:07 Europe/Zurich): a 25bp increase in Bank Rate to 4.25%, with a desk probability of 65% and 33% for no change (own estimate). Reason: activity has stayed resilient (Q3 GDP +0.7% q/q, ONS) and recent MPC remarks lean towards further tightening. Main counter-argument: October CPI was soft, with headline inflation at 3.6% and services and core inflation unchanged from September (ONS). The call will be re-derived after November CPI on 16 Dec. This is a staff expectation of the MPC decision, not a policy recommendation and not a Bank of England view. The difference between the two Taylor-type results illustrates sensitivity to the inflation measure, not a precise policy prescription.",
     "taylor": {
       "title": "Illustrative Taylor rule (own calculation, d)",
-      "note": "Own calculation. Not a policy prescription.",
+      "note": "Own calculation (d). Not a policy prescription. Data cutoff: CPI Oct 2026 (ONS). Kommentar per 1 Dec 2026.",
       "rows": [
         {
           "label": "Real neutral rate + inflation + 0.5 × inflation gap + 0.5 × output gap",
-          "inputs": "Real neutral rate 0.5%; output gap −1%; inflation target 2%",
-          "result": "4.25% using headline CPI; 3.20% using core CPI"
+          "inputs": "Real neutral rate 0.5%; output gap −1%; inflation target 2%; headline CPI 3.6% and core CPI 2.8% (Oct 2026, ONS). Kommentar per 1 Dec 2026.",
+          "result": "4.40% using headline CPI; 3.20% using core CPI"
         }
       ]
     }
+  },
+  "hawk_dove_barometer": {
+    "title": "MPC · Hawk-Dove-Barometer",
+    "quality": "d",
+    "window_start": "2026-11-10",
+    "window_end": "2026-12-01",
+    "data_as_of": "2026-11-25",
+    "data_as_of_display": "25.11.2026",
+    "commentary_as_of": "2026-12-01",
+    "commentary_as_of_display": "01.12.2026",
+    "value": 0.58,
+    "value_unrounded": 0.5833333333,
+    "value_sum": 5.25,
+    "n_members": 9,
+    "label": "leicht hawkisch · weiterer 25-bp-Schritt im Raum",
+    "scale_note": "−2 Senkung · 0 abwarten · +1 weiterer 25-bp-Schritt · +2 50 bp oder schneller",
+    "delta_vs_previous": null,
+    "delta_note": "n/a (Start)",
+    "formula": "Score je Mitglied (d): Primärquelle (Rede/Kolumne/offizielles Interview-Transkript) 2/3, Headline 1/3; Primärquelle verdrängt Headline zur selben Aussage. Mehrere Primärquellen: Mittel, angezeigt die jüngste. Ohne neue Evidenz im Fenster 10.11.–1.12.: Signal aus dem MPC-Protokoll vom 5.11., als «Protokoll (getragen)» gekennzeichnet — nie erfunden. MPC-Wert: einfaches Mittel aller 9 Mitglieder (gleiche Stimme, daher identisch mit einem stimmengewichteten Mittel).",
+    "source": "Staff scoring of public MPC remarks, 10 Nov–1 Dec 2026 window, plus carried 5 Nov minutes where needed. Staff judgement, not a Bank of England product and not a policy recommendation.",
+    "members": [
+      {
+        "id": "bailey",
+        "name": "Andrew Bailey",
+        "role": "Governor",
+        "label": "Bailey (Gouverneur)",
+        "score": 0.75,
+        "source_type": "Interview",
+        "date": "2026-11-25",
+        "quality": "V",
+        "carried": false
+      },
+      {
+        "id": "breeden",
+        "name": "Sarah Breeden",
+        "role": "Deputy Governor, Financial Stability",
+        "label": "Breeden (DG Finanzstabilität)",
+        "score": 0.0,
+        "source_type": "Protokoll (getragen)",
+        "date": "2026-11-05",
+        "quality": "V",
+        "carried": true
+      },
+      {
+        "id": "dhingra",
+        "name": "Swati Dhingra",
+        "role": "External member",
+        "label": "Dhingra (extern)",
+        "score": 0.0,
+        "source_type": "Interview",
+        "date": "2026-11-25",
+        "quality": "V",
+        "carried": false
+      },
+      {
+        "id": "greene",
+        "name": "Megan Greene",
+        "role": "External member",
+        "label": "Greene (extern)",
+        "score": 1.0,
+        "source_type": "Kolumne",
+        "date": "2026-11-11",
+        "quality": "V",
+        "carried": false
+      },
+      {
+        "id": "lombardelli",
+        "name": "Clare Lombardelli",
+        "role": "Deputy Governor, Monetary Policy",
+        "label": "Lombardelli (DG Geldpolitik)",
+        "score": 1.0,
+        "source_type": "Interview",
+        "date": "2026-11-25",
+        "quality": "V",
+        "carried": false
+      },
+      {
+        "id": "mann",
+        "name": "Catherine L Mann",
+        "role": "External member",
+        "label": "Mann (extern)",
+        "score": 1.5,
+        "source_type": "Interview",
+        "date": "2026-11-25",
+        "quality": "V",
+        "carried": false
+      },
+      {
+        "id": "pill",
+        "name": "Huw Pill",
+        "role": "Chief Economist",
+        "label": "Pill (Chefvolkswirt)",
+        "score": 1.0,
+        "source_type": "Interview",
+        "date": "2026-11-13",
+        "quality": "V",
+        "carried": false
+      },
+      {
+        "id": "ramsden",
+        "name": "Dave Ramsden",
+        "role": "Deputy Governor, Markets and Banking",
+        "label": "Ramsden (DG Märkte)",
+        "score": 0.0,
+        "source_type": "Protokoll (getragen)",
+        "date": "2026-11-05",
+        "quality": "V",
+        "carried": true
+      },
+      {
+        "id": "taylor",
+        "name": "Alan Taylor",
+        "role": "External member",
+        "label": "Taylor (extern)",
+        "score": 0.0,
+        "source_type": "Protokoll (getragen)",
+        "date": "2026-11-05",
+        "quality": "V",
+        "carried": true
+      }
+    ]
   },
   "charts_hint": "Charts generated by the BoE Staff Desk on 8 Nov 2026 from ONS and Bank of England Decision Maker Panel data already in the report. Nowcast points are own estimates.",
   "charts": [

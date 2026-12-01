@@ -385,5 +385,113 @@
     "commentary_as_of": "1. Nov. 2026",
     "stamp": "Data refreshed 2026-11-26, commentary as of 1. Nov. 2026",
     "latest": "official import y/y Oct 24.8 (date 2026-10-01); charts copied: leading_inflation_outlook_imports.png, leading_employment_di_jobs.png; inflation breadth (d) data 2026-10"
+  },
+  "hawk_dove_barometer": {
+    "title": "BoJ Policy Board · Hawk-Dove-Barometer",
+    "quality": "d",
+    "window_start": "2026-11-10",
+    "window_end": "2026-12-01",
+    "window_display": "10.11.–01.12.2026",
+    "data_as_of": "2026-12-01",
+    "data_as_of_display": "01.12.2026",
+    "commentary_as_of": "2026-12-01",
+    "commentary_as_of_display": "01.12.2026",
+    "value": 1.0,
+    "n_scored": 4,
+    "n_members": 9,
+    "label": "weitere Standardschritte",
+    "delta_vs_previous": 0.0,
+    "previous_date": "2026-11-30",
+    "delta_note": "vs 30.11.: ±0.0",
+    "visible_rows": 5,
+    "items": [
+      {
+        "label": "Ueda (Gouverneur)",
+        "score": 1,
+        "source_type": "Rede",
+        "date": "2026-11-30"
+      },
+      {
+        "label": "Ueda (Gouverneur)",
+        "score": 1,
+        "source_type": "Pressekonferenz",
+        "date": "2026-11-30"
+      },
+      {
+        "label": "Tamura",
+        "score": 1,
+        "source_type": "Rede",
+        "date": "2026-11-26"
+      },
+      {
+        "label": "Tamura",
+        "score": 1,
+        "source_type": "Pressekonferenz",
+        "date": "2026-11-26"
+      },
+      {
+        "label": "Ueda (Gouverneur)",
+        "score": 1,
+        "source_type": "Parlament",
+        "date": "2026-11-19"
+      },
+      {
+        "label": "Takata",
+        "score": 2,
+        "source_type": "Rede",
+        "date": "2026-11-16"
+      },
+      {
+        "label": "Asada",
+        "score": 0,
+        "source_type": "Rede",
+        "date": "2026-11-12"
+      },
+      {
+        "label": "Asada",
+        "score": 0,
+        "source_type": "Pressekonferenz",
+        "date": "2026-11-12"
+      }
+    ],
+    "unscored": [
+      {
+        "label": "Himino (Vize-Gouverneur)",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "keine Evidenz im Fenster"
+      },
+      {
+        "label": "Uchida (Vize-Gouverneur)",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "keine Evidenz im Fenster"
+      },
+      {
+        "label": "Koeda",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "keine Evidenz im Fenster"
+      },
+      {
+        "label": "Masu",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "keine Evidenz im Fenster"
+      },
+      {
+        "label": "Sato",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "keine Evidenz im Fenster"
+      }
+    ],
+    "formula": "Methode: Mitglied = gewichtetes Mittel der Aussagen im Fenster (Primärquelle – Rede, Pressekonferenz, Parlament, Interview, Blog – 2/3, Headline 1/3; Rede ersetzt Headline zur selben Aussage). Board = gleichgewichtetes Mittel der bewerteten Mitglieder (d), hier 4 von 9; ohne Evidenz = n/a, nicht 0. Tabelle: eine Zeile je bewertete Aussage, Score der Aussage. Eigene Einschätzung, kein Modell. Skala: −2 Senkung · −1 eher lockerer · 0 abwarten · +1 weitere Standardschritte · +2 grösser/schneller.",
+    "source": "Quelle: boj.or.jp (Reden, Pressekonferenz-Protokolle, Parlamentserklärungen)."
   }
 }

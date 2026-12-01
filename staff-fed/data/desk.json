@@ -891,21 +891,21 @@
   "fedspeak_barometer": {
     "title": "Fedspeak hawk–dove barometer",
     "quality": "d",
-    "as_of": "2026-11-18",
-    "as_of_display": "18 Nov 2026 (remarks 5–18 Nov)",
-    "value": 0.75,
-    "value_all": 0.8,
+    "as_of": "2026-12-01",
+    "as_of_display": "1 Dec 2026 (remarks 29 Oct–27 Nov; blackout since 28 Nov)",
+    "value": 0.82,
+    "value_all": 0.85,
     "scale_note": "−2 cut · 0 wait · +1 25 bp steps · +2 50 bp or faster",
     "label": "Hawkish: further hikes, debate is 25 vs 50 bp",
     "reference": {
       "meeting": "FOMC 27–28 Oct 2026",
       "speech_based": "n/a (no speech-based reading scored for that meeting)",
       "vote_based_all": 0.17,
-      "vote_based_same": 0.12,
-      "direction": "More hawkish: +0.62 vs the same voters' 28 Oct positions (+0.12, votes, d)",
+      "vote_based_same": 0.2,
+      "direction": "More hawkish: +0.62 vs the same voters' 28 Oct positions (+0.20, votes, d)",
       "note": "Reference uses the 28 Oct votes from the minutes (hold = 0, dissent for +25 bp = +1), not speeches; indicative only. All 12 voters at 28 Oct: +0.17."
     },
-    "source": "Staff scoring of public remarks; Federal Reserve Board and Reserve Bank texts, CNBC interviews, press reports (U). Not a Federal Reserve product.",
+    "source": "Staff scoring of public remarks; Federal Reserve Board and Reserve Bank texts, CNBC interviews (primary, weight 2/3), press headlines and press-only reports (U, weight 1/3, wording internal). Not a Federal Reserve product.",
     "speakers": [
       {
         "speaker": "Christopher Waller",
@@ -916,7 +916,10 @@
         "score": 2.0,
         "stance": "Hike: a 50 bp increase in December is \"probably necessary\"; 25 bp only if the Fed clearly signals a January move. \"You might need to, like, shock people.\"",
         "url": "https://www.cnbc.com/2026/11/18/federal-reserve-governor-christopher-waller.html",
-        "quality": "V (interview, quotes as reported by CNBC)"
+        "quality": "V (interview, quotes as reported by CNBC)",
+        "source_type_de": "Interview (Primärquelle)",
+        "date_display_de": "18.11.",
+        "sort_date": "2026-11-18"
       },
       {
         "speaker": "Alberto Musalem",
@@ -927,7 +930,52 @@
         "score": 1.5,
         "stance": "Hike: \"several interest rate increases before the spring of 2027\"; real policy rate should be \"solidly between 2% and 2.5%\".",
         "url": "https://www.stlouisfed.org/from-the-president/remarks/2026/remarks-on-us-economy-and-monetary-policy-argentina",
-        "quality": "V (Fed text)"
+        "quality": "V (Fed text)",
+        "source_type_de": "Rede",
+        "date_display_de": "17.11.",
+        "sort_date": "2026-11-17"
+      },
+      {
+        "speaker": "Anna Paulson",
+        "bank": "Philadelphia",
+        "voter_2026": "Y",
+        "date": "2026-11-19",
+        "venue": "Speech, Money Marketeers",
+        "score": 1.0,
+        "stance": "Hike, gradual: holding in October was \"a matter of pace, not direction\"; would \"move more quickly\" if expectations drift up or underlying inflation moves higher.",
+        "url": "https://www.philadelphiafed.org/the-economy/monetary-policy/261119-money-marketeers-speech",
+        "quality": "V (Fed text) 19 Nov (+1.0) ×2/3; headline 20 Nov (+1.0, U, wording internal) ×1/3",
+        "source_type_de": "Rede 2/3 + Headline 1/3 (U)",
+        "date_display_de": "19.11. / 20.11.",
+        "sort_date": "2026-11-20"
+      },
+      {
+        "speaker": "Beth Hammack",
+        "bank": "Cleveland",
+        "voter_2026": "Y",
+        "date": "2026-11-05",
+        "venue": "Speech, Reserve Currencies and Stablecoins",
+        "score": 1.0,
+        "stance": "Hike: \"I expect that monetary policy will need to move to a restrictive stance to bring inflation back to 2 percent in a timely manner.\"",
+        "url": "https://www.clevelandfed.org/collections/speeches/2026/sp-20261105-reserve-currencies-and-stablecoins",
+        "quality": "V (Fed text) 5 Nov (+1.0) ×2/3; headline 12 Nov (+1.0, U, wording internal) ×1/3",
+        "source_type_de": "Rede 2/3 + Headline 1/3 (U)",
+        "date_display_de": "5.11. / 12.11.",
+        "sort_date": "2026-11-12"
+      },
+      {
+        "speaker": "Lisa Cook",
+        "bank": "Governor",
+        "voter_2026": "Y",
+        "date": "2026-11-20",
+        "venue": "Speech, The U.S. Economy in Global Context (Santiago)",
+        "score": 1.0,
+        "stance": "Hike: dissented in October, preferring \"another 1/4 percentage point\"; \"waiting longer to implement rate increases risks getting behind the curve\". No 50 bp call.",
+        "url": "https://www.federalreserve.gov/newsevents/speech/cook20261120a.htm",
+        "quality": "V (Fed text)",
+        "source_type_de": "Rede",
+        "date_display_de": "20.11.",
+        "sort_date": "2026-11-20"
       },
       {
         "speaker": "Lorie Logan",
@@ -938,7 +986,10 @@
         "score": 1.0,
         "stance": "Hike: \"at least two more 25-basis-point rate increases\"; \"may be possible to move more rapidly this winter\".",
         "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl261110",
-        "quality": "V (Fed text)"
+        "quality": "V (Fed text)",
+        "source_type_de": "Rede",
+        "date_display_de": "10.11.",
+        "sort_date": "2026-11-10"
       },
       {
         "speaker": "Michael Barr",
@@ -949,29 +1000,24 @@
         "score": 1.0,
         "stance": "Hike: \"I expect it will be appropriate to raise rates further.\"",
         "url": "https://www.federalreserve.gov/newsevents/speech/barr20261118a.htm",
-        "quality": "V (Fed text)"
-      },
-      {
-        "speaker": "Beth Hammack",
-        "bank": "Cleveland",
-        "voter_2026": "Y",
-        "date": "2026-11-12",
-        "venue": "Ohio State University event (reiterated 16 Nov in a TV interview)",
-        "score": 1.0,
-        "stance": "Hike, gradual: \"more frequent, smaller rises\"; larger steps only \"if we get behind the curve, and I don't think we're behind the curve today\".",
-        "url": "https://www.investing.com/news/economy-news/feds-hammack-signals-support-for-gradual-ratehike-path-5022530",
-        "quality": "U (secondary report)"
+        "quality": "V (Fed text)",
+        "source_type_de": "Rede",
+        "date_display_de": "18.11.",
+        "sort_date": "2026-11-18"
       },
       {
         "speaker": "John Williams",
         "bank": "New York",
         "voter_2026": "Y",
-        "date": "2026-11-17",
-        "venue": "Axios BFD Summit (also 12 Nov)",
-        "score": 0.5,
-        "stance": "Hike, gradual: likely to raise again, but no need for \"dramatic action\".",
-        "url": "https://www.investing.com/news/economy-news/feds-williams-still-favors-tighter-monetary-policy-but-says-now-is-not-the-time-for-dramatic-action-5033893",
-        "quality": "U (secondary report)"
+        "date": "2026-11-23",
+        "venue": "Speech, University of Mount Saint Vincent",
+        "score": 0.67,
+        "stance": "Lean hike, no step: \"We must take actions over time ... There is still work to do to get that done.\"",
+        "url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil261123",
+        "quality": "V (NY Fed text) 23 Nov (+0.5) ×2/3; headline 23 Nov (+1.0, U, wording internal) ×1/3",
+        "source_type_de": "Rede 2/3 + Headline 1/3 (U)",
+        "date_display_de": "23.11.",
+        "sort_date": "2026-11-23"
       },
       {
         "speaker": "Austan Goolsbee",
@@ -980,43 +1026,189 @@
         "date": "2026-11-13",
         "venue": "CNBC Squawk Box interview",
         "score": 0.5,
-        "stance": "Leaning hike: the Fed \"has definitely got work to do\"; no view on pace.",
+        "stance": "Lean hike, no pace: the Fed \"has definitely got work to do\" on inflation.",
         "url": "https://www.cnbc.com/2026/11/13/chicago-feds-goolsbee-says-central-bank-has-definitely-got-work-to-do-on-inflation.html",
-        "quality": "V (interview, quotes as reported by CNBC)"
+        "quality": "V (interview, quotes as reported by CNBC) 13 Nov (+0.5) ×2/3; headline 19 Nov (+0.5, U, wording internal) ×1/3",
+        "source_type_de": "Interview (Primärquelle) 2/3 + Headline 1/3 (U)",
+        "date_display_de": "13.11. / 19.11.",
+        "sort_date": "2026-11-19"
       },
       {
         "speaker": "Neel Kashkari",
         "bank": "Minneapolis",
         "voter_2026": "Y",
         "date": "2026-11-18",
-        "venue": "Public remarks",
+        "venue": "FinRegLab AI Symposium (press report)",
         "score": 0.5,
-        "stance": "Leaning hike: the Fed is \"clearly missing on inflation side\"; no step size.",
-        "url": "https://www.fxstreet.com/news/feds-kashkari-markets-believe-central-bank-will-have-to-hike-more-than-officials-now-expect-202611182306",
-        "quality": "U (secondary report, quote list)"
+        "stance": "Press report only; wording kept internal (score, source type and date shown).",
+        "url": "https://www.minneapolisfed.org/speeches/2026/neel-kashkari-at-the-finreglab-ai-symposium",
+        "quality": "headline only 18 Nov (U)",
+        "source_type_de": "nur Headline (U)",
+        "date_display_de": "18.11.",
+        "sort_date": "2026-11-18"
       },
       {
         "speaker": "Michelle Bowman",
         "bank": "Governor (VC Supervision)",
         "voter_2026": "Y",
         "date": "2026-11-10",
-        "venue": "Speech, economy and monetary policy",
+        "venue": "Speech",
         "score": 0.0,
-        "stance": "Wait: further changes \"should wait\" for a better understanding; benefits of tightening \"carefully weighed against its costs\".",
+        "stance": "Wait: further changes \"should wait\".",
         "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm",
-        "quality": "V (Fed text)"
+        "quality": "V (Fed text)",
+        "source_type_de": "Rede",
+        "date_display_de": "10.11.",
+        "sort_date": "2026-11-10"
       },
       {
         "speaker": "Philip Jefferson",
         "bank": "Vice Chair",
         "voter_2026": "Y",
-        "date": "2026-11-13",
-        "venue": "Speech, productivity",
+        "date": "2026-11-19",
+        "venue": "Speech, Monetary Policy amid Frequent and Complex Shocks",
         "score": 0.0,
-        "stance": "No direction: inflation \"notably above\" target; no rate guidance.",
-        "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261113a.htm",
-        "quality": "V (Fed text)"
+        "stance": "No rate guidance: \"If inflation expectations risk becoming unanchored, a stronger reaction to inflation is warranted.\"",
+        "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261119a.htm",
+        "quality": "V (Fed text)",
+        "source_type_de": "Rede",
+        "date_display_de": "19.11.",
+        "sort_date": "2026-11-19"
       }
-    ]
+    ],
+    "layout_v2": {
+      "title": "FOMC · Hawk-Dove-Barometer (Fedspeak)",
+      "data_as_of": "27.11.2026 (Blackout seit 28.11.)",
+      "comment_as_of": "01.12.2026",
+      "delta": "Δ zum letzten Stand (18.11.): Stimmberechtigte +0.07, alle +0.05 (d)",
+      "value": 0.82,
+      "value_all": 0.85,
+      "value_label": "Stimmberechtigte · alle Sprecher +0.85 · hawkisch: weitere Erhöhungen, Debatte 25 vs 50 bp",
+      "scale": [
+        "−2 Senkung",
+        "−1",
+        "0 abwarten",
+        "+1 25-bp-Schritte",
+        "+2 50 bp oder schneller"
+      ],
+      "columns": [
+        "Mitglied",
+        "Score",
+        "Quellentyp",
+        "Datum"
+      ],
+      "col_widths": [
+        "32%",
+        "10%",
+        "40%",
+        "18%"
+      ],
+      "show_latest": 5,
+      "rows": [
+        {
+          "name": "Waller (Gouverneur)",
+          "voter": true,
+          "score": 2.0,
+          "source_type": "Interview (Primärquelle)",
+          "date_display": "18.11.",
+          "sort_date": "2026-11-18"
+        },
+        {
+          "name": "Musalem (St. Louis)",
+          "voter": false,
+          "score": 1.5,
+          "source_type": "Rede",
+          "date_display": "17.11.",
+          "sort_date": "2026-11-17"
+        },
+        {
+          "name": "Paulson (Philadelphia)",
+          "voter": true,
+          "score": 1.0,
+          "source_type": "Rede 2/3 + Headline 1/3 (U)",
+          "date_display": "19.11. / 20.11.",
+          "sort_date": "2026-11-20"
+        },
+        {
+          "name": "Hammack (Cleveland)",
+          "voter": true,
+          "score": 1.0,
+          "source_type": "Rede 2/3 + Headline 1/3 (U)",
+          "date_display": "5.11. / 12.11.",
+          "sort_date": "2026-11-12"
+        },
+        {
+          "name": "Cook (Gouverneur)",
+          "voter": true,
+          "score": 1.0,
+          "source_type": "Rede",
+          "date_display": "20.11.",
+          "sort_date": "2026-11-20"
+        },
+        {
+          "name": "Logan (Dallas)",
+          "voter": true,
+          "score": 1.0,
+          "source_type": "Rede",
+          "date_display": "10.11.",
+          "sort_date": "2026-11-10"
+        },
+        {
+          "name": "Barr (Gouverneur)",
+          "voter": true,
+          "score": 1.0,
+          "source_type": "Rede",
+          "date_display": "18.11.",
+          "sort_date": "2026-11-18"
+        },
+        {
+          "name": "Williams (New York)",
+          "voter": true,
+          "score": 0.67,
+          "source_type": "Rede 2/3 + Headline 1/3 (U)",
+          "date_display": "23.11.",
+          "sort_date": "2026-11-23"
+        },
+        {
+          "name": "Goolsbee (Chicago)",
+          "voter": false,
+          "score": 0.5,
+          "source_type": "Interview (Primärquelle) 2/3 + Headline 1/3 (U)",
+          "date_display": "13.11. / 19.11.",
+          "sort_date": "2026-11-19"
+        },
+        {
+          "name": "Kashkari (Minneapolis)",
+          "voter": true,
+          "score": 0.5,
+          "source_type": "nur Headline (U)",
+          "date_display": "18.11.",
+          "sort_date": "2026-11-18"
+        },
+        {
+          "name": "Bowman (Vize Aufsicht)",
+          "voter": true,
+          "score": 0.0,
+          "source_type": "Rede",
+          "date_display": "10.11.",
+          "sort_date": "2026-11-10"
+        },
+        {
+          "name": "Jefferson (Vize)",
+          "voter": true,
+          "score": 0.0,
+          "source_type": "Rede",
+          "date_display": "19.11.",
+          "sort_date": "2026-11-19"
+        }
+      ],
+      "method": [
+        "Skala (d): −2 Senkung · 0 abwarten · +1 25-bp-Schritte · +2 50 bp oder schneller. Grosser Marker = Stimmberechtigte 2026, kleiner Marker = alle Sprecher.",
+        "Score je Mitglied (d): Primärquelle (Rede, Blog, Testimony, Interview beim interviewenden Medium) 2/3, Headline bzw. reine Pressemeldung 1/3; berichtet eine Headline nur über eine bereits gewertete Rede, zählt nur die Rede. Ohne Primärquelle im Fenster zählt die Headline allein (U).",
+        "Fenster 29.10.–27.11.2026. Wert = einfaches Mittel der 10 Stimmberechtigten bzw. aller 12 Sprecher (d). Tabelle: neueste 5 Einträge, ältere aufklappbar.",
+        "Δ: letzter Stand 18.11. mit 8 Stimmberechtigten / 10 Sprechern; auf gleichem Kreis +0.02 / +0.02 (d). Headline-Wortlaut bleibt intern; gezeigt werden nur Score, Quellentyp und Datum.",
+        "Staff-Einschätzung, kein Produkt der Federal Reserve und keine Empfehlung. Anpassung nur bei neuer Evidenz; ruhige Tage still."
+      ]
+    }
   }
 }
