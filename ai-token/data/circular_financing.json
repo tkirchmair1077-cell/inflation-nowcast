@@ -1,6 +1,6 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-02T05:55:00+01:00",
+ "as_of": "2026-12-02T08:00:00+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
   "text": "OpenAI is reportedly struggling to close a round of up to $20bn at $1.25tn and has extended the deadline (U, FT, 1 Dec; Reuters could not verify), and a separate single-sourced report relayed by Reuters at about 20:16 Zurich on 1 Dec and by PYMNTS says it now projects about $45bn of cash burn in 2026 and about $40bn in 2027 (U; OpenAI has neither confirmed nor denied it; no independent second source). The +80% is measured against a ~$25bn 2026 estimate from February 2026 (U); (d) (45−25)/25 = 80%. The same report puts 2027 revenue at about $105bn. On the public swap tape, CoreWeave 5y CDS printed at 1,167.3bp on 1 Dec (V as displayed on irates.today, an aggregator of the SEC/DTCC tape: two 5y prints, not marks; U as a market mark; no second dated source), 153bp below the 24 Nov print of 1,319.9bp (d) but still +62bp over a month (d). Oracle's last 5y print remains 361.0bp on 30 Nov and Nvidia's 148.0bp on 25 Nov; both names had 1 Dec prints in other tenors, but no newer five-year print (d). At a 1 Dec investor conference, Nvidia's CFO cited more than $2.5tn of customers' cloud agreements still to be executed (V as a spoken remark; not Nvidia backlog) and CoreWeave's CFO $9bn of customer prepayments and deposits to be collected over the next several weeks (V as spoken remarks). Nebius's $40–45bn capex commitment figures came from a different 1 Dec leveraged-finance conference and are consistent with its 12 Nov Q3 shareholder letter (V as a transcript summary). The tier stays Elevated: the Critical pattern is not confirmed because the OpenAI reports are single-sourced and CoreWeave's latest credit print eased. Independently checked by Recherche-Spezialist at about 06:05 Europe/Zurich on 2 Dec.",
@@ -97,6 +97,49 @@
   ]
  },
  "items": [
+  {
+   "id": "amazon-ergo-open-weights-2026-12-01",
+   "tone": "neutral",
+   "event_time": "2026-12-01T12:00:00+01:00",
+   "as_of": "2026-12-01",
+   "node": "Amazon (Anthropic investor/supplier) / OpenAI, Anthropic, Nvidia",
+   "title": "Amazon releases Ergo, a free open-weights 1.1T-parameter MoE model priced at $1/$3 per million input/output tokens on Bedrock and served on Trainium3 (V, Amazon primary sources)",
+   "relationship": "Amazon is a major Anthropic investor and cloud supplier; a low-priced open model competes with the labs whose revenue backs the compute commitments, and runs on Amazon silicon rather than Nvidia.",
+   "figures": [
+    {
+     "label": "Total / active parameters",
+     "value": "1.1T / 55B",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Bedrock price, input / output",
+     "value": "1 / 3",
+     "unit": "USD per million tokens",
+     "quality": "V"
+    },
+    {
+     "label": "Output speed on Bedrock",
+     "value": "400+ (Turbo ~2,200, limited preview)",
+     "unit": "tokens/s",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+     "title": null,
+     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+    },
+    {
+     "title": null,
+     "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    }
+   ]
+  },
   {
    "id": "coreweave-cds-tape-2026-12-01",
    "tone": "positive",
