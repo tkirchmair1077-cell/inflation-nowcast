@@ -21,10 +21,10 @@
   "freshness": {
     "status": "current",
     "dot": "green",
-    "label": "Data refreshed 1 Dec 2026, 06:13 Europe/Zurich",
-    "banner": "<b>Data refreshed 1 Dec 2026, 06:13 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 22 Nov 2026, 14:50 Europe/Zurich.</span> <span class=\"commentary-older\">Commentary older than data – as of 22 Nov</span> Leading-indicator charts redrawn 23 Nov 2026, 07:26 Europe/Zurich. Inflation nowcasts (CPI, PCE, PPI) are the sealed figures on the main nowcast page, as of 11 Nov 2026; the November CPI figure in the commentary is an unsealed research reading.",
-    "data_refreshed_at": "2026-12-01T06:13:33",
-    "data_refreshed_display": "1 Dec 2026, 06:13 Europe/Zurich",
+    "label": "Data refreshed 2 Dec 2026, 06:17 Europe/Zurich",
+    "banner": "<b>Data refreshed 2 Dec 2026, 06:17 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 22 Nov 2026, 14:50 Europe/Zurich.</span> <span class=\"commentary-older\">Commentary older than data – as of 22 Nov</span> Leading-indicator charts redrawn 23 Nov 2026, 07:26 Europe/Zurich. Inflation nowcasts (CPI, PCE, PPI) are the sealed figures on the main nowcast page, as of 11 Nov 2026; the November CPI figure in the commentary is an unsealed research reading.",
+    "data_refreshed_at": "2026-12-02T06:17:15",
+    "data_refreshed_display": "2 Dec 2026, 06:17 Europe/Zurich",
     "commentary_older_badge": "Commentary older than data – as of 22 Nov"
   },
   "summary": {
@@ -883,10 +883,10 @@
     ]
   },
   "data_refresh": {
-    "data_as_of": "2026-12-01",
+    "data_as_of": "2026-12-02",
     "commentary_as_of": "22 Nov 2026, 14:50 Europe/Zurich",
-    "stamp": "Data refreshed 2026-12-01, commentary as of 22 Nov 2026, 14:50 Europe/Zurich",
-    "latest": "leading charts redrawn 2026-12-01 06:13:24 Europe/Zurich; DGS10 4.91 on 2026-11-24 (V)"
+    "stamp": "Data refreshed 2026-12-02, commentary as of 22 Nov 2026, 14:50 Europe/Zurich",
+    "latest": "leading charts redrawn 2026-12-01 06:13:24 Europe/Zurich; DGS10 4.91 on 2026-11-24 (V); fred:JTSJOR last 2026-10-01=4.6"
   },
   "fedspeak_barometer": {
     "title": "Fedspeak hawk–dove barometer",

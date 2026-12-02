@@ -21,12 +21,12 @@
   "freshness": {
     "status": "current",
     "dot": "green",
-    "label": "Data refreshed 1 Dec 2026, 11:00 Europe/Zurich",
-    "banner": "<b>Data refreshed 1 Dec 2026, 11:00 Europe/Zurich.</b> <span class=\"data-as-of\">Latest data point 30 Nov 2026.</span> <span class=\"commentary-as-of\">Commentary as of 1 Dec 2026.</span>",
-    "data_refreshed_at": "2026-12-01T11:00:25",
-    "data_refreshed_display": "1 Dec 2026, 11:00 Europe/Zurich",
-    "commentary_older_badge": "",
-    "obs_as_of": "2026-11-30"
+    "label": "Data refreshed 2 Dec 2026, 06:13 Europe/Zurich",
+    "banner": "<b>Data refreshed 2 Dec 2026, 06:13 Europe/Zurich.</b> <span class=\"data-as-of\">Latest data point 1 Dec 2026.</span> <span class=\"commentary-as-of\">Commentary as of 1 Dec 2026.</span> <span class=\"commentary-older\">Commentary older than data – as of 1 Dec</span>",
+    "data_refreshed_at": "2026-12-02T06:13:45",
+    "data_refreshed_display": "2 Dec 2026, 06:13 Europe/Zurich",
+    "commentary_older_badge": "Commentary older than data – as of 1 Dec",
+    "obs_as_of": "2026-12-01"
   },
   "summary": {
     "heading": "Current state",
@@ -97,26 +97,26 @@
       "unit": "%",
       "quality": "V",
       "status": "latest SNB republication",
-      "period": "Close of trading 27 Nov 2026",
+      "period": "Close of trading 30 Nov 2026",
       "interval": "–",
-      "prior": "−0.04% (Close of trading 11 Nov 2026)",
-      "source": "SNB data portal cube snbgwdzid (SARON, two-decimal republication of SIX), PublishingDate 2026-11-30 10:00",
-      "as_of": "27 Nov 2026",
+      "prior": "−0.04% (Close of trading 27 Nov 2026)",
+      "source": "SNB current-rates Excel, column SARH (two-decimal republication of SIX)",
+      "as_of": "30 Nov 2026",
       "rationale": "SIX is the benchmark administrator and publishes six decimals; the six-decimal SIX print was not fetched. The SNB republishes SARON at two decimals for information only. No SARH value for 30 Nov 2026 on the 30 Nov Excel. SARON has stayed slightly below the 0% policy rate (V: cube snbgwdzid)."
     },
     {
       "id": "conf-10y",
       "category": "policy",
       "variable": "Ten-year Confederation spot yield",
-      "value": "0.583",
+      "value": "0.597",
       "unit": "%",
       "quality": "V",
       "status": "official SNB print",
-      "period": "30 Nov 2026",
+      "period": "1 Dec 2026",
       "interval": "–",
-      "prior": "0.524% on 12 Nov 2026",
-      "source": "SNB current-rates Excel, 30 Nov 2026 (interestRates.xlsx, column R10)",
-      "as_of": "30 Nov 2026",
+      "prior": "0.583% on 30 Nov 2026",
+      "source": "SNB current-rates Excel, 1 Dec 2026 (interestRates.xlsx, column R10)",
+      "as_of": "1 Dec 2026",
       "rationale": "Up from 0.524% on 12 Nov 2026; 0.589% on 27 Nov 2026 (V: same file). Market pricing was checked internally from a licensed source; levels are not shown."
     },
     {
@@ -222,13 +222,13 @@
       "value": "+0.72",
       "unit": "%",
       "quality": "M",
-      "status": "model output, not a SECO figure; vintage 30 Nov 2026",
+      "status": "model output, not a SECO figure; vintage 1 Dec 2026",
       "period": "Q4 2026",
       "interval": "–",
       "prior": "–",
-      "source": "Bisinger, Stéphane, Maurizio Daniele, and Heiner Mikosch (2026): “The Nowcasting Lab: GDP Predictions and Accompanying Statistics.” https://nowcastinglab.org, KOF Swiss Economic Institute, ETH Zurich. Accessed: 1 December 2026. Map: https://nowcastinglab.org/map. Licence: CC BY-SA 4.0.",
-      "as_of": "30 Nov 2026",
-      "rationale": "Model-based; not an official KOF forecast (kein offizieller KOF-Prognosewert, modellbasiert). Pooled model output (all models, indicator set en) as published, q/q change of real GDP in per cent, not annualised; vintage 30 Nov 2026. Numbers only; no chart is derived from it on this page. Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), the stricter of the two licence statements published for this data."
+      "source": "Bisinger, Stéphane, Maurizio Daniele, and Heiner Mikosch (2026): “The Nowcasting Lab: GDP Predictions and Accompanying Statistics.” https://nowcastinglab.org, KOF Swiss Economic Institute, ETH Zurich. Accessed: 2 December 2026. Map: https://nowcastinglab.org/map. Licence: CC BY-SA 4.0.",
+      "as_of": "1 Dec 2026",
+      "rationale": "Model-based; not an official KOF forecast (kein offizieller KOF-Prognosewert, modellbasiert). Pooled model output (all models, indicator set en) as published, q/q change of real GDP in per cent, not annualised; vintage 1 Dec 2026. Numbers only; no chart is derived from it on this page. Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), the stricter of the two licence statements published for this data."
     },
     {
       "id": "snb-growth",
@@ -627,10 +627,10 @@
     "The June 2026 SNB growth figure that was later raised to 1.5–2% was not re-fetched."
   ],
   "data_refresh": {
-    "data_as_of": "2026-11-30",
+    "data_as_of": "2026-12-01",
     "commentary_as_of": "1 Dec 2026",
-    "stamp": "Data as of 2026-11-30 (newest official observation; refreshed 2026-12-01 11:00), commentary as of 1 Dec 2026 11:45",
-    "latest": "R10 0.583% on 2026-11-30 (V); SARON −0.04% on 2026-11-27 (V); sight deposits CHF 449.2 bn on 2026-11-27 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
-    "obs_as_of": "2026-11-30"
+    "stamp": "Data refreshed 2026-12-01, commentary as of 1 Dec 2026",
+    "latest": "R10 0.597 on 2026-12-01 (V); SARON -0.04 on 2026-11-30 (V); sight deposits CHF 449.2 bn on 2026-11-27 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
+    "obs_as_of": "2026-12-01"
   }
 }

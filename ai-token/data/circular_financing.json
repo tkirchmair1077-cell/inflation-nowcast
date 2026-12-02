@@ -1,14 +1,14 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-01T05:55:00+01:00",
+ "as_of": "2026-12-02T05:55:00+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "Oracle's five-year CDS printed at 361bp on the public swap tape on 30 Nov, after 365bp on 24 Nov and 295bp on 13 Nov (V against irates.today, an aggregator of the DTCC/SEC swap data repository; not the raw tape and not a mark), even as its shares rose 3.1% to $110.44 (V). CoreWeave rose 8.6% to $47.96 and Nebius 6.6% to $95.33 on 30 Nov, the Nasdaq-100 ranking date (V, Yahoo historical). CoreWeave's full market cap is $26.67bn and Nebius's is $27.92bn (V, stockanalysis); against the ~$27.5bn top-125 cut line estimated by IBD/FactSet at the 27 Nov close (U, not an official Nasdaq figure), CoreWeave is below and Nebius slightly above (d). IBD after the 30 Nov close says CoreWeave is 'just short' and Nebius 'makes the cut'; the exact 30 Nov line is U (paywalled), and Nasdaq will announce any change on 11 Dec. Banks are syndicating a $4.3bn six-year CoreWeave loan secured by Nvidia GPUs and Meta's take-or-pay contract at SOFR+325bp and 98.50-99 (V as secondary reports of the Bloomberg launch); the expected investment-grade rating and a reported all-in yield of ~7.9-8% remain U. Its unsecured Oct 2031 notes were at 74.23 with a 17.91% yield on 25 Nov (V, Reuters citing Tradeweb). The Federal Reserve's 13 Nov Financial Stability Report names circular financing as an amplifier of AI-related risk (V), and S&P's 25 Nov CreditWatch Negative on Nvidia stands (V). OpenAI's last reported funding step is a first ~$11bn close at a $1.25tn valuation in early November, with the rest of a round of up to $20bn unconfirmed (U); with no new OpenAI funding friction verified, the alert stays Elevated, not Critical.",
-  "as_of": "2026-12-01T05:55:00+01:00"
+  "text": "OpenAI is reportedly struggling to close a round of up to $20bn at $1.25tn and has extended the deadline (U, FT, 1 Dec; Reuters could not verify), and a separate single-sourced report relayed by Reuters at about 20:16 Zurich on 1 Dec and by PYMNTS says it now projects about $45bn of cash burn in 2026 and about $40bn in 2027 (U; OpenAI has neither confirmed nor denied it; no independent second source). The +80% is measured against a ~$25bn 2026 estimate from February 2026 (U); (d) (45−25)/25 = 80%. The same report puts 2027 revenue at about $105bn. On the public swap tape, CoreWeave 5y CDS printed at 1,167.3bp on 1 Dec (V as displayed on irates.today, an aggregator of the SEC/DTCC tape: two 5y prints, not marks; U as a market mark; no second dated source), 153bp below the 24 Nov print of 1,319.9bp (d) but still +62bp over a month (d). Oracle's last 5y print remains 361.0bp on 30 Nov and Nvidia's 148.0bp on 25 Nov; both names had 1 Dec prints in other tenors, but no newer five-year print (d). At a 1 Dec investor conference, Nvidia's CFO cited more than $2.5tn of customers' cloud agreements still to be executed (V as a spoken remark; not Nvidia backlog) and CoreWeave's CFO $9bn of customer prepayments and deposits to be collected over the next several weeks (V as spoken remarks). Nebius's $40–45bn capex commitment figures came from a different 1 Dec leveraged-finance conference and are consistent with its 12 Nov Q3 shareholder letter (V as a transcript summary). The tier stays Elevated: the Critical pattern is not confirmed because the OpenAI reports are single-sourced and CoreWeave's latest credit print eased. Independently checked by Recherche-Spezialist at about 06:05 Europe/Zurich on 2 Dec.",
+  "as_of": "2026-12-02T05:55:00+01:00"
  },
  "status": {
-  "current_user_alert": "Elevated (20 Nov, last updated 27 Nov): unchanged after the 1 Dec independent check. Morning scan 1 Dec: no new Watch-or-higher signal. Oracle 5y CDS prints on the public swap tape (365bp 24 Nov, 361bp 30 Nov; V against an aggregator of the DTCC/SEC SDR) confirm the earlier press-reported widening; they back Elevated but do not start a new alert. CoreWeave's full market cap on 30 Nov is $26.67bn, not the earlier Class A-only ~$22.4bn figure; the name remains below the 27 Nov ~$27.5bn cut-line estimate (d). Critical not met.",
-  "current_user_alert_as_of": "2026-12-01T05:55:00+01:00",
+  "current_user_alert": "Elevated (20 Nov), reaffirmed 1 Dec PM: new OpenAI-node signal, as the FT reports (U) OpenAI is struggling to close its up-to-$20bn round at $1.25tn and has extended the deadline. Reuters said it could not verify the report, and no second independent outlet was found. A 2 Dec morning check found a CoreWeave 5y CDS print of 1,167.3bp on 1 Dec (V as displayed on irates.today; U as a mark), 153bp below the 24 Nov print, so the earlier gap of no credit print dated on or after 1 Dec is filled by an easing print. A separate OpenAI cash-burn report (~$45bn in 2026, ~$40bn in 2027) remains single-sourced and unconfirmed. With Oracle 5y CDS last at 361.0bp on 30 Nov (V aggregator) and CoreWeave unsecured at 17.91% on 25 Nov (V), the Critical pattern is still not confirmed: the OpenAI reports are single-sourced and the latest CoreWeave credit print eased. Independently checked by Recherche-Spezialist at about 06:05 Europe/Zurich on 2 Dec. Tier stays Elevated.",
+  "current_user_alert_as_of": "2026-12-01T16:32:00+01:00",
   "outstanding_watches": [
    {
     "date": "2026-11-24",
@@ -97,6 +97,370 @@
   ]
  },
  "items": [
+  {
+   "id": "coreweave-cds-tape-2026-12-01",
+   "tone": "positive",
+   "event_time": "2026-12-01T22:00:00+01:00",
+   "as_of": "2026-12-01",
+   "node": "CoreWeave (neocloud) / Nvidia, Microsoft, Meta, OpenAI as supplier-customers",
+   "title": "CoreWeave 5y CDS prints at 1,167.3bp on 1 Dec, 153bp below the 24 Nov print of 1,319.9bp, but still near the top of its own 125-day range (V as displayed on irates.today, an aggregator of the SEC/DTCC tape: two 5y prints, not marks; U as a market mark; no second dated source)",
+   "relationship": "CoreWeave buys Nvidia GPUs and sells capacity to OpenAI, Microsoft and Meta; its credit spread is the market price of the neocloud leg of the loop.",
+   "figures": [
+    {
+     "label": "CoreWeave 5y CDS, 1 Dec",
+     "value": "1,167.3",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Prior 5y print, 24 Nov",
+     "value": "1,319.9",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Change vs 24 Nov print",
+     "value": "-153",
+     "unit": "bp",
+     "quality": "d"
+    },
+    {
+     "label": "Change over 1 month / 3 months",
+     "value": "+62 / +391",
+     "unit": "bp",
+     "quality": "d"
+    },
+    {
+     "label": "Oracle latest 5y print",
+     "value": "361.0",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia latest 5y print",
+     "value": "148.0",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "irates.today, CoreWeave CDS on the public tape (SEC SBS data via DTCC), accessed 2 Dec 2026",
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": "irates.today, Oracle CDS on the public tape, accessed 2 Dec 2026",
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "irates.today, Nvidia CDS on the public tape, accessed 2 Dec 2026",
+     "url": "https://irates.today/name/nvidia.html"
+    }
+   ]
+  },
+  {
+   "id": "openai-cash-burn-45bn-2026-12-01",
+   "tone": "negative",
+   "event_time": "2026-12-01",
+   "as_of": "2026-12-01",
+   "node": "OpenAI (lab) / Microsoft, Oracle, CoreWeave, Nvidia, SoftBank",
+   "title": "OpenAI reportedly raises its 2026 cash-burn projection to about $45bn and expects about $40bn in 2027 (U, single-sourced: a paywalled outlet, relayed by Reuters at about 20:16 Zurich on 1 Dec and by PYMNTS; OpenAI has neither confirmed nor denied it; no independent second source)",
+   "relationship": "Higher burn while a $20bn round is reportedly hard to close raises OpenAI's dependence on supplier-linked equity and on debt markets to fund compute commitments to Oracle, CoreWeave, Microsoft and others.",
+   "figures": [
+    {
+     "label": "2026 cash burn (projected)",
+     "value": "about 45",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "2027 cash burn (projected)",
+     "value": "about 40",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "2026 cash-burn base (Feb 2026 estimate)",
+     "value": "about 25",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Change vs Feb 2026 estimate",
+     "value": "+80",
+     "unit": "%",
+     "quality": "d"
+    },
+    {
+     "label": "2027 revenue (same report)",
+     "value": "about 105",
+     "unit": "USD bn",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Investing.com (Reuters), 1 Dec 2026 ~20:16 Zurich: OpenAI expects cash burn to surge to $45 billion in 2026",
+     "url": "https://www.investing.com/news/stock-market-news/openai-expects-cash-burn-to-surge-to-45-billion-in-2026-the-information-reports-5059434"
+    },
+    {
+     "title": "PYMNTS, 1 Dec 2026: OpenAI raises 2026 cash burn projection 80 percent to $45 billion",
+     "url": "https://www.pymnts.com/news/artificial-intelligence/2026/openai-raises-2026-cash-burn-projection-80percent-45-billion-dollars/"
+    }
+   ]
+  },
+  {
+   "id": "supplier-ubs-conference-demand-claims-2026-12-01",
+   "tone": "neutral",
+   "event_time": "2026-12-01",
+   "as_of": "2026-12-01",
+   "node": "Nvidia / CoreWeave / Nebius (supplier and neocloud management statements)",
+   "title": "At a 1 Dec investor conference, Nvidia's CFO cites more than $2.5tn of customers' cloud agreements still to be executed (up from about $2tn; V as a spoken remark, not Nvidia backlog) and CoreWeave's CFO cites about 130,000 GPUs up for re-contracting in 2027 (about $4bn ARR) and $9bn of customer prepayments and deposits to be collected over the next several weeks (V as spoken remarks); separately, at a 1 Dec leveraged-finance conference, Nebius outlines a $40–45bn capex commitment including $30–35bn of 2027 spend for about 1GW (V as a transcript summary; consistent with the 12 Nov Q3 shareholder letter)",
+   "relationship": "Backlog and prepayments cited by suppliers and neoclouds are partly funded by the same labs (OpenAI, Anthropic) whose funding conditions are under watch.",
+   "figures": [
+    {
+     "label": "Nvidia: customers' cloud agreements still to execute",
+     "value": ">2,500",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave: GPUs re-contracting in 2027",
+     "value": "about 130,000 (about 4bn ARR)",
+     "unit": "GPUs / USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave: prepayments and deposits to be collected",
+     "value": "9",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave: 150k GPU / about $6bn bucket (year conflicting)",
+     "value": "about 150,000 / about 6",
+     "unit": "GPUs / USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Nebius: total capex commitment",
+     "value": "40-45",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius: 2027 capex for about 1GW",
+     "value": "30-35",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius: 2027 customer prepayments",
+     "value": "17-20",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius: asset-backed financing on Meta and Microsoft contracts",
+     "value": ">10",
+     "unit": "USD bn",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Investing.com, 1 Dec 2026: Nvidia investor-conference transcript summary",
+     "url": "https://www.investing.com/news/transcripts/nvidia-at-ubs-tech-conference-demand-stays-strong-despite-scrutiny-93CH-5059073"
+    },
+    {
+     "title": "Investing.com, 1 Dec 2026: CoreWeave investor-conference transcript summary",
+     "url": "https://www.investing.com/news/transcripts/coreweave-at-ubs-tech-conference-margins-rise-valuation-gap-lingers-93CH-5059306"
+    },
+    {
+     "title": "Investing.com, 1 Dec 2026: Nebius leveraged-finance conference transcript summary",
+     "url": "https://www.investing.com/news/transcripts/nebius-at-bofa-securities-leveraged-finance-conference-funding-growth-93CH-5058926"
+    },
+    {
+     "title": "Nebius Q3 2026 shareholder letter, 12 Nov 2026",
+     "url": "https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf"
+    },
+    {
+     "title": "Nebius investor events: session on 2 Dec 2026 at 18:15 Zurich",
+     "url": "https://nebius.com/investor-events/ubs-global-technology-and-ai-conference"
+    }
+   ]
+  },
+  {
+   "id": "openai-round-friction-ft-2026-12-01",
+   "tone": "negative",
+   "event_time": "2026-12-01T06:15:00+01:00",
+   "as_of": "2026-12-01",
+   "node": "OpenAI (lab) / SoftBank, MGX and other round investors / Oracle, CoreWeave, Nvidia as compute suppliers",
+   "title": "OpenAI reportedly struggles to close its up-to-$20bn round at $1.25tn and has extended the investor deadline; investors question valuation, annualised figures and nonbinding spending commitments (U, FT; Reuters could not verify; no second independent outlet)",
+   "relationship": "OpenAI's equity rounds fund the compute it has committed to buy from Oracle, CoreWeave, Microsoft and others, which in turn buy Nvidia GPUs. Slower equity inflow at a lower valuation puts more weight on debt or on supplier-side financing, and puts pressure on the marks that suppliers and SoftBank hold on their OpenAI stakes. Investors reportedly flagged that OpenAI's spending commitments are nonbinding, which bears directly on how firm the suppliers' backlog is. SoftBank's last primary disclosure (1 Oct, V) shows $64.6bn invested in total for a stake of about 13%; a $10bn margin loan backed by that stake was reported on 6 Aug (U), with no confirmation it was drawn.",
+   "figures": [
+    {
+     "label": "Round target",
+     "value": "up to 20 at 1.25tn valuation (was 30 at >=1.4tn in Sep)",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Deadline",
+     "value": "extended",
+     "unit": "",
+     "quality": "U"
+    },
+    {
+     "label": "Amount closed so far",
+     "value": "disputed, ~11 vs ~15",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Calendar Q3 2026 operating loss incl. SBC",
+     "value": "~13.5",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Revenue projection 2027 vs 2026",
+     "value": "105 vs 35",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "OpenAI statement to the FT",
+     "value": "Q3 annualised run rate up more than 70%; enterprise run rate doubled; 1.2bn weekly users; nearly 100M paying users",
+     "unit": "",
+     "quality": "U"
+    },
+    {
+     "label": "Intraday 16:25 Zurich 1 Dec (Yahoo)",
+     "value": "CRWV 50.14 (+4.54%), NBIS 103.33 (+8.39%), ORCL 108.92 (−1.38%), NVDA 157.23 (+3.07%)",
+     "unit": "USD",
+     "quality": "U"
+    },
+    {
+     "label": "SoftBank (9984.T) Tokyo close 1 Dec",
+     "value": "3235",
+     "unit": "JPY",
+     "quality": "U"
+    },
+    {
+     "label": "SoftBank cumulative investment / stake in OpenAI",
+     "value": "64.6bn invested in total; stake about 13%",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Reported SoftBank margin loan vs OpenAI stake",
+     "value": "10",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Latest 5y CDS prints (irates.today)",
+     "value": "ORCL 361bp (30 Nov); NVDA 148bp (25 Nov); CRWV 1,320bp (24 Nov)",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave Oct 2031 unsecured notes, 25 Nov",
+     "value": "74.23 / 17.91%",
+     "unit": "price / yield",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave Oct 2031 unsecured notes, 30 Nov last trades",
+     "value": "about 78",
+     "unit": "cents",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Financial Times, 1 Dec 2026: OpenAI struggles to close funding round (paywalled; body not accessed)",
+     "url": "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26"
+    },
+    {
+     "title": "Official @FT post, 1 Dec 2026, 06:15 Zurich",
+     "url": "https://x.com/FT/status/2127632592950145169"
+    },
+    {
+     "title": "Investing.com (Reuters), 1 Dec 2026: OpenAI struggles to close $20 billion fundraise as investor doubts grow, FT reports (Reuters says it could not verify)",
+     "url": "https://www.investing.com/news/stock-market-news/openai-struggles-to-close-20-billion-fundraise-as-investor-doubts-grow-ft-reports-5057454"
+    },
+    {
+     "title": "Yahoo Finance, 1 Dec 2026: OpenAI reportedly reduces funding target to $20 billion as investors reassess $1.25 trillion valuation",
+     "url": "https://finance.yahoo.com/technology/ai/articles/openai-reportedly-reduces-funding-target-110658413.html"
+    },
+    {
+     "title": "The Decoder, 1 Dec 2026: OpenAI struggles to close $20 billion funding round (quotes the OpenAI statement to the FT)",
+     "url": "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/"
+    },
+    {
+     "title": "CoinDesk, 1 Dec 2026 (13:11 Zurich): OpenAI struggles to close $20 billion round after cutting valuation (cites the FT)",
+     "url": "https://www.coindesk.com/markets/2026/12/01/openai-struggles-to-close-usd20-billion-round-after-cutting-valuation"
+    },
+    {
+     "title": "Benzinga, 1 Dec 2026: OpenAI reportedly struggles to secure $20 billion funding (cites the FT)",
+     "url": "https://www.benzinga.com/markets/tech/26/12/63734266/biggest-loser-from-anthropics-ipo-sam-altmans-openai-reportedly-struggles-to-secure-20-billion-funding-as-investors-concerns-mount"
+    },
+    {
+     "title": "The Next Web, 1 Dec 2026: OpenAI $20 billion funding-round struggles (cites the FT)",
+     "url": "https://thenextweb.com/news/openai-20-billion-funding-round-struggles"
+    },
+    {
+     "title": "PYMNTS, 1 Dec 2026: OpenAI investors grow uneasy about startup's valuation (cites the FT)",
+     "url": "https://www.pymnts.com/news/investment-tracker/2026/openai-investors-grow-uneasy-about-startups-valuation/"
+    },
+    {
+     "title": "Finviz, 1 Dec 2026: OpenAI reportedly reduces funding target to $20 billion (cites the FT)",
+     "url": "https://finviz.com/news/428251/openai-reportedly-reduces-funding-target-to-20-billion-as-investors-reassess-125-trillion-valuation"
+    },
+    {
+     "title": "SoftBank Group press release, 1 Oct 2026: Vision Fund 2 follow-on complete; $64.6bn invested in total for a stake of about 13%",
+     "url": "https://group.softbank/en/news/press/20261001"
+    },
+    {
+     "title": "Bloomberg, 6 Aug 2026: SoftBank secures $10 billion margin loan backed by OpenAI stake (draw not confirmed)",
+     "url": "https://www.bloomberg.com/news/articles/2026-08-06/softbank-secures-10-billion-margin-loan-backed-by-openai-stake"
+    },
+    {
+     "title": "Investing.com (WSJ), 31 Oct 2026: OpenAI raises just $11bn of $30bn target as AI investor appetite cools",
+     "url": "https://www.investing.com/news/company-news/openai-raises-just-11bn-of-30bn-target-as-ai-investor-appetite-cools--wsj-4989165"
+    },
+    {
+     "title": "Bloomberg, 6 Nov 2026: OpenAI completes $11 billion portion of funding at $1.25 trillion value (paywalled)",
+     "url": "https://www.bloomberg.com/news/articles/2026-11-06/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value"
+    },
+    {
+     "title": "Hindustan Times reprint of Bloomberg, 6 Nov 2026: OpenAI completes $11 billion portion of funding at $1.25 trillion value",
+     "url": "https://www.hindustantimes.com/business/openai-completes-11-billion-portion-of-funding-at-1-25-trillion-value-101794014619605.html"
+    },
+    {
+     "title": "CNBC, 12 Nov 2026: OpenAI raises $15B at a $1.25T valuation (round not officially closed; not confirmed by OpenAI)",
+     "url": "https://www.cnbc.com/video/2026/11/12/openai-raises-15b-at-a-1-point-25t-valuation-what-it-means-for-the-ipo.html"
+    },
+    {
+     "title": "CNBC, 31 Oct 2026: OpenAI pares fundraising goal, now seeking up to $20B",
+     "url": "https://www.cnbc.com/2026/10/31/openai-fundraising-20-billion-valuation.html"
+    },
+    {
+     "title": "Reuters, 31 Oct 2026: OpenAI cuts funding target by $10 billion, FT reports",
+     "url": "https://www.reuters.com/5f374b32b07b/business/openai-cuts-funding-target-by-10-billion-ft-reports-2026-10-31/"
+    },
+    {
+     "title": "irates.today: names list / public CDS tape (SEC SBS via DTCC), read 1 Dec 2026",
+     "url": "https://irates.today/names.html"
+    },
+    {
+     "title": "Reuters via Investing.com, 25 Nov 2026: Tradeweb data on CoreWeave Oct 2031 notes (74.23, 17.91% yield)",
+     "url": "https://www.investing.com/news/stock-market-news/coreweave-bonds-plunge-as-2031-yield-surges-to-1791-shares-drop-10-5051151"
+    }
+   ]
+  },
   {
    "id": "oracle-cds-public-tape-2026-11-30",
    "tone": "negative",
@@ -2498,6 +2862,8 @@
   }
  ],
  "caveats": [
+  "2 Dec AM, updated after the independent check (~06:05 CET): CoreWeave 5y CDS of 1,167.3bp on 1 Dec is V as displayed on irates.today (two 5y prints; aggregator of the SEC/DTCC tape; prints, not marks) and U as a market mark; no second dated source was found. The prior 5y print was 1,319.9bp on 24 Nov, so −153bp (d). Oracle and Nvidia had prints on 1 Dec but no new 5y tenor (latest 5y: 361.0bp on 30 Nov and 148.0bp on 25 Nov). The OpenAI cash-burn figures (~$45bn for 2026 and ~$40bn for 2027) remain single-sourced from a paywalled outlet, relayed by Reuters at about 20:16 Zurich on 1 Dec and by PYMNTS; OpenAI has neither confirmed nor denied them, and no independent second source was found. The +80% is measured against a ~$25bn 2026 estimate from February 2026 (U); (d) (45−25)/25 = 80%. 2027 revenue of about $105bn is from the same report. Conference figures for Nvidia and CoreWeave are V as spoken remarks in Investing.com transcript summaries (customers' cloud agreements, not Nvidia backlog). The 150k GPU / ~$6bn CoreWeave bucket has conflicting years (2027 vs 2028). Nebius figures are from a different 1 Dec leveraged-finance conference, not the same session, and are consistent with the Q3 shareholder letter of 12 Nov; Nebius's session at the first conference is on 2 Dec at 18:15 Zurich and had not been held at the time of the check. Official Nvidia and CoreWeave IR webcasts were not re-read. The OpenAI/SB Energy ~300MW lead is not on this feed (rumour/unverified; Reuters relay at about 02:41 Zurich on 2 Dec could not verify it; no company comment).",
+  "1 Dec PM, updated after the independent check (~16:25 CET): the OpenAI round-friction report remains a single FT report citing about six people familiar; the FT page was paywalled (exact timestamp U; official @FT post 06:15 Zurich) and Reuters said it could not verify the report. No second independent outlet was found. OpenAI gave the FT a statement (quoted via the FT and The Decoder) but has not confirmed the amount closed (about $11bn versus $15bn) or whether $1.25tn is pre- or post-money; no new dated deadline was found. The about $13.5bn operating loss is the same calendar Q3 2026 investor update as the $10.9bn adjusted figure, plus about $2.6bn of stock-based compensation (d), not a filing. Intraday prices are Yahoo snapshots at 16:25 Zurich, not official US closes. No 5y CDS print dated on or after 1 Dec was found. CoreWeave 2031 last trades of about 78 on 30 Nov are attributed only as FINRA TRACE (U), with no official link. The $10bn SoftBank margin loan (Bloomberg, 6 Aug) has no confirmed draw (U).",
   "1 Dec AM, updated after the independent check (~05:46 CET): Oracle CDS levels are V against irates.today, which aggregates the DTCC/SEC swap data repository; they are not the raw tape and not a mark. The 371bp record is V only as a press citation, not a tape print; no public non-press close or mark was found. 30 Nov closes are V against Yahoo historical pages (matching stockanalysis). CoreWeave's full market cap is $26.67bn (556.13m shares, stockanalysis 30 Nov); the earlier ~$22.35bn MarketBeat figure is Class A only and has been replaced. Nebius is $27.92bn. The ~$27.5bn top-125 cut line is an IBD/FactSet estimate at the 27 Nov close, not an official Nasdaq figure; (d) CoreWeave is below that line and Nebius slightly above. IBD after the 30 Nov close says CoreWeave is 'just short' and Nebius 'makes the cut'; the exact 30 Nov line is U (paywalled). Nasdaq announces on 11 Dec.",
   "30 Nov PM, updated after the 1 Dec independent check: no CoreWeave 8-K for the loan (latest EDGAR 8-K is 10 Nov, items 2.02 and 9.01). No Moody's, S&P or Fitch report found; 'expected investment grade' remains U (unnamed Bloomberg source). Loan terms ($4.3bn, six years, SOFR+325, issue price 98.50-99, 0% floor) are V only as secondary reports of the Bloomberg launch. The all-in yield of ~7.9-8% is U (earlier talk was 7-7.5% at the $4.5bn size). Unsecured 'near 18%' is V as Reuters citing Tradeweb on 25 Nov (Oct 2031 notes at 74.23, 17.91% yield). Intraday prices in the original scan are web snapshots (~10:15 ET, U), not closes.",
   "22 Nov AM: US closes for 20 Nov are Yahoo historical daily closes (V); changes are (d). CoreWeave 1,232.6bp, Oracle 327.9bp and Alphabet 93.7bp 5y CDS are intraday highs reported by the press citing ICE Data Services (U), not verified closing prints. CoreWeave 2031 notes near 80 cents are a press report citing TRACE (U). Oracle’s 20 Nov statement is V; vendor-financing amounts and counterparties are undisclosed. Reports that Nvidia may backstop Oracle leases are unconfirmed (U). Recherche-Spezialist has not yet checked this scan.",
@@ -2521,6 +2887,7 @@
   "Item tone (positive / neutral / negative) is a derived classification of circular-financing risk for this page (positive = de-risking or healthy financing; negative = rising circularity, stress or credit risk; neutral = mixed or informational). It is not a credit rating.",
   "29 Nov: Independent check by Recherche-Spezialist. (a) The GMT Eight 'OpenAI bridge up to $30bn' item reads as a recycle of CNBC 22 Oct; flagged as stale, no current signing or friction news found (U). (b) CoreWeave gross debt $47,505m at 30 Sep 2026 is V (10-Q XBRL); unrestricted cash $4.122bn is from a search extract (U), restricted cash makes total $6.404bn, so X recaps compare gross debt with unrestricted cash only. (c) Latest post-25 Nov CDS print found (CRWV 1,334bp, ORCL 348bp on 27 Nov) is from an aggregator (U); CDS prints from different vendors and methods are not mixed into one series. (d) The '$599bn AI debt issuance in 2026' figure traces to Bloomberg/JPMorgan data relayed on 28 Nov (U, original not opened) and is not a Federal Reserve figure; the Fed's ~$680bn advanced-computing debt through October uses a different definition and is not comparable. (e) Jensen Huang appears 1 Dec in a closed-door transcribed interview before House committees (V, House Select Committee on the CCP, 17 Nov), not a public hearing.",
   "30 Nov: Independent check by Recherche-Spezialist. CDS after 25 Nov remain U only: the 27 Nov CRWV 1,334bp / ORCL 348bp prints are an aggregator's own conversion of ICE settlement prices, other press-relayed ORCL levels are above 370bp, so ORCL levels conflict across sources; nothing for NVDA. OpenAI: no new funding step, signing or friction since mid-November; a 12 Nov $15bn figure is U via relays and may include the ~$11bn first close.",
-  "1 Dec: Independent check by Recherche-Spezialist. Confirms the 30 Nov Oracle, CoreWeave and Nvidia CDS prints on irates.today (V as aggregator of the DTCC/SEC SDR, not the raw tape and not a mark), the 30 Nov Yahoo closes, and a correction of CoreWeave's full market cap to $26.67bn (the earlier ~$22.35bn figure was Class A only). Open gaps: no raw DTCC tape, no official TRACE, Bloomberg and IBD paywalled, no rating-agency report on the CoreWeave loan."
+  "1 Dec: Independent check by Recherche-Spezialist. Confirms the 30 Nov Oracle, CoreWeave and Nvidia CDS prints on irates.today (V as aggregator of the DTCC/SEC SDR, not the raw tape and not a mark), the 30 Nov Yahoo closes, and a correction of CoreWeave's full market cap to $26.67bn (the earlier ~$22.35bn figure was Class A only). Open gaps: no raw DTCC tape, no official TRACE, Bloomberg and IBD paywalled, no rating-agency report on the CoreWeave loan.",
+  "1 Dec PM: Independent check by Recherche-Spezialist (~16:25 CET). Confirms the FT report exists (paywalled; Reuters could not verify; no second independent outlet), the OpenAI statement as quoted, that the about $13.5bn and $10.9bn losses are the same Q3 2026 investor update differing by about $2.6bn of stock-based compensation (d), the disputed $11bn versus $15bn closed amount, the absence of a 5y CDS print dated 1 Dec or later, the 16:25 Zurich Yahoo snapshots, SoftBank's 1 Oct $64.6bn / about 13% disclosure (V), and that a $10bn margin loan reported on 6 Aug has no confirmed draw (U). Open gaps: exact FT timestamp, official 1 Dec US closes, any 1 Dec CDS or bond print, SoftBank's 2 Dec Tokyo price, and confirmation of the margin-loan draw."
  ]
 }

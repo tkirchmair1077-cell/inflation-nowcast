@@ -1,28 +1,30 @@
 {
   "meta": {
-    "freeze": "FIPI-EA_BASE_20261120T191342Z",
-    "freeze_display": "20 Nov 2026, 20:13 Europe/Zurich",
+    "freeze": "20261201T050852Z",
+    "freeze_display": "official reading 20261201T050852Z",
+    "definition_freeze": "FIPI-EA_BASE_20261120T191342Z",
+    "lifted": true,
     "variant": "BASE",
     "horizon": "H2",
     "baseline": "fixed, 2013-01..2019-12",
     "source": "intern",
     "quality": "(d)",
-    "h2_sha256": "8436db529e15b19326f40e3d80d4a9d2d09832cf9903adc15501ec3ad0ed2405",
+    "h2_sha256": "e9f347f37a40c6ce7c4525e513fe2a20c70027040394abca4f261415c45aad5a",
     "n_slots": 11,
     "statements_file": "ecb_council/statements.csv",
     "chart_start": "2015-01-01"
   },
   "latest": {
-    "info_date": "2026-11-20",
-    "value": 2.401,
-    "mom3": 0.011,
+    "info_date": "2026-11-30",
+    "value": 2.408,
+    "mom3": 0.031,
     "zone": "high",
     "threshold": 0.5,
-    "provisional": true,
+    "provisional": false,
     "n_available": 11,
-    "stichtag_date": "2026-10-30",
-    "stichtag_value": 2.395,
-    "stichtag_mom3": -0.125,
+    "stichtag_date": "2026-11-30",
+    "stichtag_value": 2.408,
+    "stichtag_mom3": 0.031,
     "history_from": "2012-12-31",
     "n_months": 168,
     "momentum": {
@@ -30,15 +32,15 @@
       "rule": "D2X, 2-month change, 1-month acceleration",
       "state": "falling",
       "stichtag_state": "falling",
-      "as_of_T": "2026-11-20",
+      "as_of_T": "2026-11-30",
       "as_of_month": "2026-11",
-      "provisional": true,
-      "FIPI_fix": 2.401,
-      "stichtag_T": "2026-10-30",
-      "stichtag_FIPI_fix": 2.395,
+      "provisional": false,
+      "FIPI_fix": 2.408,
+      "stichtag_T": "2026-11-30",
+      "stichtag_FIPI_fix": 2.408,
       "quality": "(d)",
       "source": "FIPI-Momentum v1.1",
-      "h2_sha256": "8436db529e15b19326f40e3d80d4a9d2d09832cf9903adc15501ec3ad0ed2405"
+      "h2_sha256": "e9f347f37a40c6ce7c4525e513fe2a20c70027040394abca4f261415c45aad5a"
     }
   },
   "components": [
@@ -54,8 +56,8 @@
       "href2_label": null,
       "unit": "balance",
       "gas_flag": null,
-      "ref": "2026-10",
-      "value": 24.8,
+      "ref": "2026-11",
+      "value": 25.0,
       "contrib": 0.25
     },
     {
@@ -70,8 +72,8 @@
       "href2_label": null,
       "unit": "balance",
       "gas_flag": null,
-      "ref": "2026-10",
-      "value": 15.9,
+      "ref": "2026-11",
+      "value": 16.1,
       "contrib": 0.25
     },
     {
@@ -86,7 +88,7 @@
       "href2_label": null,
       "unit": "balance",
       "gas_flag": null,
-      "ref": "2026-10",
+      "ref": "2026-11",
       "value": 24.1,
       "contrib": 0.25
     },
@@ -135,8 +137,8 @@
       "unit": "% of firms",
       "gas_flag": null,
       "ref": "2026-11",
-      "value": 18.2,
-      "contrib": 0.098
+      "value": 18.6,
+      "contrib": 0.105
     },
     {
       "id": "K8",
@@ -219,7 +221,7 @@
       "contrib": 0.077
     }
   ],
-  "contrib_sum": 2.401,
+  "contrib_sum": 2.408,
   "statements": [
     {
       "date": "2026-11-30",
@@ -325,7 +327,7 @@
       "date_display": "29 Oct 2026",
       "person": "Governing Council (monetary policy account)",
       "role": "Governing Council, via the official account of the 28–29 October 2026 meeting",
-      "quote": "A large number of members [...] could have supported raising interest rates at the current meeting. [...] without pre-committing to a rate hike, the direction of travel was clear, unless the inflation outlook improved…",
+      "quote": "A large number of members noted that, as the incoming data since the September Governing Council meeting had confirmed the case for further policy tightening, they could have supported raising interest rates at the…",
       "link": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html",
       "source_label": "Official ECB monetary policy account",
       "vu": "V",
