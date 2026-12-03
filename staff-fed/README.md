@@ -29,3 +29,7 @@ This page is a staff-style research compilation, not official central-bank staff
 ## Inflation pressure, FIPI-US and commodity prices (15 Nov 2026)
 
 A section immediately after Inflation breadth shows (1) the underlying inflation-pressure composite z since 2000 with zone bands, (2) the FIPI-US composite only (V12R, fixed 2000–2019 baseline, H2; components not shown), and (3) the USD commodity dashboard (World Bank Pink Sheet and EIA). Assets live in `pressure_commodity/`. Internal staff use.
+
+## Four-part structure (3 Dec 2026)
+
+The page is now in four parts: 1 Overview / Summary (written staff view of 3 Dec 2026, December call, dual-mandate barometers, Fedspeak barometer), 2 Inflation indicators, 3 Labour, 4 Growth, followed by "Also on this page" (staff view detail, 10-year Treasury, baseline, key data, calendar, charts, caveats). The written view is the Fed Staff Desk daily comment, public version, of 3 Dec 2026. Labour adds: payrolls versus the staff breakeven (chart inlined in the page and kept as files in `payrolls_breakeven/`), the staff November payrolls estimate (+150k, range +50k to +250k, 2 Dec update) next to the economists' median forecast (+92k, 30 Nov), a backtest chart of the staff payrolls nowcast against official payrolls (January 2022 to September 2026, n = 55), and October 2026 JOLTS boxes (BLS via FRED). Growth adds the cyclical-activity monitor. The old 19 Nov Fedspeak chart files are removed from this set.
