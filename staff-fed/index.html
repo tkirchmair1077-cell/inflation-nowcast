@@ -6,7 +6,7 @@
 <title>Staff Desk</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Staff-style research desk. Public sources only. Not official central-bank staff work. Not investment advice.">
+<meta name="description" content="Staff-style desk. Internal staff page. Not official central-bank staff work. Not investment advice.">
 <style>
 :root{
   --bg:#f5f7fa; --surface:#ffffff; --surface-2:#f9fafc; --border:#e2e7ee; --border-strong:#cfd7e2;
@@ -484,6 +484,55 @@ details.earlier>summary{cursor:pointer;font-size:13px;font-weight:650;color:var(
 .jo-src{font-size:11px;color:var(--text-3);margin-top:8px;line-height:1.45}
 .jo-derived{background:var(--neutral-bg,transparent)}
 </style>
+
+<style id="indeed-charts-css">
+.id-charts{margin:12px 0 14px}
+.id-chart-btn{display:block;width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:zoom-in;border-radius:6px}
+.id-chart-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.id-hint{font-size:11px;color:var(--text-3);margin:2px 0 0}
+.id-svg{width:100%;height:auto;display:block}
+.id-svg .ax{fill:var(--text-3);font-size:10px}
+.id-svg .gl{stroke:var(--border);stroke-width:1}
+.id-svg .ln{fill:none;stroke:var(--accent);stroke-width:1.8}
+.id-svg .ln2{fill:none;stroke:#b05a2a;stroke-width:1.8}
+.id-svg .ln3{fill:none;stroke:var(--navy);stroke-width:2;stroke-dasharray:5 3}
+.id-svg .ref{stroke:var(--text-3);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.id-svg .dot{fill:var(--accent)}
+.id-svg .dot2{fill:#b05a2a}
+html[data-theme="dark"] .id-svg .ln2,html[data-theme="dark"] .id-svg .dot2{stroke:#e09a62;fill:#e09a62}
+.id-leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11.5px;color:var(--text-2);margin:4px 0 2px}
+.id-leg i{display:inline-block;width:12px;height:3px;border-radius:1px;margin-right:5px;vertical-align:middle;background:var(--accent)}
+.id-leg i.s2{background:#b05a2a}
+html[data-theme="dark"] .id-leg i.s2{background:#e09a62}
+.id-leg i.s3{height:0;border-top:2px dashed var(--navy);background:transparent;width:14px}
+.id-call{margin:12px 0 18px;padding:16px 18px;max-width:62rem}
+.id-call h4{margin:0 0 8px;font-size:14px;font-weight:650}
+.id-rungs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.id-rung{font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text-3);background:var(--surface-2)}
+.id-rung.on{color:var(--text);border-color:var(--border-strong);background:var(--neutral-bg);box-shadow:0 0 0 2px var(--accent)}
+.id-call-val{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
+.id-call p{font-size:12.5px;line-height:1.55;color:var(--text-2);margin:0 0 10px}
+.id-call p b{color:var(--text)}
+.id-tbl{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45;margin:6px 0 12px}
+.id-tbl th,.id-tbl td{border-top:1px solid var(--border);padding:5px 8px 5px 0;vertical-align:top;text-align:left}
+.id-tbl th{color:var(--text-3);font-weight:650;font-size:11px}
+.id-tbl td.place{font-weight:650;color:var(--text);white-space:nowrap}
+#idlb{position:fixed;inset:0;z-index:10000;background:rgba(15,28,48,.82);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;cursor:zoom-out}
+#idlb.on{display:flex}
+#idlb .idlb-box{background:var(--surface);color:var(--text);border-radius:10px;padding:16px 18px 14px;width:min(1100px,96vw);margin:auto;cursor:default;box-shadow:var(--shadow);border:1px solid var(--border);position:relative}
+#idlb .idlb-x{position:fixed;top:10px;right:14px;z-index:10001;background:var(--navy);color:var(--navy-ink);border:1px solid var(--border-strong);border-radius:50%;width:38px;height:38px;font:600 22px/1 var(--font);cursor:pointer}
+#idlb .idlb-hd{font-size:17px;font-weight:650;margin:0 0 2px}
+#idlb .idlb-sub{font-size:13px;color:var(--text-2);margin:0 0 8px}
+#idlb .idlb-range{display:flex;gap:6px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
+#idlb .idlb-range button{font:600 12px/1 var(--font);border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);border-radius:14px;padding:5px 11px;cursor:pointer}
+#idlb .idlb-range button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+#idlb .idlb-range button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#idlb .idlb-plot{position:relative}
+#idlb .idlb-plot svg{width:100%;height:auto;display:block}
+#idlb .idlb-tip{position:absolute;z-index:2;background:var(--text);color:var(--bg);padding:6px 8px;border-radius:4px;font:12px/1.35 var(--font);pointer-events:none;white-space:nowrap;box-shadow:var(--shadow);display:none}
+#idlb .idlb-ft{margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--text-2)}
+</style>
+
 </head>
 <body>
 <nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/" class="active" aria-current="page">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a></nav>
@@ -4233,7 +4282,74 @@ L 748.44 414.72
         <div class="jo-src">Staff ratios from the BLS JOLTS levels above. More quits per layoff = workers more willing to move than firms to cut; fewer hires per opening = openings are filled more slowly.</div></div>
     </div>
     <p class="sp-note jo-read"><b>Read (d).</b> Demand for workers firmed: openings rose 214k in October to 7,739k (rate 4.6%), the highest level since May 2024, and are up 404k over three months. Turnover eased after a strong September: hires fell 104k and quits 134k on the month, but both are higher than in July. Layoffs fell to 1,567k (rate 1.0%), the lowest since Jun 2024. The unemployment rate was 4.1% in October (BLS, V). This fits the staff’s re-tightening reading; it does not by itself show a tight labour market. Openings per unemployed person are not shown (no unemployment-level series in this pull).</p>
-    <h3 class="sub-h">3.4 Labour charts from Consumer Health (public series only)</h3>
+    <h3 class="sub-h" id="lab-indeed">3.4 Indeed Hiring Lab: job postings to 13 Nov and posted wages to October 2026</h3>
+    <p class="sp-note">Indeed Hiring Lab data, shown on this internal staff page only. Postings: Indeed Job Postings Index US, daily, seasonally adjusted, Feb 2020 = 100. Total postings are FRED series IHLIDXUS, which FRED tags as copyrighted (pre-approval required). New postings are an Indeed series that is not on FRED and are not IHLIDXUS. Total-postings levels through 13 Nov 2026 are from FRED (pulled 2 Dec 2026, 14:57 Europe/Zurich); the Indeed file (2 Dec, 14:58) supplies new postings and the history before 2025, because FRED starts on 1 Jan 2025. FRED and the Indeed file agree on all 682 overlapping days within rounding (largest difference 0.005, the file has two decimals); no figures were averaged. Posted wages: Indeed Hiring Lab posted wage tracker, monthly, latest month Oct 2026 (file of 2 Dec 2026; a 3 Dec 2026, 06:11 pull is identical for the US). No newer postings or wage observation was on file. Changes (d) are computed on unrounded values and can differ by 0.01 from the rounded levels shown. The November means use 13 of 30 days. Levels in (V) agree with the Consumer Health tile (Nov mean 104.96, last 106.23, +3.07 vs the Aug mean 101.88); that page’s draft traffic-light rule is not applied here.</p>
+    <div class="jo-grid">
+      <div class="card jo-box"><h4>Total job postings</h4><div class="jo-val">106.23 <span>index, 13 Nov 2026</span></div><div class="jo-rows"><div><b>1 week</b> +1.67 (+1.6%) vs 6 Nov 104.56</div><div><b>4 weeks</b> +2.43 (+2.3%) vs 16 Oct 103.80</div><div><b>3 months</b> +4.48 (+4.4%) vs 13 Aug 101.76</div><div><b>12 months</b> +5.12 (+5.1%) vs 13 Nov 2025 101.12</div><div><b>Monthly mean</b> Nov 1–13 104.96 (13 days, partial) vs Oct 103.85: +1.11 (+1.1%) · vs Aug 101.88: +3.07</div></div><div class="jo-note">Highest daily level since 25 Apr 2025; 6.2% above Feb 2020 (V levels, d comparison)</div><div class="jo-src">Indeed Job Postings Index US, total postings, daily, seasonally adjusted, Feb 2020 = 100 · Indeed Hiring Lab, FRED IHLIDXUS (V)</div></div>
+      <div class="card jo-box"><h4>New job postings</h4><div class="jo-val">93.29 <span>index, 13 Nov 2026</span></div><div class="jo-rows"><div><b>1 week</b> −1.10 (−1.2%) vs 6 Nov 94.39</div><div><b>4 weeks</b> −5.90 (−5.9%) vs 16 Oct 99.19</div><div><b>3 months</b> −3.55 (−3.7%) vs 13 Aug 96.84</div><div><b>12 months</b> −5.91 (−6.0%) vs 13 Nov 2025 99.20</div><div><b>Monthly mean</b> Nov 1–13 94.98 (13 days, partial) vs Oct 98.07: −3.10 (−3.2%)</div><div><b>7-day average</b> 94.32 vs 96.15 a week earlier</div></div><div class="jo-note">November so far is the lowest monthly mean since Aug 2020 (91.97); 6.7% below Feb 2020 (V levels, d comparison)</div><div class="jo-src">Indeed Job Postings Index US, new postings, daily, seasonally adjusted, Feb 2020 = 100 · Indeed Hiring Lab; not FRED IHLIDXUS and not on FRED (V)</div></div>
+      <div class="card jo-box"><h4>Posted wage growth</h4><div class="jo-val">2.63% <span>y/y, October 2026</span></div><div class="jo-rows"><div><b>3-month average</b> 2.52%</div><div><b>vs Sep 2026</b> y/y +0.19 pp (2.44% → 2.63%) · 3-month avg ±0.00 pp (2.52% → 2.52%)</div><div><b>vs Oct 2025</b> y/y +0.19 pp (2.44% → 2.63%) · 3-month avg −0.07 pp (2.59% → 2.52%)</div><div><b>Observations</b> n_obs 755,314 (Sep 750,913 · Oct 2025 854,771)</div></div><div class="jo-note">Y/y ties Jul 2026 and is the highest since Aug 2025 (2.70%); the 3-month average is flat on Sep and below Jul–Aug (2.54%) (V levels, d comparison)</div><div class="jo-src">October 2026, monthly, US, advertised wages on Indeed postings · Indeed Hiring Lab posted wage tracker, not FRED (V). Rates as published by Indeed; no seasonal adjustment or other series derived by staff.</div></div>
+      <div class="card jo-box jo-derived"><h4>Stock versus flow <span class="q d">(d)</span></h4><div class="jo-val">+5.1% vs −6.0% <span>total vs new postings, y/y</span></div><div class="jo-rows"><div><b>12 months</b> total +5.1% vs new −6.0%</div><div><b>3 months</b> total +4.4% vs new −3.7%</div><div><b>4 weeks</b> total +2.3% vs new −5.9%</div><div><b>7-day average</b> total 105.66 (a week earlier 104.08) vs new 94.32 (96.15)</div></div><div class="jo-src">Staff comparison of the first two boxes. Total postings are the stock of ads on Indeed; new postings are the inflow of fresh ads. A rising stock with a falling inflow is consistent with existing ads staying open longer while fewer are added.</div></div>
+    </div>
+
+    <div class="id-charts ch-grid" id="id-charts">
+      <div class="card ch-tile id-tile">
+        <h4>Total vs new job postings</h4>
+        <div class="ch-sub">Daily, seasonally adjusted, Feb 2020 = 100, to 13 Nov 2026</div>
+        <div class="id-leg"><span><i></i>Total postings</span><span><i class="s2"></i>New postings</span></div>
+        <button type="button" class="id-chart-btn" data-chart="postings" aria-label="Enlarge the total versus new job postings chart">
+          <div id="id-svg-postings"></div>
+        </button>
+        <div class="id-hint">Click the chart to enlarge. Esc or a click outside the box closes it. Ranges in the pop-out: 1Y and Max.</div>
+        <div class="ch-cap">Chart: Indeed Job Postings Index US, daily, seasonally adjusted, Feb 2020 = 100. The dotted line is 100, the February 2020 starting point. The two series have moved apart since mid-2026: the stock of ads has risen while the inflow of new ads has fallen.</div>
+        <div class="ch-src">Data as of: 13 Nov 2026 · Source: Indeed Hiring Lab. Total postings: FRED IHLIDXUS from 1 Jan 2025 (copyrighted, pre-approval required) and the Indeed file before that date; new postings: Indeed file only, not IHLIDXUS and not on FRED (V). Internal staff page only.</div>
+      </div>
+      <div class="card ch-tile id-tile">
+        <h4>Posted wage growth</h4>
+        <div class="ch-sub">Monthly y/y and 3-month average, to October 2026</div>
+        <div class="id-leg"><span><i></i>Y/y</span><span><i class="s3"></i>3-month average</span></div>
+        <button type="button" class="id-chart-btn" data-chart="wages" aria-label="Enlarge the posted wage growth chart">
+          <div id="id-svg-wages"></div>
+        </button>
+        <div class="id-hint">Click the chart to enlarge. Esc or a click outside the box closes it. Ranges in the pop-out: 1Y and Max.</div>
+        <div class="ch-cap">Chart: advertised wages on US Indeed postings, monthly year-over-year and the 3-month average, percent. Latest month October 2026: 2.63% y/y, 3-month average 2.52%. No seasonal adjustment by staff.</div>
+        <div class="ch-src">Data as of: October 2026 (file of 2 Dec 2026; a 3 Dec pull is identical for the US) · Source: Indeed Hiring Lab posted wage tracker, not FRED (V). Internal staff page only.</div>
+      </div>
+    </div>
+
+    <p class="sp-note jo-read"><b>Read (d).</b> Indeed’s total postings index rose to 106.23 on 13 Nov, the highest daily level since 25 Apr 2025, and is up 5.1% on a year and 4.4% on three months. New postings point the other way: 93.29, down 6.0% on a year and 5.9% on four weeks, and the November mean so far (94.98, 13 days) is the lowest monthly mean since Aug 2020. The daily new-postings series is noisy, but its 7-day average also fell, while that of total postings rose. A rising stock with a falling inflow is consistent with openings staying unfilled longer, which fits the October JOLTS pattern above (openings up, hires down, hires per opening 0.69 against 0.73 in September). It is not, by itself, a sign of stronger hiring demand. Posted wage growth is little changed: the monthly y/y rose 0.19 pp to 2.63% in October, but the smoother 3-month average is 2.52%, unchanged from September and below the 2.54% of July and August, so this release does not show a wage re-acceleration. Indeed data end on 13 Nov and JOLTS cover October, so the two are not on the same dates.</p>
+
+    <div class="card id-call" id="lab-indeed-call">
+      <h4>Staff judgement: labour‑market conditions <span class="q d">(d)</span></h4>
+      <div class="id-rungs" aria-hidden="true">
+        <span class="id-rung">Ice</span>
+        <span class="id-rung">Cold</span>
+        <span class="id-rung on">Neutral</span>
+        <span class="id-rung">Warm</span>
+        <span class="id-rung">Hot</span>
+      </div>
+      <div class="id-call-val">Neutral</div>
+      <p><b>Overall call (d). Neutral.</b> The stock of openings and the layoff rate look Warm, not Hot. The flow of hires and of Indeed new postings looks Cold, not Ice. The quits rate and posted wages sit near Neutral and are not re-accelerating. That is the same split as in 3.3 and in the Indeed read above: openings have firmed and layoffs are low, but this is not a tight labour market and not a pickup in hiring demand, and it is not a slump. The overall call is Neutral because the Warm and Cold signals sit in different parts of the market (stock versus flow). It is not a mid-point average of the two.</p>
+      <table class="id-tbl">
+        <thead>
+          <tr><th>Series</th><th>Latest</th><th>vs 2015–19</th><th>vs 2021–22</th><th>Place (d)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>JOLTS openings rate</td><td>4.6% (Oct 2026)</td><td>At the 90th percentile (range 3.6–4.8%, median 4.1%)</td><td>Below every month (low 4.8%, mean 6.6%)</td><td class="place">Warm, not Hot</td></tr>
+          <tr><td>JOLTS hires rate</td><td>3.4%</td><td>Below every month (low 3.6%, median 3.8%)</td><td>Below every month (low 3.9%)</td><td class="place">Cold</td></tr>
+          <tr><td>JOLTS quits rate</td><td>2.1%</td><td>In the lower half (range 1.9–2.4%, median 2.15%)</td><td>Below every month (low 2.3%, mean 2.7%)</td><td class="place">Neutral</td></tr>
+          <tr><td>JOLTS layoff rate</td><td>1.0%</td><td>Below every month (low 1.1%, median 1.2%)</td><td>Typical of that period (median 1.0%)</td><td class="place">Warm, not Ice</td></tr>
+          <tr><td>Unemployment rate</td><td>4.1% (Oct 2026)</td><td>A little below the mid-point (median 4.35%)</td><td>Above the tightest months (low 3.5%)</td><td class="place">Neutral</td></tr>
+          <tr><td>Indeed total postings</td><td>106.23 on 13 Nov; Nov mean 104.96 (13 days)</td><td>No 2015–19 history (series starts Feb 2020). 6.2% above Feb 2020 = 100</td><td>Well below (average monthly mean about 143; low 98)</td><td class="place">Neutral</td></tr>
+          <tr><td>Indeed new postings</td><td>93.29 on 13 Nov; Nov mean 94.98 (13 days)</td><td>No 2015–19 history. 6.7% below Feb 2020. November so far is the lowest monthly mean since Aug 2020</td><td>Far below (average monthly mean about 164; low 117)</td><td class="place">Cold, not Ice</td></tr>
+          <tr><td>Indeed posted wages</td><td>2.63% y/y; 3-month average 2.52% (Oct 2026)</td><td>No 2015–19 history (starts Jan 2019; 2019 mean 3.2%)</td><td>Far below (y/y mean 7.6%; low 4.0%)</td><td class="place">Neutral, a little Cold</td></tr>
+        </tbody>
+      </table>
+      <p>Hires per opening, 0.69 in October, is also below every month of 2015–19 (low 0.76). In 2021–22 most months were even lower. On this page that ratio is read with the stock-versus-flow split (openings up, hires down), not as a Hot signal. Percentiles for Indeed use complete monthly means through October for the 2021–22 comparisons; the November means are 13-day partials, as in the boxes. Daily Indeed series are not used for percentiles, because successive days are highly dependent. JOLTS rates are the published one-decimal figures.</p>
+      <p><b>Rule (d).</b> This five-rung scale is a staff rule written for this page; it is not a historical standard. Each rung describes conditions. It is not a score that averages series that disagree. <b>Ice:</b> recession-style slack — the layoff rate above the 2015–19 range and openings and quits rates below it, as in early 2009 or spring 2020. <b>Cold:</b> loose relative to a normal expansion — the hires, quits or openings rate below the 2015–19 range, or Indeed new postings clearly below their February 2020 starting point, without Ice-level layoffs. <b>Neutral:</b> around 2015–19 expansion norms (openings rate about 3.6–4.8%, median 4.1%; quits about 1.9–2.4%, median 2.15%; hires about 3.6–4.0%, median 3.8%; layoff rate about 1.1–1.4%, median 1.2%; unemployment rate around 4.4%). <b>Warm:</b> tighter than 2015–19 but short of 2021–22 — openings or quits above the 2015–19 range and layoffs below it, with the openings rate still below the 2021–22 range (that period’s low was 4.8%, mean 6.6%). <b>Hot:</b> 2021–22 tightness — openings rate in or near 4.8–7.5%, quits around 2.6–3.0%, and posted-wage growth well above 4%. Indeed postings have no 2015–19 history (they start in February 2020); posted wages start in January 2019, so 2019 is noted only as a limited comparison. When the stock of openings and the flow of hires or new postings disagree, the call shows the split rather than taking a mid-point.</p>
+      <div class="jo-src">Staff rule (d), applied to BLS JOLTS and the unemployment rate from the same 3 Dec 2026 FRED pull as section 3.3, and to the Indeed Hiring Lab files of 2 Dec 2026 used in the boxes above. Windows: 2015–19 (60 months) and 2021–22 (24 months) for JOLTS and the unemployment rate; Indeed postings from February 2020; posted wages from January 2019. November payrolls and any staff payrolls estimate are not used as a conditions level.</div>
+    </div>
+
+    <h3 class="sub-h">3.5 Labour charts from Consumer Health (public series only)</h3>
     <p class="sp-note">Charts are redrawn from the series on the Consumer Health page (same data and as-of dates), except the quits tile, which is updated to October 2026 from the BLS JOLTS release (FRED, 3 Dec pull). Signal chips are that page’s draft traffic-light rules (not validated). Recession shading: NBER via FRED USREC. Licensed or internal tiles of that page are not shown.</p>
     <div class="ch-grid" id="ch-grid"></div>
     <script type="application/json" id="ch-tiles-data">[{"id": "claims", "key": "W1", "title": "Initial jobless claims", "val": "189k", "valnote": "week to 21 Nov 2026", "sub": "4-week average 196.0k · 4-week average −12.5% y/y", "sig": "Green", "sigc": "#1b7f3b", "ylab": "4-week average, % above its 52-week low", "cap": "Chart: 4-week average of initial claims, distance to the 52-week low, last 5 years. Bands: green < 10%, amber 10–20%, red ≥ 20% (CH draft rule, not validated). Latest 0.4%.", "com": "Near the 52-week low: no build-up of layoffs visible. Do not over-read a single week.", "src": "FRED ICSA / IC4WSA (DOL), public; CH retrieval 28 Nov 2026", "url": "https://fred.stlouisfed.org/series/ICSA", "asof": "week to 21 Nov 2026", "digits": 1, "unit": "%", "data": {"points": [["2021-12-04", 0.0], ["2021-12-11", 0.0], ["2021-12-18", 0.0], ["2021-12-25", 0.0], ["2022-01-01", 2.659], ["2022-01-08", 5.3179], ["2022-01-15", 8.9017], ["2022-01-22", 11.5607], ["2022-01-29", 11.7919], ["2022-02-05", 7.1676], ["2022-02-12", 5.7803], ["2022-02-19", 3.9306], ["2022-02-26", 1.2717], ["2022-03-05", 2.659], ["2022-03-12", 0.6936], ["2022-03-19", 0.0], ["2022-03-26", 0.7026], ["2022-04-02", 0.0], ["2022-04-09", 0.0], ["2022-04-16", 0.3534], ["2022-04-23", 0.0], ["2022-04-30", 0.4723], ["2022-05-07", 0.0], ["2022-05-14", 1.7836], ["2022-05-21", 2.0214], ["2022-05-28", 0.0], ["2022-06-04", 1.0727], ["2022-06-11", 0.0], ["2022-06-18", 0.3597], ["2022-06-25", 1.9185], ["2022-07-02", 2.0384], ["2022-07-09", 2.1583], ["2022-07-16", 2.3981], ["2022-07-23", 3.4772], ["2022-07-30", 5.1559], ["2022-08-06", 6.235], ["2022-08-13", 6.7146], ["2022-08-20", 5.9952], ["2022-08-27", 3.8369], ["2022-09-03", 1.6787], ["2022-09-10", 0.0], ["2022-09-17", 0.0], ["2022-09-24", 0.0], ["2022-10-01", 0.0], ["2022-10-08", 1.519], ["2022-10-15", 1.1392], ["2022-10-22", 2.6582], ["2022-10-29", 2.5316], ["2022-11-05", 2.1519], ["2022-11-12", 3.5443], ["2022-11-19", 5.8228], ["2022-11-26", 6.7089], ["2022-12-03", 7.3418], ["2022-12-10", 7.2152], ["2022-12-17", 6.3291], ["2022-12-24", 5.8228], ["2022-12-31", 5.3165], ["2023-01-07", 5.443], ["2023-01-14", 4.3038], ["2023-01-21", 4.1772], ["2023-01-28", 3.5443], ["2023-02-04", 4.1772], ["2023-02-11", 6.2025], ["2023-02-18", 7.8481], ["2023-02-25", 8.7342], ["2023-03-04", 10.6329], ["2023-03-11", 10.8861], ["2023-03-18", 12.5316], ["2023-03-25", 15.9494], ["2023-04-01", 14.3038], ["2023-04-08", 14.0506], ["2023-04-15", 13.1646], ["2023-04-22", 10.0], ["2023-04-29", 9.4937], ["2023-05-06", 9.8734], ["2023-05-13", 10.1266], ["2023-05-20", 12.4051], ["2023-05-27", 14.4304], ["2023-06-03", 18.1013], ["2023-06-10", 22.0253], ["2023-06-17", 26.0759], ["2023-06-24", 26.962], ["2023-07-01", 26.4557], ["2023-07-08", 23.1646], ["2023-07-15", 19.3671], ["2023-07-22", 18.7342], ["2023-07-29", 17.4684], ["2023-08-05", 21.0127], ["2023-08-12", 23.4177], ["2023-08-19", 24.557], ["2023-08-26", 24.0506], ["2023-09-02", 19.8734], ["2023-09-09", 16.962], ["2023-09-16", 13.2911], ["2023-09-23", 11.0127], ["2023-09-30", 8.6358], ["2023-10-07", 6.7584], ["2023-10-14", 4.3371], ["2023-10-21", 4.0892], ["2023-10-28", 4.2131], ["2023-11-04", 3.5452], ["2023-11-11", 7.2127], ["2023-11-18", 7.0905], ["2023-11-25", 6.6015], ["2023-12-02", 6.4792], ["2023-12-09", 3.1785], ["2023-12-16", 2.6895], ["2023-12-23", 2.5672], ["2023-12-30", 0.7335], ["2024-01-06", 0.489], ["2024-01-13", 0.0], ["2024-01-20", 1.4851], ["2024-01-27", 4.703], ["2024-02-03", 6.1881], ["2024-02-10", 8.4158], ["2024-02-17", 5.6931], ["2024-02-24", 3.9604], ["2024-03-02", 3.9604], ["2024-03-09", 3.9604], ["2024-03-16", 5.3218], ["2024-03-23", 5.5693], ["2024-03-30", 6.8069], ["2024-04-06", 6.8069], ["2024-04-13", 6.6832], ["2024-04-20", 6.0644], ["2024-04-27", 4.0842], ["2024-05-04", 6.1881], ["2024-05-11", 7.4257], ["2024-05-18", 8.2921], ["2024-05-25", 9.901], ["2024-06-01", 9.5297], ["2024-06-08", 11.7574], ["2024-06-15", 14.2327], ["2024-06-22", 15.8416], ["2024-06-29", 17.203], ["2024-07-06", 15.099], ["2024-07-13", 15.7178], ["2024-07-20", 16.2129], ["2024-07-27", 17.4505], ["2024-08-03", 18.8119], ["2024-08-10", 17.203], ["2024-08-17", 16.5842], ["2024-08-24", 14.604], ["2024-08-31", 13.7376], ["2024-09-07", 13.6139], ["2024-09-14", 12.5], ["2024-09-21", 11.1386], ["2024-09-28", 11.1386], ["2024-10-05", 14.9752], ["2024-10-12", 17.203], ["2024-10-19", 17.9455], ["2024-10-26", 16.9554], ["2024-11-02", 12.3762], ["2024-11-09", 9.5297], ["2024-11-16", 8.1683], ["2024-11-23", 8.1683], ["2024-11-30", 8.2921], ["2024-12-07", 10.7673], ["2024-12-14", 11.5099], ["2024-12-21", 11.5099], ["2024-12-28", 10.2723], ["2025-01-04", 6.3119], ["2025-01-11", 4.3902], ["2025-01-18", 2.381], ["2025-01-25", 2.381], ["2025-02-01", 4.0476], ["2025-02-08", 3.6905], ["2025-02-15", 3.6905], ["2025-02-22", 7.1429], ["2025-03-01", 7.619], ["2025-03-08", 8.2045], ["2025-03-15", 8.4423], ["2025-03-22", 6.4209], ["2025-03-29", 5.9453], ["2025-04-05", 6.0642], ["2025-04-12", 5.113], ["2025-04-19", 5.113], ["2025-04-26", 5.4907], ["2025-05-03", 6.0748], ["2025-05-10", 7.1262], ["2025-05-17", 7.243], ["2025-05-24", 6.8925], ["2025-05-31", 8.7617], ["2025-06-07", 11.0981], ["2025-06-14", 13.2009], ["2025-06-21", 13.2009], ["2025-06-28", 11.6822], ["2025-07-05", 9.5794], ["2025-07-12", 7.0093], ["2025-07-19", 4.9065], ["2025-07-26", 3.5047], ["2025-08-02", 3.271], ["2025-08-09", 3.6215], ["2025-08-16", 5.3738], ["2025-08-23", 6.5421], ["2025-08-30", 7.7103], ["2025-09-06", 11.7991], ["2025-09-13", 11.7991], ["2025-09-20", 10.6308], ["2025-09-27", 9.3458], ["2025-10-04", 6.3084], ["2025-10-11", 5.0234], ["2025-10-18", 6.4252], ["2025-10-25", 5.9579], ["2025-11-01", 5.3738], ["2025-11-08", 6.0748], ["2025-11-15", 5.0234], ["2025-11-22", 4.6729], ["2025-11-29", 3.271], ["2025-12-06", 4.0888], ["2025-12-13", 4.3224], ["2025-12-20", 3.972], ["2025-12-27", 2.4533], ["2026-01-03", 0.0], ["2026-01-10", 0.0], ["2026-01-17", 0.0], ["2026-01-24", 0.9744], ["2026-01-31", 3.7759], ["2026-02-07", 7.3082], ["2026-02-14", 7.0646], ["2026-02-21", 7.0646], ["2026-02-28", 5.1157], ["2026-03-07", 3.0451], ["2026-03-14", 2.6797], ["2026-03-21", 2.6797], ["2026-03-28", 1.3398], ["2026-04-04", 1.9488], ["2026-04-11", 2.3143], ["2026-04-18", 2.8015], ["2026-04-25", 1.218], ["2026-05-02", 0.0], ["2026-05-09", 0.4926], ["2026-05-16", 0.0], ["2026-05-23", 2.7127], ["2026-05-30", 5.9186], ["2026-06-06", 8.1381], ["2026-06-13", 10.2343], ["2026-06-20", 10.7275], ["2026-06-27", 9.7411], ["2026-07-04", 8.1381], ["2026-07-11", 5.9186], ["2026-07-18", 2.5894], ["2026-07-25", 0.2466], ["2026-08-01", 0.0], ["2026-08-08", 0.3769], ["2026-08-15", 2.6382], ["2026-08-22", 3.392], ["2026-08-29", 4.2714], ["2026-09-05", 3.6432], ["2026-09-12", 2.5126], ["2026-09-19", 1.7588], ["2026-09-26", 0.7538], ["2026-10-03", 0.0], ["2026-10-10", 0.2522], ["2026-10-17", 0.0], ["2026-10-24", 0.0], ["2026-10-31", 0.0], ["2026-11-07", 0.2561], ["2026-11-14", 1.1524], ["2026-11-21", 0.3841]], "recs": [], "bands": [{"lo": 0, "hi": 10, "color": "#1b7f3b", "label": "Grün < 10 %"}, {"lo": 10, "hi": 20, "color": "#b7791f", "label": "Gelb 10–20 %"}, {"lo": 20, "hi": 60, "color": "#b42318", "label": "Rot ≥ 20 %"}]}}, {"id": "unrate", "key": "C0", "title": "Unemployment rate (with nonfarm payrolls)", "val": "4.1%", "valnote": "Oct 2026", "sub": "Payrolls +165k in October (difference of FRED PAYEMS (d)).", "sig": null, "sigc": null, "ylab": "Unemployment rate, SA, %", "cap": "Chart: unemployment rate, seasonally adjusted, last 5 years. The payrolls versus breakeven chart is in 3.2.", "com": "Context tile; payrolls detail is covered in 3.2.", "src": "FRED PAYEMS, UNRATE (BLS), public; CH retrieval 28 Nov 2026", "url": "https://fred.stlouisfed.org/series/UNRATE", "asof": "Oct 2026 (BLS)", "digits": 1, "unit": "%", "data": {"points": [["2021-10-31", 4.5], ["2021-11-30", 4.1], ["2021-12-31", 3.9], ["2022-01-31", 4.0], ["2022-02-28", 3.9], ["2022-03-31", 3.7], ["2022-04-30", 3.7], ["2022-05-31", 3.6], ["2022-06-30", 3.6], ["2022-07-31", 3.5], ["2022-08-31", 3.6], ["2022-09-30", 3.5], ["2022-10-31", 3.6], ["2022-11-30", 3.6], ["2022-12-31", 3.5], ["2023-01-31", 3.5], ["2023-02-28", 3.6], ["2023-03-31", 3.5], ["2023-04-30", 3.4], ["2023-05-31", 3.6], ["2023-06-30", 3.6], ["2023-07-31", 3.5], ["2023-08-31", 3.7], ["2023-09-30", 3.7], ["2023-10-31", 3.9], ["2023-11-30", 3.7], ["2023-12-31", 3.8], ["2024-01-31", 3.7], ["2024-02-29", 3.9], ["2024-03-31", 3.9], ["2024-04-30", 3.9], ["2024-05-31", 3.9], ["2024-06-30", 4.1], ["2024-07-31", 4.2], ["2024-08-31", 4.2], ["2024-09-30", 4.1], ["2024-10-31", 4.1], ["2024-11-30", 4.2], ["2024-12-31", 4.1], ["2025-01-31", 4.0], ["2025-02-28", 4.2], ["2025-03-31", 4.2], ["2025-04-30", 4.2], ["2025-05-31", 4.3], ["2025-06-30", 4.1], ["2025-07-31", 4.3], ["2025-08-31", 4.3], ["2025-09-30", 4.4], ["2025-11-30", 4.5], ["2025-12-31", 4.4], ["2026-01-31", 4.3], ["2026-02-28", 4.4], ["2026-03-31", 4.3], ["2026-04-30", 4.3], ["2026-05-31", 4.3], ["2026-06-30", 4.2], ["2026-07-31", 4.1], ["2026-08-31", 4.1], ["2026-09-30", 4.2], ["2026-10-31", 4.1]], "recs": [], "bands": null}}, {"id": "quits", "key": "W3", "title": "JOLTS quits rate", "val": "2.07%", "valnote": "3-month average (Aug–Oct 2026), Δ vs 12 months earlier +0.13 pp (d)", "sub": "Level: Oct 2026 2.1% (Sep revised 2.2%, Jul 1.9%). Updated from the BLS JOLTS release of 1 Dec 2026 via FRED (3 Dec pull); chip re-applied with the same draft rule.", "sig": "Green", "sigc": "#1b7f3b", "ylab": "Quits rate, %", "cap": "Chart: JOLTS quits rate, monthly level, last 5 years. CH draft rule: green ≥ −0.1 pp change versus 12 months earlier. Quits proxy worker confidence.", "com": "Off its September high but above the 2025 run rate of about 1.9–2.0%.", "src": "FRED JTSQUR (BLS), public; pulled 3 Dec 2026, 06:12 Europe/Zurich", "url": "https://fred.stlouisfed.org/series/JTSQUR", "asof": "Oct 2026 (JOLTS)", "digits": 1, "unit": "%", "data": {"points": [["2021-10-01", 2.8], ["2021-11-01", 3.0], ["2021-12-01", 2.9], ["2022-01-01", 2.9], ["2022-02-01", 2.8], ["2022-03-01", 2.9], ["2022-04-01", 3.0], ["2022-05-01", 2.8], ["2022-06-01", 2.7], ["2022-07-01", 2.6], ["2022-08-01", 2.8], ["2022-09-01", 2.7], ["2022-10-01", 2.6], ["2022-11-01", 2.6], ["2022-12-01", 2.7], ["2023-01-01", 2.5], ["2023-02-01", 2.5], ["2023-03-01", 2.4], ["2023-04-01", 2.3], ["2023-05-01", 2.6], ["2023-06-01", 2.4], ["2023-07-01", 2.3], ["2023-08-01", 2.3], ["2023-09-01", 2.3], ["2023-10-01", 2.3], ["2023-11-01", 2.3], ["2023-12-01", 2.2], ["2024-01-01", 2.1], ["2024-02-01", 2.2], ["2024-03-01", 2.1], ["2024-04-01", 2.2], ["2024-05-01", 2.1], ["2024-06-01", 2.1], ["2024-07-01", 2.1], ["2024-08-01", 2.1], ["2024-09-01", 2.0], ["2024-10-01", 2.0], ["2024-11-01", 1.9], ["2024-12-01", 1.9], ["2025-01-01", 2.0], ["2025-02-01", 2.0], ["2025-03-01", 2.2], ["2025-04-01", 2.0], ["2025-05-01", 2.1], ["2025-06-01", 2.1], ["2025-07-01", 2.0], ["2025-08-01", 2.0], ["2025-09-01", 1.9], ["2025-10-01", 1.9], ["2025-11-01", 2.0], ["2025-12-01", 2.0], ["2026-01-01", 2.0], ["2026-02-01", 1.9], ["2026-03-01", 2.0], ["2026-04-01", 1.9], ["2026-05-01", 2.0], ["2026-06-01", 2.0], ["2026-07-01", 1.9], ["2026-08-01", 1.9], ["2026-09-01", 2.2], ["2026-10-01", 2.1]], "recs": [], "bands": null}}, {"id": "sce_loss", "key": "W7", "title": "NY Fed SCE: probability of losing one’s job", "val": "13.9%", "valnote": "mean, Oct 2026", "sub": "−0.34 pp versus the prior 12-month average · percentile since 2013: 45", "sig": "Green", "sigc": "#1b7f3b", "ylab": "Mean probability, %", "cap": "Chart: mean expected probability of losing one’s job, last 5 years. CH draft rule: green < +1 pp versus the 12-month average.", "com": "Households see no raised job-loss risk.", "src": "NY Fed Survey of Consumer Expectations, public (credit NY Fed); CH retrieval 28 Nov 2026", "url": "https://www.newyorkfed.org/microeconomics/sce", "asof": "Oct 2026", "digits": 1, "unit": "%", "data": {"points": [["2021-11-30", 12.9492], ["2021-12-31", 11.6284], ["2022-01-31", 11.6351], ["2022-02-28", 10.7532], ["2022-03-31", 11.0611], ["2022-04-30", 10.7629], ["2022-05-31", 11.1001], ["2022-06-30", 11.921], ["2022-07-31", 11.8225], ["2022-08-31", 11.106], ["2022-09-30", 11.638], ["2022-10-31", 12.0256], ["2022-11-30", 11.6998], ["2022-12-31", 12.6038], ["2023-01-31", 11.9718], ["2023-02-28", 11.8309], ["2023-03-31", 11.3509], ["2023-04-30", 12.2041], ["2023-05-31", 10.8608], ["2023-06-30", 12.9304], ["2023-07-31", 11.7654], ["2023-08-31", 13.8294], ["2023-09-30", 12.3698], ["2023-10-31", 12.6575], ["2023-11-30", 13.6322], ["2023-12-31", 13.3743], ["2024-01-31", 11.7703], ["2024-02-29", 14.4528], ["2024-03-31", 15.7317], ["2024-04-30", 15.1172], ["2024-05-31", 12.3623], ["2024-06-30", 14.7815], ["2024-07-31", 14.2669], ["2024-08-31", 13.315], ["2024-09-30", 13.3311], ["2024-10-31", 12.9551], ["2024-11-30", 13.5245], ["2024-12-31", 11.9137], ["2025-01-31", 14.2061], ["2025-02-28", 14.0964], ["2025-03-31", 15.6788], ["2025-04-30", 15.2917], ["2025-05-31", 14.8292], ["2025-06-30", 13.9581], ["2025-07-31", 14.4316], ["2025-08-31", 14.4775], ["2025-09-30", 14.8512], ["2025-10-31", 14.0314], ["2025-11-30", 13.7555], ["2025-12-31", 15.1969], ["2026-01-31", 14.8231], ["2026-02-28", 13.8438], ["2026-03-31", 14.388], ["2026-04-30", 14.5866], ["2026-05-31", 15.1158], ["2026-06-30", 14.1391], ["2026-07-31", 14.1763], ["2026-08-31", 13.842], ["2026-09-30", 13.5177], ["2026-10-31", 13.94]], "recs": [], "bands": null}}, {"id": "sce_find", "key": "W8", "title": "NY Fed SCE: probability of finding a job within 3 months", "val": "46.5%", "valnote": "mean, Oct 2026 · subdued (45–50%)", "sub": "+1.09 pp versus the 12-month average · percentile since 2013: 11", "sig": "Amber", "sigc": "#b7791f", "ylab": "Mean probability, %", "cap": "Chart: mean expected probability of finding a job within 3 months, last 5 years. Amber is CH’s draft state overlay (level 45–50%); the pure change rule alone would show green. Clusters are a state picture, not a forecast.", "com": "Direction slightly better, level historically low: hiring prospects remain weak.", "src": "NY Fed Survey of Consumer Expectations, public (credit NY Fed); CH retrieval 28 Nov 2026", "url": "https://www.newyorkfed.org/microeconomics/sce", "asof": "Oct 2026", "digits": 1, "unit": "%", "data": {"points": [["2021-11-30", 55.8901], ["2021-12-31", 57.47], ["2022-01-31", 55.6453], ["2022-02-28", 56.5099], ["2022-03-31", 55.7011], ["2022-04-30", 57.4052], ["2022-05-31", 58.1967], ["2022-06-30", 56.8118], ["2022-07-31", 55.9177], ["2022-08-31", 57.169], ["2022-09-30", 57.2618], ["2022-10-31", 57.9606], ["2022-11-30", 58.2392], ["2022-12-31", 57.4875], ["2023-01-31", 57.5718], ["2023-02-28", 57.9167], ["2023-03-31", 57.6207], ["2023-04-30", 55.2146], ["2023-05-31", 56.4118], ["2023-06-30", 55.3497], ["2023-07-31", 55.8168], ["2023-08-31", 55.715], ["2023-09-30", 56.4693], ["2023-10-31", 56.568], ["2023-11-30", 55.2258], ["2023-12-31", 55.934], ["2024-01-31", 54.2067], ["2024-02-29", 52.5267], ["2024-03-31", 51.1699], ["2024-04-30", 50.8837], ["2024-05-31", 52.2409], ["2024-06-30", 53.3507], ["2024-07-31", 52.4957], ["2024-08-31", 52.3114], ["2024-09-30", 52.7323], ["2024-10-31", 55.9985], ["2024-11-30", 54.1028], ["2024-12-31", 50.2382], ["2025-01-31", 51.5391], ["2025-02-28", 51.2105], ["2025-03-31", 51.1104], ["2025-04-30", 49.2313], ["2025-05-31", 50.7416], ["2025-06-30", 49.5852], ["2025-07-31", 50.7003], ["2025-08-31", 44.9133], ["2025-09-30", 47.4463], ["2025-10-31", 46.7705], ["2025-11-30", 47.3456], ["2025-12-31", 43.1305], ["2026-01-31", 45.5742], ["2026-02-28", 43.9605], ["2026-03-31", 45.851], ["2026-04-30", 46.0232], ["2026-05-31", 43.721], ["2026-06-30", 44.8823], ["2026-07-31", 46.2344], ["2026-08-31", 45.4247], ["2026-09-30", 46.1146], ["2026-10-31", 46.5131]], "recs": [], "bands": null}}, {"id": "sce_unemp", "key": "W9", "title": "NY Fed SCE: expected higher unemployment", "val": "45.3%", "valnote": "mean probability, Oct 2026", "sub": "+2.69 pp versus the 12-month average · percentile since 2013: 99", "sig": "Amber", "sigc": "#b7791f", "ylab": "Mean probability, %", "cap": "Chart: mean probability that unemployment will be higher in 12 months, last 5 years. CH draft rule: amber for +1 to +5 pp versus the 12-month average.", "com": "Perception is much more pessimistic than the hard data (claims, payrolls): the main divergence.", "src": "NY Fed Survey of Consumer Expectations, public (credit NY Fed); CH retrieval 28 Nov 2026", "url": "https://www.newyorkfed.org/microeconomics/sce", "asof": "Oct 2026", "digits": 1, "unit": "%", "data": {"points": [["2021-11-30", 36.085], ["2021-12-31", 35.181], ["2022-01-31", 35.8813], ["2022-02-28", 34.4335], ["2022-03-31", 36.1694], ["2022-04-30", 36.3269], ["2022-05-31", 38.5996], ["2022-06-30", 40.4179], ["2022-07-31", 40.2053], ["2022-08-31", 39.9735], ["2022-09-30", 39.0925], ["2022-10-31", 42.9485], ["2022-11-30", 42.2383], ["2022-12-31", 40.806], ["2023-01-31", 41.2446], ["2023-02-28", 39.357], ["2023-03-31", 40.6938], ["2023-04-30", 41.7974], ["2023-05-31", 40.0318], ["2023-06-30", 37.7327], ["2023-07-31", 36.7445], ["2023-08-31", 38.5395], ["2023-09-30", 40.0561], ["2023-10-31", 38.5777], ["2023-11-30", 38.4385], ["2023-12-31", 37.0226], ["2024-01-31", 37.2205], ["2024-02-29", 36.1442], ["2024-03-31", 36.1501], ["2024-04-30", 37.1657], ["2024-05-31", 38.6463], ["2024-06-30", 37.5949], ["2024-07-31", 36.5641], ["2024-08-31", 37.7221], ["2024-09-30", 36.1808], ["2024-10-31", 34.5056], ["2024-11-30", 35.0292], ["2024-12-31", 34.6347], ["2025-01-31", 34.0337], ["2025-02-28", 39.443], ["2025-03-31", 44.0449], ["2025-04-30", 44.0615], ["2025-05-31", 40.764], ["2025-06-30", 39.7076], ["2025-07-31", 37.3731], ["2025-08-31", 39.1157], ["2025-09-30", 41.1091], ["2025-10-31", 42.5422], ["2025-11-30", 42.0663], ["2025-12-31", 41.7697], ["2026-01-31", 41.8909], ["2026-02-28", 39.8806], ["2026-03-31", 43.5001], ["2026-04-30", 43.9106], ["2026-05-31", 43.1706], ["2026-06-30", 41.7036], ["2026-07-31", 42.7786], ["2026-08-31", 44.4232], ["2026-09-30", 43.866], ["2026-10-31", 45.3149]], "recs": [], "bands": null}}]</script>
@@ -5287,7 +5403,7 @@ function applyStructure(data){
   var sb=$("stateBox"); if(sb) sb.hidden=true;
   retitle("hStaff","Staff view: drivers, risks and call-fit check (3 Dec)");
   /* leading-indicator blocks go to their part */
-  var map={"leading-inflation":["inf-leading-slot","2.7 · Leading indicators: inflation"],"leading-labour":["lab-leading-slot","3.5 · Leading indicators: labour"],"leading-growth":["gro-leading-slot","4.3 · Leading indicators: growth"]};
+  var map={"leading-inflation":["inf-leading-slot","2.7 · Leading indicators: inflation"],"leading-labour":["lab-leading-slot","3.6 · Leading indicators: labour"],"leading-growth":["gro-leading-slot","4.3 · Leading indicators: growth"]};
   var li=data.leading_indicators||{};
   Object.keys(map).forEach(function(id){
     var b=$(id), slot=$(map[id][0]); if(!b||!slot) return;
@@ -5333,5 +5449,258 @@ qs("themeBtn").addEventListener("click", () => {
 initTheme();
 load();
 </script>
+
+<div id="idlb" class="" aria-hidden="true">
+  <button type="button" class="idlb-x" aria-label="Close">×</button>
+  <div class="idlb-box" role="dialog" aria-modal="true" aria-labelledby="idlb-title"></div>
+</div>
+
+<script type="application/json" id="indeed-chart-data">{"postings":{"start":"2020-02-01","n":2478,"total":"10000 10003 10005 10009 10016 10030 10019 10023 10021 10028 10033 10038 10040 10055 10038 10034 10021 10005 9990 9977 9967 9964 9962 9962 9971 9976 9979 9983 9993 9995 10000 9998 9993 9989 9986 9965 9956 9935 9925 9916 9903 9880 9869 9839 9826 9774 9702 9614 9508 9364 9237 9086 8954 8815 8673 8518 8395 8254 8133 8007 7886 7767 7674 7558 7445 7339 7220 7136 7051 6969 6915 6865 6809 6773 6718 6676 6632 6593 6552 6517 6484 6450 6414 6384 6359 6333 6305 6275 6254 6240 6232 6221 6211 6199 6192 6192 6183 6182 6188 6201 6206 6215 6185 6188 6211 6218 6231 6251 6267 6318 6355 6372 6400 6414 6422 6430 6436 6434 6448 6479 6504 6536 6578 6625 6674 6708 6730 6749 6773 6794 6814 6836 6858 6878 6922 6967 7006 7046 7088 7129 7181 7233 7275 7295 7317 7336 7352 7354 7342 7358 7401 7441 7469 7503 7533 7574 7586 7584 7604 7637 7669 7704 7737 7767 7812 7828 7843 7856 7855 7867 7888 7907 7937 7970 8005 8058 8096 8124 8154 8179 8198 8215 8230 8245 8262 8269 8275 8275 8267 8267 8263 8260 8264 8260 8261 8269 8249 8253 8257 8257 8270 8285 8296 8325 8333 8340 8352 8360 8363 8371 8383 8395 8406 8414 8430 8452 8471 8481 8496 8505 8514 8518 8531 8550 8568 8576 8586 8603 8625 8645 8664 8679 8704 8729 8751 8771 8778 8785 8793 8800 8814 8833 8855 8865 8881 8905 8923 8938 8943 8937 8959 8970 8984 9001 9022 9038 9057 9068 9074 9063 9058 9060 9071 9087 9104 9115 9139 9152 9158 9167 9171 9167 9175 9181 9194 9216 9228 9243 9259 9275 9289 9309 9317 9334 9349 9361 9371 9361 9362 9365 9364 9365 9365 9366 9391 9404 9418 9429 9435 9448 9457 9458 9445 9437 9421 9417 9413 9410 9419 9427 9425 9440 9444 9445 9456 9454 9473 9501 9517 9533 9536 9533 9537 9529 9516 9512 9506 9509 9507 9510 9511 9516 9520 9531 9531 9530 9531 9527 9524 9519 9523 9536 9579 9613 9660 9701 9735 9760 9796 9807 9826 9832 9839 9860 9879 9889 9899 9890 9903 9917 9921 9925 9942 9956 9988 10007 10027 10060 10082 10081 10107 10125 10139 10157 10170 10199 10245 10274 10307 10341 10375 10405 10425 10438 10451 10451 10465 10474 10482 10500 10524 10543 10573 10590 10594 10610 10626 10653 10681 10707 10726 10765 10802 10831 10858 10886 10933 10975 11006 11039 11068 11101 11131 11158 11198 11237 11282 11335 11374 11418 11471 11516 11561 11610 11666 11713 11752 11781 11826 11880 11919 11931 11963 12004 12030 12041 12057 12074 12115 12148 12178 12227 12280 12321 12362 12402 12438 12475 12505 12529 12550 12571 12588 12608 12623 12634 12641 12654 12665 12678 12694 12689 12710 12741 12766 12792 12826 12854 12900 12915 12928 12943 12956 12953 12955 12953 12941 12952 12955 12963 12981 12998 13022 13067 13093 13126 13138 13148 13159 13174 13180 13186 13174 13190 13209 13226 13239 13255 13267 13300 13332 13350 13360 13368 13385 13400 13420 13420 13438 13464 13493 13516 13543 13565 13599 13627 13656 13666 13685 13701 13716 13723 13714 13717 13736 13731 13728 13722 13726 13735 13740 13741 13758 13786 13821 13854 13860 13844 13830 13808 13771 13723 13682 13669 13665 13646 13657 13666 13680 13685 13697 13713 13753 13754 13769 13782 13800 13810 13829 13845 13870 13887 13902 13920 13939 13956 13973 13997 14027 14055 14072 14099 14114 14124 14130 14139 14150 14163 14162 14170 14184 14189 14203 14224 14230 14251 14262 14255 14257 14248 14233 14252 14265 14275 14303 14333 14363 14391 14400 14411 14425 14431 14431 14430 14432 14444 14450 14465 14484 14513 14536 14557 14570 14584 14594 14604 14620 14629 14642 14648 14647 14655 14671 14657 14669 14670 14696 14720 14745 14767 14806 14821 14845 14854 14871 14880 14881 14898 14912 14938 14977 15006 15032 15066 15073 15104 15128 15135 15156 15197 15222 15254 15278 15304 15337 15367 15377 15405 15412 15447 15479 15494 15505 15512 15509 15532 15516 15493 15488 15478 15490 15498 15529 15567 15614 15636 15678 15702 15736 15726 15741 15754 15791 15802 15805 15821 15848 15854 15857 15833 15809 15795 15766 15745 15721 15708 15721 15734 15739 15736 15727 15710 15680 15657 15641 15633 15623 15613 15627 15643 15640 15641 15642 15613 15627 15618 15610 15610 15614 15612 15649 15636 15638 15641 15649 15652 15661 15674 15700 15724 15739 15752 15772 15792 15809 15823 15831 15834 15842 15854 15870 15885 15904 15916 15931 15946 15959 15964 15970 15960 15976 16000 15999 15997 16009 16018 16047 16046 16040 16040 16040 16032 16032 16017 16020 16006 16015 16024 16025 16026 16036 16036 16049 16044 16046 16055 16049 16037 16028 16020 16026 16006 16007 16019 16032 16051 16065 16065 16100 16115 16111 16106 16089 16082 16081 16062 16029 16022 15988 15944 15901 15863 15829 15815 15796 15815 15849 15882 15917 15946 15976 16019 16054 16061 16071 16077 16039 16032 16009 15981 16026 16024 16018 16061 16056 16057 16043 15998 16001 16006 15999 16007 16001 16017 16025 16032 16034 16057 16064 16080 16068 16078 16082 16090 16079 16062 16053 16066 16050 16042 16020 16006 16004 15990 15980 15963 15942 15935 15925 15908 15894 15878 15868 15860 15857 15851 15843 15841 15838 15841 15841 15832 15826 15828 15818 15789 15767 15740 15716 15722 15723 15726 15746 15751 15750 15756 15719 15676 15654 15622 15603 15596 15579 15570 15568 15552 15544 15530 15507 15497 15488 15475 15475 15461 15461 15466 15463 15463 15471 15461 15473 15468 15467 15463 15464 15461 15468 15471 15472 15468 15461 15445 15432 15416 15388 15368 15353 15337 15324 15307 15290 15284 15270 15256 15243 15237 15234 15231 15233 15224 15212 15207 15201 15197 15186 15180 15184 15185 15175 15148 15132 15121 15111 15090 15079 15078 15078 15068 15061 15048 15043 15026 15001 14989 14972 14963 14956 14950 14949 14959 14960 14957 14943 14936 14931 14929 14914 14910 14909 14893 14890 14875 14866 14866 14859 14863 14878 14871 14878 14873 14869 14864 14853 14847 14819 14804 14794 14783 14774 14769 14758 14774 14775 14774 14773 14777 14775 14783 14787 14788 14781 14795 14804 14813 14812 14815 14816 14825 14819 14816 14811 14805 14788 14780 14773 14767 14755 14740 14729 14723 14712 14698 14678 14665 14647 14623 14605 14581 14566 14548 14505 14479 14473 14452 14441 14427 14421 14446 14457 14450 14454 14450 14445 14435 14419 14405 14384 14369 14354 14343 14334 14315 14301 14295 14278 14257 14236 14212 14177 14144 14120 14092 14088 14074 14067 14075 14081 14084 14086 14071 14065 14053 14039 14031 14019 14013 14010 14002 13995 13989 13978 13968 13965 13950 13937 13926 13915 13897 13882 13870 13858 13843 13814 13772 13755 13724 13689 13654 13626 13610 13618 13601 13595 13544 13532 13527 13522 13508 13512 13500 13528 13523 13505 13481 13421 13392 13374 13359 13352 13345 13319 13318 13291 13338 13394 13433 13467 13522 13594 13655 13648 13634 13618 13614 13613 13603 13583 13576 13562 13562 13556 13554 13544 13557 13553 13555 13555 13543 13546 13557 13560 13560 13572 13582 13607 13621 13633 13640 13645 13621 13623 13620 13617 13599 13593 13599 13628 13624 13622 13618 13630 13632 13632 13624 13617 13615 13613 13597 13566 13557 13551 13539 13527 13509 13505 13509 13440 13420 13413 13399 13376 13370 13369 13419 13424 13433 13445 13458 13459 13458 13454 13449 13435 13421 13413 13392 13370 13356 13336 13316 13297 13280 13258 13249 13232 13214 13203 13188 13177 13188 13182 13169 13163 13160 13155 13147 13125 13117 13112 13105 13087 13071 13055 13039 13034 13029 13024 13015 13008 12995 13000 12969 12934 12926 12919 12908 12911 12905 12918 12949 12948 12955 12958 12954 12949 12941 12931 12903 12902 12903 12909 12915 12919 12919 12946 12944 12942 12941 12935 12931 12930 12927 12921 12905 12900 12898 12896 12885 12866 12860 12864 12858 12847 12837 12834 12837 12832 12834 12819 12805 12795 12786 12776 12767 12758 12765 12775 12779 12774 12784 12783 12788 12785 12781 12768 12771 12770 12780 12782 12787 12792 12800 12795 12783 12749 12710 12674 12641 12620 12594 12570 12569 12577 12583 12585 12577 12577 12568 12560 12549 12542 12539 12538 12535 12531 12531 12527 12524 12521 12517 12511 12514 12516 12515 12507 12493 12490 12484 12466 12463 12453 12448 12446 12439 12433 12443 12426 12425 12417 12435 12439 12439 12433 12434 12427 12412 12383 12371 12368 12366 12357 12351 12355 12345 12339 12328 12310 12301 12294 12289 12269 12257 12240 12231 12214 12199 12189 12200 12191 12187 12187 12191 12190 12191 12187 12177 12183 12172 12173 12181 12179 12176 12189 12180 12179 12142 12115 12095 12078 12059 12042 12028 12042 12051 12059 12065 12066 12070 12071 12056 12036 12012 11995 11990 11992 11994 11988 11991 11998 11999 11992 11979 11964 11975 11973 11959 11945 11929 11917 11914 11905 11895 11894 11885 11877 11864 11858 11849 11842 11832 11828 11816 11818 11821 11818 11812 11811 11802 11814 11819 11814 11812 11818 11821 11840 11848 11846 11821 11824 11830 11836 11836 11821 11810 11833 11829 11820 11806 11796 11805 11802 11796 11796 11798 11808 11821 11826 11840 11856 11867 11878 11882 11886 11886 11894 11889 11887 11877 11873 11869 11866 11859 11859 11857 11860 11863 11866 11868 11874 11886 11897 11902 11904 11904 11910 11917 11916 11916 11917 11922 11931 11933 11925 11914 11906 11900 11885 11868 11848 11837 11815 11798 11782 11773 11760 11754 11742 11746 11742 11741 11733 11727 11718 11716 11708 11701 11688 11688 11683 11677 11668 11662 11654 11648 11641 11636 11635 11631 11598 11545 11491 11436 11428 11417 11404 11417 11453 11489 11521 11500 11490 11480 11480 11476 11475 11474 11481 11478 11481 11480 11481 11478 11477 11472 11465 11454 11432 11425 11417 11411 11403 11402 11388 11386 11375 11364 11349 11340 11327 11326 11329 11334 11342 11349 11358 11367 11375 11369 11362 11353 11351 11346 11343 11343 11348 11348 11345 11344 11345 11340 11341 11324 11332 11347 11364 11376 11392 11402 11426 11430 11429 11428 11429 11430 11432 11436 11433 11430 11420 11413 11405 11391 11374 11372 11365 11362 11354 11348 11344 11345 11337 11328 11312 11299 11285 11278 11264 11247 11236 11235 11235 11235 11229 11228 11235 11238 11235 11228 11220 11212 11216 11214 11214 11217 11226 11231 11239 11238 11237 11238 11243 11252 11262 11271 11273 11277 11280 11275 11264 11258 11247 11238 11237 11237 11231 11224 11210 11208 11206 11196 11179 11168 11157 11143 11107 11083 11062 11037 11015 10991 10973 10952 10913 10888 10867 10854 10839 10815 10817 10831 10833 10837 10836 10835 10851 10855 10869 10877 10879 10886 10897 10905 10916 10918 10924 10938 10943 10949 10954 10961 10962 10961 10960 10960 10960 10961 10969 10978 10987 10996 11005 11018 11031 11032 11032 11029 11030 11029 11025 11017 11019 11023 11029 11037 11040 11035 11039 11038 11023 11022 11015 11006 11004 10993 10987 11002 11002 11008 11018 11029 11043 11051 11054 11061 11062 11064 11065 11060 11057 11054 11047 11038 11032 11028 11032 11033 11026 11023 11022 11023 11023 11019 11018 11015 11015 11015 11012 11005 10999 10993 10993 10987 10980 10968 10967 10966 10960 10954 10952 10947 10949 10945 10940 10939 10939 10937 10938 10943 10947 10950 10953 10940 10944 10947 10935 10924 10914 10903 10914 10905 10897 10900 10897 10897 10899 10881 10878 10872 10859 10848 10845 10836 10835 10826 10814 10806 10801 10788 10779 10775 10773 10769 10769 10764 10758 10752 10744 10726 10720 10710 10706 10698 10690 10680 10681 10677 10677 10671 10677 10689 10701 10704 10707 10712 10723 10717 10706 10705 10704 10705 10701 10694 10697 10696 10687 10681 10672 10663 10656 10643 10630 10622 10616 10611 10607 10607 10585 10594 10604 10609 10564 10570 10573 10592 10587 10581 10574 10616 10609 10597 10599 10597 10579 10586 10592 10595 10599 10600 10599 10614 10603 10595 10585 10578 10571 10553 10548 10551 10552 10555 10561 10566 10580 10579 10570 10561 10551 10544 10536 10531 10517 10520 10520 10522 10519 10516 10513 10526 10523 10520 10519 10512 10504 10497 10480 10479 10482 10482 10475 10475 10472 10480 10467 10455 10431 10424 10409 10403 10388 10377 10367 10380 10386 10393 10395 10390 10403 10410 10412 10418 10424 10433 10455 10457 10465 10472 10472 10475 10475 10471 10471 10468 10462 10465 10469 10468 10470 10475 10474 10479 10479 10479 10480 10488 10487 10494 10498 10502 10503 10509 10498 10497 10494 10491 10479 10468 10444 10430 10406 10390 10366 10358 10352 10357 10363 10372 10366 10366 10355 10345 10335 10322 10302 10293 10284 10281 10273 10258 10247 10238 10225 10211 10197 10185 10175 10156 10144 10138 10137 10132 10128 10132 10141 10143 10145 10141 10136 10131 10122 10116 10111 10103 10100 10104 10100 10096 10077 10078 10077 10056 10059 10052 10054 10061 10053 10052 10070 10060 10067 10058 10036 10045 10047 10040 10046 10052 10071 10107 10114 10103 10115 10114 10112 10100 10120 10126 10139 10146 10147 10160 10172 10178 10181 10193 10203 10221 10231 10240 10232 10232 10224 10226 10216 10211 10206 10214 10215 10225 10214 10217 10211 10215 10213 10218 10212 10222 10255 10300 10331 10357 10365 10399 10428 10434 10428 10408 10389 10390 10367 10356 10338 10314 10303 10289 10269 10258 10244 10238 10236 10237 10247 10265 10269 10278 10284 10298 10312 10328 10340 10362 10370 10383 10392 10408 10412 10417 10411 10412 10404 10396 10380 10372 10363 10365 10361 10357 10347 10364 10371 10379 10386 10401 10414 10445 10454 10469 10490 10509 10511 10521 10520 10527 10532 10531 10516 10520 10525 10540 10545 10544 10539 10548 10536 10540 10538 10530 10518 10509 10499 10511 10494 10461 10443 10430 10408 10406 10356 10336 10327 10318 10299 10292 10272 10264 10254 10250 10228 10222 10211 10210 10224 10224 10211 10224 10229 10240 10242 10252 10253 10294 10296 10299 10304 10291 10290 10297 10281 10274 10272 10270 10275 10284 10297 10288 10292 10280 10271 10273 10254 10238 10240 10250 10258 10263 10263 10276 10273 10264 10241 10234 10218 10214 10198 10181 10167 10160 10155 10168 10165 10185 10204 10202 10210 10221 10222 10221 10175 10132 10115 10083 10060 10040 10007 9998 10007 10011 10019 10029 10036 10038 10044 10043 10042 10044 10041 10042 10054 10055 10061 10084 10114 10134 10155 10172 10177 10176 10162 10139 10126 10106 10092 10096 10096 10092 10109 10106 10111 10108 10111 10118 10128 10117 10129 10134 10137 10144 10145 10151 10154 10154 10158 10171 10180 10191 10200 10209 10219 10230 10232 10232 10234 10225 10210 10198 10184 10174 10172 10165 10166 10169 10171 10175 10178 10177 10174 10176 10178 10181 10182 10179 10173 10177 10181 10190 10197 10206 10217 10227 10224 10222 10213 10210 10204 10194 10192 10204 10216 10241 10259 10275 10318 10325 10318 10317 10315 10316 10318 10293 10303 10321 10335 10345 10357 10371 10385 10387 10389 10385 10380 10374 10365 10362 10370 10376 10378 10384 10393 10401 10409 10413 10416 10421 10414 10408 10400 10394 10388 10384 10382 10380 10374 10365 10358 10355 10355 10362 10367 10371 10378 10379 10383 10384 10379 10379 10375 10376 10392 10402 10416 10436 10456 10489 10521 10548 10572 10599 10612 10623","new":"10000 10029 10060 10039 10039 10043 9986 10019 10050 10104 10180 10267 10344 10463 10451 10455 10455 10405 10324 10265 10263 10262 10242 10193 10239 10291 10319 10303 10360 10408 10446 10404 10358 10305 10250 10065 9948 9870 9828 9800 9786 9729 9740 9615 9505 9218 8816 8345 7845 7358 6958 6491 6239 6053 5914 5764 5589 5401 5259 5054 4829 4602 4458 4294 4086 3870 3649 3597 3620 3688 3856 4067 4291 4526 4609 4629 4592 4541 4495 4434 4400 4431 4492 4583 4647 4692 4761 4808 4884 4962 5034 5105 5181 5231 5306 5380 5354 5411 5480 5565 5641 5720 5772 6000 6146 6268 6367 6485 6561 6577 6508 6433 6411 6391 6362 6245 6198 6219 6372 6406 6637 6814 7215 7626 7895 7979 8104 7936 7932 7823 7705 7650 7676 7754 7969 8052 8154 8236 8343 8366 8406 8432 8485 8489 8541 8572 8647 8694 8728 8773 8845 8821 8817 8818 8669 8787 8926 8933 9078 9232 9421 9784 9766 9647 9694 9656 9578 9447 9265 9200 9204 9175 9167 9169 9252 9357 9481 9610 9702 9741 9748 9710 9637 9489 9326 9188 9060 8963 8826 8782 8815 8863 8918 8967 8978 9062 9057 9072 9064 9062 9104 9199 9249 9323 9356 9392 9439 9448 9435 9433 9463 9520 9613 9642 9703 9750 9893 10090 10267 10339 10377 10381 10426 10309 10144 9817 9542 9546 9604 9624 9677 9703 9894 10099 10080 10020 10001 10051 10121 10176 10255 10352 10457 10491 10465 10444 10420 10366 10333 10256 10337 10434 10510 10598 10724 10802 10908 10863 10873 10845 10808 10745 10738 10739 10797 10746 10750 10779 10824 10863 10896 10915 10982 11020 11022 11009 10977 10911 10814 10744 10642 10629 10628 10604 10645 10749 10832 10912 10942 10980 11033 11065 11064 11068 11113 11158 11226 11304 11336 11514 11495 11594 11616 11578 11469 11384 10801 10520 10262 10190 9975 9903 9907 10285 10566 10703 10719 10907 10999 11033 11008 10993 10973 10973 10977 11022 11072 11194 11264 11342 11439 11554 11645 11717 11748 11682 11740 11513 11170 10903 10736 10570 10712 10803 11142 11568 11842 11999 12158 12155 12128 12073 12041 12053 12074 12106 12068 11967 11919 11828 11844 11907 11997 12115 12238 12358 12479 12518 12520 12500 12532 12572 12507 12503 12538 12585 12612 12601 12589 12665 12771 12783 12759 12732 12709 12675 12647 12470 12417 12462 12537 12614 12710 12795 12911 13002 13055 13091 13158 13202 13181 13271 13326 13331 13334 13334 13376 13470 13530 13597 13686 13787 13878 13986 14164 14231 14415 14672 14824 14990 15123 15166 15293 15262 15156 15061 14964 14876 14811 14717 14611 14478 14512 14624 14761 14923 15136 15461 15851 16164 16359 16499 16625 16745 16721 16666 16559 16469 16409 16319 16178 16088 15984 15984 15986 15940 15913 15923 15970 16030 16036 15939 16003 16066 16140 16175 16222 16284 16445 16492 16449 16449 16467 16419 16359 16312 16149 16134 16049 15962 15947 15969 16056 16351 16636 16920 16816 16681 16535 16253 15852 15374 14829 15062 15321 15543 15835 16108 16378 16733 16685 16629 16626 16609 16602 16653 16710 16840 16965 17014 17045 17061 17026 16969 16839 16691 16543 16457 16400 16311 16506 16527 16401 16410 16454 16541 16594 16238 16314 16571 16777 16878 16953 17118 17403 17397 17313 17125 16993 16839 16689 16579 16518 16510 16515 16460 16470 16425 16351 16297 16259 16228 16241 16121 16145 16174 16191 16233 16322 16370 16527 16560 16592 16667 16686 16649 16672 16799 16943 17096 17102 17194 17304 17274 17107 16979 16854 16813 16636 16501 16457 16529 16714 16875 16659 16590 16482 16404 16182 15847 15386 15598 15783 15961 16133 16346 16549 16895 16937 16996 17052 17105 17134 17145 17165 17176 17093 16998 16888 16856 16820 16750 16724 16754 16747 16763 16774 16777 16813 16768 16686 16689 16702 16657 16671 16670 16766 16870 16934 16971 17042 17033 17025 16985 16949 16933 16911 16878 16910 16994 17127 17258 17341 17446 17524 17491 17489 17401 17349 17484 17538 17545 17574 17547 17580 17516 17280 17176 17090 17095 17107 17145 17224 17255 17107 16747 16625 16481 16305 16209 16214 16273 16736 16913 17211 17291 17346 17411 17541 17476 17469 17330 17413 17450 17442 17453 17500 17513 17524 17520 17486 17437 17291 17036 16866 16814 16758 16705 16640 16659 16760 16750 16433 16137 15953 15914 15781 15982 16099 16365 16621 16831 16942 17140 17033 17060 17198 17269 17290 17304 17354 17415 17431 17331 17384 17478 17573 17625 17647 17715 17803 17797 17807 17820 17831 17854 17841 17780 17801 17850 17884 17907 17936 17962 18065 18071 18042 18091 18175 18239 18361 18513 18587 18622 18537 18390 18268 18084 17869 17801 17778 17822 17905 17947 17990 17944 17933 17941 17934 17936 17966 18007 18131 18112 18053 18001 17955 17913 17843 17805 17830 17863 17860 17840 17867 17927 17943 17943 17950 17983 17966 17929 17881 17826 17773 17683 17527 17518 17433 17407 17420 17424 17459 17582 17576 17641 17692 17719 17750 17752 17732 17754 17776 17727 17690 17689 17689 17780 17898 17977 18115 18224 18283 18334 18309 18235 18072 18014 17963 17978 17956 17991 18006 18132 18113 18124 18102 18182 18183 18201 18185 18237 18286 18284 18228 18164 18168 18258 18402 18583 18477 18275 18150 17951 17660 17231 16715 16729 17005 17191 17292 17439 17644 17918 17986 17844 17750 17822 17863 17903 17926 17911 17959 17936 17813 17660 17480 17276 17160 17054 17038 16989 16993 16998 17027 16993 16966 16832 16875 16941 17020 16982 17133 17199 17313 17320 17297 17282 17356 17321 17360 17366 17440 17478 17502 17523 17455 17364 17358 17285 17276 17284 17280 17269 17293 17253 17284 17263 17158 17056 17094 17081 17091 17020 16986 17027 17091 17069 17092 17138 17224 17297 17382 17445 17477 17472 17450 17386 17338 17280 17265 17258 17260 17208 17210 17193 17255 17339 17133 16825 16706 16580 16495 16270 16034 16286 16631 16831 16966 17064 17220 17335 17232 17153 17088 17105 17093 17092 17101 17148 17145 17121 17052 16964 16817 16649 16460 16317 16196 16041 16047 16166 16326 16478 16638 16803 17012 17085 17093 17046 17036 17004 16968 16899 16825 16748 16712 16679 16667 16654 16640 16681 16714 16715 16621 16505 16451 16470 16418 16362 16259 16321 16442 16460 16447 16453 16479 16599 16593 16549 16536 16505 16491 16466 16410 16392 16391 16304 15954 15627 15266 15228 15188 15104 15046 15476 15794 16061 15976 15954 15799 15764 15624 15556 15608 15703 15753 15953 16077 16089 16117 16106 16093 16063 16024 15955 15864 15714 15660 15737 15711 15674 15721 15782 15970 15867 15674 15447 15275 15131 15078 14947 15014 14981 15299 15566 15754 15866 15968 16062 16270 16134 16028 15952 15870 15814 15760 15614 15678 15716 15729 15722 15695 15652 15686 15631 15552 15467 15384 15328 15280 15162 14981 14885 14909 14942 14949 14982 15059 15214 15344 15373 15376 15399 15453 15515 15511 15478 15475 15453 15384 15273 15162 15137 14997 14936 14872 14849 14800 14720 14543 14600 14577 14702 14839 15005 15184 15431 15526 15601 15568 15482 15380 15308 15240 15217 15191 15180 15205 15255 15273 15293 15313 15342 15371 15325 15232 15099 14979 14888 14783 14623 14589 14711 14873 15011 15077 15171 15318 15426 15438 15438 15446 15462 15478 15503 15519 15497 15495 15499 15547 15598 15651 15663 15705 15657 15588 15539 15437 15332 15283 15131 15172 15281 15339 15448 15501 15552 15686 15664 15602 15569 15520 15524 15528 15545 15578 15563 15557 15563 15561 15520 15570 15711 15667 15531 15284 15087 14940 14598 14144 14165 14182 14394 14605 14803 15096 15434 15444 15547 15505 15414 15296 15196 15079 15017 14931 14898 14866 14860 14845 14846 14887 14912 14929 14947 14852 14719 14562 14256 13975 13750 13484 13448 13587 13763 14088 14543 14884 15293 15522 15590 15612 15588 15432 15319 15181 15053 14966 14940 14928 14918 14924 14925 14991 15004 14970 14888 14791 14705 14634 14518 14432 14318 14353 14476 14606 14777 14959 15121 15306 15362 15315 15222 15064 14902 14770 14679 14639 14610 14615 14667 14726 14779 14800 14817 14872 14900 14829 14753 14637 14610 14384 14176 14007 14077 14257 14460 14547 15107 15480 15719 15713 15609 15483 15386 14986 14725 14614 14566 14522 14534 14580 14625 14668 14679 14731 14772 14697 14586 14501 14445 14381 14296 14217 14347 14567 14767 14912 15050 15167 15258 15197 15058 14935 14853 14789 14706 14619 14615 14593 14572 14542 14498 14459 14606 14719 14864 14978 15061 15184 15341 15166 14998 14813 14613 14533 14457 14336 14380 14378 14397 14458 14401 14312 14235 14178 14125 14062 13988 13932 13852 13554 13052 12776 12468 12526 12584 12724 13175 13969 14259 14496 14408 14427 14327 14176 13908 13967 14131 14191 14175 14212 14170 14097 13973 13842 13792 13749 13719 13718 13689 13747 13892 13933 13921 13911 13942 14013 13975 13644 13443 13298 13201 13167 13221 13188 13354 13932 14397 14738 14994 15111 15402 15628 15104 14661 14305 13981 13707 13408 13174 13317 13454 13548 13625 13706 13746 13783 13735 13693 13617 13555 13527 13502 13465 13448 13392 13491 13634 13693 13780 13877 13956 14074 14034 13944 13867 13840 13837 13802 13766 13779 13792 13852 13830 13774 13774 13779 13772 13721 13649 13600 13578 13558 13541 13517 13554 13633 13708 13761 13779 13779 13808 13832 13786 13720 13654 13608 13559 13524 13468 13450 13473 13487 13470 13452 13427 13400 13337 13236 13068 12899 12758 12618 12484 12415 12345 12384 12522 12643 12739 12824 12849 12902 12976 12971 12972 13005 13096 13195 13304 13383 13468 13558 13626 13610 13582 13517 13445 13350 13162 12959 12794 12652 12550 12430 12286 12257 12326 12364 12413 12449 12490 12597 12696 12697 12738 12721 12682 12674 12660 12641 12683 12717 12781 12860 12924 12834 12771 12722 12657 12563 12448 12327 12500 12589 12575 12504 12433 12435 12442 12275 12135 11995 11945 12013 12067 12128 12219 12309 12459 12596 12632 12650 12683 12726 12795 12884 12945 13031 13101 13022 12968 12899 12742 12653 12468 12227 12081 11952 11787 11571 11384 11327 11341 11456 11518 11596 11804 11938 12018 12112 12146 12164 12205 12222 12240 12285 12289 12272 12292 12302 12246 12136 12025 11927 11812 11659 11515 11426 11442 11425 11421 11436 11439 11432 11481 11470 11495 11524 11571 11666 11795 11898 12039 12138 12206 12255 12277 12255 12209 12120 12076 11983 11898 11591 11402 11347 11322 11302 11348 11471 11990 12318 12513 12541 12497 12494 12419 12192 12057 11957 12024 12136 12188 12249 12272 12257 12211 12137 12051 11986 11915 11763 11649 11528 11435 11361 11269 11154 11150 11168 11180 11162 11176 11214 11254 11285 11291 11337 11400 11412 11433 11464 11552 11653 11711 11779 11883 11956 11994 11989 11936 11890 11735 11578 11417 11262 11079 10911 10769 10725 10704 10674 10699 10689 10717 10772 10852 10898 10963 10998 11092 11194 11266 11353 11453 11540 11626 11913 12090 12532 12662 12631 12415 12128 11406 10726 9805 9446 9299 9358 9592 10007 10448 10922 11111 11227 11372 11422 11544 11685 11726 11795 11891 11948 12036 12058 12014 11965 11877 11735 11618 11467 11371 11220 11164 11082 11058 10970 10845 10690 10679 10785 10842 10852 10924 11046 11189 11314 11331 11447 11584 11741 11886 11931 11974 11948 11875 11784 11628 11461 11428 11369 11324 11303 11261 11241 11212 11161 11129 11104 11042 10988 11020 11074 11096 11106 11105 11150 11219 11224 11247 11249 11244 11257 11275 11288 11284 11244 11252 11255 11244 11215 11128 11022 10911 10787 10643 10558 10442 10353 10379 10396 10410 10486 10512 10568 10674 10702 10754 10829 10862 10901 10962 10991 11003 11019 11003 11029 11035 10993 10988 10985 10975 10917 10832 10866 10923 10891 10829 10754 10752 10818 10742 10697 10768 10874 11005 11111 11134 11195 11211 11146 11068 10968 10886 10836 10772 10715 10733 10762 10792 10819 10833 10776 10760 10700 10619 10517 10426 10300 10233 10220 10229 10269 10347 10425 10543 10712 10779 10812 10861 10903 10916 10908 10841 10812 10781 10726 10684 10479 10371 10384 10440 10556 10579 10574 10960 11168 11226 11165 11017 10972 10983 10788 10692 10680 10708 10787 10887 10964 11026 11085 11100 11102 11082 11025 10939 10873 10797 10732 10708 10724 10742 10782 10730 10704 10699 10639 10621 10611 10584 10609 10737 10821 10995 11172 11298 11476 11808 11969 12131 12101 11981 11899 11758 11453 11190 10973 10913 10896 10873 10876 10908 10940 10957 10894 10786 10682 10547 10424 10317 10217 10186 10218 10236 10298 10378 10472 10598 10732 10847 10977 11102 11185 11197 11137 11048 10943 10826 10713 10629 10603 10614 10667 10718 10772 10745 10516 10264 10093 9965 9874 9775 9770 10221 10659 10960 11207 11309 11385 11481 11262 11049 10831 10613 10499 10406 10253 10176 10174 10254 10335 10433 10561 10696 10802 10723 10615 10501 10367 10214 10077 9960 9984 10020 10030 10075 10171 10257 10308 10374 10416 10484 10491 10469 10432 10369 10344 10331 10322 10356 10389 10446 10568 10588 10600 10545 10262 10139 9971 9762 9653 9564 9531 9729 9803 9866 9954 9937 9920 9909 9980 9984 9955 9956 10015 10072 10108 10115 10155 10229 10280 10510 10693 10964 11010 11026 10800 10568 9962 9412 8972 8921 8824 9009 9198 9559 9908 10062 10054 10114 10125 10161 10201 10222 10266 10315 10344 10408 10505 10620 10749 10774 10761 10784 10696 10510 10342 10019 9777 9535 9170 8889 8760 8625 8684 8902 9139 9473 9818 10052 10249 10405 10432 10451 10484 10543 10504 10468 10430 10316 10200 10068 9898 9894 9870 9823 9828 9831 9787 9774 9711 9674 9673 9702 9714 9772 9857 9947 10042 10124 10159 10195 10274 10322 10317 10316 10316 10345 10419 10434 10415 10458 10474 10489 10478 10435 10338 10238 10128 10063 10020 9991 9928 9940 10020 10102 10117 10120 10115 10142 10190 10240 10179 10160 10130 10096 10045 9964 9860 9831 9831 9853 9888 9933 9976 10043 10100 10060 10041 10051 10002 9947 9863 9766 9746 9753 9690 9752 9841 9912 10035 10179 10249 10333 10354 10366 10389 10378 10333 10298 10279 10234 10174 10135 10077 10065 10074 10035 10006 9983 9920 9935 9944 9890 9886 9938 9960 10052 10104 10105 10156 10235 10278 10351 10337 10326 10319 10296 10233 10188 10130 10137 9926 9706 9565 9510 9507 9506 9358 9616 9972 10176 10259 10253 10200 10263 10161 9978 9886 9843 9794 9815 9864 9859 9860 9884 9911 9937 9949 9929 9896 9880 9854 9825 9846 9846 9851 9891 9847 9798 9779 9550 9508 9485 9424 9448 9552 9644 10008 10085 10101 10167 10274 10244 10158 9969 9895 9862 9833 9736 9689 9705 9752 9808 9870 9875 9950 9991 9999 9940 9849 9768 9749 9619 9529 9464 9446 9515 9540 9559 9633 9684 9718 9785 9778 9779 9764 9750 9758 9781 9762 9766 9773 9789 9802 9792 9772 9776 9772 9773 9710 9685 9674 9752 9879 9996 10122 10088 9999 9898 9681 9434 9131 8804 8926 9078 9228 9402 9562 9791 10021 9996 9974 9974 9981 9976 9963 9975 10028 10063 9992 9940 9894 9837 9760 9647 9539 9537 9567 9585 9624 9711 9797 9867 9940 9919 9900 9862 9794 9765 9747 9742 9786 9821 9875 9930 9955 9974 9954 9903 9857 9754 9664 9597 9526 9467 9439 9408 9445 9503 9473 9455 9408 9329"},"wages":{"start":"2019-01-01","n":94,"yoy":"364 357 387 353 341 333 312 340 271 280 303 235 263 250 312 345 189 169 213 286 303 345 337 370 400 476 469 526 800 811 848 849 876 938 950 920 952 909 938 909 816 787 769 739 667 650 617 625 606 606 582 533 513 486 435 417 417 370 356 333 303 308 303 294 303 312 329 333 333 345 345 323 343 333 312 303 300 294 250 270 263 244 243 215 213 222 242 245 250 250 263 250 244 263","avg3":"n n 369 366 360 342 329 329 308 297 285 273 267 249 275 302 282 234 190 223 267 311 328 351 369 416 448 490 598 712 820 836 858 888 921 936 941 927 933 919 888 837 791 765 725 685 644 631 616 612 598 574 543 511 478 446 423 401 381 353 331 315 305 302 300 303 315 325 332 337 341 337 337 333 330 316 305 299 281 271 261 259 250 234 223 217 226 237 246 248 254 254 252 252"}}</script>
+
+<script id="indeed-charts-js">
+(function(){
+  var holder=document.getElementById("indeed-chart-data");
+  if(!holder) return;
+  var DATA;
+  try{DATA=JSON.parse(holder.textContent||"{}");}catch(e){return;}
+  var MS=86400000;
+  function pad(n){return n<10?"0"+n:""+n;}
+  function iso(ms){var d=new Date(ms);return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate());}
+  function parseISO(s){var p=s.split("-");return Date.UTC(+p[0],(+p[1]||1)-1,+(p[2]||1));}
+  function addMonths(ms,n){var d=new Date(ms);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1);}
+  function fmtDate(ms, withY){
+    var d=new Date(ms), mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
+    if(withY===false) return mo+" "+d.getUTCFullYear();
+    return d.getUTCDate()+" "+mo+" "+d.getUTCFullYear();
+  }
+  function f(v,d){return Number(v).toFixed(d);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+  function unpack(s, scale){
+    var a=String(s||"").split(" "), out=[], i, x;
+    for(i=0;i<a.length;i++){ x=a[i]; out.push(x==="n"||x===""?null:(+x)/scale); }
+    return out;
+  }
+  function postingsSeries(){
+    var p=DATA.postings, t0=parseISO(p.start), tot=unpack(p.total,100), neu=unpack(p.new,100), out=[], i;
+    for(i=0;i<p.n;i++) out.push({t:t0+i*MS, total:tot[i], neu:neu[i]});
+    return out;
+  }
+  function wageSeries(){
+    var w=DATA.wages, t0=parseISO(w.start), y=unpack(w.yoy,100), a=unpack(w.avg3,100), out=[], i;
+    for(i=0;i<w.n;i++) out.push({t:addMonths(t0,i), yoy:y[i], avg3:a[i]});
+    return out;
+  }
+  var POST=postingsSeries();
+  var WAGE=wageSeries();
+
+  function sliceRange(arr, range, lastT){
+    if(range!=="1y") return arr;
+    var cut=lastT-365*MS;
+    var out=arr.filter(function(p){return p.t>=cut;});
+    return out.length?out:arr;
+  }
+
+  function svgChart(kind, pts, opts){
+    opts=opts||{};
+    var W=opts.W||520, H=opts.H||170, ml=opts.ml||46, mr=14, mt=12, mb=22;
+    var pw=W-ml-mr, ph=H-mt-mb;
+    var x0=pts[0].t, x1=pts[pts.length-1].t;
+    var vals=[], i, p;
+    if(kind==="postings"){
+      for(i=0;i<pts.length;i++){vals.push(pts[i].total, pts[i].neu);}
+    }else{
+      for(i=0;i<pts.length;i++){if(pts[i].yoy!=null)vals.push(pts[i].yoy); if(pts[i].avg3!=null)vals.push(pts[i].avg3);}
+    }
+    var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+    var pad=(hi-lo)*0.08||1; hi+=pad; lo-=pad;
+    if(kind==="wages" && lo>0) lo=Math.max(0, lo);
+    function niceScale(lo,hi,kind){
+      var span=hi-lo, raw=span/4, mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), r=raw/mag;
+      var step=r>=5?5*mag:r>=2?2*mag:mag;
+      var t0=Math.floor(lo/step)*step, t1=Math.ceil(hi/step)*step, ticks=[], v;
+      if(kind==="wages" && t0<0) t0=0;
+      for(v=t0;v<=t1+step*0.01;v+=step) ticks.push(v);
+      if(ticks.length<2){ticks=[lo,hi]; t0=lo; t1=hi;}
+      return {lo:t0,hi:t1,ticks:ticks,step:step};
+    }
+    var sc=niceScale(lo,hi,kind); lo=sc.lo; hi=sc.hi;
+    function X(t){return ml+(t-x0)/(x1-x0)*pw;}
+    function Y(v){return mt+(1-(v-lo)/(hi-lo))*ph;}
+    var o='<svg class="id-svg ch-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-hidden="true">';
+    for(i=0;i<sc.ticks.length;i++){
+      var v=sc.ticks[i], y=Y(v);
+      o+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+f(y,1)+'" y2="'+f(y,1)+'"/>';
+      var lab=kind==="wages"?(sc.step<1?f(v,1):f(v,0)):f(v,0);
+      o+='<text class="ax" x="'+(ml-5)+'" y="'+f(y+3,1)+'" text-anchor="end">'+lab+'</text>';
+    }
+    var d0=new Date(x0), d1=new Date(x1);
+    var y0=d0.getUTCFullYear(), y1=d1.getUTCFullYear();
+    if(x1-x0>400*MS){
+      for(var yr=y0;yr<=y1;yr++){
+        var xx=X(Date.UTC(yr,0,1));
+        if(xx<ml||xx>W-mr) continue;
+        o+='<line class="gl" x1="'+f(xx,1)+'" x2="'+f(xx,1)+'" y1="'+(H-mb)+'" y2="'+(H-mb+4)+'"/>';
+        o+='<text class="ax" x="'+f(xx,1)+'" y="'+(H-6)+'" text-anchor="middle">'+yr+'</text>';
+      }
+    }else{
+      var step=x1-x0>200*MS?2:1;
+      for(var mo=d0.getUTCMonth(), year=y0;;){
+        var tm=Date.UTC(year,mo,1);
+        if(tm>x1) break;
+        if(tm>=x0){
+          var xm=X(tm);
+          o+='<line class="gl" x1="'+f(xm,1)+'" x2="'+f(xm,1)+'" y1="'+(H-mb)+'" y2="'+(H-mb+4)+'"/>';
+          if((mo%step)===0) o+='<text class="ax" x="'+f(xm,1)+'" y="'+(H-6)+'" text-anchor="middle">'+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][mo]+" "+String(year).slice(2)+'</text>';
+        }
+        mo++; if(mo===12){mo=0;year++;}
+      }
+    }
+    function path(key){
+      var d="", first=true;
+      for(i=0;i<pts.length;i++){
+        var v=pts[i][key]; if(v==null) continue;
+        d+=(first?"M":"L")+f(X(pts[i].t),1)+","+f(Y(v),1);
+        first=false;
+      }
+      return d;
+    }
+    if(kind==="postings"){
+      if(lo<100 && hi>100){var y100=Y(100); o+='<line class="ref" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+f(y100,1)+'" y2="'+f(y100,1)+'"/>';}
+      o+='<path class="ln" d="'+path("total")+'"/>';
+      o+='<path class="ln2" d="'+path("neu")+'"/>';
+      p=pts[pts.length-1];
+      o+='<circle class="dot" cx="'+f(X(p.t),1)+'" cy="'+f(Y(p.total),1)+'" r="3.2"/>';
+      o+='<circle class="dot2" cx="'+f(X(p.t),1)+'" cy="'+f(Y(p.neu),1)+'" r="3.2"/>';
+    }else{
+      o+='<path class="ln" d="'+path("yoy")+'"/>';
+      o+='<path class="ln3" d="'+path("avg3")+'"/>';
+      p=pts[pts.length-1];
+      if(p.yoy!=null) o+='<circle class="dot" cx="'+f(X(p.t),1)+'" cy="'+f(Y(p.yoy),1)+'" r="3.2"/>';
+    }
+    return o+"</svg>";
+  }
+
+  function renderInline(){
+    var a=document.getElementById("id-svg-postings");
+    var b=document.getElementById("id-svg-wages");
+    if(a) a.innerHTML=svgChart("postings", POST, {W:520,H:170});
+    if(b) b.innerHTML=svgChart("wages", WAGE, {W:520,H:170});
+  }
+
+  var lb=document.getElementById("idlb");
+  var lbBox, lbRange="max", lbKind=null, lbTip;
+  function ensureLB(){
+    if(lb) return lb;
+    lb=document.createElement("div");
+    lb.id="idlb";
+    lb.innerHTML='<button type="button" class="idlb-x" aria-label="Close">\u00d7</button><div class="idlb-box" role="dialog" aria-modal="true" aria-labelledby="idlb-title"></div>';
+    document.body.appendChild(lb);
+    return lb;
+  }
+  function closeLB(){
+    if(!lb) return;
+    lb.classList.remove("on");
+    lbKind=null;
+    document.body.style.overflow="";
+  }
+  function tipHtml(kind, p){
+    if(kind==="postings") return "<b>"+esc(fmtDate(p.t))+"</b><br>Total "+f(p.total,2)+"<br>New "+f(p.neu,2);
+    var s="<b>"+esc(fmtDate(p.t,false))+"</b><br>Y/y "+(p.yoy==null?"\u2014":f(p.yoy,2)+"%");
+    if(p.avg3!=null) s+="<br>3-month average "+f(p.avg3,2)+"%";
+    return s;
+  }
+  function bindTip(plot, kind, pts, svgW){
+    var tip=plot.querySelector(".idlb-tip");
+    var svg=plot.querySelector("svg");
+    if(!tip||!svg) return;
+    function at(ev){
+      var r=svg.getBoundingClientRect();
+      if(!r.width) return;
+      var x=ev.clientX-r.left;
+      var frac=Math.max(0,Math.min(1,x/r.width));
+      /* map through the same margins as the viewBox (ml=46, mr=16 on pop-out) */
+      var ml=46, mr=16, W=svgW, pw=W-ml-mr;
+      var xVB=frac*W;
+      var t=pts[0].t+(pts[pts.length-1].t-pts[0].t)*Math.max(0,Math.min(1,(xVB-ml)/pw));
+      var lo=0, hi=pts.length-1, mid;
+      while(lo<hi){mid=(lo+hi)>>1; if(pts[mid].t<t) lo=mid+1; else hi=mid;}
+      var i=lo;
+      if(i>0 && Math.abs(pts[i-1].t-t)<=Math.abs(pts[i].t-t)) i=i-1;
+      var p=pts[i];
+      tip.innerHTML=tipHtml(kind,p);
+      tip.style.display="block";
+      var tw=tip.offsetWidth||160;
+      var left=frac*r.width+8;
+      if(left+tw>r.width) left=r.width-tw-4;
+      tip.style.left=Math.max(0,left)+"px";
+      tip.style.top="8px";
+    }
+    svg.addEventListener("mousemove", at);
+    svg.addEventListener("mouseleave", function(){tip.style.display="none";});
+  }
+  function drawLB(){
+    if(!lbKind) return;
+    var kind=lbKind;
+    var src=kind==="postings"?POST:WAGE;
+    var last=src[src.length-1].t;
+    var pts=sliceRange(src, lbRange, last);
+    var title=kind==="postings"?"Total vs new job postings":"Posted wage growth";
+    var sub=kind==="postings"?"Indeed Job Postings Index US, daily, seasonally adjusted, Feb 2020 = 100":"Indeed Hiring Lab posted wage tracker, US, monthly, percent";
+    var cap=kind==="postings"
+      ?"Total postings from FRED IHLIDXUS from 1 Jan 2025 and from the Indeed file before that; new postings from the Indeed file only (not IHLIDXUS, not on FRED). Last observation 13 Nov 2026. Internal staff page only."
+      :"Monthly y/y and 3-month average, current 2 Dec 2026 vintage, last month October 2026. Not FRED. No seasonal adjustment by staff. Internal staff page only.";
+    var W=1000, H=420;
+    lbBox.innerHTML='<div class="idlb-hd" id="idlb-title">'+esc(title)+'</div><div class="idlb-sub">'+esc(sub)+'</div>'+
+      '<div class="idlb-range">'+
+        '<button type="button" data-range="1y" aria-pressed="'+(lbRange==="1y"?"true":"false")+'">1Y</button>'+
+        '<button type="button" data-range="max" aria-pressed="'+(lbRange==="max"?"true":"false")+'">Max</button>'+
+      '</div>'+
+      '<div class="idlb-plot"><div class="idlb-tip"></div>'+svgChart(kind, pts, {W:W,H:H,ml:46})+'</div>'+
+      '<div class="id-leg">'+(kind==="postings"?'<span><i></i>Total postings</span><span><i class="s2"></i>New postings</span>':'<span><i></i>Y/y</span><span><i class="s3"></i>3-month average</span>')+'</div>'+
+      '<div class="idlb-ft">'+esc(cap)+'</div>';
+    Array.prototype.forEach.call(lbBox.querySelectorAll(".idlb-range button"), function(b){
+      b.addEventListener("click", function(ev){ev.stopPropagation(); lbRange=b.getAttribute("data-range"); drawLB();});
+    });
+    bindTip(lbBox.querySelector(".idlb-plot"), kind, pts, W);
+  }
+  function openLB(kind){
+    ensureLB();
+    lbBox=lb.querySelector(".idlb-box");
+    lbKind=kind;
+    if(lbRange!=="1y" && lbRange!=="max") lbRange="max";
+    drawLB();
+    lb.classList.add("on");
+    document.body.style.overflow="hidden";
+    var x=lb.querySelector(".idlb-x");
+    if(x) x.focus();
+  }
+  function onReady(){
+    renderInline();
+    ensureLB();
+    lbBox=lb.querySelector(".idlb-box");
+    document.addEventListener("click", function(ev){
+      var btn=ev.target.closest?ev.target.closest(".id-chart-btn"):null;
+      if(btn && btn.getAttribute("data-chart")){
+        ev.preventDefault();
+        openLB(btn.getAttribute("data-chart"));
+        return;
+      }
+      if(lb && lb.classList.contains("on")){
+        if(ev.target===lb || (ev.target.classList && ev.target.classList.contains("idlb-x"))) closeLB();
+      }
+    });
+    document.addEventListener("keydown", function(ev){
+      if(ev.key==="Escape" && lb && lb.classList.contains("on")) closeLB();
+    });
+    window.IndeedCharts={open:openLB, close:closeLB, render:renderInline};
+    if(location.hash==="#lb-postings") openLB("postings");
+    if(location.hash==="#lb-wages") openLB("wages");
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", onReady);
+  else onReady();
+})();
+</script>
+
 </body>
 </html>
