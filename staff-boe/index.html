@@ -360,7 +360,7 @@ footer{margin:10px 0 48px}
     </div>
     </div>
     <div class="br-vb">
-      <h4>⚠ Datenlage und Quellen – Vorbehalte (inflation breadth)</h4>
+      <h4>⚠ Data and sources – caveats (inflation breadth)</h4>
       <p>This is a research prototype. It is not sealed and is not a trade input. Official indexes and weights are <b>V</b>. Shares, diffusion and z-scores are authors' calculations <b>(d)</b>. Judgement is marked <b>(j)</b>. Unverified items are <b>U</b>. Missing official values are <b>n/a</b>. Nothing here is a recommendation.</p>
 <p>Thresholds are strict greater-than / less-than. Weights are renormalised each period over items with a published rate and a strictly positive weight. The z-score is the latest diffusion minus the 2011–2019 mean, divided by the 2011–2019 standard deviation (d).</p>
 <p>UK series notes: 86 official CPI analytical classes (ONS Table 38 and Annex W1), all used in the latest month (86 / 86). The series starts in January 2005 with the official weight vintages. Table 38 is analytical, not accredited official statistics.</p>
@@ -370,7 +370,37 @@ footer{margin:10px 0 48px}
   </section>
 <!--BREADTH:END-->
 
-  <section id="staff">
+<!--BASE_EFFECT:BEGIN-->
+  <section id="base-effect" aria-labelledby="hBaseEffect">
+<style id="base-effect-css">
+  #base-effect .be-intro{margin:0 0 12px;font-size:13px;color:var(--text-2);line-height:1.55;max-width:980px}
+  #base-effect .be-badge{display:inline-block;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;margin:0 0 10px}
+  #base-effect .be-badge.red{border:1px solid #b03a2e;color:#b03a2e;background:rgba(176,58,46,.07)}
+  #base-effect .be-badge.green{border:1px solid #1e8449;color:#1e8449;background:rgba(30,132,73,.07)}
+  #base-effect .be-img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff;margin:8px 0}
+  #base-effect .be-text{font-size:12.5px;color:var(--text-2);line-height:1.55;margin-top:8px}
+  #base-effect .be-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0 4px}
+  #base-effect .be-tbl th,#base-effect .be-tbl td{padding:6px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+  #base-effect .be-tbl th:first-child,#base-effect .be-tbl td:first-child{text-align:left}
+  #base-effect .be-tbl th{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;border-bottom:1px solid var(--border-strong)}
+  #base-effect .be-tbl .rng{color:var(--text-3);font-size:10.5px}
+  #base-effect .be-vb{margin-top:18px;border:1px solid var(--amber);background:var(--amber-bg);border-radius:12px;padding:12px 16px;font-size:12px;line-height:1.55;color:var(--text)}
+  #base-effect .be-vb h4{margin:0 0 6px;font-size:12.5px;font-weight:650}
+  #base-effect .be-vb p{margin:0 0 6px}
+  #base-effect .be-draft{border:2px dashed #b03a2e;border-radius:12px;padding:4px 8px;margin-bottom:10px;font-size:11.5px;color:#b03a2e;font-weight:600}
+</style>
+    <div class="sec-head"><h2 id="hBaseEffect">Base effects and energy scenarios</h2><span class="hint">Headline inflation y/y · staff scenario construction (d/j) · not validated for decisions</span></div>
+    <div class="card" id="base-effect-uk">
+      <h3>United Kingdom: CPI headline y/y with energy scenarios</h3>
+      <div class="be-badge green">Acceptance criterion met in the pass-through model v2 for the energy target only (test RMSE ratio vs benchmark 0.87); headline test n/a; still provisional</div>
+      <p class="be-intro">Headline CPI y/y with base effects, the already announced Ofgem price cap for Jan 2027, and Brent scenarios (flat 71.83 GBP/bbl, ±20%). Last official: Oct 2026 3.60% (core 2.77%).</p>
+      <img class="be-img" src="base_effect/uk_cpi_base_effect.svg" alt="UK CPI headline and core y/y, actual and scenario paths to Oct 2027" loading="lazy">
+      <div class='be-text'><b>UK CPI headline y/y, % (d)</b></div><table class='be-tbl'><tr><th>Scenario</th><th>Jan 2027</th><th>Apr 2027</th><th>Jul 2027</th><th>Oct 2027</th></tr><tr><td>Energy flat</td><td>4.48</td><td>4.51</td><td>4.31</td><td>3.80</td></tr><tr><td>Brent +20%</td><td>4.62<span class='rng'> (4.61–4.62)</span></td><td>4.69<span class='rng'> (4.68–4.71)</span></td><td>4.55<span class='rng'> (4.52–4.58)</span></td><td>4.05<span class='rng'> (4.01–4.10)</span></td></tr><tr><td>Brent −20%</td><td>4.33<span class='rng'> (4.32–4.33)</span></td><td>4.29<span class='rng'> (4.27–4.31)</span></td><td>4.03<span class='rng'> (4.00–4.07)</span></td><td>3.51<span class='rng'> (3.45–3.56)</span></td></tr></table>
+      <div class="be-text">Core (DKC6) 0.263%/month, food 0.131%/month, alcohol and tobacco 0.578%/month; seasonal pattern from calendar-month means (j; UK CPI is NSA). Oct 2027 energy-flat value: 3.80% (6-month trend) vs 3.46% (3-month). No UK nowcast cards: no own UK CPI nowcast exists.</div>
+      <div class="be-vb"><h4>⚠ Data and sources – caveats (base effects)</h4><p>Projections are <b>scenario paths</b>, not forecasts. Energy comes from the staff commodity pass-through model v2; its final report v2 has <b>not yet been rechecked by the auditor</b>. The ±20% scenarios move <b>Brent only</b> (permanent step from Dec 2026 on the Nov 2026 average; Brent spot to 24 Nov 2026); no futures. Core and food follow a recent trend (May–Oct 2026, j); the choice of trend window moves the 12-month value by up to about 0.9 pp. Missing official values are <b>n/a</b> and not imputed. Official indexes and weights are <b>V</b>; projections are authors' calculations <b>(d)</b> with judgement <b>(j)</b>. Licence status for this section was not separately verified (U). Nothing here is a recommendation.</p><p>UK: ONS MM23 indexes and weights (V; Table 38 is marked not accredited, analytical use). Weighted identity fits history to within 0.14 pp (January chain-linking, j). Solid fuels not modelled.</p></div>
+    </div>
+  </section>
+<!--BASE_EFFECT:END-->  <section id="staff">
     <div class="sec-head"><h2 id="hStaff">2 · Staff view</h2><span class="hint" id="hintStaff"></span></div>
     <div class="card">
       <div class="staff-body" id="staffBody"></div>
