@@ -21,10 +21,10 @@
   "freshness": {
     "status": "current",
     "dot": "green",
-    "label": "Data refreshed 2 Dec 2026, 06:17 Europe/Zurich",
-    "banner": "<b>Data refreshed 2 Dec 2026, 06:17 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 22 Nov 2026, 14:50 Europe/Zurich.</span> <span class=\"commentary-older\">Commentary older than data – as of 22 Nov</span> Leading-indicator charts redrawn 23 Nov 2026, 07:26 Europe/Zurich. Inflation nowcasts (CPI, PCE, PPI) are the sealed figures on the main nowcast page, as of 11 Nov 2026; the November CPI figure in the commentary is an unsealed research reading.",
-    "data_refreshed_at": "2026-12-02T06:17:15",
-    "data_refreshed_display": "2 Dec 2026, 06:17 Europe/Zurich",
+    "label": "Data refreshed 3 Dec 2026, 06:12 Europe/Zurich",
+    "banner": "<b>Data refreshed 3 Dec 2026, 06:12 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 22 Nov 2026, 14:50 Europe/Zurich.</span> <span class=\"commentary-older\">Commentary older than data – as of 22 Nov</span> Leading-indicator charts redrawn 23 Nov 2026, 07:26 Europe/Zurich. Inflation nowcasts (CPI, PCE, PPI) are the sealed figures on the main nowcast page, as of 11 Nov 2026; the November CPI figure in the commentary is an unsealed research reading.",
+    "data_refreshed_at": "2026-12-03T06:12:01",
+    "data_refreshed_display": "3 Dec 2026, 06:12 Europe/Zurich",
     "commentary_older_badge": "Commentary older than data – as of 22 Nov"
   },
   "summary": {
@@ -801,9 +801,9 @@
     ]
   },
   "ust10y_decomposition": {
-    "hint": "H.15 and NY Fed ACM through 24 Nov 2026; Board Kim-Wright through 20 Nov 2026. Source: Research Manager ust10y tidy. Fetched 24 Nov 2026, 06:45:26 Europe/Zurich.",
-    "as_of": "2026-11-24",
-    "as_of_display": "H.15 and ACM 24 Nov 2026; Kim-Wright 20 Nov 2026",
+    "hint": "H.15 and NY Fed ACM through 1 Dec 2026; Board Kim-Wright through 27 Nov 2026. Source: Research Manager ust10y tidy. Fetched 24 Nov 2026, 06:45:26 Europe/Zurich.",
+    "as_of": "2026-12-01",
+    "as_of_display": "H.15 and ACM 1 Dec 2026; Kim-Wright 27 Nov 2026",
     "source": "ust10y_decomposition_charts_2026-11-12.md",
     "read": "Over the latest H.15 session (18–19 November) the 10-year fell 3 bp (5.07% to 5.04%): the real yield was unchanged (2.88%) and the staff breakeven (d) fell 3 bp (2.19% to 2.16%). In ACM terms the expected-rate component fell about 2 bp (4.34% to 4.32%) and the term premium rose less than 1 bp (0.69% to 0.70%) (d). Kim-Wright, weekly, shows a term premium of 0.99% on 13 November. Over the week (12–19 November) the 10-year fell 6 bp (5.10% to 5.04%), real +2 bp, staff breakeven −8 bp. Over the month (20 October–19 November) the 10-year fell 8 bp (5.12% to 5.04%), real +11 bp, staff breakeven −19 bp. Term-premium levels differ by model, so Split B depends on the model.",
     "blocks": [
@@ -886,7 +886,7 @@
     "data_as_of": "2026-12-02",
     "commentary_as_of": "22 Nov 2026, 14:50 Europe/Zurich",
     "stamp": "Data refreshed 2026-12-02, commentary as of 22 Nov 2026, 14:50 Europe/Zurich",
-    "latest": "leading charts redrawn 2026-12-01 06:13:24 Europe/Zurich; DGS10 4.91 on 2026-11-24 (V); fred:JTSJOR last 2026-10-01=4.6"
+    "latest": "leading charts redrawn 2026-12-01 06:13:24 Europe/Zurich; DGS10 5.06 on 2026-12-01 (V); fred:JTSJOR last 2026-10-01=4.6"
   },
   "fedspeak_barometer": {
     "title": "Fedspeak hawk–dove barometer",
