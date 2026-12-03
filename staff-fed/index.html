@@ -4359,7 +4359,7 @@ L 748.44 414.72
   <section id="growth" class="part">
     <div class="part-head"><h2>4 · Growth</h2><span class="hint">What this page already has on real activity · no growth barometer exists</span></div>
     <h3 class="sub-h">4.1 Overview and staff baseline</h3>
-    <p class="sp-lead"><b>Summary.</b> The staff baseline is unchanged (Page of 13 Nov): Q4 GDP 3.0% SAAR and 2026 GDP Q4/Q4 2.7%. The 3 Dec comment carries GDPNow at 3.10 (Atlanta Fed via FRED, 2 Dec run) and the NY Fed Staff Nowcast at 2.986 (27 Nov), against staff 3.0; growth risks are called balanced. Financial conditions are slightly tighter (10-year +13 bp on 1 Dec; 3m10y 0.74 on 2 Dec, not inverted). The cyclical-activity monitor (4.2) shows aggregate cyclical demand growing again (Q3 2026 +6.25% simple / +6.07% chain-consistent y/y; ex-computers +3.27% / +2.67%), while residential investment is still contracting. <span class="ph">No growth barometer exists</span>; none is shown or implied.</p>
+    <p class="sp-lead"><b>Summary.</b> The staff baseline is unchanged (Page of 13 Nov): Q4 GDP 3.0% SAAR and 2026 GDP Q4/Q4 2.7%. The 3 Dec comment carries GDPNow at 3.10 (Atlanta Fed via FRED, 2 Dec run) and the NY Fed Staff Nowcast at 2.986 (27 Nov), against staff 3.0; growth risks are called balanced. Financial conditions are slightly tighter (10-year +13 bp on 1 Dec; 3m10y 0.74 on 2 Dec, not inverted). The cyclical-activity monitor (4.2) shows aggregate cyclical demand growing again (Q3 2026 +6.25% simple / +5.87% quarterly Fisher chain y/y; ex-computers +3.27% / +3.14%), while residential investment is still contracting. <span class="ph">No growth barometer exists</span>; none is shown or implied.</p>
     <p class="sp-note">Cards: staff baseline unchanged on 3 Dec; GDPNow 3.10 is the value carried in the 3 Dec comment (FRED, 2 Dec run).</p>
     <div class="grid4" id="gr-kpis" style="margin-bottom:8px"></div>
 <!--CYCLICAL_ACTIVITY:BEGIN-->
@@ -4382,30 +4382,297 @@ L 748.44 414.72
     <div class="sec-head"><h2 id="hCyclicalActivity">4.2 · Cyclical activity</h2><span class="hint">Staff construction (d) · BEA NIPA and BLS CES via FRED · supplement to the payrolls estimate</span></div>
     <div class="card" id="cyclical-activity-us">
       <h3>United States: cyclical demand and cyclical payrolls</h3>
-      <p class="ca-intro">The cyclical activity aggregate is real personal consumption of durable goods plus real residential fixed investment plus real nonresidential equipment. The ex-computers series subtracts only computers and peripheral equipment. It does not subtract software, or information-processing equipment and software. Two year-over-year methods are shown and are not averaged: a simple sum of chained 2017-dollar levels, and a chain-consistent residual (share-weighted quantity indexes, with an equipment identity for the ex-computers series).</p>
+      <p class="ca-intro">The cyclical activity aggregate is real personal consumption of durable goods plus real residential fixed investment plus real nonresidential equipment. The ex-computers series subtracts only computers and peripheral equipment. It does not subtract software, or information-processing equipment and software. Two year-over-year methods are shown and are not averaged: a simple sum of chained 2017-dollar levels, and a quarterly Fisher chain (Fisher quantity index of the components, linked quarter to quarter from BEA chained-dollar quantities and current-dollar values; equipment ex-computers is the implied residual whose Fisher aggregate with computers and peripheral equipment reproduces BEA real equipment).</p>
       <div class="ca-text"><b>Year-over-year, percent (d)</b></div>
       <table class="ca-tbl">
         <tr><th>Series</th><th>Method</th><th>2025 Q4</th><th>2026 Q3</th></tr>
         <tr><td>Cyclical activity aggregate</td><td class="method">Simple chained-dollar sum</td><td>2.99</td><td>6.25</td></tr>
-        <tr><td>Cyclical activity aggregate</td><td class="method">Chain-consistent</td><td>2.83</td><td>6.07</td></tr>
+        <tr><td>Cyclical activity aggregate</td><td class="method">Quarterly Fisher chain</td><td>2.66</td><td>5.87</td></tr>
         <tr><td>Ex computers and peripheral equipment</td><td class="method">Simple chained-dollar subtract</td><td>−0.37</td><td>3.27</td></tr>
-        <tr><td>Ex computers and peripheral equipment</td><td class="method">Chain-consistent</td><td>−1.20</td><td>2.67</td></tr>
+        <tr><td>Ex computers and peripheral equipment</td><td class="method">Quarterly Fisher chain</td><td>−0.29</td><td>3.14</td></tr>
         <tr><td>Real GDP</td><td class="method">BEA chained dollars</td><td>2.05</td><td>2.29</td></tr>
         <tr><td>Durable goods</td><td class="method">BEA chained dollars</td><td>0.59</td><td>3.83</td></tr>
         <tr><td>Equipment ex-computers</td><td class="method">Simple chained-dollar subtract</td><td>0.18</td><td>6.01</td></tr>
-        <tr><td>Equipment ex-computers</td><td class="method">Chain-consistent</td><td>−1.92</td><td>5.00</td></tr>
+        <tr><td>Equipment ex-computers</td><td class="method">Quarterly Fisher chain</td><td>1.40</td><td>6.79</td></tr>
         <tr><td>Computers and peripheral equipment</td><td class="method">BEA chained dollars</td><td>78.23</td><td>48.96</td></tr>
         <tr><td>Residential investment</td><td class="method">BEA chained dollars</td><td>−3.80</td><td>−2.56</td></tr>
       </table>
+      <div class="ca-charts">
+      <div class="card ca-chart-card" id="ca-card-c1">
+        <h4>Real GDP and the cyclical activity aggregate, year over year</h4>
+        <div class="ca-csub">Percent, 1960 Q1 to 2026 Q3. Aggregate: quarterly Fisher chain. NBER recessions shaded.</div>
+        <div class="ca-leg" id="ca-leg-c1"><span><i class="l0"></i>Real GDP</span><span><i class="l1"></i>Cyclical activity aggregate, quarterly Fisher chain</span></div>
+        <button type="button" class="ca-chart-btn" data-ca="c1" aria-label="Enlarge the chart: Real GDP and the cyclical aggregate, year over year since 1960"><div id="ca-svg-c1"></div></button>
+        <div class="ca-hint">Click the chart to enlarge. Esc or a click outside the box closes it. The pop-out can switch between the capped scale and the full range.</div>
+        <p class="ca-cap" id="ca-cap-c1"><b>Staff construction (d).</b> Aggregate = real PCE durable goods + real residential fixed investment + real nonresidential equipment, combined as a quarterly Fisher chain (Fisher quantity index of the components each quarter, linked quarter to quarter, then the four-quarter change). 1960 to 2007 uses BEA quantity indexes with current-dollar values; 2008 on uses chained 2017-dollar levels with current-dollar values (the two agree within 0.001 pp where both exist). Real GDP: BEA chained 2017 dollars (GDPC1). Latest 2026 Q3: aggregate 5.87%, real GDP 2.29%. <b>Scale:</b> vertical axis fixed at −15 to +20 pp so that the 2021 peak and the other largest swings do not flatten the typical range; no data are removed. Where a line leaves the frame it is cut at the edge with a break mark and the actual value and quarter are printed (1983 Q4: +24.81; 2009 Q2: −20.00; 2021 Q2: +26.03). The pop-out can show the full range. Shading: NBER recessions (FRED USREC). Source: BEA NIPA Tables 1.1.5, 1.1.6, 5.3.5 and 5.3.6, Q3 2026 second estimate published 25 November 2026, via FRED. The recession hit rate quoted below was re-run on this Fisher series with the same rule (first move from non-negative to negative; NBER start within 12 months).</p>
+      </div>
+      <div class="card ca-chart-card" id="ca-card-c2">
+        <h4>Cyclical activity since 2008: simple sum versus quarterly Fisher chain</h4>
+        <div class="ca-csub">Percent, year over year, 2008 Q1 to 2026 Q3. Three lines, not averaged. NBER recessions shaded.</div>
+        <div class="ca-leg" id="ca-leg-c2"><span><i class="l1"></i>Aggregate, simple chained-dollar sum</span><span><i class="l2"></i>Ex computers, simple chained-dollar subtract</span><span><i class="l3"></i>Ex computers, quarterly Fisher chain</span></div>
+        <button type="button" class="ca-chart-btn" data-ca="c2" aria-label="Enlarge the chart: Cyclical activity since 2008, simple sum versus quarterly Fisher chain"><div id="ca-svg-c2"></div></button>
+        <div class="ca-hint">Click the chart to enlarge. Esc or a click outside the box closes it. The pop-out can switch between the capped scale and the full range.</div>
+        <p class="ca-cap" id="ca-cap-c2"><b>Staff construction (d).</b> Same 2008 to 2026 Q3 quarters as the table, three lines, not averaged: the aggregate as a simple sum of chained 2017-dollar levels, ex computers and peripheral equipment as a simple chained-dollar subtract, and ex computers as a quarterly Fisher chain (equipment ex-computers is the implied residual that reproduces BEA real equipment). Percent, year over year. Latest 2026 Q3: 6.25% / 3.27% / 3.14%; 2025 Q4 Fisher ex computers -0.29% (as in the table). <b>Scale:</b> vertical axis fixed at −10 to +15 pp so that the 2009 trough and the 2021 peak do not flatten the rest; no data are removed. Where a line leaves the frame it is cut at the edge with a break mark and the actual values are printed in legend order (2009 Q2: −20.78 / −21.33 / −20.58; 2021 Q2: +26.29 / +26.81 / +26.52). The pop-out can show the full range. Shading: NBER recessions (FRED USREC). Source: BEA NIPA Tables 1.1.5, 1.1.6, 5.3.5 and 5.3.6, Q3 2026 second estimate published 25 November 2026, via FRED.</p>
+      </div>
+      </div>
       <div class="ca-text">
         <p>Residential investment has contracted year over year for seven straight quarters through 2026 Q3.</p>
         <p>Construction plus manufacturing payrolls, seasonally adjusted six-month change, were <b>−51k</b> in the six months to December 2025 (construction +5k, manufacturing −56k) and <b>+137k</b> in the six months to October 2026 (construction +53k, manufacturing +84k). Within construction, residential employment was still down <b>−27.5k</b> over those six months to October; non-residential building, specialty trades and heavy and civil engineering were up <b>+80.6k</b>. The November 2026 employment report had not been released as of 3 December 2026. This split is a supplement to the payrolls estimate, not a replacement for it.</p>
       </div>
+      <div class="card ca-chart-card" id="ca-card-c3">
+        <h4>Cyclical payrolls: six-month change</h4>
+        <div class="ca-csub">Thousand, seasonally adjusted, January 1990 to October 2026. Date = last month of the six-month window. NBER recessions shaded.</div>
+        <div class="ca-leg" id="ca-leg-c3"><span><i class="l1"></i>Construction + manufacturing</span><span><i class="l2"></i>Residential construction (building + specialty trades)</span></div>
+        <button type="button" class="ca-chart-btn" data-ca="c3" aria-label="Enlarge the chart: Cyclical payrolls, six-month change"><div id="ca-svg-c3"></div></button>
+        <div class="ca-hint">Click the chart to enlarge. Esc or a click outside the box closes it. The pop-out can switch between the capped scale and the full range.</div>
+        <p class="ca-cap" id="ca-cap-c3"><b>Staff construction (d).</b> Construction (USCONS) plus manufacturing (MANEMP) employment, and residential construction (residential building CES2023610001 plus residential specialty trades CES2023800101), seasonally adjusted; change over six months, in thousands, dated at the last month of the window. The residential line starts in July 2001 because the specialty-trades series starts in 2001. Latest: construction plus manufacturing −51k at December 2025 and +137k at October 2026; residential construction −27.5k at October 2026. <b>Scale:</b> vertical axis fixed at −1,000 to +500 thousand so that the 2020 collapse and rebound and the 2009 trough do not flatten the typical range; no data are removed. Where the line leaves the frame it is cut at the edge with a break mark and the actual value and month are printed (Apr 2009: −1,934; Apr 2020: −2,382; Oct 2020: +1,483). The pop-out can show the full range. Shading: NBER recessions (FRED USREC). Source: BLS Current Employment Statistics via FRED, through October 2026 (the November report had not been released as of 3 December 2026).</p>
+      </div>
       <div class="ca-vb"><h4>⚠ Data and sources – caveats (cyclical activity)</h4>
-        <p>On revised data since 1959, a fall in the year-over-year cyclical aggregate was followed by an NBER-dated recession within 12 months in 4 of 12 cases, and a fall in the six-month construction-plus-manufacturing payroll change in 5 of 20 cases (NBER business-cycle chronology). This is a composition monitor, not a reliable standalone recession or policy-easing trigger.</p>
-        <p>BEA National Income and Product Accounts, Table 1.1.6 and Table 5.3.6, Q3 2026 second estimate published 25 November 2026, via FRED: PCDGCC96 (DDURRX), PRFIC1 (A011RX), Y033RX1Q020SBEA (Y033RX), B935RX1Q020SBEA (B935RX). BLS Current Employment Statistics, seasonally adjusted, through October 2026, via FRED: USCONS (CES2000000001), MANEMP (CES3000000001); residential and non-residential construction detail CES2023610001, CES2023800101, CES2023620001, CES2023800201 and CES2023700001. Official series are <b>V</b>; the aggregate, the two year-over-year methods and the six-month payroll changes are staff constructions <b>(d)</b>. This is not a Federal Reserve product. Nothing here is a recommendation.</p>
+        <p>On revised data since 1959, a fall in the year-over-year cyclical aggregate (quarterly Fisher chain, re-run on 3 December 2026 with the same rule) was followed by an NBER-dated recession within 12 months in 4 of 12 cases, and a fall in the six-month construction-plus-manufacturing payroll change in 5 of 20 cases (NBER business-cycle chronology). This is a composition monitor, not a reliable standalone recession or policy-easing trigger.</p>
+        <p>BEA National Income and Product Accounts, Table 1.1.6 and Table 5.3.6, Q3 2026 second estimate published 25 November 2026, via FRED: PCDGCC96 (DDURRX), PRFIC1 (A011RX), Y033RX1Q020SBEA (Y033RX), B935RX1Q020SBEA (B935RX); current-dollar weights from Table 1.1.5 and Table 5.3.5, same vintage, via FRED: PCDG (DDURRC), PRFI (A011RC), Y033RC1Q027SBEA (Y033RC), B935RC1Q027SBEA (B935RC). BLS Current Employment Statistics, seasonally adjusted, through October 2026, via FRED: USCONS (CES2000000001), MANEMP (CES3000000001); residential and non-residential construction detail CES2023610001, CES2023800101, CES2023620001, CES2023800201 and CES2023700001. Official series are <b>V</b>; the aggregate, the two year-over-year methods and the six-month payroll changes are staff constructions <b>(d)</b>. This is not a Federal Reserve product. Nothing here is a recommendation.</p>
       </div>
     </div>
+<style id="cyclical-charts-css">
+  #cyclical-activity .ca-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin:14px 0 6px}
+  #cyclical-activity .ca-chart-card{padding:14px 16px;margin:12px 0 6px;box-shadow:none}
+  #cyclical-activity .ca-charts .ca-chart-card{margin:0}
+  #cyclical-activity .ca-chart-card h4{margin:0 0 2px;font-size:14px;font-weight:650}
+  #cyclical-activity .ca-chart-card .ca-csub{font-size:12px;color:var(--text-2);line-height:1.45;margin-bottom:4px}
+  #cyclical-activity .ca-chart-btn,#calb .ca-chart-btn{display:block;width:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:zoom-in;border-radius:6px}
+  #cyclical-activity .ca-chart-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #cyclical-activity .ca-hint{font-size:11px;color:var(--text-3);margin:2px 0 0}
+  #cyclical-activity .ca-cap,#calb .ca-cap{font-size:11.5px;line-height:1.5;color:var(--text-2);margin:6px 0 0}
+  .ca-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--text-2);margin:4px 0 2px}
+  .ca-leg i{display:inline-block;width:14px;height:3px;border-radius:1px;margin-right:5px;vertical-align:middle;background:var(--accent)}
+  .ca-leg i.l0{background:var(--text-3)}
+  .ca-leg i.l2{background:#b05a2a}
+  .ca-leg i.l3{background:var(--green);height:4px}
+  html[data-theme="dark"] .ca-leg i.l2{background:#e09a62}
+  .ca-svg{width:100%;height:auto;display:block}
+  .ca-svg .ax{fill:var(--text-3);font-size:10px}
+  .ca-svg .gl{stroke:var(--border);stroke-width:1}
+  .ca-svg .zl{stroke:var(--text-3);stroke-width:1}
+  .ca-svg .rec{fill:var(--text-3);opacity:.16}
+  .ca-svg .l0{fill:none;stroke:var(--text-3);stroke-width:1.5}
+  .ca-svg .l1{fill:none;stroke:var(--accent);stroke-width:2}
+  .ca-svg .l2{fill:none;stroke:#b05a2a;stroke-width:1.8}
+  .ca-svg .l3{fill:none;stroke:var(--green);stroke-width:2.2}
+  .ca-svg .f0{fill:var(--text-3)}
+  .ca-svg .f1{fill:var(--accent)}
+  .ca-svg .f2{fill:#b05a2a}
+  .ca-svg .f3{fill:var(--green)}
+  html[data-theme="dark"] .ca-svg .l2{stroke:#e09a62}
+  html[data-theme="dark"] .ca-svg .f2{fill:#e09a62}
+  .ca-svg .brk{fill:var(--surface)}
+  .ca-svg .brs{stroke:var(--text-2);stroke-width:1.3;fill:none}
+  .ca-svg .ann{font-size:10px;font-weight:650;fill:var(--text);stroke:var(--surface);stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+  .ca-svg .ann tspan{stroke:var(--surface);stroke-width:3px;paint-order:stroke}
+  .ca-svg .ann tspan.f0{fill:var(--text-2)}
+  .ca-svg .endlab{font-size:10px;font-weight:650}
+  #calb{position:fixed;inset:0;z-index:10000;background:rgba(15,28,48,.82);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;cursor:zoom-out}
+  #calb.on{display:flex}
+  #calb .calb-box{background:var(--surface);color:var(--text);border-radius:10px;padding:16px 18px 14px;width:min(1100px,96vw);margin:auto;cursor:default;box-shadow:var(--shadow);border:1px solid var(--border);position:relative}
+  #calb .calb-x{position:fixed;top:10px;right:14px;z-index:10001;background:var(--navy);color:var(--navy-ink);border:1px solid var(--border-strong);border-radius:50%;width:38px;height:38px;font:600 22px/1 var(--font);cursor:pointer}
+  #calb .calb-hd{font-size:17px;font-weight:650;margin:0 0 2px}
+  #calb .calb-sub{font-size:13px;color:var(--text-2);margin:0 0 8px}
+  #calb .calb-range{display:flex;gap:6px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
+  #calb .calb-range button{font:600 12px/1 var(--font);border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);border-radius:14px;padding:5px 11px;cursor:pointer}
+  #calb .calb-range button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+  #calb .calb-range .sp{width:10px}
+  #calb .calb-plot{position:relative}
+  #calb .calb-plot svg{width:100%;height:auto;display:block}
+  #calb .calb-tip{position:absolute;z-index:2;background:var(--text);color:var(--bg);padding:6px 8px;border-radius:4px;font:12px/1.35 var(--font);pointer-events:none;white-space:nowrap;box-shadow:var(--shadow);display:none}
+</style>
+<script type="application/json" id="ca-chart-data">{"recs":["1960-05 1961-02","1970-01 1970-11","1973-12 1975-03","1980-02 1980-07","1981-08 1982-11","1990-08 1991-03","2001-04 2001-11","2008-01 2009-06","2020-03 2020-04"],"c1":{"start":"1960-01","step":3,"n":267,"scale":10000,"series":{"gdp":"49238 20591 24877 8851 -6675 15658 30115 63975 75692 67303 60069 43098 36011 38246 48187 51598 62173 61823 55213 51578 54783 56603 63475 84623 84770 74893 60421 45044 29251 26377 27387 26709 38448 55147 53354 49579 44694 30648 29476 20442 3228 1611 4213 -1674 26972 31064 30053 43656 34725 52514 53784 68918 75612 63196 47713 40241 6390 -2083 -6290 -19458 -22998 -18348 7986 25548 61543 61740 49583 43115 32268 44653 57700 50133 41141 60779 52470 66596 65104 26567 23895 12841 14206 -7751 -16237 -391 16000 29687 43257 12998 -21905 -10107 -25560 -14432 14315 32685 57370 78997 85780 79965 69007 55756 45548 36840 42624 41825 41461 37020 31192 29072 27116 33536 32620 44746 42413 44845 41932 37993 43152 37479 39075 27432 28210 24127 17274 6031 -9502 -5389 -1028 11664 28589 31698 36654 43826 33199 28067 22865 26077 34307 42256 43370 41162 34814 24024 26733 21998 26013 40024 40501 44215 43141 43113 46747 44836 48555 40928 41035 48831 48163 47219 47911 48236 42247 52445 39732 29056 21975 9963 4892 1673 13373 13254 21465 19925 16793 19551 32311 43004 43420 42275 34949 33511 39088 36177 34486 29727 32131 29729 23253 26346 15767 19344 23680 21334 13925 13760 2660 -25412 -32342 -39788 -31328 1056 17453 29136 33442 27760 20378 17437 9427 15431 26381 24033 25737 15519 17009 15199 22370 30091 16508 26892 30598 26858 39693 32791 24473 21199 17950 14933 18058 21816 20875 23304 24108 29941 33288 32990 31300 21251 19336 22421 27972 33518 13585 -73986 -13647 -9222 19190 125594 52668 58182 39754 23387 22305 12313 23296 27360 31839 34154 29347 32887 29479 26419 23111 24206 26007 20460 26392 21916 22902","cyc":"49234 5931 -30042 -22196 -84295 -54892 -3230 67869 128435 132333 104565 75090 76962 84243 104445 111697 130564 96796 94602 55680 80318 85559 98602 138670 116809 80307 55078 10295 -59863 7905 1651 43757 117648 76460 109193 95275 81312 73559 40396 8459 -27829 -36971 -23152 -30028 42455 95121 105992 180915 151713 131976 125113 142342 158208 126329 92571 18420 -57877 -60456 -53364 -118654 -121765 -108342 -63954 50146 133241 140657 101775 119223 115952 150590 154142 129276 77122 101655 91480 81549 87240 -1591 9749 -27636 -51032 -142218 -132408 -75537 -39282 61654 37536 -55462 -77237 -79091 -86664 -8000 34737 136115 207673 248136 240748 190579 134599 95299 77228 60172 79140 49613 52501 71435 83098 84305 28748 23655 10546 -4308 61439 44159 17155 52786 25555 19944 37921 -7293 15065 -24405 -50521 -52761 -106298 -69399 -40288 -15740 48320 72622 70458 107446 89810 90958 91010 102681 116331 98437 90391 81177 60223 42247 53545 43158 59527 98407 93987 81441 81783 60765 85268 87615 95185 123014 105611 142353 126175 122773 122530 78175 108315 73752 53941 51901 16367 1277 -5736 24597 14792 33863 53790 14756 25706 54402 82834 109823 110748 96294 73572 74767 79505 81069 79902 48664 63027 25998 -4262 -1458 -28854 -18759 -19821 -28876 -59656 -74126 -99337 -170924 -190786 -199960 -135838 -44377 37023 116905 84127 106673 95488 50397 70310 70956 92372 102730 80873 83699 76308 71917 71368 60977 44872 69315 83923 80278 86484 68597 64433 52595 47801 32378 23940 33493 33133 46221 53379 73871 69792 60675 44057 13236 1606 16590 23822 19611 -3781 -78076 49812 88446 162227 260315 54826 30938 -6623 -38731 -14796 -40339 -23857 -3176 23864 43933 28978 30665 32927 42392 46065 40345 31668 26552 29357 42771 58666"}},"c2":{"start":"2008-01","step":3,"n":75,"scale":10000,"series":{"sagg":"-74921 -88096 -109538 -176733 -198076 -207831 -143473 -50919 32330 116246 77638 98526 89544 44519 70455 71745 95444 105154 83498 87567 79089 75671 74850 62064 44763 67911 82013 79915 86806 69201 65480 53379 48852 33173 24102 33442 32843 45963 53421 73977 70009 60889 44443 13885 2147 17282 24391 19858 -5064 -78265 50314 87378 164017 262857 54355 32104 -5363 -37749 -8602 -31367 -13908 5691 28420 45232 26754 29764 34700 45135 50452 44472 35292 29876 33938 46776 62470","sex":"-80544 -94666 -114786 -180795 -202271 -213346 -148928 -59372 24683 111685 73691 101735 96285 47831 72629 72303 91320 104621 85739 88261 82253 80738 77675 64198 48499 69309 84722 83005 89363 71772 66838 56745 50203 34496 26566 34005 34379 46076 51100 73403 66670 57514 42528 11483 1928 16915 26035 19378 -5579 -82532 47413 84862 161087 268136 52464 29291 -8619 -41352 -12572 -31571 -10093 9142 34897 46988 23395 23818 23858 39490 38334 25467 13778 -3741 -2127 22658 32730","fex":"-66152 -81790 -105371 -175524 -195301 -205834 -141637 -53389 28957 112063 80193 110487 102923 54252 72672 71508 88034 102087 83009 84229 79366 76823 74041 63062 48603 70763 86706 83379 89039 71157 65761 55942 49116 33673 26396 34057 34677 46344 51061 73301 66444 57285 42120 10799 1366 16218 25404 19130 -4235 -82122 47010 86081 159385 265225 53096 28363 -9572 -42039 -18523 -40854 -20902 -500 29337 45444 26136 25526 23453 37396 35398 23683 12797 -2867 -2344 21612 31389"}},"c3":{"start":"1990-01","step":1,"n":442,"scale":10,"series":{"cm":"-780 150 150 -420 -1330 -1120 -2420 -4250 -4540 -4890 -5940 -6360 -6750 -7420 -7850 -7760 -6520 -6150 -5350 -3830 -2830 -2380 -2700 -2630 -2610 -3190 -3120 -2640 -1610 -1540 -1160 -770 -820 -820 -760 -100 640 1550 1270 1110 1550 1020 690 280 1220 1840 1680 2380 2720 2390 2940 3340 3580 3660 3550 4350 4020 3410 3510 3380 3460 2380 2160 2090 820 530 -160 680 660 390 880 780 830 1190 680 1090 1540 1850 2160 1970 2220 2330 2250 1990 1930 1950 2300 2040 2120 2210 2330 2620 2480 2820 2980 3450 3970 3250 2670 2890 2560 2120 -70 1540 1760 880 560 900 1890 460 -120 490 820 140 950 490 1250 910 1200 1470 1570 1410 2180 1790 790 850 800 690 -770 -620 -290 -1000 -1870 -2120 -2360 -3850 -5100 -6200 -7030 -8110 -8710 -8690 -9000 -8560 -8630 -7760 -7310 -6750 -5870 -4990 -4190 -4120 -3770 -3540 -3170 -3870 -3730 -4250 -4460 -4510 -4410 -3950 -4330 -3110 -2460 -1790 -1520 -900 10 -190 450 980 1780 1700 1690 2310 1870 1930 1070 1060 440 770 880 1060 1520 1580 2260 1690 1390 1340 1590 1620 2310 2780 3110 3000 2050 1870 880 20 -610 -1990 -2130 -2150 -1680 -2550 -1680 -1250 -1050 -1040 -1880 -1880 -3090 -3040 -3210 -3610 -3480 -2880 -3050 -4050 -4450 -5220 -6140 -6810 -7450 -8110 -9900 -11640 -14600 -16450 -18240 -19340 -18890 -18200 -15330 -13500 -11200 -9280 -7560 -6040 -5590 -5280 -3910 -2150 -1630 -740 270 1230 740 280 460 10 -210 260 860 1180 1360 1920 2430 2120 2000 1760 1330 1560 1700 1700 1690 1650 1660 1450 1300 1180 900 1000 1020 1240 1320 1700 1840 1590 1930 1740 1130 1120 1410 1900 2100 1550 2220 2210 2140 2290 2120 2870 3000 3010 3090 2990 3030 2800 2420 2440 1770 1910 2010 1890 2100 1720 2140 1980 1940 2150 1900 1690 1570 1460 650 590 920 780 940 880 1420 1200 970 1760 1780 1680 1740 2100 1840 2060 1930 2050 2320 2400 2620 2980 3140 3190 3570 3560 3740 3000 3150 3130 2300 2090 2210 1420 1280 1330 1290 1320 1010 1420 1210 330 620 -20 40 340 -1090 -23820 -17040 -11780 -11510 -11280 -9150 14830 8250 4010 3350 2250 3180 2060 1680 1300 2260 3350 2490 3780 4530 4920 4290 4670 4890 4530 4130 3960 4330 3810 3150 3060 2860 2520 2430 2080 1330 1090 750 1010 430 620 1110 780 1130 910 1200 810 750 860 540 380 160 240 120 -440 -230 -410 -770 -700 -730 -260 -580 -660 -510 -840 -720 -870 -480 -510 130 250 420 650 390 750 660 1240 1230 1370","res":"n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n n 365 275 207 257 126 127 72 162 332 286 310 269 384 434 408 468 664 608 545 346 299 459 308 587 701 931 1002 981 1104 1021 1136 1026 1105 1039 1066 1114 1079 1178 1105 1255 1138 1188 877 1092 1115 1182 1331 1245 1507 1274 1344 1355 1347 1431 1541 1577 1331 1060 708 280 -139 -252 -546 -1018 -1013 -904 -796 -1215 -812 -565 -589 -595 -724 -830 -1329 -1553 -1968 -2118 -2202 -2028 -2031 -2089 -2028 -2213 -2323 -2452 -2422 -2476 -2747 -2937 -3215 -3522 -3779 -3804 -3338 -3094 -2659 -2227 -1887 -1547 -1362 -1189 -1323 -1219 -1060 -850 -875 -718 -523 -461 -415 -544 -508 -564 -489 -348 -211 -85 208 290 386 329 273 384 156 204 168 200 175 66 27 48 139 215 295 300 445 523 534 607 670 766 785 776 794 749 693 682 725 618 633 615 668 774 713 866 945 1012 1049 957 868 688 595 558 295 479 635 669 763 660 827 616 688 792 630 729 760 792 509 443 498 520 622 542 717 691 654 621 404 412 345 391 412 417 428 493 572 666 600 760 819 841 874 743 783 592 626 572 436 402 505 249 333 288 280 327 358 510 403 405 349 207 261 499 131 -4259 -1805 -938 -852 -748 -180 4473 2177 1632 1450 875 1098 791 667 526 586 942 621 742 909 915 870 985 1094 977 1037 860 816 660 450 527 315 443 416 366 136 197 206 334 220 202 438 423 318 157 242 207 313 189 279 306 232 335 216 131 96 8 -73 -177 -306 -241 -324 -342 -311 -429 -341 -352 -255 -277 -121 -124 -64 -127 -222 -235 -357 -111 -197 -275"}}}</script>
+<script id="cyclical-charts-js">
+(function(){
+  var holder=document.getElementById("ca-chart-data");
+  if(!holder) return;
+  var D;
+  try{D=JSON.parse(holder.textContent||"{}");}catch(e){return;}
+  var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MINUS="\u2212";
+  function fmt(v,d){var s=Math.abs(v).toFixed(d);if(d===0)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,",");return (v<0?MINUS:"")+s;}
+  function sfmt(v,d){return (v>0?"+":"")+fmt(v,d);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function unpack(s,sc){return String(s).split(" ").map(function(x){return x==="n"?null:(+x)/sc;});}
+
+  var CFG={
+    c1:{title:"Real GDP and the cyclical activity aggregate, year over year",
+        sub:"Percent, 1960 Q1 to 2026 Q3. Aggregate: quarterly Fisher chain. NBER recessions shaded.",
+        lim:[-15,20],step:5,dec:2,ldec:2,unit:"%",
+        ranges:[["max","Max",null],["2000","Since 2000",Date.UTC(2000,0,1)]],
+        series:[{k:"gdp",name:"Real GDP",c:0},{k:"cyc",name:"Cyclical activity aggregate, quarterly Fisher chain",c:1}]},
+    c2:{title:"Cyclical activity since 2008: simple sum versus quarterly Fisher chain",
+        sub:"Percent, year over year, 2008 Q1 to 2026 Q3. Three lines, not averaged. NBER recessions shaded.",
+        lim:[-10,15],step:5,dec:2,ldec:2,unit:"%",
+        ranges:[["max","Max",null],["2015","Since 2015",Date.UTC(2015,0,1)]],
+        series:[{k:"sagg",name:"Aggregate, simple chained-dollar sum",c:1},{k:"sex",name:"Ex computers, simple chained-dollar subtract",c:2},{k:"fex",name:"Ex computers, quarterly Fisher chain",c:3}]},
+    c3:{title:"Cyclical payrolls: six-month change",
+        sub:"Thousand, seasonally adjusted, January 1990 to October 2026 (date = last month of the window). NBER recessions shaded.",
+        lim:[-1000,500],step:250,dec:1,ldec:0,unit:"k",
+        ranges:[["max","Max",null],["2008","Since 2008",Date.UTC(2008,0,1)],["2021","Since 2021",Date.UTC(2021,0,1)]],
+        series:[{k:"cm",name:"Construction + manufacturing",c:1},{k:"res",name:"Residential construction (building + specialty trades)",c:2}]}
+  };
+  var DATA={};
+  function build(id){
+    var c=D[id], p=c.start.split("-"), y=+p[0], m=+p[1]-1, ser={}, pts=[], i, k;
+    for(k in c.series) ser[k]=unpack(c.series[k],c.scale);
+    for(i=0;i<c.n;i++){
+      var mi=m+c.step*i, yr=y+Math.floor(mi/12), mo=mi%12;
+      var pt={t:Date.UTC(yr,mo+(c.step===3?1:0),1), lab:(c.step===3?(yr+" Q"+(Math.floor(mo/3)+1)):(MN[mo]+" "+yr))};
+      for(k in ser) pt[k]=ser[k][i];
+      pts.push(pt);
+    }
+    return pts;
+  }
+  ["c1","c2","c3"].forEach(function(id){ if(D[id]) DATA[id]=build(id); });
+  var RECS=(D.recs||[]).map(function(s){var a=s.split(" "),p=a[0].split("-"),q=a[1].split("-");return [Date.UTC(+p[0],+p[1]-1,1),Date.UTC(+q[0],+q[1],1)];});
+  var UID=0;
+
+  function niceFull(lo,hi,step){
+    var span=hi-lo, raw=span/5, mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)), r=raw/mag;
+    var st=r>=5?5*mag:r>=2?2*mag:mag, a=Math.floor(lo/st)*st, b=Math.ceil(hi/st)*st, t=[], v;
+    for(v=a;v<=b+st*0.01;v+=st) t.push(v);
+    return {lo:a,hi:b,ticks:t};
+  }
+  // contiguous runs outside the axis, per series, then merged across series
+  function clippedClusters(cfg,pts,lo,hi){
+    var runs=[];
+    cfg.series.forEach(function(s,si){
+      var cur=null;
+      pts.forEach(function(p,i){
+        var v=p[s.k], side=v==null?0:(v>hi?1:(v<lo?-1:0));
+        if(side && cur && cur.side===side && cur.i1===i-1){cur.i1=i; if(Math.abs(v)>Math.abs(cur.ev)){cur.ev=v;cur.ei=i;}}
+        else if(side){cur={si:si,side:side,i0:i,i1:i,ev:v,ei:i};runs.push(cur);}
+        else cur=null;
+      });
+    });
+    var cl=[];
+    runs.sort(function(a,b){return a.side-b.side||a.i0-b.i0;});
+    runs.forEach(function(r){
+      var c=cl.length?cl[cl.length-1]:null;
+      if(c && c.side===r.side && r.i0<=c.i1+1){c.runs.push(r); c.i1=Math.max(c.i1,r.i1);}
+      else cl.push({side:r.side,i0:r.i0,i1:r.i1,runs:[r]});
+    });
+    return cl;
+  }
+  function svg(id,pts,opt){
+    var cfg=CFG[id], W=opt.W, H=opt.H, ml=46, mr=opt.mr||56, mt=14, mb=22, pw=W-ml-mr, ph=H-mt-mb, uid=++UID;
+    if(opt.cut) pts=pts.filter(function(p){return p.t>=opt.cut;});
+    var x0=pts[0].t, x1=pts[pts.length-1].t, lo, hi, ticks=[], i, v;
+    if(opt.full){
+      var vs=[]; pts.forEach(function(p){cfg.series.forEach(function(s){if(p[s.k]!=null)vs.push(p[s.k]);});});
+      var n=niceFull(Math.min.apply(null,vs),Math.max.apply(null,vs)); lo=n.lo; hi=n.hi; ticks=n.ticks;
+    }else{
+      lo=cfg.lim[0]; hi=cfg.lim[1]; for(v=lo;v<=hi+1e-9;v+=cfg.step) ticks.push(v);
+    }
+    function X(t){return ml+(t-x0)/(x1-x0)*pw;}
+    function Y(v){return mt+(1-(v-lo)/(hi-lo))*ph;}
+    var f1=function(z){return z.toFixed(1);};
+    var o='<svg class="ca-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-hidden="true"><defs><clipPath id="ca-clip'+uid+'"><rect x="'+ml+'" y="'+mt+'" width="'+pw+'" height="'+ph+'"/></clipPath></defs>';
+    RECS.forEach(function(r){
+      var a=Math.max(r[0],x0), b=Math.min(r[1],x1); if(b<=a) return;
+      o+='<rect class="rec" x="'+f1(X(a))+'" y="'+mt+'" width="'+f1(Math.max(1.2,X(b)-X(a)))+'" height="'+ph+'"/>';
+    });
+    ticks.forEach(function(t){
+      var y=Y(t);
+      o+='<line class="'+(Math.abs(t)<1e-9?'zl':'gl')+'" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+f1(y)+'" y2="'+f1(y)+'"/>';
+      o+='<text class="ax" x="'+(ml-5)+'" y="'+f1(y+3)+'" text-anchor="end">'+fmt(t,0)+'</text>';
+    });
+    var yrs=(x1-x0)/31557600000, ideal=yrs/(pw/50), ys=[1,2,5,10,20].filter(function(s){return s>=ideal;})[0]||20;
+    var yA=new Date(x0).getUTCFullYear(), yB=new Date(x1).getUTCFullYear(), yr;
+    for(yr=yA;yr<=yB;yr++){
+      if(yr%ys) continue;
+      var xx=X(Date.UTC(yr,0,1)); if(xx<ml-1||xx>W-mr+1) continue;
+      o+='<line class="gl" x1="'+f1(xx)+'" x2="'+f1(xx)+'" y1="'+(H-mb)+'" y2="'+(H-mb+4)+'"/><text class="ax" x="'+f1(xx)+'" y="'+(H-6)+'" text-anchor="middle">'+yr+'</text>';
+    }
+    o+='<g clip-path="url(#ca-clip'+uid+')">';
+    cfg.series.forEach(function(s){
+      var d="", first=true;
+      pts.forEach(function(p){var z=p[s.k]; if(z==null){first=true;return;} d+=(first?"M":"L")+f1(X(p.t))+","+f1(Y(z)); first=false;});
+      o+='<path class="l'+s.c+'" d="'+d+'"/>';
+    });
+    o+='</g>';
+    var ends=[];
+    cfg.series.forEach(function(s){
+      for(i=pts.length-1;i>=0;i--) if(pts[i][s.k]!=null) break;
+      if(i<0) return;
+      var p=pts[i]; o+='<circle class="f'+s.c+'" cx="'+f1(X(p.t))+'" cy="'+f1(Y(p[s.k]))+'" r="3"/>';
+      ends.push({y:Y(p[s.k]),txt:fmt(p[s.k],cfg.dec),c:s.c,x:X(p.t)});
+    });
+    ends.sort(function(a,b){return a.y-b.y;});
+    for(i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<11) ends[i].y=ends[i-1].y+11;
+    ends.forEach(function(e){o+='<text class="endlab f'+e.c+'" x="'+f1(e.x+7)+'" y="'+f1(e.y+3.5)+'">'+e.txt+'</text>';});
+    if(!opt.full){
+      clippedClusters(cfg,pts,lo,hi).forEach(function(c){
+        var main=c.runs.reduce(function(a,b){return Math.abs(b.ev)>Math.abs(a.ev)?b:a;}), xp=X(pts[main.ei].t), top=c.side>0, ye=top?mt:mt+ph;
+        o+='<rect class="brk" x="'+f1(xp-9)+'" y="'+f1(ye-3)+'" width="18" height="6"/>';
+        o+='<path class="brs" d="M'+f1(xp-9)+','+f1(ye+3)+' L'+f1(xp-3)+','+f1(ye-3)+' M'+f1(xp+3)+','+f1(ye+3)+' L'+f1(xp+9)+','+f1(ye-3)+'"/>';
+        var anc=xp<ml+150?"start":"end", tx=anc==="end"?xp-13:xp+13, ty=top?ye+11:ye-5;
+        var date=pts[main.ei].lab, parts=c.runs.slice().sort(function(a,b){return a.si-b.si;}).map(function(r){
+          return '<tspan class="f'+cfg.series[r.si].c+'">'+sfmt(r.ev,cfg.ldec)+(pts[r.ei].lab!==date?' ('+pts[r.ei].lab+')':'')+'</tspan>';});
+        o+='<text class="ann" x="'+f1(tx)+'" y="'+f1(ty)+'" text-anchor="'+anc+'">'+(top?'\u25B2 ':'\u25BC ')+esc(date)+': '+parts.join(' / ')+'</text>';
+      });
+    }
+    return {html:o+'</svg>',pts:pts,X:X,W:W,ml:ml,mr:mr,lo:lo,hi:hi};
+  }
+  function legend(id){return '<div class="ca-leg">'+CFG[id].series.map(function(s){return '<span><i class="l'+s.c+'"></i>'+esc(s.name)+'</span>';}).join("")+'</div>';}
+
+  function renderInline(){
+    ["c1","c2","c3"].forEach(function(id){
+      var el=document.getElementById("ca-svg-"+id); if(el&&DATA[id]) el.innerHTML=svg(id,DATA[id],id==="c3"?{W:1100,H:300}:{W:560,H:230}).html;
+    });
+  }
+  var lb, box, st={id:null,range:"max",full:false}, tipEl;
+  function ensureLB(){
+    if(lb) return;
+    lb=document.getElementById("calb");
+    if(!lb){lb=document.createElement("div");lb.id="calb";lb.setAttribute("aria-hidden","true");
+      lb.innerHTML='<button type="button" class="calb-x" aria-label="Close">\u00d7</button><div class="calb-box" role="dialog" aria-modal="true" aria-labelledby="calb-title"></div>';
+      document.body.appendChild(lb);}
+    box=lb.querySelector(".calb-box");
+  }
+  function draw(){
+    var id=st.id, cfg=CFG[id], rg=cfg.ranges.filter(function(r){return r[0]===st.range;})[0]||cfg.ranges[0];
+    var r=svg(id,DATA[id],{W:1060,H:430,cut:rg[2],full:st.full,mr:60});
+    var capEl=document.getElementById("ca-cap-"+id);
+    box.innerHTML='<div class="calb-hd" id="calb-title">'+esc(cfg.title)+'</div><div class="calb-sub">'+esc(cfg.sub)+'</div>'+
+      '<div class="calb-range">'+cfg.ranges.map(function(x){return '<button type="button" data-range="'+x[0]+'" aria-pressed="'+(x[0]===rg[0])+'">'+esc(x[1])+'</button>';}).join("")+
+      '<span class="sp"></span><button type="button" data-scale="cap" aria-pressed="'+(!st.full)+'">Scale: spikes capped</button><button type="button" data-scale="full" aria-pressed="'+st.full+'">Scale: full range</button></div>'+
+      '<div class="calb-plot"><div class="calb-tip"></div>'+r.html+'</div>'+legend(id)+'<div class="ca-cap">'+(capEl?capEl.innerHTML:"")+'</div>';
+    Array.prototype.forEach.call(box.querySelectorAll(".calb-range button"),function(b){
+      b.addEventListener("click",function(ev){ev.stopPropagation(); if(b.getAttribute("data-range")) st.range=b.getAttribute("data-range"); else st.full=b.getAttribute("data-scale")==="full"; draw();});
+    });
+    var plot=box.querySelector(".calb-plot"), tip=plot.querySelector(".calb-tip"), sv=plot.querySelector("svg");
+    plot.addEventListener("mousemove",function(ev){
+      var rc=sv.getBoundingClientRect(), sc=rc.width/r.W, xs=(ev.clientX-rc.left)/sc, best=null, bd=1e9;
+      r.pts.forEach(function(p){var d=Math.abs(r.X(p.t)-xs); if(d<bd){bd=d;best=p;}});
+      if(!best||bd>30){tip.style.display="none";return;}
+      tip.innerHTML='<b>'+esc(best.lab)+'</b>'+cfg.series.map(function(s){return best[s.k]==null?'':'<br>'+esc(s.name)+': '+sfmt(best[s.k],cfg.dec)+(cfg.unit==="k"?'k':' %');}).join("");
+      var pr=plot.getBoundingClientRect(); tip.style.display="block";
+      var left=ev.clientX-pr.left+14; if(left>pr.width-260) left=ev.clientX-pr.left-tip.offsetWidth-14;
+      tip.style.left=left+"px"; tip.style.top=Math.max(0,ev.clientY-pr.top-10)+"px";
+    });
+    plot.addEventListener("mouseleave",function(){tip.style.display="none";});
+  }
+  function open(id){ensureLB(); st.id=id; st.range="max"; st.full=false; draw(); lb.classList.add("on"); lb.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; var x=lb.querySelector(".calb-x"); if(x) x.focus();}
+  function close(){if(!lb) return; lb.classList.remove("on"); lb.setAttribute("aria-hidden","true"); document.body.style.overflow="";}
+  function onReady(){
+    renderInline(); ensureLB();
+    document.addEventListener("click",function(ev){
+      var b=ev.target.closest?ev.target.closest(".ca-chart-btn"):null;
+      if(b&&b.getAttribute("data-ca")){ev.preventDefault(); open(b.getAttribute("data-ca")); return;}
+      if(lb&&lb.classList.contains("on")&&(ev.target===lb||(ev.target.classList&&ev.target.classList.contains("calb-x")))) close();
+    });
+    document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&lb&&lb.classList.contains("on")) close();});
+    window.CyclicalCharts={open:open,close:close,render:renderInline};
+    if(/^#ca-lb-c[123]$/.test(location.hash)) open(location.hash.slice(7));
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",onReady); else onReady();
+})();
+</script>
+
   </section>
 <!--CYCLICAL_ACTIVITY:END-->
 
