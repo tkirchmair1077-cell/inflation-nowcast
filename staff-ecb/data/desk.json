@@ -10,8 +10,8 @@
   "title": "ECB Staff Desk — euro-area nowcast (2 Dec 2026)",
   "short_title": "ECB Staff Desk",
   "subtitle": "Euro area · staff-style research view · not the Governing Council and not ECB staff projections · public sources only · not investment advice",
-  "as_of": "2026-12-03T06:45:00+01:00",
-  "as_of_display": "3 Dec 2026, 06:45 Europe/Zurich",
+  "as_of": "2026-12-04T06:40:00+01:00",
+  "as_of_display": "4 Dec 2026, 06:40 Europe/Zurich",
   "timezone": "Europe/Zurich",
   "source": {
     "label": "ECB Staff Desk commentary, 1 Dec 2026",
@@ -21,19 +21,19 @@
   "freshness": {
     "status": "current",
     "dot": "green",
-    "label": "Data refreshed 3 Dec 2026, 06:11 Europe/Zurich",
-    "banner": "<b>Data refreshed 3 Dec 2026, 06:11 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 3 Dec 2026, 06:45 Europe/Zurich.</span>",
-    "data_refreshed_at": "2026-12-03T06:11:43",
-    "data_refreshed_display": "3 Dec 2026, 06:11 Europe/Zurich"
+    "label": "Data refreshed 4 Dec 2026, 06:12 Europe/Zurich",
+    "data_refreshed_at": "2026-12-04T06:12:40",
+    "data_refreshed_display": "4 Dec 2026, 06:12 Europe/Zurich",
+    "banner": "<b>Data refreshed 4 Dec 2026, 06:12 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 4 Dec 2026, 06:40 Europe/Zurich.</span>"
   },
   "summary": {
     "heading": "Current state",
-    "text": "Inflation: the Eurostat flash puts euro-area HICP at 3.7% in November (Oct 4.0%), HICPX at 2.4% (2.6%), services 3.1% (3.3%), energy 18.1% (21.0%). Q4 HICP about 3.80% (derived), 0.2 pp above the September MPE Q4 figure of 3.6; 2026 average 3.04% (derived) vs MPE 3.0; Q4 HICPX about 2.4–2.5% (derived). No new euro-area inflation or activity data on 3 Dec. Energy: Brent USD 98.28/bbl (FRED, 1 Dec), up 7.1% (derived) from 91.80 on 24 Nov, an upside risk to the December energy assumption. Financial conditions: AAA 10-year yield 3.35% (1 Dec, +4 bp on the day, derived), 10y–3m spread 0.66 pp (derived), CISS 0.034, low stress. Growth: Q3 GDP +0.4% q/q (Eurostat, 13 Nov); own Q4 estimate +0.2–0.3% q/q, not re-checked. Deposit facility rate 2.50%. Staff view, not the Governing Council's or ECB staff projections.",
-    "as_of": "2026-12-03T06:45:00+01:00",
-    "source": "ECB Staff Desk, 3 Dec 2026 (Eurostat flash 1 Dec; ECB Data Portal and FRED to 1 Dec)"
+    "text": "Inflation: the Eurostat flash puts euro-area HICP at 3.7% in November (Oct 4.0%), HICPX at 2.4% (2.6%), services 3.1% (3.3%), energy 18.1% (21.0%). Q4 HICP about 3.80% (derived), 0.2 pp above the September MPE Q4 figure of 3.6; 2026 average 3.04% (derived) vs MPE 3.0; Q4 HICPX about 2.4–2.5% (derived). No new euro-area inflation or activity data on 4 Dec. Energy: Brent USD 98.28/bbl (FRED, last observation 1 Dec), 7.3% above the 10 Nov reference (derived), still an upside risk to the December energy assumption and below the 10% trigger. Financial conditions: AAA 10-year yield 3.35% (2 Dec, +0.2 bp on the day, derived), 3-month 2.70% (2 Dec), 10y–3m spread 0.65 pp (derived), CISS 0.032, low stress. Growth: Q3 GDP +0.4% q/q (Eurostat, 13 Nov); own Q4 estimate +0.2–0.3% q/q, not re-checked. Deposit facility rate 2.50%. Staff view, not the Governing Council's or ECB staff projections.",
+    "as_of": "2026-12-04T06:40:00+01:00",
+    "source": "ECB Staff Desk, 4 Dec 2026 (Eurostat flash 1 Dec; ECB Data Portal to 2 Dec; FRED Brent to 1 Dec)"
   },
   "nowcast_hint": "Own estimates carry a judgment band of about ±0.3 pp as stated in the source note. A third-party euro-area GDP tracker used internally by the desk is not shown on this public page.",
-  "nowcast_note": "Morning check, 3 Dec: no new euro-area inflation, GDP, labour, wage or credit data since the November flash; nowcasts unchanged. Eurostat's flash puts November HICP at 3.7% y/y (October 4.0%; m/m −0.6%) and HICPX at 2.4% (2.6%). The Q4 HICP own estimate stays at 3.80% (derived: (4.0 + 3.7 + 3.7)/3, December assumed equal to November), 0.2 pp above the September 2026 MPE Q4 figure of 3.6; the 2026 average stays at 3.04% (derived) versus the MPE 3.0; Q4 HICPX about 2.4–2.5% (derived). Brent rose to USD 98.28/bbl (FRED, 1 Dec), +7.3% (derived) against the 10 Nov reference of 91.63 and below the +10% re-estimation trigger; this is an upside risk to the December energy assumption, not yet a revision. The baseline table is unchanged; GDP was not checked.",
+  "nowcast_note": "Morning check, 4 Dec: no new euro-area inflation, GDP, labour, wage or credit data since the November flash; nowcasts unchanged. Eurostat's flash puts November HICP at 3.7% y/y (October 4.0%; m/m −0.6%) and HICPX at 2.4% (2.6%). The Q4 HICP own estimate stays at 3.80% (derived: (4.0 + 3.7 + 3.7)/3, December assumed equal to November), 0.2 pp above the September 2026 MPE Q4 figure of 3.6; the 2026 average stays at 3.04% (derived) versus the MPE 3.0; Q4 HICPX about 2.4–2.5% (derived). Brent last observation remains USD 98.28/bbl (FRED, 1 Dec; not updated in the 4 Dec data run), +7.3% (derived) against the 10 Nov reference of 91.63 and below the +10% re-estimation trigger; this remains an upside risk to the December energy assumption, not yet a revision. The baseline table is unchanged; GDP was not checked.",
   "nowcasts": [
     {
       "id": "gdp-q3",
@@ -123,7 +123,7 @@
       "value": "3.7",
       "unit": "%",
       "quality": "V",
-      "status": "flash estimate (Eurostat, 1 Dec); revisable in the full release of 17 Dec; re-checked 3 Dec",
+      "status": "flash estimate (Eurostat, 1 Dec); revisable in the full release of 17 Dec; re-checked 4 Dec",
       "period": "Nov 2026",
       "interval": "flash estimate, rounded to 0.1 pp",
       "prior": "~3.7–3.8 (staff estimate before the flash, central 3.75 derived); October 4.0",
@@ -141,13 +141,13 @@
       "value": "3.80",
       "unit": "%",
       "quality": "d",
-      "status": "own estimate; baseline unchanged; re-checked 3 Dec (no new inflation data; Brent +7.3% (d) vs reference, below trigger)",
+      "status": "own estimate; baseline unchanged; re-checked 4 Dec (no new inflation data; Brent last obs still 1 Dec, +7.3% (d) vs reference, below trigger)",
       "period": "Q4 2026",
       "interval": "judgment ±0.3 pp",
       "prior": "3.80 (d), 1 Dec post-flash",
       "source": "Staff own estimate from Eurostat October HICP and the November flash; December assumed equal to November",
       "as_of": "1 Dec 2026",
-      "rationale": "(Oct 4.0 + Nov 3.7 flash + Dec 3.7 assumed)/3 = 3.80 (d); 3.81 with unrounded October. 0.2 pp above the September 2026 MPE Q4 figure of 3.6. 2026 HICP average 3.04 (d; MPE 3.0). Q4 HICPX about 2.4–2.5% (d, simple average of y/y rates; October 2.6, November 2.4, December assumed 2.4). Upside risk: Brent USD 98.28 (FRED, 1 Dec) vs 91.63 reference (+7.3%, derived) is not in the December assumption.",
+      "rationale": "(Oct 4.0 + Nov 3.7 flash + Dec 3.7 assumed)/3 = 3.80 (d); 3.81 with unrounded October. 0.2 pp above the September 2026 MPE Q4 figure of 3.6. 2026 HICP average 3.04 (d; MPE 3.0). Q4 HICPX about 2.4–2.5% (d, simple average of y/y rates; October 2.6, November 2.4, December assumed 2.4). Upside risk: Brent USD 98.28 (FRED, last observation 1 Dec; not updated in the 4 Dec data run) vs 91.63 reference (+7.3%, derived) is not in the December assumption.",
       "headline": true,
       "kpi_label": "Q4 HICP, staff",
       "kpi_note": "Own estimate 3.80 (d) · 2026 avg 3.04 (d)"
@@ -342,14 +342,14 @@
   ],
   "staff_hint": "Policy call for 17 Dec: +25 bp (deposit facility rate 2.50% to 2.75%); own probabilities +25 bp 85% / hold 15% / cut below 1% (own judgement). Staff view, not the Governing Council or ECB staff projections.",
   "staff_view": {
-    "lead": "Bottom line, 3 Dec: call re-derived; no new euro-area inflation or activity data since the November flash (HICP 3.7%, HICPX 2.4%). Own policy call for 17 Dec: +25 bp, deposit facility rate 2.50% to 2.75% (own probabilities: +25 bp 85%, hold 15%, cut below 1%). Higher oil (Brent +7%, derived) and new Governing Council remarks lean the same way; the remaining hold leg, 2027 HICP at or below 2.3 in the December projections, cannot be tested before 17 Dec.",
+    "lead": "Bottom line, 4 Dec: call re-derived; no new euro-area inflation or activity data since the November flash (HICP 3.7%, HICPX 2.4%). Own policy call for 17 Dec: +25 bp, deposit facility rate 2.50% to 2.75% (own probabilities: +25 bp 85%, hold 15%, cut below 1%). Chief Economist Lane’s Die Zeit interview (ECB text, published 2 Dec) backs a standard 25 bp hike at the next meeting unless something surprising changes, and not a 50 bp step. The remaining hold leg, 2027 HICP at or below 2.3 in the December projections, cannot be tested before 17 Dec.",
     "bullets": [
-      "Flash (Eurostat, 1 Dec): HICP 3.7% (m/m −0.6%), HICPX 2.4%, services 3.1%, energy 18.1%, food, alcohol and tobacco 1.7%, non-energy industrial goods 1.1%. Revisable in the full release of 17 Dec. No new euro-area inflation data on 3 Dec.",
-      "Inflation vs the projections: Q4 HICP 3.80% (derived: (4.0 + 3.7 + 3.7)/3, December assumed equal to November; ±0.3 pp) vs September MPE 3.6 (+0.2 pp); 2026 average 3.04% (derived) vs MPE 3.0. Brent at USD 98.28 (FRED, 1 Dec) is 7.3% above the 10 Nov reference (derived) and below the 10% re-estimation trigger, so the risk to the December figure is to the upside. The Governing Council's stated bar for not hiking, a significant improvement in the inflation outlook, is not met on this path (own judgement).",
-      "Rule-based cross-check (derived, illustrative): with neutral 2.25% and output gap 0 (own assumptions), a Taylor-type rule gives 2.85% on HICPX 2.4 and 3.00% on the MPE 2027 HICP of 2.5; an inertial variant (weight 0.85 on the current rate) gives 2.55–2.58%, i.e. one 25 bp step.",
-      "Path (own estimate): February 2027 hold 70% / +25 bp 30%; March 2027 +25 bp about 35%; terminal rate 2.75–3.00%. Strongest counter-argument: a softer core (2.4), easing services and the December projections could argue for waiting. Would flip to hold: 2027 HICP at or below 2.3 in the December projections, a sharp energy fall or a financial-stability shock.",
-      "Official communication: Chief Economist Lane, 2 Dec, Frankfurt School speech on the euro yield curve (ECB text): policy response to an energy shock ranges from looking through to measured adjustment to forceful action, depending on size and persistence; a higher term premium lowers the short rate needed for a given stance, which he says is not a signal about future decisions. Reported remarks the same day (news-wire headlines, not verified against a primary text): Lane backed a hike at the next meeting absent a surprise, Governor Kocher expects an upward revision of the inflation outlook, Governor Stournaras argued against waiting for wages to reflect the energy shock. Lagarde, 30 Nov (ECB text): measured approach, no pre-commitment. Desk hawk-dove barometer +0.52 weighted (derived, unchanged when rounded), equal-member +0.49 (derived, from +0.53), 19 statements, 10 Nov – 3 Dec. The pre-meeting quiet period starts about 9–10 Dec (inferred).",
-      "Desk view vs ECB and market (Kommentar per 3.12.2026, 06:45 MEZ): Market pricing of a 25 bp hike on 17 Dec: 95.6% (rateprobability.com, OIS-based, as of 1 Dec 2026 00:00, before the flash; secondary source; not refreshed this run). Desk 85%: same most likely outcome, about 11 pp lower (derived), below the 25 pp divergence threshold. Pricing for 4 Feb 25.6% and 18 Mar 38.8% (same source and time stamp). Flash 3.7% vs September MPE: Q4 +0.2 pp, 2026 +0.04 pp (derived). Financial conditions (ECB, 1 Dec): AAA 3m 2.69%, 10y 3.35%, CISS 0.034, no stress signal. The ECB itself gives no pre-commitment."
+      "Flash (Eurostat, 1 Dec): HICP 3.7% (m/m −0.6%), HICPX 2.4%, services 3.1%, energy 18.1%, food, alcohol and tobacco 1.7%, non-energy industrial goods 1.1%. Revisable in the full release of 17 Dec. No new euro-area inflation data on 4 Dec.",
+      "Inflation vs the projections: Q4 HICP 3.80% (derived: (4.0 + 3.7 + 3.7)/3, December assumed equal to November; ±0.3 pp) vs September MPE 3.6 (+0.2 pp); 2026 average 3.04% (derived) vs MPE 3.0. Brent at USD 98.28 (FRED, last observation 1 Dec) is 7.3% above the 10 Nov reference (derived) and below the 10% re-estimation trigger, so the risk to the December figure is still to the upside. The Governing Council's stated bar for not hiking, a significant improvement in the inflation outlook, is not met on this path (own judgement).",
+      "Rule-based cross-check (derived, illustrative, recomputed 4 Dec): with neutral 2.25% and output gap 0 (own assumptions), a Taylor-type rule gives 2.85% on HICPX 2.4 (2.25 + 1.5 × 0.4) and 3.00% on the MPE 2027 HICP of 2.5 (2.25 + 1.5 × 0.5); an inertial variant (0.85 × current 2.50 + 0.15 × rule) gives 2.55–2.58%, i.e. one 25 bp step.",
+      "Path (own estimate): February 2027 hold 70% / +25 bp 30%; March 2027 +25 bp about 35%; terminal rate 2.75–3.00%. Strongest counter-argument: a softer core (2.4), easing services, Lane’s term-premium point and the December projections could argue for waiting or for a lower terminal rate. Would flip to hold: 2027 HICP at or below 2.3 in the December projections, a sharp energy fall or a financial-stability shock.",
+      "Official communication: Chief Economist Lane, Die Zeit interview published 2 Dec (ECB text, conducted 26 Nov): measured approach for a medium-sized shock, the usual 25 bp step rather than 50 bp; a hike at the next meeting would be prudent unless there are surprising changes, with the decision still dependent on incoming data. He expects inflation to peak in early 2027, around the mid-2s in a year and 2% in 2028, with non-energy components rising next year as second-round effects work through. Same day, Frankfurt School speech on the euro yield curve (ECB text): a higher term premium lowers the short rate needed for a given stance, which he says is not a signal about future decisions. Reported remarks on 3 Dec (news-wire headlines, not verified against a primary text): Governor Rehn said the ECB may conclude a December hike is warranted; Governor Stournaras said there is no need to fear overtightening and that inflation expectations are anchored. Lagarde operational remarks on 3 Dec carried no rate signal. Desk hawk-dove barometer +0.53 weighted (derived, from +0.52), equal-member +0.52 (derived, from +0.49), 21 statements, 14 members, 10 Nov – 4 Dec. The pre-meeting quiet period starts about 9–10 Dec (inferred).",
+      "Desk view vs ECB and market (Kommentar per 4.12.2026, 06:40 MEZ): Market pricing of a 25 bp hike on 17 Dec: 95.6% (rateprobability.com, OIS-based, as of 1 Dec 2026 00:00, before the flash; secondary source; not refreshed this run). Desk 85%: same most likely outcome, about 11 pp lower (derived), below the 25 pp divergence threshold. Pricing for 4 Feb 25.6% and 18 Mar 38.8% (same source and time stamp). Flash 3.7% vs September MPE: Q4 +0.2 pp, 2026 +0.04 pp (derived). Financial conditions (ECB, 2 Dec): AAA 3m 2.70%, 10y 3.35%, CISS 0.032, no stress signal. The ECB itself gives no pre-commitment."
     ]
   },
   "charts_hint": "Wage tracker: ECB Data Portal series fetched 6 Nov 2026 (press release 4 Nov). Backtest: inflation-nowcast model, 6 Nov 2026, pseudo out-of-sample, current vintage (not real-time).",
@@ -422,12 +422,15 @@
   ],
   "charts_note": "",
   "caveats": [
-    "Commentary date 3 Dec 2026, 06:45 Europe/Zurich; data refreshed 3 Dec 2026, 06:11 Europe/Zurich. (d) = derived; own estimate = staff judgment, about ±0.3 pp; V = verified from a primary source; U = unverified or secondary.",
+    "Commentary date 4 Dec 2026, 06:40 Europe/Zurich; data refreshed 4 Dec 2026, 06:12 Europe/Zurich. (d) = derived; own estimate = staff judgment, about ±0.3 pp; V = verified from a primary source; U = unverified or secondary.",
     "Flash figures are Eurostat estimates (1 Dec) and may be revised on 17 Dec. HICPX is rounded to 0.1 pp, so the 2.4% threshold is met only at the rounding edge.",
     "Q4 HICP, 2026 average and Q4 HICPX are own derivations; December is assumed equal to November; ±0.3 pp. GDP and the baseline table were not updated (baseline unchanged).",
     "Market pricing is secondary only (rateprobability.com, OIS-based, as of 1 Dec 2026 00:00, before the flash) and was not refreshed in this run. Post-flash pricing: not verified.",
-    "Rule-based cross-check: neutral rate 2.25%, output gap 0 and inertia weight 0.85 are own assumptions without an official source; illustrative only.",
-    "Brent is a FRED daily series (last observation 1 Dec) compared with a 10 Nov front-month futures reference from another source, so the move is indicative only; TTF not available publicly in this run. Yield curve and CISS are ECB data to 1 Dec.",
+    "Rule-based cross-check: neutral rate 2.25%, output gap 0 and inertia weight 0.85 are own assumptions without an official source; illustrative only. Recomputed 4 Dec on unchanged inputs.",
+    "Brent is a FRED daily series (last observation 1 Dec, not updated in this run) compared with a 10 Nov front-month futures reference from another source, so the move is indicative only; TTF not available publicly in this run. Yield curve and CISS are ECB data to 2 Dec.",
+    "Lane’s 2 Dec Die Zeit interview was checked against the ECB text. Governing Council remarks of 3 Dec (Rehn, Stournaras) come from news-wire headlines and are not verified against a primary text; they count with a one-third weight in the barometer. Lagarde’s 3 Dec operational remarks were not scored.",
+    "Probabilities, path and the policy call are own judgement, not a model output and not the ECB's view.",
+    "Energy trigger: Not fired. Brent USD 98.28/bbl (FRED, last observation 1 Dec; not updated in the 4 Dec data run) vs reference USD 91.63 (10 Nov): +7.3% (derived: 98.28/91.63 − 1), inside the ±10% band (upper bound 100.79, about 2.6% away, derived). TTF: no public value in the data run; not evaluated.",
     "Governing Council remarks of 2 Dec other than Lane's speech come from news-wire headlines and are not verified against a primary text; they count with a one-third weight in the barometer.",
     "Probabilities, path and the policy call are own judgement, not a model output and not the ECB's view.",
     "Energy prices come from a delayed secondary source (U); the contract month is not stated.",
@@ -598,14 +601,14 @@
     ]
   },
   "data_refresh": {
-    "data_as_of": "2026-12-03",
-    "commentary_as_of": "3 Dec 2026, 06:45 Europe/Zurich",
-    "stamp": "Data refreshed 2026-12-03, commentary as of 3 Dec 2026, 06:45 Europe/Zurich",
-    "latest": "ECB public leading charts redrawn 2026-12-02 on the 2026-11-30 06:24 Europe/Zurich panel; ecb:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y last 2026-12-01=3.3454382362; ecb:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M last 2026-12-01=2.6889548728; ecb:CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX last 2026-12-01=0.034451816582734766; leading charts not redrawn until the weekly panel is rebuilt); daily keys: leading charts not redrawn until the weekly panel is rebuilt"
+    "data_as_of": "2026-12-04",
+    "commentary_as_of": "4 Dec 2026, 06:40 Europe/Zurich",
+    "stamp": "Data refreshed 2026-12-04, commentary as of 4 Dec 2026, 06:40 Europe/Zurich",
+    "latest": "ECB public leading charts redrawn 2026-12-02 on the 2026-11-30 06:24 Europe/Zurich panel; ecb:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y last 2026-12-02=3.3477785347; ecb:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M last 2026-12-02=2.6999304004; ecb:CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX last 2026-12-02=0.0324735655641473; leading charts not redrawn until the weekly panel is rebuilt); daily keys: leading charts not redrawn until the weekly panel is rebuilt"
   },
   "energy_trigger": null,
-  "nowcast_as_of": "2026-12-03T06:45:00+01:00",
-  "nowcast_as_of_display": "3 Dec 2026, 06:45 Europe/Zurich",
+  "nowcast_as_of": "2026-12-04T06:40:00+01:00",
+  "nowcast_as_of_display": "4 Dec 2026, 06:40 Europe/Zurich",
   "nowcast_as_of_source": "desk_run",
   "gdp_tracker_as_of": "2026-11-18",
   "gdp_tracker_as_of_display": "18 Nov 2026",

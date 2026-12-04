@@ -1,15 +1,27 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-03T05:49:00+01:00",
+ "as_of": "2026-12-04T05:52:01+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "OpenAI's up-to-$20bn round at a $1.25tn valuation is still reported open after a deadline extension (U, FT, 1 Dec; no second independent outlet), and a separate single-sourced report puts its 2026 cash burn at about $45bn (U). Fitch expects to rate CoreWeave's about $4.3bn Meta-backed GPU loan A-(EXP) (V, 1 Dec) and Morningstar DBRS has assigned a provisional A (low) (V, 1 Dec); a Moody's news-list title shows Baa1 (U). Orders above $8bn and a reported loan yield near 7.6% versus about 15.7% on CoreWeave unsecured remain U, and no final pricing has been reported, so contract-backed neocloud debt is being rated investment grade while the parent's own unsecured still prices as deep high yield. CoreWeave's 5y CDS printed 1,172.9bp on 2 Dec, about flat on the day and roughly 147bp below the 24 Nov print (V as displayed by a public DTCC/SEC tape aggregator; U as a mark; change d); Oracle's last 5y print is 361.0bp on 30 Nov and Nvidia's 148.0bp on 25 Nov (V, same aggregator). On 2 Dec Oracle closed 1.9% lower, Nvidia 3.2% lower and CoreWeave 2.1% higher (V; changes d). The alert stays Elevated; the Critical pattern is not confirmed because the OpenAI reports remain single-sourced and the latest CoreWeave credit signals are stable to easing, with the new loan signal itself only partly verified (d).",
-  "as_of": "2026-12-03T05:49:00+01:00"
+  "text": "Oracle said on 1 Dec that its Project Jupiter campus in New Mexico can regain a clear path to its originally expected delivery timelines only once all state and local approvals are in place to power the entire campus, and it offered nearly $600m more in county benefits, about $1.4bn in total, including $540m in El Paso Electric bill credits (V, Oracle statement). Oracle is the tenant and names OpenAI as the customer (V, Oracle 23 Jan 2026). Its projections still assume the air permit and pipeline are approved (V); the waived 23 Nov deadline and vacated 7 Dec hearing are U from press. This is a new Oracle-node Watch. A force-majeure notice on the same campus was already reported on 24 Sep (press, unnamed sources), while Oracle then said it remained on its planned schedule. A New York judge let a bondholder class action over Oracle's $18bn September 2025 notes proceed (decision filed 2 Dec; V as reported; order not read; merits not decided). No Oracle 5y CDS print after 30 Nov (361.0bp). Reuters, citing LSEG, reported Oracle cash-bond spreads wider by a median 178bp over three months (U, 2 Dec); that is not CDS and is not treated as confirmation of the 1 Dec statement. CoreWeave's about $4.3bn Meta-backed GPU loan was reported at proposed SOFR+300bp and 98.75 with orders above $10bn (U, single paywalled report, not a print; no 8-K). CoreWeave 5y CDS printed 1,114.4bp on 3 Dec, about 58bp lower on the day (V as displayed by a public DTCC/SEC tape aggregator; U as a mark; change d). On 3 Dec Nebius closed 12.2% higher, CoreWeave 4.8% higher, Oracle 0.5% higher and Nvidia 0.8% lower (V, Yahoo and Finviz; changes d). OpenAI's up-to-$20bn round at a $1.25tn valuation is still reported open after a deadline extension (U, single outlet, 1 Dec). The overall alert stays Elevated with two Oracle-node Watches; Critical is not confirmed because the OpenAI funding and burn reports remain single-sourced and the latest CoreWeave CDS print eased, even though CoreWeave unsecured bond spreads were reported much wider over three months (U).",
+  "as_of": "2026-12-04T05:52:01+01:00"
  },
  "status": {
   "current_user_alert": "Elevated (20 Nov), reaffirmed 1 Dec PM: new OpenAI-node signal, as the FT reports (U) OpenAI is struggling to close its up-to-$20bn round at $1.25tn and has extended the deadline. Reuters said it could not verify the report, and no second independent outlet was found. A 2 Dec morning check found a CoreWeave 5y CDS print of 1,167.3bp on 1 Dec (V as displayed on irates.today; U as a mark), 153bp below the 24 Nov print, so the earlier gap of no credit print dated on or after 1 Dec is filled by an easing print. A separate OpenAI cash-burn report (~$45bn in 2026, ~$40bn in 2027) remains single-sourced and unconfirmed. With Oracle 5y CDS last at 361.0bp on 30 Nov (V aggregator) and CoreWeave unsecured at 17.91% on 25 Nov (V), the Critical pattern is still not confirmed: the OpenAI reports are single-sourced and the latest CoreWeave credit print eased. Independently checked by Recherche-Spezialist at about 06:05 Europe/Zurich on 2 Dec. Tier stays Elevated.",
   "current_user_alert_as_of": "2026-12-01T16:32:00+01:00",
   "outstanding_watches": [
+   {
+    "date": "2026-12-02",
+    "tier": "Watch (Oracle, single node; overall Elevated unchanged)",
+    "headline": "NY judge denies Oracle's motion to dismiss bondholder class action over $18bn Sept 2025 notes (Index No. 150612/2026), alleging concealed OpenAI dependence and debt plans",
+    "quality": "V as reported; order not read; index number V"
+   },
+   {
+    "date": "2026-12-01",
+    "tier": "Watch (Oracle, single node; overall Elevated unchanged)",
+    "headline": "Oracle says Project Jupiter (New Mexico; Oracle tenant, OpenAI named customer) can regain a clear path to its original delivery timelines only after all power approvals; Oracle's projections still assume the air permit and pipeline are approved",
+    "quality": "V (Oracle 1 Dec and 23 Jan 2026 statements); waived deadline and vacated hearing U"
+   },
    {
     "date": "2026-11-24",
     "tier": "Elevated (update, re-escalating)",
@@ -98,69 +110,197 @@
  },
  "items": [
   {
-   "id": "coreweave-meta-loan-demand-ratings-2026-12-02",
+   "id": "close-and-cds-tape-2026-12-03",
    "tone": "positive",
-   "event_time": "2026-12-02T21:22:00+01:00",
-   "as_of": "2026-12-02",
-   "node": "CoreWeave (neocloud) / Meta / Nvidia",
-   "title": "Fitch expects to rate CoreWeave's about $4.3bn Meta-backed GPU loan A-(EXP); Morningstar DBRS assigns provisional A (low); a Moody's news-list title shows Baa1. Orders reported above $8bn and a ~7.6% vs ~15.7% yield comparison remain U (Fitch and DBRS V; demand, tenor and yields U)",
-   "relationship": "The loan funds approximately 60,000 Nvidia GB300 GPUs for Meta under a take-or-pay-style contract (V, Fitch). Lenders lean on Meta's contract and the pledged GPUs rather than on CoreWeave, so this slice of Nvidia GPU demand is financed off the parent balance sheet. A reported gap between the loan yield and CoreWeave's unsecured yields would show where the loop's credit risk sits, but that gap is not verified.",
+   "event_time": "2026-12-03T22:00:00+01:00",
+   "as_of": "2026-12-03",
+   "node": "Oracle / Nvidia / CoreWeave / Nebius (market tape)",
+   "title": "3 Dec closes: Nebius +12.2%, CoreWeave +4.8%, Oracle +0.5%, Nvidia -0.8%; CoreWeave 5y CDS printed 1,114.4bp, about 58bp below 2 Dec; no new Oracle or Nvidia 5y print",
+   "relationship": "Daily read of the weak links' equity and credit. Firmer neocloud credit and equity ease refinancing pressure on the buyers of Nvidia GPUs; Oracle, the node most dependent on OpenAI, was flat.",
    "figures": [
     {
-     "label": "Loan size",
-     "value": "about 4.3 (Fitch rated amount 4.33; facility up to 4.5)",
-     "unit": "USD bn",
+     "label": "ORCL close 3 Dec",
+     "value": "107.69 (+0.47% vs 107.19)",
+     "unit": "USD",
      "quality": "V"
     },
     {
-     "label": "Tenor",
-     "value": "6 years",
-     "unit": "years",
-     "quality": "U"
-    },
-    {
-     "label": "Fitch expected rating, CoreWeave Financing DDTL IV-V, LLC term loan",
-     "value": "A-(EXP), Stable",
-     "unit": "rating",
+     "label": "NVDA close 3 Dec",
+     "value": "150.57 (-0.76% vs 151.72)",
+     "unit": "USD",
      "quality": "V"
     },
     {
-     "label": "Morningstar DBRS provisional rating",
-     "value": "(P) A (low), Stable",
-     "unit": "rating",
+     "label": "CRWV close 3 Dec",
+     "value": "54.62 (+4.82% vs 52.11)",
+     "unit": "USD",
      "quality": "V"
     },
     {
-     "label": "Moody's rating",
-     "value": "Baa1",
-     "unit": "rating",
+     "label": "NBIS close 3 Dec",
+     "value": "114.85 (+12.25% vs 102.32)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave 5y CDS, 3 Dec",
+     "value": "1,114.4 (-58.5 vs 1,172.9 on 2 Dec; -205.5 vs 1,319.9 on 24 Nov)",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle / Nvidia latest 5y CDS print",
+     "value": "361.0 (30 Nov) / 148.0 (25 Nov)",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance: Oracle (ORCL) historical prices",
+     "url": "https://finance.yahoo.com/quote/ORCL/history/"
+    },
+    {
+     "title": "Yahoo Finance: NVIDIA (NVDA) historical prices",
+     "url": "https://finance.yahoo.com/quote/NVDA/history/"
+    },
+    {
+     "title": "Yahoo Finance: CoreWeave (CRWV) historical prices",
+     "url": "https://finance.yahoo.com/quote/CRWV/history/"
+    },
+    {
+     "title": "Yahoo Finance: Nebius Group (NBIS) historical prices",
+     "url": "https://finance.yahoo.com/quote/NBIS/history/"
+    },
+    {
+     "title": "irates.today: CoreWeave CDS tape",
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": "irates.today: Oracle CDS tape",
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "Finviz: ORCL, NVDA, CRWV, NBIS quotes (3 Dec close)",
+     "url": "https://finviz.com/quote.ashx?t=ORCL"
+    }
+   ]
+  },
+  {
+   "id": "coreweave-meta-loan-pricing-2026-12-03",
+   "tone": "positive",
+   "event_time": "2026-12-03T20:23:00+01:00",
+   "as_of": "2026-12-03",
+   "node": "CoreWeave (neocloud) / Meta / Nvidia",
+   "title": "CoreWeave's about $4.3bn Meta-backed GPU loan reportedly proposed at SOFR+300bp and 98.75, with orders above $10bn; proceeds said to fund Nvidia GPUs for a Dalton, Georgia site (U, single paywalled report via syndication; not a print; no final terms filed)",
+   "relationship": "The loan sits off CoreWeave's balance sheet and is repaid from Meta's contract. Its proceeds buy Nvidia GPUs from an escrow account, so Nvidia's sales into this neocloud are funded by lenders who rely on Meta's credit, not on CoreWeave's.",
+   "figures": [
+    {
+     "label": "Proposed pricing (not a print)",
+     "value": "SOFR + 300 (from + 325 talk), issue price 98.75",
+     "unit": "bp / cents",
      "quality": "U"
     },
     {
      "label": "Order book",
-     "value": ">8",
+     "value": ">10",
      "unit": "USD bn",
      "quality": "U"
     },
     {
-     "label": "Implied yield, loan vs CoreWeave 2032 unsecured bond",
-     "value": "~7.6 vs ~15.7",
+     "label": "CoreWeave 2032 unsecured bond yield cited",
+     "value": "15.2",
      "unit": "%",
+     "quality": "U"
+    },
+    {
+     "label": "CoreWeave net debt cited",
+     "value": "~42.7",
+     "unit": "USD bn",
      "quality": "U"
     }
    ],
    "sources": [
     {
+     "title": "Yahoo Finance, 3 Dec 2026, 14:23 ET: CoreWeave Cuts $4.3 Billion Loan Cost as Orders Top $10 Billion (syndicated from a paywalled outlet)",
+     "url": "https://finance.yahoo.com/technology/ai/articles/coreweave-cuts-4-3-billion-192309013.html"
+    },
+    {
      "title": "Fitch Ratings, 1 Dec 2026: Fitch Expects to Rate CoreWeave Financing DDTL IV-V, LLC's Senior Secured Term Loan at 'A-(EXP)'",
      "url": "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-expects-to-rate-coreweave-financing-ddtl-iv-v-llc-senior-secured-term-loan-at-a-exp-01-12-2026"
+    }
+   ]
+  },
+  {
+   "id": "intraday-tape-2026-12-03",
+   "tone": "neutral",
+   "event_time": "2026-12-03T16:19:00+01:00",
+   "as_of": "2026-12-03",
+   "node": "Oracle / Nvidia / CoreWeave / Nebius (market tape)",
+   "title": "3 Dec early US session (~10:19 ET): Nebius about 7.5% and CoreWeave about 2.6% higher, Oracle about 1.2% and Nvidia about 1.3% lower (U, intraday snapshots)",
+   "relationship": "Equity prices of the weak links are the market's read of how firm lab and hyperscaler demand is. Firmer neocloud equity eases refinancing pressure on the buyers of Nvidia GPUs; Oracle remains the node with the heaviest single-customer (OpenAI) dependence.",
+   "figures": [
+    {
+     "label": "ORCL ~10:19 ET",
+     "value": "105.91 (-1.19% vs 107.19 close 2 Dec)",
+     "unit": "USD",
+     "quality": "U"
     },
     {
-     "title": "Morningstar DBRS, 1 Dec 2026: provisional (P) A (low) ratings, CoreWeave Financing DDTL IV-V, LLC",
-     "url": "https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc"
+     "label": "NVDA ~10:19 ET",
+     "value": "149.69 (-1.34% vs 151.72)",
+     "unit": "USD",
+     "quality": "U"
     },
     {
-     "title": "Moody's Ratings news list (title only, release not opened): first-time Baa1, CoreWeave Financing DDTL IV-V, LLC, 1 Dec 2026",
-     "url": "https://ratings.moodys.com/ratingsnews/"
+     "label": "CRWV ~10:19 ET",
+     "value": "53.47 (+2.61% vs 52.11)",
+     "unit": "USD",
+     "quality": "U"
+    },
+    {
+     "label": "NBIS ~10:19 ET",
+     "value": "110.05 (+7.55% vs 102.32)",
+     "unit": "USD",
+     "quality": "U"
+    },
+    {
+     "label": "ORCL Finviz ~10:24 ET",
+     "value": "105.29 (-1.77% vs 107.19)",
+     "unit": "USD",
+     "quality": "U"
+    },
+    {
+     "label": "NVDA Finviz ~10:24 ET",
+     "value": "147.98 (-2.47% vs 151.72)",
+     "unit": "USD",
+     "quality": "U"
+    },
+    {
+     "label": "CRWV Finviz ~10:24 ET",
+     "value": "52.93 (+1.57% vs 52.11)",
+     "unit": "USD",
+     "quality": "U"
+    },
+    {
+     "label": "NBIS Finviz ~10:24 ET",
+     "value": "109.00 (+6.53% vs 102.32)",
+     "unit": "USD",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance: Oracle (ORCL) historical prices",
+     "url": "https://finance.yahoo.com/quote/ORCL/history/"
+    },
+    {
+     "title": "Yahoo Finance: Nebius (NBIS) historical prices",
+     "url": "https://finance.yahoo.com/quote/NBIS/history/"
+    },
+    {
+     "title": "Finviz delayed quotes, ~10:24 ET 3 Dec",
+     "url": "https://finviz.com/quote.ashx?t=ORCL"
     }
    ]
   },
@@ -242,6 +382,122 @@
    ]
   },
   {
+   "id": "coreweave-meta-loan-demand-ratings-2026-12-02",
+   "tone": "positive",
+   "event_time": "2026-12-02T21:22:00+01:00",
+   "as_of": "2026-12-02",
+   "node": "CoreWeave (neocloud) / Meta / Nvidia",
+   "title": "Fitch expects to rate CoreWeave's about $4.3bn Meta-backed GPU loan A-(EXP); Morningstar DBRS assigns provisional A (low); a Moody's news-list title shows Baa1. Orders reported above $8bn and a ~7.6% vs ~15.7% yield comparison remain U (Fitch and DBRS V; demand, tenor and yields U)",
+   "relationship": "The loan funds approximately 60,000 Nvidia GB300 GPUs for Meta under a take-or-pay-style contract (V, Fitch). Lenders lean on Meta's contract and the pledged GPUs rather than on CoreWeave, so this slice of Nvidia GPU demand is financed off the parent balance sheet. A reported gap between the loan yield and CoreWeave's unsecured yields would show where the loop's credit risk sits, but that gap is not verified.",
+   "figures": [
+    {
+     "label": "Loan size",
+     "value": "about 4.3 (Fitch rated amount 4.33; facility up to 4.5)",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Tenor",
+     "value": "6 years",
+     "unit": "years",
+     "quality": "U"
+    },
+    {
+     "label": "Fitch expected rating, CoreWeave Financing DDTL IV-V, LLC term loan",
+     "value": "A-(EXP), Stable",
+     "unit": "rating",
+     "quality": "V"
+    },
+    {
+     "label": "Morningstar DBRS provisional rating",
+     "value": "(P) A (low), Stable",
+     "unit": "rating",
+     "quality": "V"
+    },
+    {
+     "label": "Moody's rating",
+     "value": "Baa1",
+     "unit": "rating",
+     "quality": "U"
+    },
+    {
+     "label": "Order book",
+     "value": ">8",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Implied yield, loan vs CoreWeave 2032 unsecured bond",
+     "value": "~7.6 vs ~15.7",
+     "unit": "%",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Fitch Ratings, 1 Dec 2026: Fitch Expects to Rate CoreWeave Financing DDTL IV-V, LLC's Senior Secured Term Loan at 'A-(EXP)'",
+     "url": "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-expects-to-rate-coreweave-financing-ddtl-iv-v-llc-senior-secured-term-loan-at-a-exp-01-12-2026"
+    },
+    {
+     "title": "Morningstar DBRS, 1 Dec 2026: provisional (P) A (low) ratings, CoreWeave Financing DDTL IV-V, LLC",
+     "url": "https://dbrs.morningstar.com/research/494748/morningstar-dbrs-assigns-provisional-credit-ratings-of-p-a-low-with-stable-trends-to-coreweave-financing-ddtl-iv-v-llc"
+    },
+    {
+     "title": "Moody's Ratings news list (title only, release not opened): first-time Baa1, CoreWeave Financing DDTL IV-V, LLC, 1 Dec 2026",
+     "url": "https://ratings.moodys.com/ratingsnews/"
+    }
+   ]
+  },
+  {
+   "id": "oracle-bondholder-suit-ruling-2026-12-02",
+   "tone": "negative",
+   "event_time": "2026-12-02T20:32:00+01:00",
+   "as_of": "2026-12-02",
+   "node": "Oracle / OpenAI",
+   "title": "NY judge denies Oracle's motion to dismiss a proposed bondholder class action over its $18bn Sept 2025 notes (Index No. 150612/2026), alleging the offering documents concealed further borrowing plans and 'heavy dependence' on data centers for OpenAI (decision filed 2 Dec, reported signed 1 Dec; V as reported by Yahoo Finance and 24/7 Wall St; court order not read)",
+   "relationship": "Oracle is the main debt-funded builder of OpenAI's compute (reported multi-year OpenAI contract). A court finding that bondholders plausibly allege concealment of OpenAI dependence puts the creditor side of the supplier-customer loop under legal scrutiny and raises the cost of opacity around lab commitments.",
+   "figures": [
+    {
+     "label": "Case index",
+     "value": "150612/2026",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Notes offering at issue",
+     "value": "18",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Later Texas/Wisconsin data-center financing in secondary reports (not attributed to the order)",
+     "value": "38",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "ORCL close 2 Dec",
+     "value": "107.19 (-1.87%)",
+     "unit": "USD",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Scott+Scott press release, 15 Jan 2026: securities class action against Oracle; Index No. 150612/2026",
+     "url": "https://scott-scott.com/scottscott-files-securities-class-action-against-oracle-major-us-banks/"
+    },
+    {
+     "title": "Yahoo Finance, 2 Dec 2026, 14:32 ET: Oracle Fails to Get Suit Alleging It Misled Bondholders Tossed (syndicated from a paywalled outlet)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-fails-suit-alleging-misled-193214805.html"
+    },
+    {
+     "title": "24/7 Wall St, 3 Dec 2026: Oracle to Face Bondholders Who Say It Hid Its OpenAI Risk",
+     "url": "https://247wallst.com/investing/2026/12/03/oracle-to-face-bondholders-who-say-it-hid-its-openai-risk/"
+    }
+   ]
+  },
+  {
    "id": "intraday-tape-2026-12-02",
    "tone": "neutral",
    "event_time": "2026-12-02T16:13:00+01:00",
@@ -289,6 +545,179 @@
     {
      "title": "Yahoo Finance: CoreWeave (CRWV) historical prices",
      "url": "https://finance.yahoo.com/quote/CRWV/history/"
+    }
+   ]
+  },
+  {
+   "id": "reuters-lseg-ai-debt-spreads-2026-12-02",
+   "tone": "negative",
+   "event_time": "2026-12-02",
+   "as_of": "2026-12-02",
+   "node": "Oracle / CoreWeave / data-center project debt / hyperscalers (macro credit)",
+   "title": "Reuters analysis of LSEG data, 2 Dec: data-center project bond spreads wider by a median 118bp over three months; Oracle cash-bond spreads wider by a median 178bp vs 15bp for Alphabet, Amazon, Meta and Microsoft (U, not independently confirmed)",
+   "relationship": "Wider spreads on data-center project bonds and on Oracle's own bonds are the credit market's price for debt that funds capacity whose revenue often starts only when campuses are delivered to lab or hyperscaler tenants. That is the same timing gap as the Jupiter Watch. It is a three-month move, not a print dated to the 1 Dec Oracle statement.",
+   "figures": [
+    {
+     "label": "Data-center project bond spreads, median 3-month change",
+     "value": "+118",
+     "unit": "bp",
+     "quality": "U"
+    },
+    {
+     "label": "Oracle own bond spreads, median 3-month change",
+     "value": "+178",
+     "unit": "bp",
+     "quality": "U"
+    },
+    {
+     "label": "CoreWeave unsecured bonds, median 3-month spread change",
+     "value": "+557; yields around 17.5%",
+     "unit": "bp / %",
+     "quality": "U"
+    },
+    {
+     "label": "AI-related debt issuance year to date",
+     "value": ">500",
+     "unit": "USD bn",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Reuters, 2 Dec 2026: Analysis-AI debt selloff exposes growing divide in financing its growth (free syndication)",
+     "url": "https://money.usnews.com/investing/news/articles/2026-12-02/analysis-ai-debt-selloff-exposes-growing-divide-in-financing-its-growth"
+    }
+   ]
+  },
+  {
+   "id": "oracle-project-jupiter-timeline-2026-12-01",
+   "tone": "negative",
+   "event_time": "2026-12-01",
+   "as_of": "2026-12-01",
+   "node": "Oracle / OpenAI",
+   "title": "Oracle says its Project Jupiter campus in New Mexico, where Oracle is the tenant and OpenAI is its named customer, can regain 'a clear path' to its originally expected delivery timelines only once all state and local power approvals are in place; it offers nearly $600m more in county benefits (V, Oracle statements 1 Dec 2026 and 23 Jan 2026)",
+   "relationship": "Oracle is the tenant of Project Jupiter and names OpenAI as the customer for the AI infrastructure it will deploy there (V, Oracle 23 Jan 2026). Oracle books that customer revenue only when capacity is delivered. A power-approval delay can push back lease starts and revenue while Oracle's debt-funded capex continues, and it widens the gap between contracted backlog and cash from the lab.",
+   "figures": [
+    {
+     "label": "Additional community benefits proposed",
+     "value": "~600",
+     "unit": "USD m",
+     "quality": "V"
+    },
+    {
+     "label": "Total direct benefits to the county",
+     "value": "~1.4",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "El Paso Electric bill credits",
+     "value": "540",
+     "unit": "USD m",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle projections assume air permit and pipeline still to be approved",
+     "value": "as originally planned",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Air-permit decision deadline waived / 7 Dec hearing vacated",
+     "value": "23 Nov 2026 / 7 Dec 2026",
+     "unit": "date",
+     "quality": "U"
+    },
+    {
+     "label": "OpenAI named as customer; Oracle is the tenant",
+     "value": "Oracle 23 Jan 2026",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Doña Ana County commission vote on the new benefits package",
+     "value": "slated 8 Dec 2026; no vote yet",
+     "unit": "date",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Oracle, 1 Dec 2026: Project Jupiter Proposes Nearly $600 Million Increase to the Community Benefits Package Agreement",
+     "url": "https://www.oracle.com/news/announcement/blog/project-jupiter-proposes-increase-to-the-community-benefits-package-agreement-2026-12-01/"
+    },
+    {
+     "title": "Oracle, 23 Jan 2026: Oracle Advances American AI Innovation and Local Economic Prosperity in New Mexico",
+     "url": "https://www.oracle.com/news/announcement/blog/oracle-advances-american-ai-innovation-in-new-mexico-2026-01-23/"
+    },
+    {
+     "title": "Yahoo Finance, 5 Nov 2026: OpenAI-Linked Oracle Data Center Reportedly Faces Fresh Power Permit Delay In New Mexico (secondary article citing a paywalled outlet)",
+     "url": "https://finance.yahoo.com/energy/articles/openai-linked-oracle-data-center-185408562.html"
+    },
+    {
+     "title": "Las Cruces Sun-News, 6 Nov 2026: Project Jupiter Dec. 7 air quality permit public hearing vacated",
+     "url": "https://www.lcsun-news.com/story/news/local/county/2026/11/06/project-jupiter-dec-7-air-quality-permit-public-hearing-vacated/92647602007/"
+    }
+   ]
+  },
+  {
+   "id": "coreweave-cds-tape-2026-12-01",
+   "tone": "positive",
+   "event_time": "2026-12-01T22:00:00+01:00",
+   "as_of": "2026-12-01",
+   "node": "CoreWeave (neocloud) / Nvidia, Microsoft, Meta, OpenAI as supplier-customers",
+   "title": "CoreWeave 5y CDS prints at 1,167.3bp on 1 Dec, 153bp below the 24 Nov print of 1,319.9bp, but still near the top of its own 125-day range (V as displayed on irates.today, an aggregator of the SEC/DTCC tape: two 5y prints, not marks; U as a market mark; no second dated source)",
+   "relationship": "CoreWeave buys Nvidia GPUs and sells capacity to OpenAI, Microsoft and Meta; its credit spread is the market price of the neocloud leg of the loop.",
+   "figures": [
+    {
+     "label": "CoreWeave 5y CDS, 1 Dec",
+     "value": "1,167.3",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Prior 5y print, 24 Nov",
+     "value": "1,319.9",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Change vs 24 Nov print",
+     "value": "-153",
+     "unit": "bp",
+     "quality": "d"
+    },
+    {
+     "label": "Change over 1 month / 3 months",
+     "value": "+62 / +391",
+     "unit": "bp",
+     "quality": "d"
+    },
+    {
+     "label": "Oracle latest 5y print",
+     "value": "361.0",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia latest 5y print",
+     "value": "148.0",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "irates.today, CoreWeave CDS on the public tape (SEC SBS data via DTCC), accessed 2 Dec 2026",
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": "irates.today, Oracle CDS on the public tape, accessed 2 Dec 2026",
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "irates.today, Nvidia CDS on the public tape, accessed 2 Dec 2026",
+     "url": "https://irates.today/name/nvidia.html"
     }
    ]
   },
@@ -385,199 +814,6 @@
     {
      "title": null,
      "url": "https://huggingface.co/Amazon-FMR/Ergo"
-    }
-   ]
-  },
-  {
-   "id": "coreweave-cds-tape-2026-12-01",
-   "tone": "positive",
-   "event_time": "2026-12-01T22:00:00+01:00",
-   "as_of": "2026-12-01",
-   "node": "CoreWeave (neocloud) / Nvidia, Microsoft, Meta, OpenAI as supplier-customers",
-   "title": "CoreWeave 5y CDS prints at 1,167.3bp on 1 Dec, 153bp below the 24 Nov print of 1,319.9bp, but still near the top of its own 125-day range (V as displayed on irates.today, an aggregator of the SEC/DTCC tape: two 5y prints, not marks; U as a market mark; no second dated source)",
-   "relationship": "CoreWeave buys Nvidia GPUs and sells capacity to OpenAI, Microsoft and Meta; its credit spread is the market price of the neocloud leg of the loop.",
-   "figures": [
-    {
-     "label": "CoreWeave 5y CDS, 1 Dec",
-     "value": "1,167.3",
-     "unit": "bp",
-     "quality": "V"
-    },
-    {
-     "label": "Prior 5y print, 24 Nov",
-     "value": "1,319.9",
-     "unit": "bp",
-     "quality": "V"
-    },
-    {
-     "label": "Change vs 24 Nov print",
-     "value": "-153",
-     "unit": "bp",
-     "quality": "d"
-    },
-    {
-     "label": "Change over 1 month / 3 months",
-     "value": "+62 / +391",
-     "unit": "bp",
-     "quality": "d"
-    },
-    {
-     "label": "Oracle latest 5y print",
-     "value": "361.0",
-     "unit": "bp",
-     "quality": "V"
-    },
-    {
-     "label": "Nvidia latest 5y print",
-     "value": "148.0",
-     "unit": "bp",
-     "quality": "V"
-    }
-   ],
-   "sources": [
-    {
-     "title": "irates.today, CoreWeave CDS on the public tape (SEC SBS data via DTCC), accessed 2 Dec 2026",
-     "url": "https://irates.today/name/coreweave.html"
-    },
-    {
-     "title": "irates.today, Oracle CDS on the public tape, accessed 2 Dec 2026",
-     "url": "https://irates.today/name/oracle.html"
-    },
-    {
-     "title": "irates.today, Nvidia CDS on the public tape, accessed 2 Dec 2026",
-     "url": "https://irates.today/name/nvidia.html"
-    }
-   ]
-  },
-  {
-   "id": "openai-cash-burn-45bn-2026-12-01",
-   "tone": "negative",
-   "event_time": "2026-12-01",
-   "as_of": "2026-12-01",
-   "node": "OpenAI (lab) / Microsoft, Oracle, CoreWeave, Nvidia, SoftBank",
-   "title": "OpenAI reportedly raises its 2026 cash-burn projection to about $45bn and expects about $40bn in 2027 (U, single-sourced: a paywalled outlet, relayed by Reuters at about 20:16 Zurich on 1 Dec and by PYMNTS; OpenAI has neither confirmed nor denied it; no independent second source)",
-   "relationship": "Higher burn while a $20bn round is reportedly hard to close raises OpenAI's dependence on supplier-linked equity and on debt markets to fund compute commitments to Oracle, CoreWeave, Microsoft and others.",
-   "figures": [
-    {
-     "label": "2026 cash burn (projected)",
-     "value": "about 45",
-     "unit": "USD bn",
-     "quality": "U"
-    },
-    {
-     "label": "2027 cash burn (projected)",
-     "value": "about 40",
-     "unit": "USD bn",
-     "quality": "U"
-    },
-    {
-     "label": "2026 cash-burn base (Feb 2026 estimate)",
-     "value": "about 25",
-     "unit": "USD bn",
-     "quality": "U"
-    },
-    {
-     "label": "Change vs Feb 2026 estimate",
-     "value": "+80",
-     "unit": "%",
-     "quality": "d"
-    },
-    {
-     "label": "2027 revenue (same report)",
-     "value": "about 105",
-     "unit": "USD bn",
-     "quality": "U"
-    }
-   ],
-   "sources": [
-    {
-     "title": "Investing.com (Reuters), 1 Dec 2026 ~20:16 Zurich: OpenAI expects cash burn to surge to $45 billion in 2026",
-     "url": "https://www.investing.com/news/stock-market-news/openai-expects-cash-burn-to-surge-to-45-billion-in-2026-the-information-reports-5059434"
-    },
-    {
-     "title": "PYMNTS, 1 Dec 2026: OpenAI raises 2026 cash burn projection 80 percent to $45 billion",
-     "url": "https://www.pymnts.com/news/artificial-intelligence/2026/openai-raises-2026-cash-burn-projection-80percent-45-billion-dollars/"
-    }
-   ]
-  },
-  {
-   "id": "supplier-ubs-conference-demand-claims-2026-12-01",
-   "tone": "neutral",
-   "event_time": "2026-12-01",
-   "as_of": "2026-12-01",
-   "node": "Nvidia / CoreWeave / Nebius (supplier and neocloud management statements)",
-   "title": "At a 1 Dec investor conference, Nvidia's CFO cites more than $2.5tn of customers' cloud agreements still to be executed (up from about $2tn; V as a spoken remark, not Nvidia backlog) and CoreWeave's CFO cites about 130,000 GPUs up for re-contracting in 2027 (about $4bn ARR) and $9bn of customer prepayments and deposits to be collected over the next several weeks (V as spoken remarks); separately, at a 1 Dec leveraged-finance conference, Nebius outlines a $40–45bn capex commitment including $30–35bn of 2027 spend for about 1GW (V as a transcript summary; consistent with the 12 Nov Q3 shareholder letter)",
-   "relationship": "Backlog and prepayments cited by suppliers and neoclouds are partly funded by the same labs (OpenAI, Anthropic) whose funding conditions are under watch.",
-   "figures": [
-    {
-     "label": "Nvidia: customers' cloud agreements still to execute",
-     "value": ">2,500",
-     "unit": "USD bn",
-     "quality": "V"
-    },
-    {
-     "label": "CoreWeave: GPUs re-contracting in 2027",
-     "value": "about 130,000 (about 4bn ARR)",
-     "unit": "GPUs / USD bn",
-     "quality": "V"
-    },
-    {
-     "label": "CoreWeave: prepayments and deposits to be collected",
-     "value": "9",
-     "unit": "USD bn",
-     "quality": "V"
-    },
-    {
-     "label": "CoreWeave: 150k GPU / about $6bn bucket (year conflicting)",
-     "value": "about 150,000 / about 6",
-     "unit": "GPUs / USD bn",
-     "quality": "U"
-    },
-    {
-     "label": "Nebius: total capex commitment",
-     "value": "40-45",
-     "unit": "USD bn",
-     "quality": "V"
-    },
-    {
-     "label": "Nebius: 2027 capex for about 1GW",
-     "value": "30-35",
-     "unit": "USD bn",
-     "quality": "V"
-    },
-    {
-     "label": "Nebius: 2027 customer prepayments",
-     "value": "17-20",
-     "unit": "USD bn",
-     "quality": "V"
-    },
-    {
-     "label": "Nebius: asset-backed financing on Meta and Microsoft contracts",
-     "value": ">10",
-     "unit": "USD bn",
-     "quality": "V"
-    }
-   ],
-   "sources": [
-    {
-     "title": "Investing.com, 1 Dec 2026: Nvidia investor-conference transcript summary",
-     "url": "https://www.investing.com/news/transcripts/nvidia-at-ubs-tech-conference-demand-stays-strong-despite-scrutiny-93CH-5059073"
-    },
-    {
-     "title": "Investing.com, 1 Dec 2026: CoreWeave investor-conference transcript summary",
-     "url": "https://www.investing.com/news/transcripts/coreweave-at-ubs-tech-conference-margins-rise-valuation-gap-lingers-93CH-5059306"
-    },
-    {
-     "title": "Investing.com, 1 Dec 2026: Nebius leveraged-finance conference transcript summary",
-     "url": "https://www.investing.com/news/transcripts/nebius-at-bofa-securities-leveraged-finance-conference-funding-growth-93CH-5058926"
-    },
-    {
-     "title": "Nebius Q3 2026 shareholder letter, 12 Nov 2026",
-     "url": "https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf"
-    },
-    {
-     "title": "Nebius investor events: session on 2 Dec 2026 at 18:15 Zurich",
-     "url": "https://nebius.com/investor-events/ubs-global-technology-and-ai-conference"
     }
    ]
   },
@@ -753,6 +989,138 @@
    ]
   },
   {
+   "id": "openai-cash-burn-45bn-2026-12-01",
+   "tone": "negative",
+   "event_time": "2026-12-01",
+   "as_of": "2026-12-01",
+   "node": "OpenAI (lab) / Microsoft, Oracle, CoreWeave, Nvidia, SoftBank",
+   "title": "OpenAI reportedly raises its 2026 cash-burn projection to about $45bn and expects about $40bn in 2027 (U, single-sourced: a paywalled outlet, relayed by Reuters at about 20:16 Zurich on 1 Dec and by PYMNTS; OpenAI has neither confirmed nor denied it; no independent second source)",
+   "relationship": "Higher burn while a $20bn round is reportedly hard to close raises OpenAI's dependence on supplier-linked equity and on debt markets to fund compute commitments to Oracle, CoreWeave, Microsoft and others.",
+   "figures": [
+    {
+     "label": "2026 cash burn (projected)",
+     "value": "about 45",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "2027 cash burn (projected)",
+     "value": "about 40",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "2026 cash-burn base (Feb 2026 estimate)",
+     "value": "about 25",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Change vs Feb 2026 estimate",
+     "value": "+80",
+     "unit": "%",
+     "quality": "d"
+    },
+    {
+     "label": "2027 revenue (same report)",
+     "value": "about 105",
+     "unit": "USD bn",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Investing.com (Reuters), 1 Dec 2026 ~20:16 Zurich: OpenAI expects cash burn to surge to $45 billion in 2026",
+     "url": "https://www.investing.com/news/stock-market-news/openai-expects-cash-burn-to-surge-to-45-billion-in-2026-the-information-reports-5059434"
+    },
+    {
+     "title": "PYMNTS, 1 Dec 2026: OpenAI raises 2026 cash burn projection 80 percent to $45 billion",
+     "url": "https://www.pymnts.com/news/artificial-intelligence/2026/openai-raises-2026-cash-burn-projection-80percent-45-billion-dollars/"
+    }
+   ]
+  },
+  {
+   "id": "supplier-ubs-conference-demand-claims-2026-12-01",
+   "tone": "neutral",
+   "event_time": "2026-12-01",
+   "as_of": "2026-12-01",
+   "node": "Nvidia / CoreWeave / Nebius (supplier and neocloud management statements)",
+   "title": "At a 1 Dec investor conference, Nvidia's CFO cites more than $2.5tn of customers' cloud agreements still to be executed (up from about $2tn; V as a spoken remark, not Nvidia backlog) and CoreWeave's CFO cites about 130,000 GPUs up for re-contracting in 2027 (about $4bn ARR) and $9bn of customer prepayments and deposits to be collected over the next several weeks (V as spoken remarks); separately, at a 1 Dec leveraged-finance conference, Nebius outlines a $40–45bn capex commitment including $30–35bn of 2027 spend for about 1GW (V as a transcript summary; consistent with the 12 Nov Q3 shareholder letter)",
+   "relationship": "Backlog and prepayments cited by suppliers and neoclouds are partly funded by the same labs (OpenAI, Anthropic) whose funding conditions are under watch.",
+   "figures": [
+    {
+     "label": "Nvidia: customers' cloud agreements still to execute",
+     "value": ">2,500",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave: GPUs re-contracting in 2027",
+     "value": "about 130,000 (about 4bn ARR)",
+     "unit": "GPUs / USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave: prepayments and deposits to be collected",
+     "value": "9",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave: 150k GPU / about $6bn bucket (year conflicting)",
+     "value": "about 150,000 / about 6",
+     "unit": "GPUs / USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Nebius: total capex commitment",
+     "value": "40-45",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius: 2027 capex for about 1GW",
+     "value": "30-35",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius: 2027 customer prepayments",
+     "value": "17-20",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius: asset-backed financing on Meta and Microsoft contracts",
+     "value": ">10",
+     "unit": "USD bn",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Investing.com, 1 Dec 2026: Nvidia investor-conference transcript summary",
+     "url": "https://www.investing.com/news/transcripts/nvidia-at-ubs-tech-conference-demand-stays-strong-despite-scrutiny-93CH-5059073"
+    },
+    {
+     "title": "Investing.com, 1 Dec 2026: CoreWeave investor-conference transcript summary",
+     "url": "https://www.investing.com/news/transcripts/coreweave-at-ubs-tech-conference-margins-rise-valuation-gap-lingers-93CH-5059306"
+    },
+    {
+     "title": "Investing.com, 1 Dec 2026: Nebius leveraged-finance conference transcript summary",
+     "url": "https://www.investing.com/news/transcripts/nebius-at-bofa-securities-leveraged-finance-conference-funding-growth-93CH-5058926"
+    },
+    {
+     "title": "Nebius Q3 2026 shareholder letter, 12 Nov 2026",
+     "url": "https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf"
+    },
+    {
+     "title": "Nebius investor events: session on 2 Dec 2026 at 18:15 Zurich",
+     "url": "https://nebius.com/investor-events/ubs-global-technology-and-ai-conference"
+    }
+   ]
+  },
+  {
    "id": "oracle-cds-public-tape-2026-11-30",
    "tone": "negative",
    "event_time": "2026-11-30T22:00:00+01:00",
@@ -893,6 +1261,55 @@
    ]
   },
   {
+   "id": "neocloud-nasdaq100-ranking-2026-11-30",
+   "tone": "negative",
+   "event_time": "2026-11-30T22:00:00+01:00",
+   "as_of": "2026-11-30",
+   "node": "CoreWeave, Nebius (neoclouds) / Nvidia as equity holder",
+   "title": "CoreWeave and Nebius go into the 30 Nov Nasdaq-100 ranking date below the reported ~$27.5bn top-125 cut line (U); removal would be announced 11 Dec, effective 21 Dec (rule and dates checked)",
+   "relationship": "Index removal would trigger passive selling of the two Nvidia-backed neoclouds and lower their equity marks. Lower equity values raise their cost of funding the GPU capacity they buy from Nvidia and rent to labs, and mark down Nvidia's equity stakes in them.",
+   "figures": [
+    {
+     "label": "CoreWeave market cap, 27 Nov close",
+     "value": "24.55",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Nebius market cap, 27 Nov close",
+     "value": "26.2",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Approximate top-125 cut line",
+     "value": "27.5",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Gain needed on 30 Nov to reach the cut line",
+     "value": "CRWV ~11.8%, NBIS ~5.0%",
+     "unit": "%",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Nasdaq-100 Index methodology (effective 1 May 2026)",
+     "url": "https://indexes.nasdaqomx.com/docs/Methodology_NDX_Effective_May_1_2026.pdf"
+    },
+    {
+     "title": "Investor's Business Daily, 29 Nov 2026: CoreWeave and Nebius face Nasdaq 100 axe",
+     "url": "https://www.investors.com/news/coreweave-nebius-nasdaq-100-reconstitution-nvidia-anthropic-gm-strategy/"
+    },
+    {
+     "title": "Stocktwits, 29/30 Nov 2026: Nebius, CoreWeave risk removal from Nasdaq-100",
+     "url": "https://stocktwits.com/news-articles/markets/equity/nebius-core-weave-risk-being-booted-out-of-nasdaq-100-as-neocloud-selloff-deepens/cNREUsUR9no"
+    }
+   ]
+  },
+  {
    "id": "coreweave-meta-loan-launch-2026-11-30",
    "tone": "neutral",
    "event_time": "2026-11-30T13:49:00+01:00",
@@ -948,55 +1365,6 @@
     {
      "title": "Reuters via Investing.com, 25 Nov 2026: Tradeweb data on CoreWeave Oct 2031 notes (74.23, 17.91% yield)",
      "url": "https://www.investing.com/news/stock-market-news/ai-credit-default-swap-spreads-widen-on-unease-over-cash-flow-5049729"
-    }
-   ]
-  },
-  {
-   "id": "neocloud-nasdaq100-ranking-2026-11-30",
-   "tone": "negative",
-   "event_time": "2026-11-30T22:00:00+01:00",
-   "as_of": "2026-11-30",
-   "node": "CoreWeave, Nebius (neoclouds) / Nvidia as equity holder",
-   "title": "CoreWeave and Nebius go into the 30 Nov Nasdaq-100 ranking date below the reported ~$27.5bn top-125 cut line (U); removal would be announced 11 Dec, effective 21 Dec (rule and dates checked)",
-   "relationship": "Index removal would trigger passive selling of the two Nvidia-backed neoclouds and lower their equity marks. Lower equity values raise their cost of funding the GPU capacity they buy from Nvidia and rent to labs, and mark down Nvidia's equity stakes in them.",
-   "figures": [
-    {
-     "label": "CoreWeave market cap, 27 Nov close",
-     "value": "24.55",
-     "unit": "USD bn",
-     "quality": "U"
-    },
-    {
-     "label": "Nebius market cap, 27 Nov close",
-     "value": "26.2",
-     "unit": "USD bn",
-     "quality": "U"
-    },
-    {
-     "label": "Approximate top-125 cut line",
-     "value": "27.5",
-     "unit": "USD bn",
-     "quality": "U"
-    },
-    {
-     "label": "Gain needed on 30 Nov to reach the cut line",
-     "value": "CRWV ~11.8%, NBIS ~5.0%",
-     "unit": "%",
-     "quality": "U"
-    }
-   ],
-   "sources": [
-    {
-     "title": "Nasdaq-100 Index methodology (effective 1 May 2026)",
-     "url": "https://indexes.nasdaqomx.com/docs/Methodology_NDX_Effective_May_1_2026.pdf"
-    },
-    {
-     "title": "Investor's Business Daily, 29 Nov 2026: CoreWeave and Nebius face Nasdaq 100 axe",
-     "url": "https://www.investors.com/news/coreweave-nebius-nasdaq-100-reconstitution-nvidia-anthropic-gm-strategy/"
-    },
-    {
-     "title": "Stocktwits, 29/30 Nov 2026: Nebius, CoreWeave risk removal from Nasdaq-100",
-     "url": "https://stocktwits.com/news-articles/markets/equity/nebius-core-weave-risk-being-booted-out-of-nasdaq-100-as-neocloud-selloff-deepens/cNREUsUR9no"
     }
    ]
   },
@@ -3153,6 +3521,8 @@
   }
  ],
  "caveats": [
+  "4 Dec AM, updated after the independent check (source-check file mtime 05:47 CET). Project Jupiter: Oracle 1 Dec live page and the quoted 'clear path' passage and air-permit asterisk are V. OpenAI as customer and Oracle as tenant are V from Oracle's 23 Jan 2026 blog, not from the 1 Dec text, which does not name OpenAI. Delay not quantified; no Oracle 8-K since 20 Nov. Wording of the Watch does not call this Oracle's first statement on the campus: a force-majeure notice on the same campus was reported 24 Sep (press, unnamed sources). Waived 23 Nov deadline, vacated 7 Dec hearing, no new NMED date, Yucca Growth Infrastructure as applicant, and county vote slated 8 Dec are U from press. NMED docket and county agenda were not opened. CoreWeave loan SOFR+300 / 98.75 / orders >$10bn / 15.2% / ~$42.7bn net debt remain U; the report says proposed pricing and cites unnamed sources; not a print; no 8-K, allocation, close or Fitch final. Dalton V via Fitch. No primary was found for a named GPU-server assembler as loan counterparty, so none is listed. 3 Dec closes V on Yahoo and Finviz. CRWV 5y 1,114.4bp V as displayed (2 prints, about $4m notional, one aggregator); U as a mark. No Oracle 5y print since 30 Nov, no Nvidia 5y print since 25 Nov. Reuters/LSEG 2 Dec spread figures added as U dated context (free syndication; reuters.com not opened; zone of 12:02 a.m. not stated). Oracle +178bp is cash-bond spreads, not CDS, and is not credit confirmation of the Jupiter statement. NBIS Snowflake headline and NVDA shipment-halt headline U, not traced. OpenAI round/burn reports remain single-sourced. Model-implied CDS values are not used. Groundbrkr: no new post or mail.",
+  "3 Dec PM, updated after the independent check (source-check file mtime 16:27 CET; the file header says 16:40). Oracle bondholder decision: order not read (NYSCEF 403, no public copy). Index No. 150612/2026 and the case caption are V from the Scott+Scott press release of 15 Jan 2026. Page wording is a decision filed 2 Dec (reported signed 1 Dec). The 'ruled Wednesday' wording is the Yahoo-syndicated paywalled report; signed-1-Dec comes from a little-known secondary that says it read the decision (U). Defendants, 1933 Act sections and the 14 Jan 2026 filing date remain U from secondaries. The $38bn later Texas/Wisconsin financing is U and is not attributed to the order (paywalled background 'preparing' vs 24/7 'obtained'; the secondary that says it read the decision does not cite $38bn). Plaintiffs' OpenAI / remaining-performance-obligation concentration figures are complaint allegations and are kept off page-facing text. No Oracle 8-K since 20 Nov; no comment or appeal reported. CoreWeave 5y 1,172.9bp on 2 Dec: decimal confirmed on the name page; still a thin single-aggregator tape, U as a mark. No 3 Dec 5y print for Oracle (last 361bp 30 Nov), Nvidia (last 148bp 25 Nov) or CoreWeave. No final CoreWeave Meta-backed loan pricing, spread, OID or 8-K as of the check; books were due 18:00 Zurich. Orders above $8bn and the ~7.6% vs ~15.7% yield comparison remain U. Six-year tenor U. Moody's Baa1 U. Intraday: ~10:19 ET scan snapshots and Finviz ~10:24 ET delayed quotes are both U; the later set is lower for all four; changes (d) vs V 2 Dec closes. Reported Nebius note reiteration is U and the note is not public; not treated as a driver of record. A reported Nvidia server-shipment halt was not traced and was not added. A reported stalled GPU loan with a proposed Nvidia backstop stays off the feed (U, paywalled origin). Page-facing fields do not name the paywalled outlet. Groundbrkr: no new post.",
   "3 Dec AM, updated after the independent check (~05:46 CET): Fitch A-(EXP) Stable is V and is an expected rating, not final (1 Dec 16:18 ET = 1 Dec 22:18 Zurich). Morningstar DBRS provisional (P) A (low) is V. Loan size about $4.3bn is V (Fitch rated amount $4.33bn; facility up to $4.5bn). The six-year tenor is U and is not in Fitch or DBRS. Moody's Baa1 is U (news-list title only; release not read). Orders above $8bn and the noon ET 3 Dec book close are U from a paywalled outlet via a syndicated summary; that URL is not on the page. No final pricing, spread or OID. The ~7.6% loan yield is a paywalled calculation (U) and sits below 7.91–8.03% price talk (d); the ~15.7% unsecured figure has no citable dated basis (Reuters 2 Dec: four unsecured around 17.5%, LSEG, as-of undated). 2 Dec closes and prior closes are V from at least two sources; the Nvidia percent uses the unadjusted 1 Dec close of 156.67, not the dividend-adjusted 156.42. CoreWeave 5y 1,172.9bp on 2 Dec is V as displayed on the public SEC/DTCC tape aggregator and U as a mark; decimal not re-checked on the name page. No Oracle or Nvidia 5y print after 30 Nov / 25 Nov. Nothing new on the OpenAI round. The OpenAI/SB Energy ~300 MW lease talks remain unconfirmed and off the feed. Amazon's $13bn 0.75% convertibles (V, company release, 1 Dec) state general corporate purposes, which may include capital expenditures, with no AI wording; not added. A 3 Dec report of a stalled roughly $3.1bn GPU loan with a proposed Nvidia backstop was not added (U, paywalled origin).",
   "2 Dec PM, updated after the independent check (~16:54 CET): the Nvidia intraday snapshot of 150.70 is −3.81% versus the 1 Dec prior close of 156.67 (V), not −3.66%; the 10:13 ET equity prints themselves cannot be reproduced and stay U. CoreWeave and Nebius prior closes (51.03 and 103.64) are single-source (U). The CoreWeave 9.75% 2031 trade of 79.25 / 16.08% on 2 Dec 08:55 ET is a TRACE-reported trade on a public aggregator page (U; FINRA not reached directly) and is not like-for-like with the 25 Nov Tradeweb figure of 74.23 / 17.91% (V, Reuters). No Oracle, Nvidia or CoreWeave 5y CDS print dated 2 Dec was found; the tape lags, recheck 3 Dec. Hut 8 lease figures are V against Exhibit 99.1; the tenant is unnamed and no guarantee or credit support is disclosed. The Reuters report that Chinese tech firms are shifting 2027 Nvidia budgets to domestic chips is V as published and U on content (anonymous sources); it is a demand-side signal, not financing, and was not added to the feed. Nothing new on the OpenAI round or the OpenAI/SB Energy lease talks.",
   "2 Dec AM, updated after the independent check (~06:05 CET): CoreWeave 5y CDS of 1,167.3bp on 1 Dec is V as displayed on irates.today (two 5y prints; aggregator of the SEC/DTCC tape; prints, not marks) and U as a market mark; no second dated source was found. The prior 5y print was 1,319.9bp on 24 Nov, so −153bp (d). Oracle and Nvidia had prints on 1 Dec but no new 5y tenor (latest 5y: 361.0bp on 30 Nov and 148.0bp on 25 Nov). The OpenAI cash-burn figures (~$45bn for 2026 and ~$40bn for 2027) remain single-sourced from a paywalled outlet, relayed by Reuters at about 20:16 Zurich on 1 Dec and by PYMNTS; OpenAI has neither confirmed nor denied them, and no independent second source was found. The +80% is measured against a ~$25bn 2026 estimate from February 2026 (U); (d) (45−25)/25 = 80%. 2027 revenue of about $105bn is from the same report. Conference figures for Nvidia and CoreWeave are V as spoken remarks in Investing.com transcript summaries (customers' cloud agreements, not Nvidia backlog). The 150k GPU / ~$6bn CoreWeave bucket has conflicting years (2027 vs 2028). Nebius figures are from a different 1 Dec leveraged-finance conference, not the same session, and are consistent with the Q3 shareholder letter of 12 Nov; Nebius's session at the first conference is on 2 Dec at 18:15 Zurich and had not been held at the time of the check. Official Nvidia and CoreWeave IR webcasts were not re-read. The OpenAI/SB Energy ~300MW lead is not on this feed (rumour/unverified; Reuters relay at about 02:41 Zurich on 2 Dec could not verify it; no company comment).",
