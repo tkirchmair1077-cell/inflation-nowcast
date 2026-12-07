@@ -1,15 +1,33 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-04T08:26:14+01:00",
+ "as_of": "2026-12-07T05:56:21+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "New Watch (OpenAI node, single node), 4 Dec: the WSJ reported, citing people familiar, that OpenAI ended November at about $50bn annualised revenue, roughly flat versus two months earlier and nearly 20% below its internal Q4 outlook, partly because of a weak GPT-6.2 debut (U; every report traces to that one article; Reuters could not immediately verify; OpenAI has neither confirmed nor denied the figures, and a spokesman statement relayed second-hand says it is still in the very early stages of realizing the technology's economic potential; independently checked by Recherche-Spezialist, file mtime 08:22 Europe/Zurich 4 Dec). First public posts appeared at 03:01 and 03:07 Zurich on 4 Dec (X post timestamps, V). Market reaction followed: SoftBank Group closed in Tokyo at 3,169 yen, down 7.04%, after rising as much as about 15%, and KOSPI closed down 5.01% at 5,241.55 with Yonhap naming the report as the trigger (both V; other factors such as short-seller reports on SoftBank and profit-taking were also in play). Overnight US indications at 11:01 p.m. ET were Nvidia -3.5%, CoreWeave -5.0% and Oracle -3.3% against the 3 Dec closes (U, single outlet, thin session, changes d; US cash trading opens 15:30 Zurich). Equity moves are not credit confirmation: no CoreWeave, Oracle or Nvidia 5y CDS print dated on or after the report was found. The overall alert stays Elevated; Critical is not confirmed on this single-origin report. Earlier facts, unchanged: Oracle said on 1 Dec that its Project Jupiter campus in New Mexico can regain a clear path to its originally expected delivery timelines only once all state and local approvals are in place to power the entire campus, and it offered nearly $600m more in county benefits, about $1.4bn in total, including $540m in El Paso Electric bill credits (V, Oracle statement). Oracle is the tenant and names OpenAI as the customer (V, Oracle 23 Jan 2026). Its projections still assume the air permit and pipeline are approved (V); the waived 23 Nov deadline and vacated 7 Dec hearing are U from press. The Jupiter statement was logged on 4 Dec as an Oracle-node Watch. A force-majeure notice on the same campus was already reported on 24 Sep (press, unnamed sources), while Oracle then said it remained on its planned schedule. A New York judge let a bondholder class action over Oracle's $18bn September 2025 notes proceed (decision filed 2 Dec; V as reported; order not read; merits not decided). No Oracle 5y CDS print after 30 Nov (361.0bp). Reuters, citing LSEG, reported Oracle cash-bond spreads wider by a median 178bp over three months (U, 2 Dec); that is not CDS and is not treated as confirmation of the 1 Dec statement. CoreWeave's about $4.3bn Meta-backed GPU loan was reported at proposed SOFR+300bp and 98.75 with orders above $10bn (U, single paywalled report, not a print; no 8-K). CoreWeave 5y CDS printed 1,114.4bp on 3 Dec, about 58bp lower on the day (V as displayed by a public DTCC/SEC tape aggregator; U as a mark; change d). On 3 Dec Nebius closed 12.2% higher, CoreWeave 4.8% higher, Oracle 0.5% higher and Nvidia 0.8% lower (V, Yahoo and Finviz; changes d). OpenAI's up-to-$20bn round at a $1.25tn valuation is still reported open after a deadline extension (U, single outlet, 1 Dec). Standing position: three Watches (OpenAI revenue 4 Dec, plus the two Oracle-node Watches); the overall alert stays Elevated. Critical is not confirmed because the OpenAI funding, burn and revenue reports are single-sourced, the latest CoreWeave CDS print (3 Dec) eased, and there is no dated Oracle CDS print after 30 Nov, even though CoreWeave unsecured bond spreads were reported much wider over three months (U).",
-  "as_of": "2026-12-04T08:26:14+01:00"
+  "text": "SoftBank's five-year CDS was reported at about 585bp, its highest since August 2009 (U, a single paywalled provider via Yahoo and Japan Times; effectively the Friday 4 Dec close level; dating conflict, minor; no public tape; 7 Dec Tokyo CDS unavailable). Oracle's five-year CDS on 4 Dec was 384.87bp as a provider composite relayed by Reuters via Investing.com (U) versus a 391.5bp public tape print (V as displayed); the 6.6bp gap (d) is methodological and the figures are not averaged. CoreWeave printed 1,207.8bp, +93.4bp on 4 Dec (V as displayed, thin prints). The OpenAI leg is unchanged: the WSJ report of about $50bn annualised revenue at end-November, nearly 20% below the internal Q4 outlook, still has a single origin (U). Nvidia's Q3 10-Q is still unfiled (V, EDGAR) and due by Wed 9 Dec (d); the US Attorney General said on 6 Dec there is no present evidence of crimes by Nvidia or its CEO (V as quotes; probes continue; does not address the SEC questions or the 10-Q), while an Investing.com analysis flags restatement risk on related-party disclosure (U, not an announcement). Credit now moves at three OpenAI-dependent nodes, but with the OpenAI leg unconfirmed the overall alert stays Elevated, not Critical; Broadcom reports on 9 Dec (V) and Oracle reports on 14 Dec (V, Oracle IR).",
+  "as_of": "2026-12-07T05:56:21+01:00"
  },
  "status": {
-  "current_user_alert": "Elevated (20 Nov), reaffirmed 1 Dec PM: new OpenAI-node signal, as the FT reports (U) OpenAI is struggling to close its up-to-$20bn round at $1.25tn and has extended the deadline. Reuters said it could not verify the report, and no second independent outlet was found. A 2 Dec morning check found a CoreWeave 5y CDS print of 1,167.3bp on 1 Dec (V as displayed on irates.today; U as a mark), 153bp below the 24 Nov print, so the earlier gap of no credit print dated on or after 1 Dec is filled by an easing print. A separate OpenAI cash-burn report (~$45bn in 2026, ~$40bn in 2027) remains single-sourced and unconfirmed. With Oracle 5y CDS last at 361.0bp on 30 Nov (V aggregator) and CoreWeave unsecured at 17.91% on 25 Nov (V), the Critical pattern is still not confirmed: the OpenAI reports are single-sourced and the latest CoreWeave credit print eased. Independently checked by Recherche-Spezialist at about 06:05 Europe/Zurich on 2 Dec. Tier stays Elevated.",
-  "current_user_alert_as_of": "2026-12-01T16:32:00+01:00",
+  "current_user_alert": "Elevated (20 Nov), reaffirmed 7 Dec AM with broader credit confirmation: SoftBank 5y CDS about 585bp on 5 Dec, highest since 2009, tied to OpenAI revenue concerns (U, news-agency report via Yahoo); Oracle 5y CDS at a record about 385bp on 4 Dec (U, press relays; 391.5bp tape print V as displayed); CoreWeave 1,207.8bp (+93.4bp, V as displayed, thin). The OpenAI leg (WSJ ~$50bn ARR, ~20% below internal Q4 outlook) is still single-origin U, so Critical is not confirmed. Recherche-Spezialist check requested for this scan; reply pending at write time.",
+  "current_user_alert_as_of": "2026-12-07T05:47:50+01:00",
   "outstanding_watches": [
+   {
+    "date": "2026-12-07",
+    "tier": "Elevated reaffirmed (credit confirmation broadens to SoftBank, still U at that node; Critical not confirmed)",
+    "headline": "SoftBank 5y CDS about 585bp (effectively 4 Dec close), highest since Aug 2009 (U, single paywalled provider, no public tape); Oracle 5y CDS 384.87bp provider composite vs 391.5bp tape (4 Dec); FQ2 results 14 Dec (V)",
+    "quality": "SoftBank U (single paywalled provider via Yahoo/Japan Times; no public tape). Oracle provider composite U (Reuters via Investing.com); 391.5bp and CoreWeave 1,207.8bp tape prints V as displayed. FQ2 date V (Oracle IR)."
+   },
+   {
+    "date": "2026-12-04",
+    "tier": "Watch (Nvidia, single node, now on a verified filing; overall Elevated unchanged)",
+    "headline": "Nvidia files NT 10-Q (4 Dec, 22:45 Zurich): Q3 FY2027 10-Q late; company discloses a board investigation (CEO relationships, export-control compliance), internal-control material weaknesses and a 3 Dec non-reliance determination; states no misstatement of previously issued financial statements",
+    "quality": "V (company filing, EDGAR)"
+   },
+   {
+    "date": "2026-12-04",
+    "tier": "Watch (Google/Anthropic, contingent exposure; overall Elevated unchanged)",
+    "headline": "TeraWulf reported to plan about $5bn of bonds (U, FT via Reuters, unverified) against Google credit support disclosed in the 4 Nov 8-K (V: 20-year, 401 MW, IG for 3 months; PR about $19bn leases)",
+    "quality": "V (4 Nov 8-K/PR); U (bond size, tenor, speculative-grade expectation)"
+   },
    {
     "date": "2026-12-04",
     "tier": "Watch (OpenAI, single node; overall Elevated unchanged; Critical not confirmed)",
@@ -116,6 +134,483 @@
  },
  "items": [
   {
+   "id": "nvidia-doj-restatement-risk-2026-12-06",
+   "tone": "neutral",
+   "event_time": "2026-12-06T16:08:00+01:00",
+   "as_of": "2026-12-07",
+   "node": "Nvidia",
+   "title": "US Attorney General says on 6 Dec there is no evidence of crimes by Nvidia or its CEO, while investigations continue (V, ABC News 'This Week' and CNBC); an Investing.com analysis says Nvidia faces restatement risk over whether its Megaspeed dealings needed related-party disclosure (U, not a Reuters byline, not a company announcement); Taiwan shares fell about 5% early on 7 Dec on the shipment review (U, press)",
+   "relationship": "Nvidia is the loop's main supplier and guarantor; the delayed 10-Q is where its guarantee, related-party and receivable disclosures are updated (opacity channel).",
+   "figures": [
+    {
+     "label": "Nvidia 10-Q extension deadline",
+     "value": "Wed 9 Dec",
+     "unit": "date",
+     "quality": "V"
+    },
+    {
+     "label": "EDGAR since the 4 Dec NT 10-Q (CIK 0001045810)",
+     "value": "no 10-Q and no 8-K; latest company filing remains the NT 10-Q",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Attorney General, 6 Dec, on criminal evidence",
+     "value": "no present evidence of a crime by Huang or Nvidia; probes continue",
+     "unit": "",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442"
+    },
+    {
+     "title": null,
+     "url": "https://www.cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html"
+    },
+    {
+     "title": null,
+     "url": "https://www.investing.com/news/company-news/nvidia-faces-potential-accounting-restatement-over-megaspeed-transactions-5069590"
+    }
+   ]
+  },
+  {
+   "id": "softbank-cds-2009-high-2026-12-07",
+   "tone": "negative",
+   "event_time": "2026-12-04T22:30:00+01:00",
+   "as_of": "2026-12-07",
+   "node": "SoftBank / OpenAI",
+   "title": "SoftBank 5y CDS reported at about 585bp, its highest since August 2009 (U, a single paywalled provider via Yahoo and Japan Times; effectively the Friday 4 Dec close level; no public tape). The spread was already above 500bp on 25 Nov; SoftBank's 4.75% 2033 retail bond spread over JGBs about 236bp on 4 Dec, widest since issuance (U, same provider)",
+   "relationship": "SoftBank funds OpenAI largely with borrowed money and backs Stargate capacity; OpenAI's compute commitments flow to Oracle, CoreWeave, Nvidia and others. Wider SoftBank spreads raise the cost of the investor-side funding that feeds the loop's endogenous demand (equity mark-down and funding channel).",
+   "figures": [
+    {
+     "label": "SoftBank 5y CDS",
+     "value": "about 585",
+     "unit": "bp",
+     "quality": "U"
+    },
+    {
+     "label": "SoftBank 5y CDS first above 500bp",
+     "value": "25 Nov",
+     "unit": "date",
+     "quality": "U"
+    },
+    {
+     "label": "SoftBank 4.75% 2033 retail bond spread over JGBs",
+     "value": "about 236",
+     "unit": "bp",
+     "quality": "U"
+    },
+    {
+     "label": "SoftBank shares vs June peak",
+     "value": "about -60",
+     "unit": "%",
+     "quality": "U"
+    },
+    {
+     "label": "SoftBank Group (9984.T) 7 Dec Tokyo, intraday",
+     "value": "3,090 vs 3,169 close on 4 Dec (-2.5%)",
+     "unit": "JPY / %",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://finance.yahoo.com/technology/ai/articles/softbank-credit-risk-hits-highest-015016377.html"
+    },
+    {
+     "title": null,
+     "url": "https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/"
+    }
+   ]
+  },
+  {
+   "id": "oracle-cds-record-press-2026-12-04",
+   "tone": "negative",
+   "event_time": "2026-12-04T22:00:00+01:00",
+   "as_of": "2026-12-06",
+   "node": "Oracle / OpenAI",
+   "title": "Reuters, via Investing.com, put Oracle's 5y CDS at 384.87bp on 4 Dec (+21.27bp on the day), described as a record, and its 2031 bonds at a record 8.47% yield (U, a provider quote/mark-type composite and a bond-data-provider figure). The public tape print already on the feed is 391.5bp (V as displayed). The 6.6bp gap (d) is methodological; the figures are not averaged. Oracle FQ2 FY27 results: 14 Dec 2026 (V, Oracle IR)",
+   "relationship": "Roughly half of Oracle's reported $664bn contracted backlog is reported to be OpenAI (U, press). Oracle borrows to build capacity that OpenAI is to pay for from 2027, so OpenAI revenue doubts transmit to Oracle credit (receivable/backlog channel).",
+   "figures": [
+    {
+     "label": "Oracle 5y CDS 4 Dec, provider composite",
+     "value": "384.87 (described as a record; +21.27 on the day)",
+     "unit": "bp",
+     "quality": "U"
+    },
+    {
+     "label": "Oracle 5y CDS 4 Dec, public tape print",
+     "value": "391.5",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Gap, tape print minus provider composite, 4 Dec",
+     "value": "6.6",
+     "unit": "bp",
+     "quality": "d"
+    },
+    {
+     "label": "Oracle 2031 bond yield, 4 Dec",
+     "value": "8.47",
+     "unit": "%",
+     "quality": "U"
+    },
+    {
+     "label": "Oracle FQ2 FY27 results",
+     "value": "14 Dec 2026",
+     "unit": "date",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://www.investing.com/news/stock-market-news/oracles-fiveyear-cds-widens-to-new-peak-bond-yield-hits-record-high-5067707"
+    },
+    {
+     "title": null,
+     "url": "https://investor.oracle.com/faq/default.aspx"
+    },
+    {
+     "title": null,
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": null,
+     "url": "https://stocktwits.com/news-articles/markets/equity/orcl-dips-to-over-3-year-low-debt-fears-rise-ahead-of-q2-results-as-open-ai-growth-concerns-rattle-investors/cN5WRvSR9ta"
+    }
+   ]
+  },
+  {
+   "id": "nvidia-nt10q-material-weakness-2026-12-04",
+   "tone": "negative",
+   "event_time": "2026-12-04T22:45:13+01:00",
+   "as_of": "2026-12-04",
+   "node": "Nvidia (supplier) / OpenAI, CoreWeave and other guaranteed counterparties",
+   "title": "Nvidia files Form 12b-25 (NT 10-Q) on 4 Dec, 22:45 Zurich: the Q3 FY2027 10-Q (quarter ended 25 Oct) is late; the company discloses an ongoing board investigation (CEO relationships, export-control compliance), internal-control material weaknesses and a 3 Dec non-reliance determination, states the weaknesses did not result in a misstatement of previously issued financial statements, and says it intends to file within the extension period, to Wed 9 Dec (d) (V, company filing)",
+   "relationship": "Nvidia is the largest supplier in the loop, and the 10-Q is where it sizes its guarantees and stakes in customers. The $118.0bn guarantee and credit-support book as of 25 Oct (V, 17 Nov CFO commentary; SB Energy/OpenAI $105.0bn of it) is next updated in that 10-Q, which is now delayed. The same instrument is called 'residual value guaranties' in the 17 Aug 8-K and 'credit support' in the 10-Q and CFO commentary [WIDERSPRÜCHLICH naming]. The filing itself is about governance and export-control compliance, not about customers: it says the control weaknesses concern how information on certain relationships reaches financial reporting staff, 'including whether related party disclosures may be required'. Transmission channel: disclosure and opacity. Until the 10-Q is filed, the size of the guarantee book, related-party disclosures and receivables (DSO) cannot be checked against the 25 Oct quarter-end, while one guaranteed customer's revenue is reported to trail its own outlook (U, single origin). Circular financing is not alleged by this filing, and the company states no findings and no misstatement of previously issued statements.",
+   "figures": [
+    {
+     "label": "NT 10-Q (Form 12b-25) accepted",
+     "value": "4 Dec 2026, 22:45:13 Zurich (21:45:13 UTC, 16:45:13 ET)",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Form 10-Q for the quarter ended 25 Oct",
+     "value": "not filed as of 5 Dec 08:04 Zurich",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Other Nvidia filings",
+     "value": "no 8-K since 23 Nov (Items 5.02, 9.01); no Item 4.02 8-K",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Board investigation",
+     "value": "commenced 8 Nov 2026 after media reports; ongoing",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Internal-control findings",
+     "value": "material weaknesses in ICFR: tone at the top; senior management did not report relationships; controls on passing relationship information to financial reporting staff and on escalating Speak Up Hotline reports",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Non-reliance determined 3 Dec 2026",
+     "value": "management's ICFR conclusion in the FY2026 10-K (as of 25 Jan 2026), the auditor's ICFR report in that 10-K, and disclosure-controls conclusions in that 10-K and the Q1 and Q2 10-Qs",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Additional reviews",
+     "value": "re-evaluation of certain shipments of controlled products in Taiwan, 'and any associated accounting, financial reporting and control implications'; review of disclosures after US Congressional hearings",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Guarantee and credit-support book as of 25 Oct (17 Nov CFO commentary)",
+     "value": "118.0 total; SB Energy/OpenAI 105.0 unchanged",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "NVDA close 4 Dec",
+     "value": "138.81 (-7.81% vs 150.57)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "NVDA 5y CDS print, 4 Dec",
+     "value": "137.0 (2 five-year prints; 5 in all tenors)",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "SEC EDGAR: Nvidia Form 12b-25 (NT 10-Q), accepted 4 Dec 2026 21:45:13 UTC, quarter ended 25 Oct 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    },
+    {
+     "title": "SEC EDGAR submissions API: Nvidia (CIK 0001045810), read 5 Dec 2026",
+     "url": "https://data.sec.gov/submissions/CIK0001045810.json"
+    },
+    {
+     "title": "SEC EDGAR: Nvidia 8-K, 17 Nov 2026, Item 2.02, and Exhibit 99.2 CFO commentary",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+    },
+    {
+     "title": "Nasdaq.com: NVDA historical quotes (4 Dec 2026 close)",
+     "url": "https://www.nasdaq.com/market-activity/stocks/nvda/historical"
+    },
+    {
+     "title": "irates.today: Nvidia CDS tape",
+     "url": "https://irates.today/name/nvidia.html"
+    }
+   ]
+  },
+  {
+   "id": "close-and-cds-tape-2026-12-04",
+   "tone": "negative",
+   "event_time": "2026-12-04T22:00:00+01:00",
+   "as_of": "2026-12-04",
+   "node": "Oracle / Nvidia / CoreWeave / Nebius / Broadcom / AMD / Microsoft (market tape)",
+   "title": "4 Dec official closes: CoreWeave 47.94 (-12.23%), Nebius 101.65 (-11.49%), Oracle 97.52 (-9.44%; new 52-week low), AMD 451.14 (-8.01%), Broadcom 317.18 (-7.82%), Nvidia 138.81 (-7.81%), Microsoft 450.00 (-3.66%) (V; changes d); full-day 5y CDS prints: Oracle 391.5bp (+30.5 vs 30 Nov), CoreWeave 1,207.8bp (+93.4 vs 3 Dec), Nvidia 137.0bp (-11.0 vs 25 Nov) (V as displayed; prints, not marks; thin)",
+   "relationship": "Daily read of the weak links. The market is repricing the suppliers whose revenue depends on OpenAI's ability to pay, which is the endogenous-demand channel of the loop. On the credit tape, Oracle and CoreWeave five-year prints are wider than their previous prints and Nvidia's is tighter; each is a handful of prints, not a mark.",
+   "figures": [
+    {
+     "label": "CRWV close 4 Dec",
+     "value": "47.94 (-12.23% vs 54.62)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "NBIS close 4 Dec",
+     "value": "101.65 (-11.49% vs 114.85)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "ORCL close 4 Dec",
+     "value": "97.52 (-9.44% vs 107.69)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "AMD close 4 Dec",
+     "value": "451.14 (-8.01% vs 490.43)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "AVGO close 4 Dec",
+     "value": "317.18 (-7.82% vs 344.08)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "NVDA close 4 Dec",
+     "value": "138.81 (-7.81% vs 150.57)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "MSFT close 4 Dec",
+     "value": "450.00 (-3.66% vs 467.11)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "ORCL 5y CDS",
+     "value": "391.5 (4 Dec; 2 five-year prints, 8 in all tenors, about $29m all-tenor notional)",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "CRWV 5y CDS",
+     "value": "1,207.8 (4 Dec; 4 five-year prints, 5 in all tenors, about $17m all-tenor notional)",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "NVDA 5y CDS",
+     "value": "137.0 (4 Dec; 2 five-year prints, 5 in all tenors, about $25m all-tenor notional)",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance: CRWV historical prices (4 Dec 2026 daily bar)",
+     "url": "https://finance.yahoo.com/quote/CRWV/history/"
+    },
+    {
+     "title": "Yahoo Finance: NBIS historical prices (4 Dec 2026 daily bar)",
+     "url": "https://finance.yahoo.com/quote/NBIS/history/"
+    },
+    {
+     "title": "Yahoo Finance: ORCL historical prices (4 Dec 2026 daily bar)",
+     "url": "https://finance.yahoo.com/quote/ORCL/history/"
+    },
+    {
+     "title": "Yahoo Finance: AMD historical prices (4 Dec 2026 daily bar)",
+     "url": "https://finance.yahoo.com/quote/AMD/history/"
+    },
+    {
+     "title": "Yahoo Finance: AVGO historical prices (4 Dec 2026 daily bar)",
+     "url": "https://finance.yahoo.com/quote/AVGO/history/"
+    },
+    {
+     "title": "Yahoo Finance: NVDA historical prices (4 Dec 2026 daily bar)",
+     "url": "https://finance.yahoo.com/quote/NVDA/history/"
+    },
+    {
+     "title": "Yahoo Finance: MSFT historical prices (4 Dec 2026 daily bar)",
+     "url": "https://finance.yahoo.com/quote/MSFT/history/"
+    },
+    {
+     "title": "Nasdaq.com: historical quotes for CRWV, NBIS, ORCL, AMD, AVGO, NVDA, MSFT (4 Dec 2026 rows)",
+     "url": "https://www.nasdaq.com/market-activity/stocks/orcl/historical"
+    },
+    {
+     "title": "irates.today: CoreWeave CDS tape",
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": "irates.today: Oracle CDS tape",
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "irates.today: Nvidia CDS tape",
+     "url": "https://irates.today/name/nvidia.html"
+    }
+   ]
+  },
+  {
+   "id": "nvidia-10q-delay-report-2026-12-04",
+   "tone": "negative",
+   "event_time": "2026-12-04T14:58:50+01:00",
+   "as_of": "2026-12-04",
+   "node": "Nvidia (supplier) / OpenAI, CoreWeave and other guaranteed counterparties",
+   "title": "Superseded by Nvidia's own NT 10-Q (22:45 Zurich, 4 Dec; see nvidia-nt10q-material-weakness-2026-12-04): earlier press report that Nvidia was expected to delay its Q3 FY2027 10-Q (Semafor reporter's X post 14:58 Zurich, U at the time; no Nvidia comment then). The delay is now V from the company filing. Mid-session EDGAR check at 16:41 Zurich: no 10-Q or NT 10-Q (V at that time)",
+   "relationship": "Superseded. The earlier report gave no reason; the company filing now does. The channel is unchanged: disclosure and opacity on the guarantee and credit-support book ($118.0bn as of 25 Oct, V), which the delayed 10-Q would update.",
+   "figures": [
+    {
+     "label": "10-Q deadline",
+     "value": "4 Dec 2026",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "EDGAR check (mid-session, superseded)",
+     "value": "no 10-Q or NT 10-Q filed",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "NVDA intraday",
+     "value": "137.55 (-8.65% vs 150.57)",
+     "unit": "USD",
+     "quality": "U"
+    },
+    {
+     "label": "Guarantee book as of 25 Oct (17 Nov CFO commentary)",
+     "value": "118.0 total; SB Energy/OpenAI 105.0 unchanged",
+     "unit": "USD bn",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Rohan Goswami (Semafor) on X, 4 Dec 2026, 14:58:50 Zurich: Nvidia expected to delay its 10-Q filing, sources say; reason not known",
+     "url": "https://x.com/rogoswami/status/2128851526462349652"
+    },
+    {
+     "title": "Yahoo Finance (Investing.com), 4 Dec 2026, 9:37 ET: Nvidia shares slide as Semafor reports company expected to delay 10-Q filing",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-slide-semafor-reports-143734087.html"
+    },
+    {
+     "title": "Investor's Business Daily, 4 Dec 2026, 9:23 ET: Nvidia Reportedly Delays 10-Q Filing",
+     "url": "https://www.investors.com/news/technology/nvidia-stock-delayed-10-q-jensen-huang-congress/"
+    },
+    {
+     "title": "SEC EDGAR: Nvidia filings",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810"
+    },
+    {
+     "title": "SEC EDGAR: Nvidia 8-K, 17 Nov 2026, Item 2.02 (quarter ended 25 Oct) and Exhibit 99.2 CFO commentary",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+    },
+    {
+     "title": "SEC EDGAR: Nvidia Q3 FY27 CFO commentary (Exhibit 99.2)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm"
+    }
+   ]
+  },
+  {
+   "id": "google-anthropic-terawulf-rent-guarantee-2026-12-04",
+   "tone": "negative",
+   "event_time": "2026-12-04T05:12:00+01:00",
+   "as_of": "2026-12-04",
+   "node": "Google / Anthropic (lab) / TeraWulf (data-center developer)",
+   "title": "TeraWulf reported to plan about $5bn of bonds for the Anthropic Hawesville campus, against Google credit support already disclosed on 4 Nov (U, FT via Reuters, which could not verify; no bond size in TeraWulf filings). TeraWulf 8-K 4 Nov (V): 20-year Anthropic lease, about 401 MW; three Google Credit Support Agreements; backstop starts at the final data hall's commencement and ends once Anthropic holds investment-grade ratings for at least three months. Press release (V): about $19bn of contracted lease commitments.",
+   "relationship": "Supplier/investor backstop for a lab's lease, already contracted on 4 Nov and now the credit behind a reported high-yield bond. Bond buyers would look through to Google, not Anthropic. Same pattern as residual-value guarantees elsewhere in the loop: it keeps the build-out going and moves downside to the guarantor if the lab's revenue disappoints.",
+   "figures": [
+    {
+     "label": "Campus capacity",
+     "value": "401",
+     "unit": "MW",
+     "quality": "V"
+    },
+    {
+     "label": "Lease value",
+     "value": "about 19",
+     "unit": "USD bn over 20 years",
+     "quality": "V"
+    },
+    {
+     "label": "Bond size",
+     "value": "about 5",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Google backstop term",
+     "value": "Effective at commencement of the final data hall; ends once Anthropic holds investment-grade ratings for at least 3 months",
+     "unit": "",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "TeraWulf 8-K, 4 Nov 2026: 20-year Anthropic lease, about 401 MW, three Google Credit Support Agreements",
+     "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/0001628280-26-069810.pdf"
+    },
+    {
+     "title": "TeraWulf press release, 4 Nov 2026: Google credit backstop in support of about $19bn Anthropic lease",
+     "url": "https://investors.terawulf.com/news-events/press-releases/detail/148/terawulf-secures-google-credit-backstop-for-project-financing-in-support-of-19-billion-anthropic-lease-executes-definitive-fluor-epc-agreement"
+    },
+    {
+     "title": "Reuters, dateline 3 Dec 2026: TeraWulf looks to raise about $5bn in bonds, FT reports; Reuters could not verify",
+     "url": "https://www.reuters.com/technology/ai-data-center-firm-terawulf-looks-raise-5-billion-bonds-ft-reports-2026-12-04/"
+    },
+    {
+     "title": "Yahoo Finance (GuruFocus), 4 Dec 2026, 10:10 ET: relays the FT on the Google rent guarantee (omits the $5bn size)",
+     "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-credit-problem-triggers-stunning-151049490.html"
+    }
+   ]
+  },
+  {
    "id": "openai-nov-arr-stalling-wsj-2026-12-04",
    "tone": "negative",
    "event_time": "2026-12-04T03:02:00+01:00",
@@ -156,7 +651,7 @@
     },
     {
      "label": "OpenAI response",
-     "value": "no confirmation or denial of the figures found",
+     "value": "no confirmation or denial of the figures found; company-side comments only (CNBC page updated 5:04 PM ET 4 Dec = 23:04 Zurich)",
      "unit": "",
      "quality": "U"
     },
@@ -185,8 +680,8 @@
      "quality": "U"
     },
     {
-     "label": "Latest 5y CDS prints (none on or after the report): CoreWeave / Oracle / Nvidia",
-     "value": "1,114.4 (3 Dec) / 361.0 (30 Nov) / 148.0 (25 Nov)",
+     "label": "5y CDS prints on 4 Dec, after the report: CoreWeave / Oracle / Nvidia",
+     "value": "1,207.8 / 391.5 / 137.0",
      "unit": "bp",
      "quality": "V"
     }
@@ -247,6 +742,10 @@
     {
      "title": "irates.today: Oracle CDS tape",
      "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "CNBC, published 4 Dec 2026 4:13 AM ET, updated 5:04 PM ET: Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness (OpenAI spokesperson comments)",
+     "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
     }
    ]
   },
@@ -731,77 +1230,6 @@
    ]
   },
   {
-   "id": "oracle-project-jupiter-timeline-2026-12-01",
-   "tone": "negative",
-   "event_time": "2026-12-01",
-   "as_of": "2026-12-01",
-   "node": "Oracle / OpenAI",
-   "title": "Oracle says its Project Jupiter campus in New Mexico, where Oracle is the tenant and OpenAI is its named customer, can regain 'a clear path' to its originally expected delivery timelines only once all state and local power approvals are in place; it offers nearly $600m more in county benefits (V, Oracle statements 1 Dec 2026 and 23 Jan 2026)",
-   "relationship": "Oracle is the tenant of Project Jupiter and names OpenAI as the customer for the AI infrastructure it will deploy there (V, Oracle 23 Jan 2026). Oracle books that customer revenue only when capacity is delivered. A power-approval delay can push back lease starts and revenue while Oracle's debt-funded capex continues, and it widens the gap between contracted backlog and cash from the lab.",
-   "figures": [
-    {
-     "label": "Additional community benefits proposed",
-     "value": "~600",
-     "unit": "USD m",
-     "quality": "V"
-    },
-    {
-     "label": "Total direct benefits to the county",
-     "value": "~1.4",
-     "unit": "USD bn",
-     "quality": "V"
-    },
-    {
-     "label": "El Paso Electric bill credits",
-     "value": "540",
-     "unit": "USD m",
-     "quality": "V"
-    },
-    {
-     "label": "Oracle projections assume air permit and pipeline still to be approved",
-     "value": "as originally planned",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Air-permit decision deadline waived / 7 Dec hearing vacated",
-     "value": "23 Nov 2026 / 7 Dec 2026",
-     "unit": "date",
-     "quality": "U"
-    },
-    {
-     "label": "OpenAI named as customer; Oracle is the tenant",
-     "value": "Oracle 23 Jan 2026",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Doña Ana County commission vote on the new benefits package",
-     "value": "slated 8 Dec 2026; no vote yet",
-     "unit": "date",
-     "quality": "U"
-    }
-   ],
-   "sources": [
-    {
-     "title": "Oracle, 1 Dec 2026: Project Jupiter Proposes Nearly $600 Million Increase to the Community Benefits Package Agreement",
-     "url": "https://www.oracle.com/news/announcement/blog/project-jupiter-proposes-increase-to-the-community-benefits-package-agreement-2026-12-01/"
-    },
-    {
-     "title": "Oracle, 23 Jan 2026: Oracle Advances American AI Innovation and Local Economic Prosperity in New Mexico",
-     "url": "https://www.oracle.com/news/announcement/blog/oracle-advances-american-ai-innovation-in-new-mexico-2026-01-23/"
-    },
-    {
-     "title": "Yahoo Finance, 5 Nov 2026: OpenAI-Linked Oracle Data Center Reportedly Faces Fresh Power Permit Delay In New Mexico (secondary article citing a paywalled outlet)",
-     "url": "https://finance.yahoo.com/energy/articles/openai-linked-oracle-data-center-185408562.html"
-    },
-    {
-     "title": "Las Cruces Sun-News, 6 Nov 2026: Project Jupiter Dec. 7 air quality permit public hearing vacated",
-     "url": "https://www.lcsun-news.com/story/news/local/county/2026/11/06/project-jupiter-dec-7-air-quality-permit-public-hearing-vacated/92647602007/"
-    }
-   ]
-  },
-  {
    "id": "coreweave-cds-tape-2026-12-01",
    "tone": "positive",
    "event_time": "2026-12-01T22:00:00+01:00",
@@ -1126,6 +1554,77 @@
     {
      "title": "Reuters via Investing.com, 25 Nov 2026: Tradeweb data on CoreWeave Oct 2031 notes (74.23, 17.91% yield)",
      "url": "https://www.investing.com/news/stock-market-news/coreweave-bonds-plunge-as-2031-yield-surges-to-1791-shares-drop-10-5051151"
+    }
+   ]
+  },
+  {
+   "id": "oracle-project-jupiter-timeline-2026-12-01",
+   "tone": "negative",
+   "event_time": "2026-12-01",
+   "as_of": "2026-12-01",
+   "node": "Oracle / OpenAI",
+   "title": "Oracle says its Project Jupiter campus in New Mexico, where Oracle is the tenant and OpenAI is its named customer, can regain 'a clear path' to its originally expected delivery timelines only once all state and local power approvals are in place; it offers nearly $600m more in county benefits (V, Oracle statements 1 Dec 2026 and 23 Jan 2026)",
+   "relationship": "Oracle is the tenant of Project Jupiter and names OpenAI as the customer for the AI infrastructure it will deploy there (V, Oracle 23 Jan 2026). Oracle books that customer revenue only when capacity is delivered. A power-approval delay can push back lease starts and revenue while Oracle's debt-funded capex continues, and it widens the gap between contracted backlog and cash from the lab.",
+   "figures": [
+    {
+     "label": "Additional community benefits proposed",
+     "value": "~600",
+     "unit": "USD m",
+     "quality": "V"
+    },
+    {
+     "label": "Total direct benefits to the county",
+     "value": "~1.4",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "El Paso Electric bill credits",
+     "value": "540",
+     "unit": "USD m",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle projections assume air permit and pipeline still to be approved",
+     "value": "as originally planned",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Air-permit decision deadline waived / 7 Dec hearing vacated",
+     "value": "23 Nov 2026 / 7 Dec 2026",
+     "unit": "date",
+     "quality": "U"
+    },
+    {
+     "label": "OpenAI named as customer; Oracle is the tenant",
+     "value": "Oracle 23 Jan 2026",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Doña Ana County commission vote on the new benefits package",
+     "value": "slated 8 Dec 2026; no vote yet",
+     "unit": "date",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Oracle, 1 Dec 2026: Project Jupiter Proposes Nearly $600 Million Increase to the Community Benefits Package Agreement",
+     "url": "https://www.oracle.com/news/announcement/blog/project-jupiter-proposes-increase-to-the-community-benefits-package-agreement-2026-12-01/"
+    },
+    {
+     "title": "Oracle, 23 Jan 2026: Oracle Advances American AI Innovation and Local Economic Prosperity in New Mexico",
+     "url": "https://www.oracle.com/news/announcement/blog/oracle-advances-american-ai-innovation-in-new-mexico-2026-01-23/"
+    },
+    {
+     "title": "Yahoo Finance, 5 Nov 2026: OpenAI-Linked Oracle Data Center Reportedly Faces Fresh Power Permit Delay In New Mexico (secondary article citing a paywalled outlet)",
+     "url": "https://finance.yahoo.com/energy/articles/openai-linked-oracle-data-center-185408562.html"
+    },
+    {
+     "title": "Las Cruces Sun-News, 6 Nov 2026: Project Jupiter Dec. 7 air quality permit public hearing vacated",
+     "url": "https://www.lcsun-news.com/story/news/local/county/2026/11/06/project-jupiter-dec-7-air-quality-permit-public-hearing-vacated/92647602007/"
     }
    ]
   },
@@ -2640,7 +3139,7 @@
     },
     {
      "label": "Nvidia pre-funded warrants (11 Mar 2026)",
-     "value": 2.0,
+     "value": 2,
      "unit": "USD billion",
      "quality": "V"
     }
@@ -3156,7 +3655,7 @@
     },
     {
      "label": "Concurrent Class N placement",
-     "value": 26.0,
+     "value": 26,
      "unit": "USD billion",
      "quality": "V"
     },
@@ -3192,7 +3691,7 @@
     },
     {
      "label": "Q3 revenue",
-     "value": 17.0,
+     "value": 17,
      "unit": "USD billion",
      "quality": "V"
     },
@@ -3308,7 +3807,7 @@
     },
     {
      "label": "H1 net loss attributable to owners",
-     "value": 768.0,
+     "value": 768,
      "unit": "JPY billion",
      "quality": "V"
     },
@@ -3662,6 +4161,8 @@
   }
  ],
  "caveats": [
+  "7 Dec AM scan, updated after the independent check (source-check file mtime 05:51:57 Europe/Zurich 7 Dec). SoftBank 5y CDS about 585bp is U: a single paywalled provider's data, carried by Yahoo and Japan Times (same provider, not an independent second origin); there is no public swap-tape equivalent, and a 7 Dec Tokyo CDS level was unavailable. Dating is [WIDERSPRÜCHLICH, minor]: the syndication stamps the level at 06:30 Tokyo on 5 Dec (a Saturday); Japan Times calls the CDS Saturday and the 2033 retail-bond spread Friday, so 585bp is treated as the Friday 4 Dec close level as a data-provider value, not an exchange print. SoftBank equity ¥3,090 at 13:35 JST on 7 Dec vs ¥3,169 close on 4 Dec (−2.5%, d) is U, an intraday quote, not a close (per independent check). Oracle: a provider quote/mark-type composite of 384.87bp on 4 Dec was relayed by Reuters via Investing.com (U; that page was opened in this fold); the public tape print already on the feed is 391.5bp (V as displayed, two five-year prints, thin). The 6.6bp gap (d) reflects different methodology; the two figures are not averaged. The 2031 cash-bond yield of 8.47% is the same Reuters item, citing a bond-data provider (U). Oracle FQ2 FY27 results date is 14 Dec 2026 (V, Oracle IR FAQ, opened in this fold). No Oracle EDGAR filing since 20 Nov (V, CIK 0001341439). Nvidia: no 10-Q and no 8-K since the 4 Dec NT 10-Q (V, EDGAR, CIK 0001045810); the 10-Q remains due by Wed 9 Dec (d). Attorney General comments on 6 Dec (ABC News 'This Week', also CNBC) are V as quotes, with caution: they address present criminal evidence only, say probes continue, and do not speak to the SEC accounting questions or the overdue 10-Q. The restatement-risk piece is an Investing.com analysis (not a Reuters byline, not a company announcement). OpenAI ~$50bn ARR still has no independent second origin; a 4 Dec staff memo on top-line revenue and a one-day-annualised ads run rate are context only, not a second origin or a total-ARR figure. Paywalled originals (the SoftBank provider's own screen, WSJ pieces, the CDS provider's own screen) were not opened. Investing.com timestamps show no time zone. The independent check skipped a full followed-account screen, some article bodies, a fresh quote-page pull for NVDA/CRWV, and SoftBank IR pages. No 7 Dec CDS tape prints were fetched.",
+  "4 Dec post-close, rechecked 5 Dec 08:00-08:20 Zurich against primary documents. Nvidia's NT 10-Q is V from SEC EDGAR (accepted 22:45:13 Zurich on 4 Dec) and the filing text. The filing states no investigation findings, no quantified effect and no change to previously issued financial statements; what the investigation will find is unknown. It does not mention guarantees, OpenAI or any customer; the link to the loop is only that the Q3 10-Q, which updates guarantee, related-party and receivable disclosures, is not filed. Nvidia says it intends to file within the extension period, to Wed 9 Dec (d); that is an intention, not a commitment. No Nvidia 8-K since 23 Nov and no Item 4.02 (V, EDGAR). The 17 Aug 8-K calls the $105bn SB Energy/OpenAI cap 'residual value guaranties', while the 10-Q and CFO commentary call it credit support [WIDERSPRÜCHLICH naming]; the book is treated here as one instrument. Closes are V from Nasdaq and Yahoo daily bars (Oracle's Yahoo close stamp is 16:03:14 ET; the bar close matches). The NT 10-Q was filed after the cash close, so the 4 Dec closes do not reflect it. CDS values are V as displayed on one public aggregator of the SEC/DTCC tape: they are prints (2 to 4 five-year prints each), not marks, intraday timing is not shown, and the CoreWeave and Nvidia prints changed versus mid-session reads. OpenAI: the about $50bn figure still rests on one WSJ origin (U), and the WSJ original is paywalled and was not opened. CNBC's spokesperson quotes are first-hand from the CNBC page; its 'source familiar' line is not an official statement; the spokesperson's enterprise and user figures are company claims, unquantified or unverified. Google/TeraWulf: the backstop, 20-year term, 401 MW, investment-grade-for-three-months test and about $19bn of leases are V from TeraWulf's 4 Nov 8-K and press release; the about $5bn bond is U (FT via Reuters, which could not verify) and is not in the filings; five-year tenor and speculative-grade expectation are U; Reuters dateline Thursday vs GuruFocus Friday is unresolved. No 8-K from TeraWulf since 6 Nov or from CoreWeave since 10 Nov (V, EDGAR 5 Dec). A line that the WSJ said the IPO was delayed to 2027 is not attributed to the WSJ; it traces to a 1 Dec FT report via a CoinDesk relay (U, paywalled original not opened). CoreWeave Meta-backed loan: a 3 Dec Yahoo syndication of a paywalled wire describes priced terms (S+300, OID 98.75); no 8-K; not used as credit confirmation or as an all-clear. WSJ, FT and IFR originals remain unopened (paywalls).",
   "4 Dec on-demand (T-010, written 08:26 Zurich), independently checked by Recherche-Spezialist, file mtime 08:22 Europe/Zurich 4 Dec (a source check of the underlying reports). The OpenAI revenue item is U: it rests on one WSJ report citing people familiar, and every relay (Investing.com/Reuters, IBD, stockanalysis.com, X posts) traces to it; there is no independent second origin. Reuters said it could not immediately verify it. OpenAI has neither confirmed nor denied the figures; a spokesman statement relayed second-hand is a non-denial. The WSJ original is paywalled and was not opened; first public X posts are 03:01:54 and 03:07:02 Zurich (V timestamps), not the article's own time. Investing.com page stamps have no stated time zone (ET conversions are U); IBD's 11:04 PM ET (05:04 Zurich) is stated. Wording differs between reports: 'nearly 20% below' (WSJ via Investing.com/Reuters), '20% below, one source said' (IBD), 'a little under 20%' (co-author post, U). No internal outlook figure was published and none is derived here. Annualised revenue is a run rate, not recognised revenue. GPT-6.2's mixed reception is independently reported, but the link from GPT-6.2 to revenue rests on the WSJ alone. The roughly $750bn commitment figure is secondary and not reconciled with other commitment figures on this page. SoftBank Group and KOSPI closes are V; short-seller reports on SoftBank, profit-taking and the wider AI selloff are confounders. Overnight US indications (Robinhood via Wall Street Observer, 11:01 p.m. ET) are U, indications not closes; no 4 Dec US cash-session figure exists yet. No Oracle, CoreWeave or Nvidia 5y CDS print dated on or after the report; the tape lags and prints are thin, not marks. Equity moves are not credit confirmation. Tier: Watch (OpenAI, single node); overall Elevated unchanged; Critical not confirmed. The opacity of OpenAI's private numbers is itself a risk. Earlier data caveats below still apply. ",
   "4 Dec AM, updated after the independent check (source-check file mtime 05:47 CET). Project Jupiter: Oracle 1 Dec live page and the quoted 'clear path' passage and air-permit asterisk are V. OpenAI as customer and Oracle as tenant are V from Oracle's 23 Jan 2026 blog, not from the 1 Dec text, which does not name OpenAI. Delay not quantified; no Oracle 8-K since 20 Nov. Wording of the Watch does not call this Oracle's first statement on the campus: a force-majeure notice on the same campus was reported 24 Sep (press, unnamed sources). Waived 23 Nov deadline, vacated 7 Dec hearing, no new NMED date, Yucca Growth Infrastructure as applicant, and county vote slated 8 Dec are U from press. NMED docket and county agenda were not opened. CoreWeave loan SOFR+300 / 98.75 / orders >$10bn / 15.2% / ~$42.7bn net debt remain U; the report says proposed pricing and cites unnamed sources; not a print; no 8-K, allocation, close or Fitch final. Dalton V via Fitch. No primary was found for a named GPU-server assembler as loan counterparty, so none is listed. 3 Dec closes V on Yahoo and Finviz. CRWV 5y 1,114.4bp V as displayed (2 prints, about $4m notional, one aggregator); U as a mark. No Oracle 5y print since 30 Nov, no Nvidia 5y print since 25 Nov. Reuters/LSEG 2 Dec spread figures added as U dated context (free syndication; reuters.com not opened; zone of 12:02 a.m. not stated). Oracle +178bp is cash-bond spreads, not CDS, and is not credit confirmation of the Jupiter statement. NBIS Snowflake headline and NVDA shipment-halt headline U, not traced. OpenAI round/burn reports remain single-sourced. Model-implied CDS values are not used. Groundbrkr: no new post or mail.",
   "3 Dec PM, updated after the independent check (source-check file mtime 16:27 CET; the file header says 16:40). Oracle bondholder decision: order not read (NYSCEF 403, no public copy). Index No. 150612/2026 and the case caption are V from the Scott+Scott press release of 15 Jan 2026. Page wording is a decision filed 2 Dec (reported signed 1 Dec). The 'ruled Wednesday' wording is the Yahoo-syndicated paywalled report; signed-1-Dec comes from a little-known secondary that says it read the decision (U). Defendants, 1933 Act sections and the 14 Jan 2026 filing date remain U from secondaries. The $38bn later Texas/Wisconsin financing is U and is not attributed to the order (paywalled background 'preparing' vs 24/7 'obtained'; the secondary that says it read the decision does not cite $38bn). Plaintiffs' OpenAI / remaining-performance-obligation concentration figures are complaint allegations and are kept off page-facing text. No Oracle 8-K since 20 Nov; no comment or appeal reported. CoreWeave 5y 1,172.9bp on 2 Dec: decimal confirmed on the name page; still a thin single-aggregator tape, U as a mark. No 3 Dec 5y print for Oracle (last 361bp 30 Nov), Nvidia (last 148bp 25 Nov) or CoreWeave. No final CoreWeave Meta-backed loan pricing, spread, OID or 8-K as of the check; books were due 18:00 Zurich. Orders above $8bn and the ~7.6% vs ~15.7% yield comparison remain U. Six-year tenor U. Moody's Baa1 U. Intraday: ~10:19 ET scan snapshots and Finviz ~10:24 ET delayed quotes are both U; the later set is lower for all four; changes (d) vs V 2 Dec closes. Reported Nebius note reiteration is U and the note is not public; not treated as a driver of record. A reported Nvidia server-shipment halt was not traced and was not added. A reported stalled GPU loan with a proposed Nvidia backstop stays off the feed (U, paywalled origin). Page-facing fields do not name the paywalled outlet. Groundbrkr: no new post.",
