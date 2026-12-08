@@ -33,7 +33,7 @@
   "source": "Fed Staff Desk daily comment, public version, 3 Dec 2026",
   "text": "Bottom line. Financial conditions tightened and energy moved up; no US activity or inflation release in today’s manifests. The 10y Treasury rose 13 bp to 5.06% on 1 Dec (FRED DGS10), mostly real yield (+10 bp to 2.88%). The ACM split gives +3 bp term premium (0.66) and +4 bp expected path (4.36). Brent (FRED DCOILBRENTEU) is 98.28 $/bbl on 1 Dec, +6.48 (+7.1%, d) vs the last value in the pipeline (24 Nov, 91.80); it peaked at 99.91 on 27 Nov. Both move the inflation risk the same way as the staff’s upside tilt. Staff baseline unchanged (Page 13 Nov). December call unchanged: +25 bp ~87% / +50 ~10% / hold ~3% (own estimate, 30 Nov derivation, d). Kept on 3 Dec after a fit-check against the new data, not a full re-derivation. The call is consistent with market pricing, which also has +25 bp as the most likely outcome (licensed source, figures internal only); the desk–market gap is below the 25 pp threshold (d), so no flag. This is the staff view, not the committee’s projections (SEP 16 Sep)."
  },
- "nowcast_hint": "Model nowcasts are not official Reserve Bank or FOMC forecasts. Third-party inflation-nowcast model readings are omitted from this public page. The CPI, PCE and PPI research cards are the sealed figures from the Nowcasts page (October data, as of 11 Nov), not updated on 3 Dec.",
+ "nowcast_hint": "Model nowcasts are not official Reserve Bank or FOMC forecasts. Third-party inflation-nowcast model readings are omitted from this public page. The CPI, PCE and PPI research cards are the sealed figures for October (CPI frozen 10 Nov, PPI sealed 11 Nov, PCE stage B2 sealed 23 Nov) with the published actuals; the November CPI nowcast (provisional, unsealed) is on the Nowcasts page.",
  "nowcast_note": "GDPNow and the NY Fed Staff Nowcast are carried values (GDPNow from the 2 Dec run, NY Fed 27 Nov); neither changed in today’s manifests. Early-quarter GDPNow has high revision risk.",
  "nowcasts": [
   {
@@ -101,7 +101,7 @@
    "prior": "–",
    "source": "Own PCE bridge nowcast, sealed stage B2 (local hash chain record #4)",
    "as_of": "SEALED 23 Nov 2026 08:28 Zurich, stage B2",
-   "rationale": "SEALED 23 Nov 2026 08:28 Zurich, stage B2 (after CPI and the 13 Nov PPI); local hash chain, SHA a4a0693f… (d). Auditor sign-off GREEN 23 Nov 2026. Not certified, not an official forecast. BEA release: 25 Nov 2026.",
+   "rationale": "SEALED 23 Nov 2026 08:28 Zurich, stage B2 (after CPI and the 13 Nov PPI); local hash chain, SHA a4a0693f… (d). Auditor sign-off GREEN 23 Nov 2026. Not certified, not an official forecast. BEA released 25 Nov 2026 (actual: see card).",
    "headline": false,
    "kpi_group": "inflation_nowcast",
    "kpi_label": "PCE",
@@ -124,11 +124,17 @@
     "reference": "Oct 2026",
     "dateLabel": "BEA release 25 Nov 2026"
    },
-   "actual": null,
+   "actual": {
+    "headline_mm": 0.32,
+    "core_mm": 0.29,
+    "quality": "V",
+    "note": "BEA release 25 Nov 2026: derived (d) from FRED PCEPI / PCEPILFE index levels (pull 8 Dec): headline 0.32, core 0.29 m/m SA. Error vs B2 nowcast: +0.03 / +0.04 pp (d)."
+   },
    "card_notes": [
     "SEALED 23 Nov 2026 08:28 Zurich, stage B2 (after CPI and PPI): 0.346 / 0.330 % m/m, rounded to 1 dp +0.3 / +0.3; local hash chain, SHA a4a0693f… (d). Auditor GREEN 23 Nov. Not certified, not an official forecast.",
     "Unrounded: headline 0.3461 (80% band 0.213 … 0.479), core 0.3302 (band 0.195 … 0.466). y/y derived (d): headline 3.85, core 3.28.",
-    "B2 is 0.06 pp (headline) / 0.07 pp (core) below the earlier stage B1 of 11 Nov (0.41 / 0.40, kept as track record). October PPI first prints (13 Nov, preliminary, NSA, N1-adjusted in the model) replaced placeholders, mainly airfares and health care. About 11.0% (core 12.4%) of the weight has no price input this month. BEA release: 25 Nov 2026 14:30 Zurich (V)."
+    "B2 is 0.06 pp (headline) / 0.07 pp (core) below the earlier stage B1 of 11 Nov (0.41 / 0.40, kept as track record). October PPI first prints (13 Nov, preliminary, NSA, N1-adjusted in the model) replaced placeholders, mainly airfares and health care. About 11.0% (core 12.4%) of the weight has no price input this month. BEA release: 25 Nov 2026 14:30 Zurich (V).",
+    "Actual (BEA, 25 Nov; d from FRED index levels, pull 8 Dec): headline 0.32, core 0.29. Error vs B2: +0.03 / +0.04 pp (d)."
    ],
    "page_url": "../",
    "page_label": "Main nowcast page",
