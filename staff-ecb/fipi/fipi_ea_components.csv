@@ -1,0 +1,16 @@
+component_id,name,publisher,licence_register,internal_flag,info_date,ref_month,data_age_months,latest_value,unit,baseline_mean,baseline_sd,z_raw,z_capped,at_cap,weight,contribution,contribution_3_info_dates_earlier,change_3m,input_mode
+K1,Industry selling-price expectations,European Commission (DG ECFIN) / Eurostat,"public, credit EC/Eurostat","public, cite",2026-11-30,2026-11,0.0,25.0,balance,3.083333,5.473503,4.004139,3.0,1.0,0.083333,0.25,0.211879,0.038121,H2 info-date rule (see register lag rule)
+K2,Services price expectations,European Commission (DG ECFIN) / Eurostat,public,public,2026-11-30,2026-11,0.0,16.1,balance,5.094048,3.525786,3.12156,3.0,1.0,0.083333,0.25,0.201042,0.048958,H2 info-date rule (see register lag rule)
+K3,Retail price expectations,European Commission (DG ECFIN) / Eurostat,public,public,2026-11-30,2026-11,0.0,24.1,balance,3.821429,3.266702,6.207659,3.0,1.0,0.083333,0.25,0.25,0.0,H2 info-date rule (see register lag rule)
+R1_PPI,"Producer prices, intermediate goods",Eurostat (short-term statistics),public,public,2026-11-30,2026-09,2.0,4.249005,100×ln 6m chg,0.062951,1.229191,3.405535,3.0,1.0,0.125,0.375,0.375,0.0,H2 info-date rule (see register lag rule)
+R2_IMP,"Import prices, extra-euro-area",Eurostat (short-term statistics),public,public,2026-11-30,2026-09,2.0,5.935716,100×ln 6m chg,-0.761041,3.233535,2.071033,2.071033,0.0,0.125,0.258879,0.343215,-0.084335,H2 info-date rule (see register lag rule)
+K7,Services: labour as limiting factor,European Commission (DG ECFIN) / Eurostat,public,public,2026-11-30,2026-11,0.0,18.6,% of firms,12.989286,4.441698,1.263191,1.263191,0.0,0.083333,0.105266,0.150294,-0.045028,H2 info-date rule (see register lag rule)
+K8,Job vacancy / unemployment rate,"Eurostat (JVS, unemployment)",public,public,2026-11-30,2026-06,5.0,0.328125,ratio,0.189185,0.070042,1.983675,1.983675,0.0,0.083333,0.165306,0.186038,-0.020731,H2 info-date rule (see register lag rule)
+K9,ECB wage tracker (ex one-offs),ECB,"k
+K9    ECB public
+K9    ECB public
+Name: licence, dtype: str",public,2026-11-30,2026-11,0.0,2.830931,"% y/y, next-6m mean",1.635992,0.212318,5.628054,3.0,1.0,0.083333,0.25,0.25,0.0,H2 info-date rule (see register lag rule)
+K10,Energy (gas + Brent),"ICE Endex front-month gas (licensed vendor data, not shown); EIA via FRED (Brent)","LICENSED - INTERNAL ONLY (K10-A gas front month, vendor licence); K10-B Brent public",internal,2026-11-30,2026-10,1.0,,,,,2.121984,2.121984,0.0,0.083333,0.176832,0.169358,0.007474,H2 info-date rule (see register lag rule)
+K11,NY Fed supply chain (GSCPI),Federal Reserve Bank of New York,"public research, cite NY Fed","public, cite",2026-11-30,2026-10,1.0,1.261911,std. dev.,-0.220619,0.473551,3.130665,3.0,1.0,0.083333,0.25,0.206199,0.043801,H2 info-date rule (see register lag rule)
+K12,"Euro NEER-40, inverted 6m change",ECB,ECB public,public,2026-11-30,2026-10,1.0,2.56445,100×(−ln) 6m chg,-0.540034,3.352531,0.926012,0.926012,0.0,0.083333,0.077168,0.03405,0.043118,H2 info-date rule (see register lag rule)
+SUM,"Sum of contributions = FIPI-EA (H2, fixed baseline)",,,,2026-11-30,,,,,,,,,,1.0,2.408451,2.377073,0.031378,
