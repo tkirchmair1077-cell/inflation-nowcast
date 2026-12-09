@@ -581,6 +581,71 @@ footer{margin:10px 0 48px}
     <div class="card state-card" id="stateBox" style="margin-top:18px"></div>
   </section>
 
+  <!--REAL_RATES:BEGIN-->
+  <section id="real-rates" aria-labelledby="hRealRates">
+<style id="real-rates-css">
+  #real-rates{--rr-pce:#1d8a4e;--rr-pce-core:#7b3fa0}
+  html[data-theme="dark"] #real-rates{--rr-pce:#4cc08a;--rr-pce-core:#c79be0}
+  #real-rates .rr-intro{margin:0 0 14px;font-size:13px;color:var(--text-2);line-height:1.55;max-width:980px}
+  #real-rates .rr-card h3{margin:0 0 4px}
+  #real-rates .rr-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+  #real-rates .rr-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;min-width:0}
+  #real-rates .rr-kpi .l{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;line-height:1.3}
+  #real-rates .rr-kpi .v{display:block;font-size:17px;font-weight:650;letter-spacing:-.01em;margin-top:3px;color:var(--text)}
+  #real-rates .rr-kpi .s{display:block;font-size:11px;color:var(--text-3);margin-top:1px}
+  #real-rates .rr-kpi.hl{border-color:var(--border-strong)}
+  #real-rates .rr-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin:4px 0 6px}
+  #real-rates .rr-legend i{display:inline-block;width:22px;height:0;border-top:2.4px solid var(--navy);vertical-align:middle;margin-right:6px}
+  #real-rates .rr-legend i.c{border-top:2px dashed var(--amber)}
+  #real-rates .rr-legend i.p{border-top:2.4px solid var(--rr-pce)}
+  #real-rates .rr-legend i.pc{border-top:2.5px dotted var(--rr-pce-core)}
+  #real-rates .rr-svg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:var(--surface)}
+  #real-rates .rr-text{font-size:12.5px;color:var(--text-2);line-height:1.55;margin-top:10px}
+  #real-rates .rr-text p{margin:0 0 6px}
+  #real-rates .rr-text b{color:var(--text);font-weight:620}
+  #real-rates .rr-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0 4px}
+  #real-rates .rr-tbl th,#real-rates .rr-tbl td{padding:6px 6px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+  #real-rates .rr-tbl th{white-space:normal;vertical-align:bottom;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;border-bottom:1px solid var(--border-strong)}
+  #real-rates .rr-tbl th:first-child,#real-rates .rr-tbl td:first-child{text-align:left}
+  #real-rates .rr-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #real-rates .rr-credit{font-size:11.5px;color:var(--text-3);line-height:1.5;margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+  #real-rates .rr-credit p{margin:0 0 6px}
+  #real-rates .rr-vb{margin-top:18px;border:1px solid var(--amber);background:var(--amber-bg);border-radius:12px;padding:12px 16px;font-size:12px;line-height:1.55;color:var(--text)}
+  #real-rates .rr-vb h4{margin:0 0 6px;font-size:12.5px;font-weight:650}
+  #real-rates .rr-vb p{margin:0 0 6px}
+  #real-rates .rr-vb p:last-child{margin:0}
+  #real-rates .rr-files{font-size:11.5px;color:var(--text-3);margin-top:8px}
+  #real-rates .rr-files a{color:var(--accent)}
+  @media (max-width:900px){#real-rates .rr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:480px){#real-rates .rr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#real-rates .rr-kpi .v{font-size:15px}}
+</style>
+    <div class="sec-head"><h2 id="hRealRates">Naive real policy rate</h2><span class="hint">Policy rate minus y/y CPI · authors’ calculation (d) from official data · backward-looking</span></div>
+    <p class="rr-intro">Naive real policy rate = nominal policy rate minus the latest 12-month CPI inflation rate, in percentage points. It is not an expectations-based real rate and not a measure of the neutral rate. Policy rates and inflation rates are official <span class="q V">V</span>; the difference is an authors’ calculation <span class="q d">(d)</span>. Research construction, not a forecast and not a trade input.</p>
+    <div class="card rr-card" id="real-rates-snb">
+      <h3>Switzerland: naive real policy rate</h3>
+      <div class="sub">Policy rate minus 12-month CPI inflation · latest CPI month Nov 2026 · Dec 2016 to Nov 2026</div>
+      <div class="rr-kpis"><div class="rr-kpi"><span class="l">Policy rate</span><span class="v">0.00% <span class="q V">V</span></span><span class="s">SNB policy rate · in force since 20 Jun 2025</span></div><div class="rr-kpi"><span class="l">Headline CPI y/y</span><span class="v">1.4% <span class="q V">V</span></span><span class="s">Nov 2026</span></div><div class="rr-kpi"><span class="l">Core 1 y/y</span><span class="v">0.6% <span class="q V">V</span></span><span class="s">Nov 2026</span></div><div class="rr-kpi hl"><span class="l">Real policy rate, headline</span><span class="v">-1.40 pp <span class="q d">(d)</span></span><span class="s">0.00 − 1.4</span></div><div class="rr-kpi hl"><span class="l">Real policy rate, core</span><span class="v">-0.60 pp <span class="q d">(d)</span></span><span class="s">0.00 − 0.6</span></div></div>
+      <div class="rr-legend"><span><i></i>Real policy rate, headline CPI</span><span><i class="c"></i>Real policy rate, core CPI</span><span>Zero line = policy rate equals inflation</span></div>
+      <svg class="rr-svg" viewBox="0 0 640 330" role="img" aria-labelledby="rr-snb-t" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><title id="rr-snb-t">Switzerland: naive real policy rate, headline and core, Dec 2016 to Nov 2026</title><rect x="0" y="0" width="640" height="330" fill="var(--surface)"/><line x1="40" x2="582" y1="300.0" y2="300.0" stroke="var(--grid)" stroke-width="1"/><text x="34" y="304.0" text-anchor="end" font-size="13" fill="var(--text-3)">-4</text><line x1="40" x2="582" y1="243.2" y2="243.2" stroke="var(--grid)" stroke-width="1"/><text x="34" y="247.2" text-anchor="end" font-size="13" fill="var(--text-3)">-3</text><line x1="40" x2="582" y1="186.4" y2="186.4" stroke="var(--grid)" stroke-width="1"/><text x="34" y="190.4" text-anchor="end" font-size="13" fill="var(--text-3)">-2</text><line x1="40" x2="582" y1="129.6" y2="129.6" stroke="var(--grid)" stroke-width="1"/><text x="34" y="133.6" text-anchor="end" font-size="13" fill="var(--text-3)">-1</text><line x1="40" x2="582" y1="72.8" y2="72.8" stroke="var(--text-2)" stroke-width="1.6"/><text x="34" y="76.8" text-anchor="end" font-size="13" fill="var(--text-2)" font-weight="700">0</text><line x1="40" x2="582" y1="16.0" y2="16.0" stroke="var(--grid)" stroke-width="1"/><text x="34" y="20.0" text-anchor="end" font-size="13" fill="var(--text-3)">+1</text><text x="99.2" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2018</text><line x1="99.2" x2="99.2" y1="300" y2="304" stroke="var(--text-3)"/><text x="208.5" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2020</text><line x1="208.5" x2="208.5" y1="300" y2="304" stroke="var(--text-3)"/><text x="317.8" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2022</text><line x1="317.8" x2="317.8" y1="300" y2="304" stroke="var(--text-3)"/><text x="427.1" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2024</text><line x1="427.1" x2="427.1" y1="300" y2="304" stroke="var(--text-3)"/><text x="536.5" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2026</text><line x1="536.5" x2="536.5" y1="300" y2="304" stroke="var(--text-3)"/><path d="M40.0,98.4 L44.6,104.0 L49.1,104.0 L53.7,104.0 L58.2,109.7 L62.8,115.4 L67.3,109.7 L71.9,121.1 L76.4,121.1 L81.0,126.8 L85.5,126.8 L90.1,126.8 L94.7,132.4 L99.2,121.1 L103.8,115.4 L108.3,126.8 L112.9,126.8 L117.4,121.1 L122.0,126.8 L126.5,126.8 L131.1,132.4 L135.6,132.4 L140.2,138.1 L144.8,138.1 L149.3,138.1 L153.9,143.8 L158.4,143.8 L163.0,143.8 L167.5,143.8 L172.1,149.5 L176.6,149.5 L181.2,143.8 L185.7,138.1 L190.3,138.1 L194.9,126.8 L199.4,132.4 L204.0,138.1 L208.5,126.8 L213.1,126.8 L217.6,132.4 L222.2,121.1 L226.7,115.4 L231.3,121.1 L235.8,121.1 L240.4,121.1 L245.0,115.4 L249.5,126.8 L254.1,121.1 L258.6,115.4 L263.2,126.8 L267.7,126.8 L272.3,115.4 L276.8,126.8 L281.4,132.4 L285.9,132.4 L290.5,132.4 L295.1,143.8 L299.6,143.8 L304.2,149.5 L308.7,149.5 L313.3,155.2 L317.8,155.2 L322.4,177.9 L326.9,189.2 L331.5,189.2 L336.1,206.3 L340.6,177.9 L345.2,177.9 L349.7,194.9 L354.3,152.3 L358.8,146.6 L363.4,152.3 L367.9,118.2 L372.5,129.6 L377.0,123.9 L381.6,89.8 L386.2,84.2 L390.7,72.8 L395.3,58.6 L399.8,52.9 L404.4,47.2 L408.9,41.6 L413.5,52.9 L418.0,47.2 L422.6,52.9 L427.1,41.6 L431.7,35.9 L436.3,44.4 L440.8,55.8 L445.4,50.1 L449.9,58.6 L454.5,58.6 L459.0,64.3 L463.6,72.8 L468.1,67.1 L472.7,67.1 L477.2,84.2 L481.8,89.8 L486.4,89.8 L490.9,115.4 L495.5,104.0 L500.0,98.4 L504.6,118.2 L509.1,118.2 L513.7,106.9 L518.2,106.9 L522.8,101.2 L527.3,95.5 L531.9,101.2 L536.5,101.2 L541.0,95.5 L545.6,95.5 L550.1,89.8 L554.7,89.8 L559.2,89.8 L563.8,89.8 L568.3,95.5 L572.9,101.2 L577.4,101.2 L582.0,106.9" fill="none" stroke="var(--amber)" stroke-width="2.0" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.0,115.4 L44.6,132.4 L49.1,149.5 L53.7,149.5 L58.2,138.1 L62.8,143.8 L67.3,126.8 L71.9,132.4 L76.4,143.8 L81.0,155.2 L85.5,155.2 L90.1,160.8 L94.7,160.8 L99.2,155.2 L103.8,149.5 L108.3,160.8 L112.9,160.8 L117.4,172.2 L122.0,177.9 L126.5,183.6 L131.1,183.6 L135.6,172.2 L140.2,177.9 L144.8,166.5 L149.3,155.2 L153.9,149.5 L158.4,149.5 L163.0,155.2 L167.5,155.2 L172.1,149.5 L176.6,149.5 L181.2,132.4 L185.7,132.4 L190.3,121.1 L194.9,98.4 L199.4,109.7 L204.0,126.8 L208.5,126.8 L213.1,109.7 L217.6,87.0 L222.2,52.9 L226.7,41.6 L231.3,41.6 L235.8,64.3 L240.4,64.3 L245.0,70.0 L249.5,81.3 L254.1,75.6 L258.6,70.0 L263.2,87.0 L267.7,87.0 L272.3,104.0 L276.8,132.4 L281.4,149.5 L285.9,149.5 L290.5,155.2 L295.1,166.5 L299.6,166.5 L304.2,183.6 L308.7,200.6 L313.3,200.6 L317.8,206.3 L322.4,240.4 L326.9,251.7 L331.5,257.4 L336.1,280.1 L340.6,280.1 L345.2,280.1 L349.7,285.8 L354.3,231.8 L358.8,214.8 L363.4,214.8 L367.9,175.0 L372.5,203.4 L377.0,209.1 L381.6,152.3 L386.2,135.3 L390.7,112.6 L395.3,70.0 L399.8,64.3 L404.4,64.3 L408.9,70.0 L413.5,70.0 L418.0,52.9 L422.6,70.0 L427.1,47.2 L431.7,41.6 L436.3,44.4 L440.8,67.1 L445.4,67.1 L449.9,75.6 L454.5,75.6 L459.0,64.3 L463.6,61.4 L468.1,50.1 L472.7,55.8 L477.2,78.5 L481.8,67.1 L486.4,61.4 L490.9,75.6 L495.5,58.6 L500.0,52.9 L504.6,78.5 L509.1,84.2 L513.7,84.2 L518.2,84.2 L522.8,78.5 L527.3,72.8 L531.9,78.5 L536.5,78.5 L541.0,78.5 L545.6,89.8 L550.1,106.9 L554.7,106.9 L559.2,101.2 L563.8,95.5 L568.3,118.2 L572.9,129.6 L577.4,158.0 L582.0,152.3" fill="none" stroke="var(--navy)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="582.0" cy="106.9" r="3.4" fill="var(--amber)"/><text x="589.0" y="110.9" font-size="13.5" font-weight="700" fill="var(--amber)">-0.60</text><circle cx="582.0" cy="152.3" r="3.4" fill="var(--navy)"/><text x="589.0" y="156.3" font-size="13.5" font-weight="700" fill="var(--navy)">-1.40</text></svg>
+      <div class="rr-text">
+        <p><b>Definition (d):</b> policy rate (SNB policy rate, month-end level) − y/y rate of Swiss CPI (LIK), all items, y/y. The core variant subtracts Swiss core inflation 1 (BFS), y/y instead. A month without an official value stays n/a; nothing is interpolated or carried forward.</p>
+        <p>The Swiss CPI for November 2026 (+1.4% y/y, core 1 +0.6%) comes from the BFS press release of 2 Dec 2026, because the SNB data-portal cube (published 23 Nov 2026) does not carry it yet. Core 1 is the BFS measure excluding fresh and seasonal products, energy and fuels; the SNB trimmed-mean measure is not used.</p><p>Before June 2019 the SNB had no policy rate; the chart uses the midpoint (−0.75%) of its three-month Libor target range, which equals the policy rate set in June 2019.</p>
+      </div>
+      <div class="rr-tblwrap"><table class="rr-tbl"><tr><th>Month</th><th>Policy rate %</th><th>CPI y/y %</th><th>Core y/y %</th><th>Real, headline pp</th><th>Real, core pp</th></tr><tr><td>Nov 2026</td><td>0.00</td><td>1.4</td><td>0.6</td><td>-1.40</td><td>-0.60</td></tr><tr><td>Oct 2026</td><td>0.00</td><td>1.5</td><td>0.5</td><td>-1.50</td><td>-0.50</td></tr><tr><td>Sep 2026</td><td>0.00</td><td>1.0</td><td>0.5</td><td>-1.00</td><td>-0.50</td></tr><tr><td>Aug 2026</td><td>0.00</td><td>0.8</td><td>0.4</td><td>-0.80</td><td>-0.40</td></tr><tr><td>Jul 2026</td><td>0.00</td><td>0.4</td><td>0.3</td><td>-0.40</td><td>-0.30</td></tr><tr><td>Jun 2026</td><td>0.00</td><td>0.5</td><td>0.3</td><td>-0.50</td><td>-0.30</td></tr></table></div>
+      <div class="rr-credit">
+        <p><b>Policy rate source:</b> Swiss National Bank, data portal, SNB policy rate (cubes snboffzisa, snbgwdzid); before June 2019 the midpoint of the three-month CHF Libor target range.</p>
+        <p><b>Inflation source:</b> Swiss Federal Statistical Office (BFS), national consumer price index (LIK) and core inflation 1 (excl. fresh and seasonal products, energy and fuels), via the SNB data portal cube plkoprinfla; latest month from the BFS press release.</p>
+        <p>Data pulled 9 Dec 2026; every fetch is logged in the shared retrieval log. Official series only; no licensed vendor data.</p>
+      </div>
+      <div class="rr-vb">
+        <h4>⚠ Data and sources – caveats (naive real policy rate)</h4>
+        <p>This is a naive, backward-looking measure: it uses last observed inflation, not expected inflation, and the policy rate can move after the CPI month. Official inputs are <b>V</b>; the real-rate difference is an authors' calculation <b>(d)</b>. Missing official values are <b>n/a</b>. Nothing here is a recommendation.</p>
+      </div>
+      <div class="rr-files">Monthly series: <a href="real_rates/real_policy_rate_snb.csv" target="_blank" rel="noopener">real_policy_rate_snb.csv</a></div>
+    </div>
+  </section>
+<!--REAL_RATES:END-->
+
   <section id="staff">
     <div class="sec-head"><h2 id="hStaff">2 · Staff view</h2><span class="hint" id="hintStaff"></span></div>
     <div class="card">

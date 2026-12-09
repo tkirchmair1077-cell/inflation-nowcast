@@ -369,6 +369,70 @@ footer{margin:10px 0 48px}
     </div>
   </section>
 <!--BREADTH:END-->
+  <!--REAL_RATES:BEGIN-->
+  <section id="real-rates" aria-labelledby="hRealRates">
+<style id="real-rates-css">
+  #real-rates{--rr-pce:#1d8a4e;--rr-pce-core:#7b3fa0}
+  html[data-theme="dark"] #real-rates{--rr-pce:#4cc08a;--rr-pce-core:#c79be0}
+  #real-rates .rr-intro{margin:0 0 14px;font-size:13px;color:var(--text-2);line-height:1.55;max-width:980px}
+  #real-rates .rr-card h3{margin:0 0 4px}
+  #real-rates .rr-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+  #real-rates .rr-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;min-width:0}
+  #real-rates .rr-kpi .l{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;line-height:1.3}
+  #real-rates .rr-kpi .v{display:block;font-size:17px;font-weight:650;letter-spacing:-.01em;margin-top:3px;color:var(--text)}
+  #real-rates .rr-kpi .s{display:block;font-size:11px;color:var(--text-3);margin-top:1px}
+  #real-rates .rr-kpi.hl{border-color:var(--border-strong)}
+  #real-rates .rr-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin:4px 0 6px}
+  #real-rates .rr-legend i{display:inline-block;width:22px;height:0;border-top:2.4px solid var(--navy);vertical-align:middle;margin-right:6px}
+  #real-rates .rr-legend i.c{border-top:2px dashed var(--amber)}
+  #real-rates .rr-legend i.p{border-top:2.4px solid var(--rr-pce)}
+  #real-rates .rr-legend i.pc{border-top:2.5px dotted var(--rr-pce-core)}
+  #real-rates .rr-svg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:var(--surface)}
+  #real-rates .rr-text{font-size:12.5px;color:var(--text-2);line-height:1.55;margin-top:10px}
+  #real-rates .rr-text p{margin:0 0 6px}
+  #real-rates .rr-text b{color:var(--text);font-weight:620}
+  #real-rates .rr-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0 4px}
+  #real-rates .rr-tbl th,#real-rates .rr-tbl td{padding:6px 6px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+  #real-rates .rr-tbl th{white-space:normal;vertical-align:bottom;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;border-bottom:1px solid var(--border-strong)}
+  #real-rates .rr-tbl th:first-child,#real-rates .rr-tbl td:first-child{text-align:left}
+  #real-rates .rr-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #real-rates .rr-credit{font-size:11.5px;color:var(--text-3);line-height:1.5;margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+  #real-rates .rr-credit p{margin:0 0 6px}
+  #real-rates .rr-vb{margin-top:18px;border:1px solid var(--amber);background:var(--amber-bg);border-radius:12px;padding:12px 16px;font-size:12px;line-height:1.55;color:var(--text)}
+  #real-rates .rr-vb h4{margin:0 0 6px;font-size:12.5px;font-weight:650}
+  #real-rates .rr-vb p{margin:0 0 6px}
+  #real-rates .rr-vb p:last-child{margin:0}
+  #real-rates .rr-files{font-size:11.5px;color:var(--text-3);margin-top:8px}
+  #real-rates .rr-files a{color:var(--accent)}
+  @media (max-width:900px){#real-rates .rr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:480px){#real-rates .rr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#real-rates .rr-kpi .v{font-size:15px}}
+</style>
+    <div class="sec-head"><h2 id="hRealRates">Naive real policy rate</h2><span class="hint">Policy rate minus y/y CPI · authors’ calculation (d) from official data · backward-looking</span></div>
+    <p class="rr-intro">Naive real policy rate = nominal policy rate minus the latest 12-month CPI inflation rate, in percentage points. It is not an expectations-based real rate and not a measure of the neutral rate. Policy rates and inflation rates are official <span class="q V">V</span>; the difference is an authors’ calculation <span class="q d">(d)</span>. Research construction, not a forecast and not a trade input.</p>
+    <div class="card rr-card" id="real-rates-boe">
+      <h3>United Kingdom: naive real policy rate</h3>
+      <div class="sub">Policy rate minus 12-month CPI inflation · latest CPI month Oct 2026 · Nov 2016 to Oct 2026</div>
+      <div class="rr-kpis"><div class="rr-kpi"><span class="l">Policy rate</span><span class="v">4.00% <span class="q V">V</span></span><span class="s">Bank Rate · in force since 5 Nov 2026</span></div><div class="rr-kpi"><span class="l">Headline CPI y/y</span><span class="v">3.6% <span class="q V">V</span></span><span class="s">Oct 2026</span></div><div class="rr-kpi"><span class="l">Core y/y</span><span class="v">2.8% <span class="q V">V</span></span><span class="s">Oct 2026</span></div><div class="rr-kpi hl"><span class="l">Real policy rate, headline</span><span class="v">+0.40 pp <span class="q d">(d)</span></span><span class="s">4.00 − 3.6</span></div><div class="rr-kpi hl"><span class="l">Real policy rate, core</span><span class="v">+1.20 pp <span class="q d">(d)</span></span><span class="s">4.00 − 2.8</span></div></div>
+      <div class="rr-legend"><span><i></i>Real policy rate, headline CPI</span><span><i class="c"></i>Real policy rate, core CPI</span><span>Zero line = policy rate equals inflation</span></div>
+      <svg class="rr-svg" viewBox="0 0 640 330" role="img" aria-labelledby="rr-boe-t" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><title id="rr-boe-t">United Kingdom: naive real policy rate, headline and core, Nov 2016 to Oct 2026</title><rect x="0" y="0" width="640" height="330" fill="var(--surface)"/><line x1="40" x2="582" y1="300.0" y2="300.0" stroke="var(--grid)" stroke-width="1"/><text x="34" y="304.0" text-anchor="end" font-size="13" fill="var(--text-3)">-10</text><line x1="40" x2="582" y1="259.4" y2="259.4" stroke="var(--grid)" stroke-width="1"/><text x="34" y="263.4" text-anchor="end" font-size="13" fill="var(--text-3)">-8</text><line x1="40" x2="582" y1="218.9" y2="218.9" stroke="var(--grid)" stroke-width="1"/><text x="34" y="222.9" text-anchor="end" font-size="13" fill="var(--text-3)">-6</text><line x1="40" x2="582" y1="178.3" y2="178.3" stroke="var(--grid)" stroke-width="1"/><text x="34" y="182.3" text-anchor="end" font-size="13" fill="var(--text-3)">-4</text><line x1="40" x2="582" y1="137.7" y2="137.7" stroke="var(--grid)" stroke-width="1"/><text x="34" y="141.7" text-anchor="end" font-size="13" fill="var(--text-3)">-2</text><line x1="40" x2="582" y1="97.1" y2="97.1" stroke="var(--text-2)" stroke-width="1.6"/><text x="34" y="101.1" text-anchor="end" font-size="13" fill="var(--text-2)" font-weight="700">0</text><line x1="40" x2="582" y1="56.6" y2="56.6" stroke="var(--grid)" stroke-width="1"/><text x="34" y="60.6" text-anchor="end" font-size="13" fill="var(--text-3)">+2</text><line x1="40" x2="582" y1="16.0" y2="16.0" stroke="var(--grid)" stroke-width="1"/><text x="34" y="20.0" text-anchor="end" font-size="13" fill="var(--text-3)">+4</text><text x="103.8" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2018</text><line x1="103.8" x2="103.8" y1="300" y2="304" stroke="var(--text-3)"/><text x="213.1" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2020</text><line x1="213.1" x2="213.1" y1="300" y2="304" stroke="var(--text-3)"/><text x="322.4" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2022</text><line x1="322.4" x2="322.4" y1="300" y2="304" stroke="var(--text-3)"/><text x="431.7" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2024</text><line x1="431.7" x2="431.7" y1="300" y2="304" stroke="var(--text-3)"/><text x="541.0" y="321" text-anchor="middle" font-size="13" fill="var(--text-3)">2026</text><line x1="541.0" x2="541.0" y1="300" y2="304" stroke="var(--text-3)"/><path d="M40.0,120.5 L44.6,124.5 L49.1,124.5 L53.7,132.6 L58.2,128.6 L62.8,140.8 L67.3,144.8 L71.9,140.8 L76.4,140.8 L81.0,146.8 L85.5,146.8 L90.1,146.8 L94.7,141.8 L99.2,137.7 L103.8,141.8 L108.3,135.7 L112.9,133.7 L117.4,129.6 L122.0,129.6 L126.5,125.5 L131.1,125.5 L135.6,124.5 L140.2,120.5 L144.8,120.5 L149.3,118.4 L153.9,120.5 L158.4,120.5 L163.0,118.4 L167.5,118.4 L172.1,118.4 L176.6,116.4 L181.2,118.4 L185.7,120.5 L190.3,112.4 L194.9,116.4 L199.4,116.4 L204.0,116.4 L208.5,110.3 L213.1,114.4 L217.6,116.4 L222.2,127.6 L226.7,123.5 L231.3,119.5 L235.8,123.5 L240.4,131.6 L245.0,113.4 L249.5,121.5 L254.1,125.5 L258.6,117.4 L263.2,123.5 L267.7,123.5 L272.3,113.4 L276.8,117.4 L281.4,121.5 L285.9,135.7 L290.5,141.8 L295.1,131.6 L299.6,158.0 L304.2,153.9 L308.7,164.1 L313.3,176.3 L317.8,177.3 L322.4,181.3 L326.9,192.5 L331.5,197.6 L336.1,207.7 L340.6,196.5 L345.2,189.4 L349.7,197.6 L354.3,189.4 L358.8,183.4 L363.4,183.4 L367.9,164.1 L372.5,153.9 L377.0,143.8 L381.6,141.8 L386.2,136.7 L390.7,148.9 L395.3,149.9 L399.8,135.7 L404.4,135.7 L408.9,116.4 L413.5,114.4 L418.0,106.3 L422.6,94.1 L427.1,94.1 L431.7,94.1 L436.3,81.9 L440.8,75.8 L445.4,69.8 L449.9,61.6 L454.5,61.6 L459.0,57.6 L463.6,68.7 L468.1,60.6 L472.7,62.7 L477.2,71.8 L481.8,65.7 L486.4,75.8 L490.9,76.9 L495.5,74.8 L500.0,82.9 L504.6,81.9 L509.1,86.0 L513.7,88.0 L518.2,89.0 L522.8,87.0 L527.3,85.0 L531.9,80.9 L536.5,86.0 L541.0,84.0 L545.6,86.0 L550.1,84.0 L554.7,71.8 L559.2,73.8 L563.8,73.8 L568.3,73.8 L572.9,73.8 L577.4,77.9 L582.0,72.8" fill="none" stroke="var(--amber)" stroke-width="2.0" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/><path d="M40.0,116.4 L44.6,124.5 L49.1,128.6 L53.7,138.7 L58.2,138.7 L62.8,146.8 L67.3,150.9 L71.9,144.8 L76.4,144.8 L81.0,150.9 L85.5,152.9 L90.1,152.9 L94.7,149.9 L99.2,147.9 L103.8,147.9 L108.3,141.8 L112.9,137.7 L117.4,135.7 L122.0,135.7 L126.5,135.7 L131.1,137.7 L135.6,136.7 L140.2,130.6 L144.8,130.6 L149.3,128.6 L153.9,124.5 L158.4,118.4 L163.0,120.5 L167.5,120.5 L172.1,124.5 L176.6,122.5 L181.2,122.5 L185.7,124.5 L190.3,116.4 L194.9,116.4 L199.4,112.4 L204.0,112.4 L208.5,108.3 L213.1,118.4 L217.6,116.4 L222.2,125.5 L226.7,111.3 L231.3,105.3 L235.8,107.3 L240.4,115.4 L245.0,99.2 L249.5,105.3 L254.1,109.3 L258.6,101.2 L263.2,107.3 L267.7,109.3 L272.3,103.2 L276.8,109.3 L281.4,125.5 L285.9,137.7 L290.5,145.8 L295.1,135.7 L299.6,160.0 L304.2,158.0 L308.7,180.3 L313.3,198.6 L317.8,201.6 L322.4,203.6 L326.9,212.8 L331.5,223.9 L336.1,264.5 L340.6,261.5 L345.2,262.5 L349.7,276.7 L354.3,262.5 L358.8,256.4 L363.4,276.7 L367.9,253.3 L372.5,239.1 L377.0,231.0 L381.6,227.0 L386.2,215.8 L390.7,187.4 L395.3,182.3 L399.8,156.0 L404.4,133.7 L408.9,126.6 L413.5,126.6 L418.0,84.0 L422.6,69.8 L427.1,71.8 L431.7,71.8 L436.3,59.6 L440.8,55.6 L445.4,37.3 L449.9,31.2 L454.5,31.2 L459.0,35.3 L463.6,40.3 L468.1,30.2 L472.7,42.4 L477.2,53.5 L481.8,51.5 L486.4,61.6 L490.9,62.7 L495.5,58.6 L500.0,76.9 L504.6,79.9 L509.1,84.0 L513.7,88.0 L518.2,93.1 L522.8,93.1 L527.3,89.0 L531.9,80.9 L536.5,90.0 L541.0,81.9 L545.6,81.9 L550.1,88.0 L554.7,77.9 L559.2,77.9 L563.8,73.8 L568.3,79.9 L572.9,84.0 L577.4,92.1 L582.0,89.0" fill="none" stroke="var(--navy)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="582.0" cy="72.8" r="3.4" fill="var(--amber)"/><text x="589.0" y="76.8" font-size="13.5" font-weight="700" fill="var(--amber)">+1.20</text><circle cx="582.0" cy="89.0" r="3.4" fill="var(--navy)"/><text x="589.0" y="93.0" font-size="13.5" font-weight="700" fill="var(--navy)">+0.40</text></svg>
+      <div class="rr-text">
+        <p><b>Definition (d):</b> policy rate (Official Bank Rate, month-end level) − y/y rate of UK CPI, all items (annual rate). The core variant subtracts UK CPI excl. energy, food, alcohol and tobacco (12-month rate) instead. A month without an official value stays n/a; nothing is interpolated or carried forward.</p>
+        <p>Bank Rate was raised on 5 Nov 2026; the October CPI (released 18 Nov 2026) refers to a month before that hike, so the last chart point already uses the current 4.00%. On the rate in force at the end of October (3.75%), the real headline rate was +0.15 pp. The November CPI is due on 16 Dec 2026.</p>
+      </div>
+      <div class="rr-tblwrap"><table class="rr-tbl"><tr><th>Month</th><th>Policy rate %</th><th>CPI y/y %</th><th>Core y/y %</th><th>Real, headline pp</th><th>Real, core pp</th></tr><tr><td>Oct 2026</td><td>4.00</td><td>3.6</td><td>2.8</td><td>+0.40</td><td>+1.20</td></tr><tr><td>Sep 2026</td><td>3.75</td><td>3.5</td><td>2.8</td><td>+0.25</td><td>+0.95</td></tr><tr><td>Aug 2026</td><td>3.75</td><td>3.1</td><td>2.6</td><td>+0.65</td><td>+1.15</td></tr><tr><td>Jul 2026</td><td>3.75</td><td>2.9</td><td>2.6</td><td>+0.85</td><td>+1.15</td></tr><tr><td>Jun 2026</td><td>3.75</td><td>2.6</td><td>2.6</td><td>+1.15</td><td>+1.15</td></tr><tr><td>May 2026</td><td>3.75</td><td>2.8</td><td>2.6</td><td>+0.95</td><td>+1.15</td></tr></table></div>
+      <div class="rr-credit">
+        <p><b>Policy rate source:</b> Bank of England, Official Bank Rate, Interactive Database series IUDBEDR.</p>
+        <p><b>Inflation source:</b> Office for National Statistics, Consumer Price Inflation (MM23), series D7G7 (all items annual rate) and DKO8 (excluding energy, food, alcoholic beverages and tobacco, 12-month rate).</p>
+        <p>Data pulled 9 Dec 2026; every fetch is logged in the shared retrieval log. Official series only; no licensed vendor data.</p>
+      </div>
+      <div class="rr-vb">
+        <h4>⚠ Data and sources – caveats (naive real policy rate)</h4>
+        <p>This is a naive, backward-looking measure: it uses last observed inflation, not expected inflation, and the policy rate can move after the CPI month. Official inputs are <b>V</b>; the real-rate difference is an authors' calculation <b>(d)</b>. Missing official values are <b>n/a</b>. Nothing here is a recommendation.</p>
+      </div>
+      <div class="rr-files">Monthly series: <a href="real_rates/real_policy_rate_boe.csv" target="_blank" rel="noopener">real_policy_rate_boe.csv</a></div>
+    </div>
+  </section>
+<!--REAL_RATES:END-->
 
 <!--BASE_EFFECT:BEGIN-->
   <section id="base-effect" aria-labelledby="hBaseEffect">
