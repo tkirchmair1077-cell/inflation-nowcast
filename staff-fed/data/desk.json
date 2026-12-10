@@ -21,17 +21,17 @@
  "freshness": {
   "status": "current",
   "dot": "amber",
-  "label": "Commentary 9 Dec 2026, ~06:47 Europe/Zurich",
-  "banner": "<b>Commentary as of 9 Dec 2026, ~06:47 Europe/Zurich.</b> Data run: manifest 20261209T051328Z_daily (06:13 Europe/Zurich; status \"failed\", whose only failure is FIPI-EA (ECB page, non-blocking warning). Leading-indicator and 10-year charts are dated in their own captions; sections outside the written staff view (part 1) and the staff view detail keep their own dates.",
-  "data_refreshed_at": "2026-12-03T06:12:00",
-  "data_refreshed_display": "3 Dec 2026, 06:12 Europe/Zurich (one blocking failure: 10y_pull)",
+  "label": "Data refreshed 10 Dec 2026, 06:12 Europe/Zurich",
+  "banner": "<b>Data refreshed 10 Dec 2026, 06:12 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026, ~06:30 Europe/Zurich (2.1 Summary; FOMC section 9 Dec).</span> Data run: manifest 20261210T050936Z_daily (06:12 Europe/Zurich; status \"ok_with_warnings\", whose only warning is FIPI-EA (ECB page, non-blocking). Leading-indicator and 10-year charts are dated in their own captions; sections outside the written staff view (part 1) and the staff view detail keep their own dates.",
+  "data_refreshed_at": "2026-12-10T06:12:31",
+  "data_refreshed_display": "10 Dec 2026, 06:12 Europe/Zurich",
   "commentary_older_badge": ""
  },
  "summary": {
   "heading": "Current state (9 Dec 2026)",
   "as_of": "2026-12-09T06:47:00+01:00",
   "source": "Fed Staff Desk daily comment, public version, 9 Dec 2026",
-  "text": "Bottom line. Material tracker move: the Atlanta Fed GDPNow estimate for Q4 2026 fell to 1.61% SAAR from 3.10% (FRED GDPNOW, obs 2026-10-01; prior value as of the 2 Dec run). The new run date is not in the FRED series (U). That puts GDPNow 1.4 pp below the staff Q4 baseline of 3.0 (d). Rates barely moved: 10y 5.01% (DGS10, 7 Dec; Treasury CMT 5.01, 8 Dec). The ACM term premium rose 4 bp to 0.67 and real yields were flat. Staff baseline unchanged pending review. Call for today’s FOMC (decision 20:00 Zurich): +25 bp ~85% / hold ~12% / +50 bp ~3% (d), trimmed from 90/6/4 because the growth condition is weaker. This is the staff view, not the committee’s SEP (16 Sep; new SEP tonight)."
+  "text": "Bottom line. Material tracker move: the Atlanta Fed GDPNow estimate for Q4 2026 fell to 1.61% SAAR from 3.10% (FRED GDPNOW, obs 2026-10-01; prior value as of the 2 Dec run). The new run date is not in the FRED series (U). That puts GDPNow 1.4 pp below the staff Q4 baseline of 3.0 (d). Rates barely moved: 10y 5.01% (DGS10, 7 Dec; Treasury CMT 5.01, 8 Dec). The ACM term premium rose 4 bp to 0.67 and real yields were flat. Staff baseline unchanged pending review. FOMC 9 Dec: +25 bp to 4.00–4.25%, 12-0, as in the pre-meeting call (+25 bp ~85%, d); January 2027 call: hold ~65% / +25 bp ~32% / cut ~3% (d). This is the staff view, not the committee’s SEP (9 Dec)."
  },
  "nowcast_hint": "Model nowcasts are not official Reserve Bank or FOMC forecasts. Third-party inflation-nowcast model readings are omitted from this public page. The CPI, PCE and PPI research cards are the sealed figures (CPI frozen Nov 2026, PPI sealed Oct 2026, PCE stage B2 sealed Oct 2026) with the published actuals where available; the provisional unsealed CPI nowcast is on the Nowcasts page.",
  "nowcast_note": "GDPNow and the NY Fed Staff Nowcast are carried values (GDPNow from the 2 Dec run, NY Fed 27 Nov); neither changed in today’s manifests. Early-quarter GDPNow has high revision risk.",
@@ -289,19 +289,19 @@
    "id": "funds",
    "category": "policy",
    "variable": "Federal funds target range / staff year-end midpoint",
-   "value": "3.75–4.00",
+   "value": "4.00–4.25",
    "unit": "%",
    "quality": "V",
-   "status": "Dec call: +25 bp ~85% / hold ~12% / +50 bp ~3% (d)",
-   "period": "Current (28 Oct decision) / 2026 year-end",
+   "status": "Decided 9 Dec: +25 bp, 12-0 (as in the staff call). Next: Jan 2027 call hold ~65% / +25 bp ~32% / cut ~3% (d)",
+   "period": "Current (9 Dec decision) / 2026 year-end",
    "interval": "–",
-   "prior": "Held 28 Oct, 10–2",
-   "source": "Fed statement, V; staff call own estimate",
-   "as_of": "",
-   "rationale": "",
+   "prior": "3.75–4.00 (held 28 Oct, 10–2)",
+   "source": "Fed statement 9 Dec, V; Jan call own estimate (d)",
+   "as_of": "Decision 9 Dec 2026, 20:00 Europe/Zurich; Jan call 9 Dec ~22:30",
+   "rationale": "Pre-meeting call was +25 bp ~85% / hold ~12% / +50 bp ~3% (d); outcome +25 bp. Jan call is a press-conference-informed own estimate (d), not yet re-derived with speakers, barometer or market pricing.",
    "headline": true,
    "kpi_label": "Policy rate",
-   "kpi_note": "3.75–4.00% · Dec call +25 bp ~85% (d, 9 Dec)"
+   "kpi_note": "4.00–4.25% · 9 Dec: +25 bp, 12-0 · Jan call hold ~65% (d)"
   }
  ],
  "baseline_hint": "Unchanged vs the Page of 13 Nov (3 Dec comment). The official column is the FOMC SEP of 16 Sep (medians). Rows the 3 Dec comment does not restate are not shown.",
@@ -470,16 +470,17 @@
  ],
  "staff_hint": "9 Dec 2026 comment: drivers, risk balance and the daily call-fit check. Staff-style view, not Fed Board staff work and not the FOMC SEP.",
  "staff_view": {
-  "lead": "December call for the 9 Dec FOMC: +25 bp ~85% / hold ~12% / +50 bp ~3% (d).  Market top outcome also +25 bp; gap below 25 pp (d). Market pricing figures are not shown (licensed source, internal only). This is the staff view, not the committee’s projections (SEP 16 Sep).",
+  "lead": "Post-decision (9 Dec, ~22:30): the FOMC raised the target range by 25 bp to 4.00–4.25%, 12-0, as in the staff call (+25 bp ~85% (d)). Next, January 2027 call: hold ~65% / +25 bp ~32% / cut ~3% (d), a press-conference-informed estimate; the full re-derivation follows on 10 Dec. The pre-meeting December call elsewhere on this page is superseded. This is the staff view, not the committee’s projections (SEP, 9 Dec).",
   "bullets": [
+   "FOMC 9 Dec (post-decision): +25 bp to 4.00–4.25%, 12-0. SEP median funds rate 4.6 for end-2027 (Sept 4.1) is the committee’s view. The Chair did not endorse the dots and gave no January pre-commitment (opening statement official, preliminary; Q&A from unofficial captions (U)). January call hold ~65% / +25 bp ~32% / cut ~3% (d).",
    "Growth: the GDPNow drop is the main delta. Together with Nov payrolls −6k (BLS, 4 Dec), the growth risk tilts to the downside (changed from balanced).",
    "Rates: the 10y held at 5.01 while term premium rose and the curve flattened 4 bp. Markets are not pricing in a growth scare at the long end.",
    "Inflation: breakevens 2.06–2.13 are contained. Inflation risk stays tilted up (energy, from 3 Dec).",
-   "Call-fit check, most likely outcome 9 Dec: desk +25 bp (~85%, d); market top outcome also +25 bp; same, no flag. Gap below 25 pp (d). Market pricing figures are not shown (licensed source, internal only).",
+   "Pre-meeting call-fit check (9 Dec morning; outcome +25 bp realised): desk +25 bp (~85%, d); market top outcome also +25 bp; same, no flag. Gap below 25 pp (d). Market pricing figures are not shown (licensed source, internal only).",
    "Taylor-type check: Inertial 3.90–4.28% (d, 13 Nov); no new rule inputs; lower output gap would pull the band down (d).",
    "Nowcast vs projection: GDPNow 1.61 vs staff 3.0; tightening condition weakened: activity no longer runs above the staff projection.",
    "Decision-makers: Blackout; no FOMC rows in today’s cb_comms inbox (ECB/Lane only); headline ledger has no new rows; barometer not recomputed; voters +0.80 (30 Nov, d).",
-   "The call is kept at +25 bp because the inflation overshoot (PCE 3.7, core ~3.3) still dominates. Hold rises to ~12% (d) on weaker growth (GDPNow) and payrolls. Watch the statement for a signal that this is the last step.",
+   "Pre-meeting (9 Dec morning; +25 bp realised): The call is kept at +25 bp because the inflation overshoot (PCE 3.7, core ~3.3) still dominates. Hold rises to ~12% (d) on weaker growth (GDPNow) and payrolls.",
    "Baseline: Unchanged vs the Page of 13 Nov: Q4 GDP 3.0 SAAR; 2026 GDP Q4/Q4 2.7 (d); UR Q4 4.1; PCE 3.7; core PCE ~3.3 (d). Review flag: if GDPNow at ~1.6 is confirmed on the Atlanta Fed page, Q4 GDP 3.0 is at risk of a downward revision. The staff do not revise inside the FOMC day comment; this goes to the post-FOMC baseline update.",
    "Change log: Baseline unchanged; Page not edited. Nowcast: GDPNow Q4 3.10 → 1.61. Call probabilities 90/6/4 → 85/12/3 (d). Growth risk balanced → downside. Barometer: no new FOMC evidence."
   ],
@@ -559,6 +560,8 @@
  ],
  "charts_note": "",
  "caveats": [
+  "9 Dec FOMC section: the official press-conference transcript is preliminary and covers the opening statement only; Q&A quotes come from unofficial C-SPAN live captions (U). The January 2027 probabilities (65/32/3) are own estimates (d), without speaker check, recomputed barometer or market pricing.",
+  "9 Dec FOMC section: the NY Fed Staff Nowcast (2.986) is carried from 27 Nov; GDPNow 1.51 is read from the Atlanta Fed page arrays (9 Dec). The prior range 3.75–4.00 follows from the statement’s +¼ pp step and the page (held 28 Oct).",
   "9 Dec comment: The GDPNow run date and component drivers were not verified: FRED shows only the quarter’s value, and the Atlanta Fed page is rendered by JavaScript and couldn’t be read in this run (U). A drop of ~1.5 pp in one update is large and should be confirmed before any baseline revision.",
   "9 Dec comment: Market pricing for 9 Dec was not refreshed (last internal read 4 Dec, U; licensed, internal only).",
   "9 Dec comment: Vintages differ: DGS10/DFII10/ACM as of 7 Dec; Treasury CMT/real and FRED spreads as of 8 Dec; BKEVEN10 and KW as of 4 Dec (weekly).",
@@ -594,7 +597,7 @@
   "The Split B residual is a fitting / curve-basis residual (d), not a liquidity term. It is DGS10 minus the model’s fitted 10-year. DGS10 is a par CMT; ACM is a model fitted to the GSW curve; Kim-Wright is a fitted zero-coupon yield. The residual therefore mixes model fit, par-versus-zero (and on-the-run / H.15 versus the off-the-run GSW universe), and any compounding-convention difference. Compounding conventions for ACM and Kim-Wright were not stated in the file headers and remain unverified from these sources. Residual history is wide (ACM SD 23.7 bp; KW SD 14.6 bp): a quiet residual on one day is not a structural series.",
   "FIPI-US is an internal staff construction (d), source labelled intern. The V12R composite is shown (fixed 2000–2019 baseline, H2); licensed component values are shown in the internal component breakdown above. Not validated for an investment decision.",
   "FIPI-US momentum is classified with the v1.1 rule GAP3 (distance to the 3-month average) as rising, bottoming, topping or falling. This is a descriptive classification (d), not a forecast signal. The 2020-01 to 2026-10 holdout test was not statistically significant (internal FIPI-Momentum v1.1, Auditor green, 22 Nov 2026). Inflation used in that study is the current vintage only (no real-time ALFRED vintages).",
-  "Before Aug 2015 (EA: Dec 2012) the line is a different basket (L9 / EXK9), spliced without adjustment; the splice decision uses the 2015–2026 (EA: 2012–2026) overlap (ex post). The history is pseudo-real-time, not a real-time record. Join gap +0.216 is close to the 0.25 threshold."
+  "Before Aug 2015 (EA: Dec 2012) the line is a different basket (L9 / EXK9), spliced without adjustment; the splice decision uses the 2015–2026 (EA: 2012–2026) overlap (ex post). The history is pseudo-real-time, not a real-time record. Join gap +0.213 is close to the 0.25 threshold. History from Aug 2015 revised vs the 20 Nov freeze (109 months, max 0.015 in Jul 2023; current-vintage fixed baseline); L9 basket also revised before the splice (max 0.002)."
  ],
  "excluded": [
   {
@@ -623,6 +626,7 @@
   }
  ],
  "gaps": [
+  "Official press-conference Q&A text not yet posted (9 Dec ~21:50 CET); Q&A quotes unofficial (U). Jan 2027 call not yet re-derived with speakers, barometer and market pricing (10 Dec 06:20 run).",
   "Market pricing for 9 Dec: figures not shown publicly (licensed source, internal only); 9 Dec comment: not refreshed that morning.",
   "Hawk–dove barometer not recomputed on 9 Dec (blackout).",
   "Market pricing for 3 Dec and OIS: not available.",
@@ -1249,5 +1253,67 @@
     "month": "2026-10"
    }
   }
+ },
+ "fomc_release": {
+  "as_of": "2026-12-09T22:30:00+01:00",
+  "source": "Fed Staff Desk, FOMC release-day section (public version v4), 9 Dec 2026",
+  "decision": {
+   "range": "4.00–4.25",
+   "change_bp": 25,
+   "vote": "12-0",
+   "date": "2026-12-09"
+  },
+  "jan_2027_call": {
+   "hold": "~65%",
+   "plus25": "~32%",
+   "cut": "~3%",
+   "mark": "d",
+   "note": "press-conference-informed own estimate; not yet re-derived with speakers, barometer, market pricing"
+  },
+  "pre_meeting_call": {
+   "plus25": "~85%",
+   "hold": "~12%",
+   "plus50": "~3%",
+   "mark": "d",
+   "status": "superseded by decision"
+  },
+  "links": [
+   {
+    "label": "FOMC statement, 9 Dec 2026",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+   },
+   {
+    "label": "Implementation note",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
+   },
+   {
+    "label": "SEP, 9 Dec 2026 (PDF)",
+    "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20261209.pdf"
+   },
+   {
+    "label": "SEP (HTML)",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+   },
+   {
+    "label": "Atlanta Fed GDPNow",
+    "url": "https://www.atlantafed.org/research-and-data/data/gdpnow"
+   },
+   {
+    "label": "NY Fed Staff Nowcast",
+    "url": "https://www.newyorkfed.org/research/policy/nowcast"
+   },
+   {
+    "label": "Press conference transcript, opening statement (official, preliminary)",
+    "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf"
+   },
+   {
+    "label": "FOMC meeting page, 8–9 Dec 2026",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm"
+   },
+   {
+    "label": "C-SPAN video of the press conference (unofficial live captions)",
+    "url": "https://www.youtube.com/watch?v=c-M9v1DWEU0"
+   }
+  ]
  }
 }

@@ -5,36 +5,36 @@
     "baseline": "fixed, 2000-2019",
     "source": "intern",
     "quality": "(d)",
-    "h2_sha256": "5941b557c6566af421850c3d40a86f07fb239f0af7a988f9acf3c458c4a2f184",
+    "h2_sha256": "3cd57c6b64061621bf8d3c67359b360d590543ea89a12206edb9a0ba93dce568",
     "chart": "fipi_us.png",
-    "freeze_display": "20 Nov 2026, 20:13 Europe/Zurich"
+    "freeze_display": "9 Dec 2026, 14:37 Europe/Zurich (snapshot 20261209T133747Z)"
   },
   "latest": {
-    "info_date": "2026-10-30",
-    "value": 1.584,
-    "mom3": 0.558,
+    "info_date": "2026-11-30",
+    "value": 1.769,
+    "mom3": 0.539,
     "zone": "high",
     "threshold": 0.5,
     "provisional": false,
-    "stichtag_date": "2026-10-30",
-    "stichtag_value": 1.584,
-    "stichtag_mom3": 0.558,
+    "stichtag_date": "2026-11-30",
+    "stichtag_value": 1.769,
+    "stichtag_mom3": 0.539,
     "history_from": "2015-08-31",
-    "n_months": 135,
+    "n_months": 136,
     "momentum": {
       "variant": "GAP3",
       "rule": "GAP3, distance from the 3-month average",
       "state": "rising",
       "stichtag_state": "rising",
-      "as_of_T": "2026-10-30",
-      "as_of_month": "2026-10",
+      "as_of_T": "2026-11-30",
+      "as_of_month": "2026-11",
       "provisional": false,
-      "FIPI_fix": 1.584,
-      "stichtag_T": "2026-10-30",
-      "stichtag_FIPI_fix": 1.584,
+      "FIPI_fix": 1.769,
+      "stichtag_T": "2026-11-30",
+      "stichtag_FIPI_fix": 1.769,
       "quality": "(d)",
       "source": "FIPI-Momentum v1.1",
-      "h2_sha256": "5941b557c6566af421850c3d40a86f07fb239f0af7a988f9acf3c458c4a2f184"
+      "h2_sha256": "3cd57c6b64061621bf8d3c67359b360d590543ea89a12206edb9a0ba93dce568"
     }
   },
   "pce": {
@@ -63,5 +63,5 @@
       "construction": "100*(x_t/x_{t-12}-1) (d)"
     }
   },
-  "credit": "FIPI-US composite (V12R, fixed 2000–2019 baseline, H2), with US headline and core PCE. Composite built by us from public and licensed survey inputs; components are shown in the internal component breakdown above. Authors’ calculations (d). Headline and core PCE: BEA via FRED (PCEPI, PCEPILFE), 12-month change computed here (d). Last FIPI point 30 Oct 2026; last PCE month Oct 2026. Before Aug 2015 (EA: Dec 2012) the line is a different basket (L9 / EXK9), spliced without adjustment; the splice decision uses the 2015–2026 (EA: 2012–2026) overlap (ex post). The history is pseudo-real-time, not a real-time record. Join gap +0.216 is close to the 0.25 threshold. Internal staff use."
+  "credit": "FIPI-US composite (V12R, fixed 2000–2019 baseline, H2), with US headline and core PCE. Composite built by us from public and licensed survey inputs; components are shown in the internal component breakdown above. Authors’ calculations (d). Headline and core PCE: BEA via FRED (PCEPI, PCEPILFE), 12-month change computed here (d). Last FIPI point 30 Nov 2026; last PCE month Oct 2026. Before Aug 2015 (EA: Dec 2012) the line is a different basket (L9 / EXK9), spliced without adjustment; the splice decision uses the 2015–2026 (EA: 2012–2026) overlap (ex post). The history is pseudo-real-time, not a real-time record. Join gap +0.213 is close to the 0.25 threshold. History from Aug 2015 revised vs the 20 Nov freeze (109 months, max 0.015 in Jul 2023; current-vintage fixed baseline); L9 basket also revised before the splice (max 0.002). Internal staff use."
 }
