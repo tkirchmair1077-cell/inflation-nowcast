@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-08T08:42+01:00",
+ "as_of": "2026-12-09T06:30+01:00",
  "timezone": "Europe/Zurich",
  "wow_basis": "Polymarket: implied price from CLOB price history at fetch time vs exactly 7 days earlier (last print at or before, max 24h old). Ornn: settle date vs settle date minus 7 calendar days.",
  "polymarket": [
@@ -7,103 +7,103 @@
    "venue": "Polymarket",
    "chip": "H100",
    "month": "2026-12",
-   "implied_live_book": 2.9339285714285714,
-   "p25": 2.8031249999999996,
-   "p75": 3.0342105263157895,
+   "implied_live_book": 2.944642857142857,
+   "p25": 2.8324324324324324,
+   "p75": 3.059375,
    "live_status": "ok",
    "strikes_quoted": 12,
-   "volume_usd": 3391814.126521,
-   "open_interest_usd": 259737.095209,
-   "implied_hist_now": 2.9339285714285714,
-   "implied_hist_7d_ago": 3.1083333333333334,
+   "volume_usd": 3545064.155323,
+   "open_interest_usd": 195360.73648000005,
+   "implied_hist_now": 2.944642857142857,
+   "implied_hist_7d_ago": 3.00625,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.17440476190476195,
-   "wow_pct": -5.61087705859824,
+   "wow_abs": -0.06160714285714297,
+   "wow_pct": -2.0493020493020486,
    "strikes": [
     {
      "strike": 2.4,
-     "p_yes_now_hist": 0.9865,
-     "p_yes_7d_ago": 0.9745,
-     "bid": 0.961,
-     "ask": 0.992
-    },
-    {
-     "strike": 2.5,
-     "p_yes_now_hist": 0.9765,
-     "p_yes_7d_ago": 0.9645,
-     "bid": 0.963,
+     "p_yes_now_hist": 0.9755,
+     "p_yes_7d_ago": 0.9675,
+     "bid": 0.962,
      "ask": 0.99
     },
     {
+     "strike": 2.5,
+     "p_yes_now_hist": 0.979,
+     "p_yes_7d_ago": 0.9345,
+     "bid": 0.964,
+     "ask": 0.988
+    },
+    {
      "strike": 2.6,
-     "p_yes_now_hist": 0.962,
-     "p_yes_7d_ago": 0.935,
-     "bid": 0.958,
-     "ask": 0.967
+     "p_yes_now_hist": 0.972,
+     "p_yes_7d_ago": 0.875,
+     "bid": 0.971,
+     "ask": 0.973
     },
     {
      "strike": 2.7,
-     "p_yes_now_hist": 0.89,
-     "p_yes_7d_ago": 0.895,
-     "bid": 0.88,
-     "ask": 0.9
+     "p_yes_now_hist": 0.945,
+     "p_yes_7d_ago": 0.835,
+     "bid": 0.94,
+     "ask": 0.95
     },
     {
      "strike": 2.8,
-     "p_yes_now_hist": 0.755,
-     "p_yes_7d_ago": 0.845,
-     "bid": 0.75,
-     "ask": 0.76
+     "p_yes_now_hist": 0.81,
+     "p_yes_7d_ago": 0.745,
+     "bid": 0.8,
+     "ask": 0.82
     },
     {
      "strike": 2.9,
-     "p_yes_now_hist": 0.595,
-     "p_yes_7d_ago": 0.725,
-     "bid": 0.59,
-     "ask": 0.6
+     "p_yes_now_hist": 0.625,
+     "p_yes_7d_ago": 0.615,
+     "bid": 0.62,
+     "ask": 0.63
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.315,
-     "p_yes_7d_ago": 0.615,
-     "bid": 0.31,
-     "ask": 0.32
+     "p_yes_now_hist": 0.345,
+     "p_yes_7d_ago": 0.505,
+     "bid": 0.34,
+     "ask": 0.35
     },
     {
      "strike": 3.1,
-     "p_yes_now_hist": 0.125,
-     "p_yes_7d_ago": 0.515,
-     "bid": 0.12,
-     "ask": 0.13
+     "p_yes_now_hist": 0.185,
+     "p_yes_7d_ago": 0.425,
+     "bid": 0.18,
+     "ask": 0.19
     },
     {
      "strike": 3.2,
-     "p_yes_now_hist": 0.034,
-     "p_yes_7d_ago": 0.335,
-     "bid": 0.031,
-     "ask": 0.037
+     "p_yes_now_hist": 0.1145,
+     "p_yes_7d_ago": 0.255,
+     "bid": 0.11,
+     "ask": 0.118
     },
     {
      "strike": 3.3,
-     "p_yes_now_hist": 0.036,
-     "p_yes_7d_ago": 0.255,
+     "p_yes_now_hist": 0.0345,
+     "p_yes_7d_ago": 0.215,
+     "bid": 0.038,
+     "ask": 0.054
+    },
+    {
+     "strike": 3.4,
+     "p_yes_now_hist": 0.0355,
+     "p_yes_7d_ago": 0.135,
      "bid": 0.031,
      "ask": 0.041
     },
     {
-     "strike": 3.4,
-     "p_yes_now_hist": 0.0325,
-     "p_yes_7d_ago": 0.175,
-     "bid": 0.029,
-     "ask": 0.035
-    },
-    {
      "strike": 3.5,
-     "p_yes_now_hist": 0.0315,
-     "p_yes_7d_ago": 0.115,
-     "bid": 0.03,
-     "ask": 0.033
+     "p_yes_now_hist": 0.036,
+     "p_yes_7d_ago": 0.085,
+     "bid": 0.031,
+     "ask": 0.041
     }
    ],
    "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2026"
@@ -112,152 +112,152 @@
    "venue": "Polymarket",
    "chip": "H100",
    "month": "2027-01",
-   "implied_live_book": 2.875,
-   "p25": 2.618181818181818,
-   "p75": 3.2214285714285715,
+   "implied_live_book": 2.90625,
+   "p25": 2.665,
+   "p75": 3.25625,
    "live_status": "ok",
    "strikes_quoted": 19,
-   "volume_usd": 3084826.052768,
-   "open_interest_usd": 223308.02768800003,
-   "implied_hist_now": 2.875,
-   "implied_hist_7d_ago": 2.9863636363636363,
+   "volume_usd": 3238330.311957,
+   "open_interest_usd": 200770.128351,
+   "implied_hist_now": 2.90625,
+   "implied_hist_7d_ago": 2.9875,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.11136363636363633,
-   "wow_pct": -3.729071537290718,
+   "wow_abs": -0.08124999999999982,
+   "wow_pct": -2.7196652719665204,
    "strikes": [
     {
      "strike": 1.5,
-     "p_yes_now_hist": 0.981,
-     "p_yes_7d_ago": 0.9755,
+     "p_yes_now_hist": 0.978,
+     "p_yes_7d_ago": 0.976,
      "bid": 0.974,
      "ask": 0.982
     },
     {
      "strike": 2.1,
-     "p_yes_now_hist": 0.9475,
+     "p_yes_now_hist": 0.9675,
      "p_yes_7d_ago": 0.9745,
-     "bid": 0.936,
-     "ask": 0.964
+     "bid": 0.953,
+     "ask": 0.982
     },
     {
      "strike": 2.3,
-     "p_yes_now_hist": 0.915,
+     "p_yes_now_hist": 0.93,
      "p_yes_7d_ago": 0.925,
-     "bid": 0.91,
-     "ask": 0.92
+     "bid": 0.92,
+     "ask": 0.94
     },
     {
      "strike": 2.4,
-     "p_yes_now_hist": 0.88,
+     "p_yes_now_hist": 0.89,
      "p_yes_7d_ago": 0.895,
-     "bid": 0.87,
+     "bid": 0.88,
      "ask": 0.9
     },
     {
      "strike": 2.5,
-     "p_yes_now_hist": 0.82,
+     "p_yes_now_hist": 0.84,
      "p_yes_7d_ago": 0.855,
-     "bid": 0.81,
-     "ask": 0.83
+     "bid": 0.83,
+     "ask": 0.85
     },
     {
      "strike": 2.6,
-     "p_yes_now_hist": 0.76,
-     "p_yes_7d_ago": 0.825,
-     "bid": 0.75,
-     "ask": 0.77
+     "p_yes_now_hist": 0.815,
+     "p_yes_7d_ago": 0.805,
+     "bid": 0.81,
+     "ask": 0.82
     },
     {
      "strike": 2.7,
-     "p_yes_now_hist": 0.705,
-     "p_yes_7d_ago": 0.755,
-     "bid": 0.7,
-     "ask": 0.71
+     "p_yes_now_hist": 0.715,
+     "p_yes_7d_ago": 0.685,
+     "bid": 0.71,
+     "ask": 0.72
     },
     {
      "strike": 2.8,
-     "p_yes_now_hist": 0.575,
-     "p_yes_7d_ago": 0.665,
-     "bid": 0.57,
-     "ask": 0.58
+     "p_yes_now_hist": 0.625,
+     "p_yes_7d_ago": 0.635,
+     "bid": 0.62,
+     "ask": 0.63
     },
     {
      "strike": 2.9,
-     "p_yes_now_hist": 0.475,
-     "p_yes_7d_ago": 0.595,
-     "bid": 0.47,
-     "ask": 0.48
+     "p_yes_now_hist": 0.505,
+     "p_yes_7d_ago": 0.535,
+     "bid": 0.5,
+     "ask": 0.51
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.405,
-     "p_yes_7d_ago": 0.485,
-     "bid": 0.4,
-     "ask": 0.41
+     "p_yes_now_hist": 0.425,
+     "p_yes_7d_ago": 0.495,
+     "bid": 0.42,
+     "ask": 0.43
     },
     {
      "strike": 3.1,
-     "p_yes_now_hist": 0.335,
+     "p_yes_now_hist": 0.365,
      "p_yes_7d_ago": 0.425,
-     "bid": 0.33,
-     "ask": 0.34
+     "bid": 0.36,
+     "ask": 0.37
     },
     {
      "strike": 3.2,
-     "p_yes_now_hist": 0.265,
-     "p_yes_7d_ago": 0.355,
-     "bid": 0.26,
-     "ask": 0.27
+     "p_yes_now_hist": 0.295,
+     "p_yes_7d_ago": 0.345,
+     "bid": 0.29,
+     "ask": 0.3
     },
     {
      "strike": 3.3,
-     "p_yes_now_hist": 0.195,
-     "p_yes_7d_ago": 0.315,
-     "bid": 0.19,
-     "ask": 0.2
+     "p_yes_now_hist": 0.215,
+     "p_yes_7d_ago": 0.295,
+     "bid": 0.21,
+     "ask": 0.22
     },
     {
      "strike": 3.4,
-     "p_yes_now_hist": 0.17,
-     "p_yes_7d_ago": 0.245,
+     "p_yes_now_hist": 0.19,
+     "p_yes_7d_ago": 0.225,
      "bid": 0.17,
-     "ask": 0.19
+     "ask": 0.21
     },
     {
      "strike": 3.5,
-     "p_yes_now_hist": 0.135,
-     "p_yes_7d_ago": 0.175,
-     "bid": 0.13,
-     "ask": 0.15
+     "p_yes_now_hist": 0.15,
+     "p_yes_7d_ago": 0.185,
+     "bid": 0.14,
+     "ask": 0.16
     },
     {
      "strike": 3.6,
-     "p_yes_now_hist": 0.095,
-     "p_yes_7d_ago": 0.165,
-     "bid": 0.09,
-     "ask": 0.1
-    },
-    {
-     "strike": 3.7,
      "p_yes_now_hist": 0.08,
-     "p_yes_7d_ago": 0.155,
+     "p_yes_7d_ago": 0.165,
      "bid": 0.07,
      "ask": 0.09
     },
     {
+     "strike": 3.7,
+     "p_yes_now_hist": 0.075,
+     "p_yes_7d_ago": 0.145,
+     "bid": 0.07,
+     "ask": 0.08
+    },
+    {
      "strike": 3.9,
-     "p_yes_now_hist": 0.06,
-     "p_yes_7d_ago": 0.075,
+     "p_yes_now_hist": 0.055,
+     "p_yes_7d_ago": 0.095,
      "bid": 0.05,
-     "ask": 0.07
+     "ask": 0.06
     },
     {
      "strike": 4.5,
-     "p_yes_now_hist": 0.031,
-     "p_yes_7d_ago": 0.0355,
-     "bid": 0.031,
-     "ask": 0.036
+     "p_yes_now_hist": 0.037,
+     "p_yes_7d_ago": 0.0345,
+     "bid": 0.03,
+     "ask": 0.044
     }
    ],
    "url": "https://polymarket.com/event/h100-average-rental-price-in-january-2027"
@@ -266,33 +266,33 @@
    "venue": "Polymarket",
    "chip": "H100",
    "month": "2027-02",
-   "implied_live_book": 2.903030303030303,
-   "p25": 2.5,
-   "p75": 3.3583333333333334,
+   "implied_live_book": 2.9172413793103447,
+   "p25": 2.481818181818182,
+   "p75": 3.3727272727272726,
    "live_status": "ok",
    "strikes_quoted": 14,
-   "volume_usd": 1086095.207457,
-   "open_interest_usd": 77278.858775,
-   "implied_hist_now": 2.903030303030303,
-   "implied_hist_7d_ago": 3.0357142857142856,
+   "volume_usd": 1185406.746306,
+   "open_interest_usd": 78817.52284399999,
+   "implied_hist_now": 2.9172413793103447,
+   "implied_hist_7d_ago": 2.9923076923076923,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.13268398268398274,
-   "wow_pct": -4.370766488413547,
+   "wow_abs": -0.07506631299734767,
+   "wow_pct": -2.5086428508111047,
    "strikes": [
     {
      "strike": 1.4,
-     "p_yes_now_hist": 0.967,
+     "p_yes_now_hist": 0.966,
      "p_yes_7d_ago": 0.965,
-     "bid": 0.964,
+     "bid": 0.962,
      "ask": 0.97
     },
     {
      "strike": 1.8,
-     "p_yes_now_hist": 0.9295,
+     "p_yes_now_hist": 0.966,
      "p_yes_7d_ago": 0.955,
-     "bid": 0.929,
-     "ask": 0.93
+     "bid": 0.962,
+     "ask": 0.97
     },
     {
      "strike": 2.2,
@@ -303,50 +303,50 @@
     },
     {
      "strike": 2.4,
-     "p_yes_now_hist": 0.805,
+     "p_yes_now_hist": 0.795,
      "p_yes_7d_ago": 0.835,
-     "bid": 0.8,
-     "ask": 0.81
+     "bid": 0.79,
+     "ask": 0.8
     },
     {
      "strike": 2.6,
-     "p_yes_now_hist": 0.695,
-     "p_yes_7d_ago": 0.765,
-     "bid": 0.69,
-     "ask": 0.7
+     "p_yes_now_hist": 0.685,
+     "p_yes_7d_ago": 0.745,
+     "bid": 0.68,
+     "ask": 0.69
     },
     {
      "strike": 2.8,
      "p_yes_now_hist": 0.585,
-     "p_yes_7d_ago": 0.635,
+     "p_yes_7d_ago": 0.625,
      "bid": 0.58,
      "ask": 0.59
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.42,
-     "p_yes_7d_ago": 0.525,
-     "bid": 0.41,
-     "ask": 0.43
+     "p_yes_now_hist": 0.44,
+     "p_yes_7d_ago": 0.495,
+     "bid": 0.43,
+     "ask": 0.45
     },
     {
      "strike": 3.2,
      "p_yes_now_hist": 0.345,
-     "p_yes_7d_ago": 0.385,
+     "p_yes_7d_ago": 0.375,
      "bid": 0.34,
      "ask": 0.35
     },
     {
      "strike": 3.4,
-     "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.295,
-     "bid": 0.21,
+     "p_yes_now_hist": 0.235,
+     "p_yes_7d_ago": 0.285,
+     "bid": 0.23,
      "ask": 0.24
     },
     {
      "strike": 3.6,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.255,
+     "p_yes_7d_ago": 0.205,
      "bid": 0.17,
      "ask": 0.18
     },
@@ -360,23 +360,23 @@
     {
      "strike": 4.2,
      "p_yes_now_hist": 0.095,
-     "p_yes_7d_ago": 0.105,
+     "p_yes_7d_ago": 0.115,
      "bid": 0.09,
      "ask": 0.1
     },
     {
      "strike": 4.6,
-     "p_yes_now_hist": 0.053,
+     "p_yes_now_hist": 0.054,
      "p_yes_7d_ago": 0.0655,
      "bid": 0.05,
-     "ask": 0.056
+     "ask": 0.058
     },
     {
      "strike": 5.6,
-     "p_yes_now_hist": 0.0315,
-     "p_yes_7d_ago": 0.045,
+     "p_yes_now_hist": 0.032,
+     "p_yes_7d_ago": 0.0435,
      "bid": 0.031,
-     "ask": 0.032
+     "ask": 0.033
     }
    ],
    "url": "https://polymarket.com/event/h100-average-rental-price-in-february-2027"
@@ -385,19 +385,19 @@
    "venue": "Polymarket",
    "chip": "H100",
    "month": "2027-03",
-   "implied_live_book": 2.908333333333333,
-   "p25": 2.3866666666666667,
-   "p75": 3.42,
+   "implied_live_book": 2.905263157894737,
+   "p25": 2.4,
+   "p75": 3.44,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 1218567.376587,
-   "open_interest_usd": 47458.77078600001,
-   "implied_hist_now": 2.908333333333333,
-   "implied_hist_7d_ago": 2.9909090909090907,
+   "volume_usd": 1317580.9409410001,
+   "open_interest_usd": 54301.228274,
+   "implied_hist_now": 2.905263157894737,
+   "implied_hist_7d_ago": 2.944444444444444,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.08257575757575752,
-   "wow_pct": -2.7608915906788267,
+   "wow_abs": -0.039181286549707206,
+   "wow_pct": -1.3306852035749661,
    "strikes": [
     {
      "strike": 1.4,
@@ -408,57 +408,57 @@
     },
     {
      "strike": 1.6,
-     "p_yes_now_hist": 0.945,
+     "p_yes_now_hist": 0.95,
      "p_yes_7d_ago": 0.925,
      "bid": 0.94,
-     "ask": 0.95
+     "ask": 0.96
     },
     {
      "strike": 2.0,
-     "p_yes_now_hist": 0.87,
-     "p_yes_7d_ago": 0.865,
-     "bid": 0.86,
-     "ask": 0.88
+     "p_yes_now_hist": 0.895,
+     "p_yes_7d_ago": 0.875,
+     "bid": 0.89,
+     "ask": 0.9
     },
     {
      "strike": 2.2,
      "p_yes_now_hist": 0.82,
-     "p_yes_7d_ago": 0.845,
+     "p_yes_7d_ago": 0.835,
      "bid": 0.81,
      "ask": 0.83
     },
     {
      "strike": 2.4,
-     "p_yes_now_hist": 0.745,
+     "p_yes_now_hist": 0.75,
      "p_yes_7d_ago": 0.775,
      "bid": 0.74,
-     "ask": 0.75
+     "ask": 0.76
     },
     {
      "strike": 2.6,
      "p_yes_now_hist": 0.645,
-     "p_yes_7d_ago": 0.675,
+     "p_yes_7d_ago": 0.645,
      "bid": 0.64,
      "ask": 0.65
     },
     {
      "strike": 2.8,
-     "p_yes_now_hist": 0.565,
-     "p_yes_7d_ago": 0.605,
-     "bid": 0.56,
-     "ask": 0.57
+     "p_yes_now_hist": 0.55,
+     "p_yes_7d_ago": 0.565,
+     "bid": 0.54,
+     "ask": 0.56
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.445,
-     "p_yes_7d_ago": 0.495,
-     "bid": 0.44,
-     "ask": 0.45
+     "p_yes_now_hist": 0.455,
+     "p_yes_7d_ago": 0.475,
+     "bid": 0.45,
+     "ask": 0.46
     },
     {
      "strike": 3.2,
      "p_yes_now_hist": 0.365,
-     "p_yes_7d_ago": 0.365,
+     "p_yes_7d_ago": 0.355,
      "bid": 0.36,
      "ask": 0.37
     },
@@ -471,16 +471,16 @@
     },
     {
      "strike": 3.6,
-     "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.235,
-     "bid": 0.2,
-     "ask": 0.21
+     "p_yes_now_hist": 0.23,
+     "p_yes_7d_ago": 0.225,
+     "bid": 0.22,
+     "ask": 0.24
     },
     {
      "strike": 3.8,
-     "p_yes_now_hist": 0.165,
+     "p_yes_now_hist": 0.16,
      "p_yes_7d_ago": 0.185,
-     "bid": 0.16,
+     "bid": 0.15,
      "ask": 0.17
     },
     {
@@ -492,17 +492,17 @@
     },
     {
      "strike": 4.4,
-     "p_yes_now_hist": 0.09,
+     "p_yes_now_hist": 0.095,
      "p_yes_7d_ago": 0.085,
-     "bid": 0.08,
+     "bid": 0.09,
      "ask": 0.1
     },
     {
      "strike": 5.6,
-     "p_yes_now_hist": 0.0425,
-     "p_yes_7d_ago": 0.0455,
+     "p_yes_now_hist": 0.0445,
+     "p_yes_7d_ago": 0.045,
      "bid": 0.038,
-     "ask": 0.047
+     "ask": 0.051
     }
    ],
    "url": "https://polymarket.com/event/h100-average-rental-price-in-march-2027"
@@ -511,19 +511,19 @@
    "venue": "Polymarket",
    "chip": "H100",
    "month": "2027-06",
-   "implied_live_book": 2.8916666666666666,
+   "implied_live_book": 2.9,
    "p25": 2.14,
-   "p75": 3.837037037037037,
+   "p75": 3.8166666666666664,
    "live_status": "ok",
    "strikes_quoted": 18,
-   "volume_usd": 621406.801672,
-   "open_interest_usd": 61247.251771999996,
-   "implied_hist_now": 2.8916666666666666,
-   "implied_hist_7d_ago": 2.918181818181818,
+   "volume_usd": 635883.043901,
+   "open_interest_usd": 58794.932257999986,
+   "implied_hist_now": 2.9,
+   "implied_hist_7d_ago": 2.9299999999999997,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.02651515151515138,
-   "wow_pct": -0.9086188992730948,
+   "wow_abs": -0.029999999999999805,
+   "wow_pct": -1.0238907849829282,
    "strikes": [
     {
      "strike": 1.4,
@@ -535,14 +535,14 @@
     {
      "strike": 1.8,
      "p_yes_now_hist": 0.835,
-     "p_yes_7d_ago": 0.835,
+     "p_yes_7d_ago": 0.825,
      "bid": 0.83,
      "ask": 0.84
     },
     {
      "strike": 2.0,
      "p_yes_now_hist": 0.785,
-     "p_yes_7d_ago": 0.815,
+     "p_yes_7d_ago": 0.795,
      "bid": 0.78,
      "ask": 0.79
     },
@@ -576,10 +576,10 @@
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.435,
-     "p_yes_7d_ago": 0.455,
-     "bid": 0.43,
-     "ask": 0.44
+     "p_yes_now_hist": 0.445,
+     "p_yes_7d_ago": 0.465,
+     "bid": 0.44,
+     "ask": 0.45
     },
     {
      "strike": 3.2,
@@ -597,29 +597,29 @@
     },
     {
      "strike": 3.6,
-     "p_yes_now_hist": 0.26,
-     "p_yes_7d_ago": 0.335,
-     "bid": 0.25,
-     "ask": 0.27
+     "p_yes_now_hist": 0.28,
+     "p_yes_7d_ago": 0.315,
+     "bid": 0.27,
+     "ask": 0.29
     },
     {
      "strike": 3.8,
-     "p_yes_now_hist": 0.265,
+     "p_yes_now_hist": 0.255,
      "p_yes_7d_ago": 0.285,
-     "bid": 0.26,
-     "ask": 0.27
+     "bid": 0.25,
+     "ask": 0.26
     },
     {
      "strike": 4.0,
      "p_yes_now_hist": 0.195,
-     "p_yes_7d_ago": 0.245,
+     "p_yes_7d_ago": 0.225,
      "bid": 0.19,
      "ask": 0.2
     },
     {
      "strike": 4.4,
      "p_yes_now_hist": 0.155,
-     "p_yes_7d_ago": 0.155,
+     "p_yes_7d_ago": 0.165,
      "bid": 0.15,
      "ask": 0.16
     },
@@ -658,24 +658,24 @@
    "venue": "Polymarket",
    "chip": "H100",
    "month": "2027-09",
-   "implied_live_book": 2.73,
-   "p25": 1.85,
+   "implied_live_book": 2.814285714285714,
+   "p25": 1.8166666666666667,
    "p75": 4.05,
    "live_status": "ok",
    "strikes_quoted": 22,
-   "volume_usd": 304957.583207,
-   "open_interest_usd": 32556.785957,
-   "implied_hist_now": 2.73,
+   "volume_usd": 316374.031447,
+   "open_interest_usd": 33484.528808,
+   "implied_hist_now": 2.814285714285714,
    "implied_hist_7d_ago": 2.7444444444444445,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.014444444444444482,
-   "wow_pct": -0.5263157894736858,
+   "wow_abs": 0.0698412698412696,
+   "wow_pct": 2.544823597455159,
    "strikes": [
     {
      "strike": 0.6,
      "p_yes_now_hist": 0.9455,
-     "p_yes_7d_ago": 0.945,
+     "p_yes_7d_ago": 0.9455,
      "bid": 0.941,
      "ask": 0.95
     },
@@ -702,15 +702,15 @@
     },
     {
      "strike": 2.0,
-     "p_yes_now_hist": 0.735,
+     "p_yes_now_hist": 0.695,
      "p_yes_7d_ago": 0.735,
-     "bid": 0.73,
-     "ask": 0.74
+     "bid": 0.69,
+     "ask": 0.7
     },
     {
      "strike": 2.2,
      "p_yes_now_hist": 0.685,
-     "p_yes_7d_ago": 0.695,
+     "p_yes_7d_ago": 0.705,
      "bid": 0.68,
      "ask": 0.69
     },
@@ -730,15 +730,15 @@
     },
     {
      "strike": 2.8,
-     "p_yes_now_hist": 0.465,
+     "p_yes_now_hist": 0.505,
      "p_yes_7d_ago": 0.475,
-     "bid": 0.46,
-     "ask": 0.47
+     "bid": 0.5,
+     "ask": 0.51
     },
     {
      "strike": 3.0,
      "p_yes_now_hist": 0.435,
-     "p_yes_7d_ago": 0.425,
+     "p_yes_7d_ago": 0.435,
      "bid": 0.43,
      "ask": 0.44
     },
@@ -758,10 +758,10 @@
     },
     {
      "strike": 3.6,
-     "p_yes_now_hist": 0.315,
+     "p_yes_now_hist": 0.325,
      "p_yes_7d_ago": 0.315,
-     "bid": 0.31,
-     "ask": 0.32
+     "bid": 0.32,
+     "ask": 0.33
     },
     {
      "strike": 3.8,
@@ -787,7 +787,7 @@
     {
      "strike": 4.6,
      "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.175,
+     "p_yes_7d_ago": 0.205,
      "bid": 0.2,
      "ask": 0.21
     },
@@ -801,7 +801,7 @@
     {
      "strike": 5.4,
      "p_yes_now_hist": 0.135,
-     "p_yes_7d_ago": 0.165,
+     "p_yes_7d_ago": 0.155,
      "bid": 0.13,
      "ask": 0.14
     },
@@ -833,26 +833,26 @@
    "venue": "Polymarket",
    "chip": "H100",
    "month": "2027-12",
-   "implied_live_book": 2.6617647058823533,
+   "implied_live_book": 2.7083333333333335,
    "p25": 1.7045454545454548,
-   "p75": 4.3125,
+   "p75": 4.25,
    "live_status": "ok",
    "strikes_quoted": 13,
-   "volume_usd": 246636.264983,
-   "open_interest_usd": 50899.887675000005,
-   "implied_hist_now": 2.6617647058823533,
-   "implied_hist_7d_ago": 2.925,
+   "volume_usd": 270993.994782,
+   "open_interest_usd": 49894.520663999996,
+   "implied_hist_now": 2.7083333333333335,
+   "implied_hist_7d_ago": 2.90625,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.26323529411764657,
-   "wow_pct": -8.999497234791331,
+   "wow_abs": -0.19791666666666652,
+   "wow_pct": -6.810035842293905,
    "strikes": [
     {
      "strike": 0.5,
-     "p_yes_now_hist": 0.949,
-     "p_yes_7d_ago": 0.9485,
-     "bid": 0.948,
-     "ask": 0.95
+     "p_yes_now_hist": 0.9335,
+     "p_yes_7d_ago": 0.949,
+     "bid": 0.93,
+     "ask": 0.937
     },
     {
      "strike": 1.0,
@@ -877,66 +877,66 @@
     },
     {
      "strike": 2.5,
-     "p_yes_now_hist": 0.555,
-     "p_yes_7d_ago": 0.585,
-     "bid": 0.55,
-     "ask": 0.56
+     "p_yes_now_hist": 0.575,
+     "p_yes_7d_ago": 0.565,
+     "bid": 0.57,
+     "ask": 0.58
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.385,
+     "p_yes_now_hist": 0.395,
      "p_yes_7d_ago": 0.485,
-     "bid": 0.38,
-     "ask": 0.39
+     "bid": 0.39,
+     "ask": 0.4
     },
     {
      "strike": 3.5,
      "p_yes_now_hist": 0.335,
-     "p_yes_7d_ago": 0.335,
+     "p_yes_7d_ago": 0.355,
      "bid": 0.33,
      "ask": 0.34
     },
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.305,
-     "bid": 0.27,
-     "ask": 0.28
+     "p_yes_now_hist": 0.285,
+     "p_yes_7d_ago": 0.295,
+     "bid": 0.28,
+     "ask": 0.29
     },
     {
      "strike": 4.5,
-     "p_yes_now_hist": 0.235,
-     "p_yes_7d_ago": 0.235,
-     "bid": 0.23,
-     "ask": 0.24
+     "p_yes_now_hist": 0.215,
+     "p_yes_7d_ago": 0.215,
+     "bid": 0.21,
+     "ask": 0.22
     },
     {
      "strike": 5.0,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.185,
+     "p_yes_7d_ago": 0.175,
      "bid": 0.17,
      "ask": 0.18
     },
     {
      "strike": 6.0,
+     "p_yes_now_hist": 0.165,
+     "p_yes_7d_ago": 0.165,
+     "bid": 0.16,
+     "ask": 0.17
+    },
+    {
+     "strike": 7.0,
      "p_yes_now_hist": 0.155,
-     "p_yes_7d_ago": 0.135,
+     "p_yes_7d_ago": 0.165,
      "bid": 0.15,
      "ask": 0.16
     },
     {
-     "strike": 7.0,
-     "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.135,
-     "bid": 0.14,
-     "ask": 0.15
-    },
-    {
      "strike": 10.0,
-     "p_yes_now_hist": 0.125,
+     "p_yes_now_hist": 0.105,
      "p_yes_7d_ago": 0.125,
-     "bid": 0.12,
-     "ask": 0.13
+     "bid": 0.1,
+     "ask": 0.11
     }
    ],
    "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2027"
@@ -945,19 +945,19 @@
    "venue": "Polymarket",
    "chip": "H100",
    "month": "2028-12",
-   "implied_live_book": 1.8249999999999997,
-   "p25": 0.8749999999999998,
-   "p75": 3.875,
+   "implied_live_book": 2.0277777777777777,
+   "p25": 0.8214285714285714,
+   "p75": 3.95,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 342908.09708599997,
-   "open_interest_usd": 34680.491773,
-   "implied_hist_now": 1.825,
+   "volume_usd": 359769.414855,
+   "open_interest_usd": 32729.548892,
+   "implied_hist_now": 2.0277777777777777,
    "implied_hist_7d_ago": 1.8749999999999998,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.04999999999999982,
-   "wow_pct": -2.6666666666666616,
+   "wow_abs": 0.1527777777777779,
+   "wow_pct": 8.148148148148149,
    "strikes": [
     {
      "strike": 0.25,
@@ -968,10 +968,10 @@
     },
     {
      "strike": 0.5,
-     "p_yes_now_hist": 0.825,
+     "p_yes_now_hist": 0.795,
      "p_yes_7d_ago": 0.795,
-     "bid": 0.82,
-     "ask": 0.83
+     "bid": 0.79,
+     "ask": 0.8
     },
     {
      "strike": 1.0,
@@ -982,31 +982,31 @@
     },
     {
      "strike": 1.5,
-     "p_yes_now_hist": 0.565,
+     "p_yes_now_hist": 0.605,
      "p_yes_7d_ago": 0.575,
-     "bid": 0.56,
-     "ask": 0.57
+     "bid": 0.6,
+     "ask": 0.61
     },
     {
      "strike": 2.0,
-     "p_yes_now_hist": 0.465,
+     "p_yes_now_hist": 0.505,
      "p_yes_7d_ago": 0.475,
-     "bid": 0.46,
-     "ask": 0.47
+     "bid": 0.5,
+     "ask": 0.51
     },
     {
      "strike": 2.5,
-     "p_yes_now_hist": 0.385,
+     "p_yes_now_hist": 0.415,
      "p_yes_7d_ago": 0.405,
-     "bid": 0.38,
-     "ask": 0.39
+     "bid": 0.41,
+     "ask": 0.42
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.315,
+     "p_yes_now_hist": 0.325,
      "p_yes_7d_ago": 0.315,
-     "bid": 0.31,
-     "ask": 0.32
+     "bid": 0.32,
+     "ask": 0.33
     },
     {
      "strike": 3.5,
@@ -1017,22 +1017,22 @@
     },
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.235,
+     "p_yes_now_hist": 0.245,
      "p_yes_7d_ago": 0.245,
-     "bid": 0.23,
-     "ask": 0.24
+     "bid": 0.24,
+     "ask": 0.25
     },
     {
      "strike": 4.5,
      "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.215,
+     "p_yes_7d_ago": 0.195,
      "bid": 0.22,
      "ask": 0.23
     },
     {
      "strike": 5.0,
      "p_yes_now_hist": 0.225,
-     "p_yes_7d_ago": 0.185,
+     "p_yes_7d_ago": 0.175,
      "bid": 0.22,
      "ask": 0.23
     },
@@ -1071,145 +1071,145 @@
    "venue": "Polymarket",
    "chip": "B200",
    "month": "2026-12",
-   "implied_live_book": 8.705,
-   "p25": 8.354545454545455,
-   "p75": 9.063636363636363,
+   "implied_live_book": 8.725,
+   "p25": 8.372727272727273,
+   "p75": 9.03,
    "live_status": "ok",
    "strikes_quoted": 18,
-   "volume_usd": 3706696.034582,
-   "open_interest_usd": 249444.121316,
-   "implied_hist_now": 8.705,
-   "implied_hist_7d_ago": 9.258333333333333,
+   "volume_usd": 3782798.379063,
+   "open_interest_usd": 229234.807915,
+   "implied_hist_now": 8.725,
+   "implied_hist_7d_ago": 9.12142857142857,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.5533333333333328,
-   "wow_pct": -5.97659765976597,
+   "wow_abs": -0.39642857142857046,
+   "wow_pct": -4.346123727486284,
    "strikes": [
     {
      "strike": 6.2,
-     "p_yes_now_hist": 0.983,
-     "p_yes_7d_ago": 0.9945,
-     "bid": 0.977,
-     "ask": 0.987
+     "p_yes_now_hist": 0.9855,
+     "p_yes_7d_ago": 0.9895,
+     "bid": 0.981,
+     "ask": 0.99
     },
     {
      "strike": 7.4,
+     "p_yes_now_hist": 0.985,
+     "p_yes_7d_ago": 0.968,
+     "bid": 0.98,
+     "ask": 0.99
+    },
+    {
+     "strike": 7.8,
      "p_yes_now_hist": 0.9795,
-     "p_yes_7d_ago": 0.9755,
+     "p_yes_7d_ago": 0.945,
      "bid": 0.979,
      "ask": 0.98
     },
     {
-     "strike": 7.8,
-     "p_yes_now_hist": 0.979,
-     "p_yes_7d_ago": 0.945,
-     "bid": 0.978,
-     "ask": 0.98
-    },
-    {
      "strike": 8.0,
-     "p_yes_now_hist": 0.925,
+     "p_yes_now_hist": 0.935,
      "p_yes_7d_ago": 0.925,
-     "bid": 0.92,
-     "ask": 0.93
+     "bid": 0.93,
+     "ask": 0.94
     },
     {
      "strike": 8.2,
-     "p_yes_now_hist": 0.835,
-     "p_yes_7d_ago": 0.895,
-     "bid": 0.83,
-     "ask": 0.84
+     "p_yes_now_hist": 0.845,
+     "p_yes_7d_ago": 0.885,
+     "bid": 0.84,
+     "ask": 0.85
     },
     {
      "strike": 8.4,
-     "p_yes_now_hist": 0.725,
+     "p_yes_now_hist": 0.735,
      "p_yes_7d_ago": 0.825,
-     "bid": 0.72,
-     "ask": 0.73
+     "bid": 0.73,
+     "ask": 0.74
     },
     {
      "strike": 8.6,
-     "p_yes_now_hist": 0.605,
-     "p_yes_7d_ago": 0.785,
-     "bid": 0.6,
-     "ask": 0.61
+     "p_yes_now_hist": 0.625,
+     "p_yes_7d_ago": 0.755,
+     "bid": 0.62,
+     "ask": 0.63
     },
     {
      "strike": 8.8,
-     "p_yes_now_hist": 0.405,
-     "p_yes_7d_ago": 0.725,
-     "bid": 0.4,
-     "ask": 0.41
+     "p_yes_now_hist": 0.425,
+     "p_yes_7d_ago": 0.685,
+     "bid": 0.42,
+     "ask": 0.43
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.285,
-     "p_yes_7d_ago": 0.625,
-     "bid": 0.28,
-     "ask": 0.29
+     "p_yes_now_hist": 0.265,
+     "p_yes_7d_ago": 0.585,
+     "bid": 0.26,
+     "ask": 0.27
     },
     {
      "strike": 9.2,
-     "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.535,
-     "bid": 0.17,
-     "ask": 0.18
+     "p_yes_now_hist": 0.165,
+     "p_yes_7d_ago": 0.445,
+     "bid": 0.16,
+     "ask": 0.17
     },
     {
      "strike": 9.4,
      "p_yes_now_hist": 0.115,
-     "p_yes_7d_ago": 0.415,
+     "p_yes_7d_ago": 0.325,
      "bid": 0.11,
      "ask": 0.12
     },
     {
      "strike": 9.6,
      "p_yes_now_hist": 0.065,
-     "p_yes_7d_ago": 0.315,
+     "p_yes_7d_ago": 0.225,
      "bid": 0.06,
      "ask": 0.07
     },
     {
      "strike": 9.8,
      "p_yes_now_hist": 0.045,
-     "p_yes_7d_ago": 0.275,
+     "p_yes_7d_ago": 0.185,
      "bid": 0.041,
-     "ask": 0.05
+     "ask": 0.049
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.036,
-     "p_yes_7d_ago": 0.205,
-     "bid": 0.032,
+     "p_yes_now_hist": 0.0365,
+     "p_yes_7d_ago": 0.135,
+     "bid": 0.033,
      "ask": 0.04
     },
     {
      "strike": 10.2,
-     "p_yes_now_hist": 0.036,
-     "p_yes_7d_ago": 0.115,
+     "p_yes_now_hist": 0.0355,
+     "p_yes_7d_ago": 0.105,
      "bid": 0.032,
-     "ask": 0.04
+     "ask": 0.039
     },
     {
      "strike": 10.4,
-     "p_yes_now_hist": 0.0255,
+     "p_yes_now_hist": 0.025,
      "p_yes_7d_ago": 0.085,
-     "bid": 0.021,
-     "ask": 0.028
-    },
-    {
-     "strike": 10.6,
-     "p_yes_now_hist": 0.0265,
-     "p_yes_7d_ago": 0.062,
-     "bid": 0.024,
+     "bid": 0.02,
      "ask": 0.029
     },
     {
+     "strike": 10.6,
+     "p_yes_now_hist": 0.024,
+     "p_yes_7d_ago": 0.036,
+     "bid": 0.022,
+     "ask": 0.026
+    },
+    {
      "strike": 11.8,
-     "p_yes_now_hist": 0.015,
-     "p_yes_7d_ago": 0.016,
-     "bid": 0.013,
-     "ask": 0.018
+     "p_yes_now_hist": 0.0105,
+     "p_yes_7d_ago": 0.017,
+     "bid": 0.01,
+     "ask": 0.011
     }
    ],
    "url": "https://polymarket.com/event/b200-average-rental-price-in-december-2026"
@@ -1218,33 +1218,33 @@
    "venue": "Polymarket",
    "chip": "B200",
    "month": "2027-01",
-   "implied_live_book": 8.680555555555555,
+   "implied_live_book": 8.73611111111111,
    "p25": 7.9423076923076925,
-   "p75": 9.583333333333334,
+   "p75": 9.63888888888889,
    "live_status": "ok",
    "strikes_quoted": 14,
-   "volume_usd": 1385536.2627599998,
-   "open_interest_usd": 95376.31970999998,
-   "implied_hist_now": 8.680555555555555,
-   "implied_hist_7d_ago": 9.390625,
+   "volume_usd": 1490954.29155,
+   "open_interest_usd": 99658.984516,
+   "implied_hist_now": 8.73611111111111,
+   "implied_hist_7d_ago": 9.288461538461538,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.7100694444444446,
-   "wow_pct": -7.561471621371785,
+   "wow_abs": -0.5523504273504276,
+   "wow_pct": -5.946629859673336,
    "strikes": [
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.9695,
+     "p_yes_now_hist": 0.9665,
      "p_yes_7d_ago": 0.9655,
-     "bid": 0.969,
-     "ask": 0.97
+     "bid": 0.964,
+     "ask": 0.969
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.935,
+     "p_yes_now_hist": 0.905,
      "p_yes_7d_ago": 0.9495,
-     "bid": 0.931,
-     "ask": 0.94
+     "bid": 0.9,
+     "ask": 0.91
     },
     {
      "strike": 7.5,
@@ -1256,79 +1256,79 @@
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.735,
-     "p_yes_7d_ago": 0.845,
+     "p_yes_7d_ago": 0.825,
      "bid": 0.73,
      "ask": 0.74
     },
     {
      "strike": 8.5,
-     "p_yes_now_hist": 0.565,
-     "p_yes_7d_ago": 0.735,
-     "bid": 0.56,
-     "ask": 0.57
+     "p_yes_now_hist": 0.585,
+     "p_yes_7d_ago": 0.705,
+     "bid": 0.58,
+     "ask": 0.59
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.385,
-     "p_yes_7d_ago": 0.625,
-     "bid": 0.38,
-     "ask": 0.39
+     "p_yes_now_hist": 0.405,
+     "p_yes_7d_ago": 0.575,
+     "bid": 0.4,
+     "ask": 0.41
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.265,
-     "p_yes_7d_ago": 0.465,
-     "bid": 0.26,
-     "ask": 0.27
+     "p_yes_now_hist": 0.275,
+     "p_yes_7d_ago": 0.445,
+     "bid": 0.27,
+     "ask": 0.28
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.345,
-     "bid": 0.17,
-     "ask": 0.18
+     "p_yes_now_hist": 0.185,
+     "p_yes_7d_ago": 0.325,
+     "bid": 0.18,
+     "ask": 0.19
     },
     {
      "strike": 10.5,
-     "p_yes_now_hist": 0.125,
-     "p_yes_7d_ago": 0.235,
-     "bid": 0.12,
-     "ask": 0.13
+     "p_yes_now_hist": 0.135,
+     "p_yes_7d_ago": 0.205,
+     "bid": 0.13,
+     "ask": 0.14
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.095,
-     "p_yes_7d_ago": 0.145,
+     "p_yes_7d_ago": 0.105,
      "bid": 0.09,
      "ask": 0.1
     },
     {
      "strike": 11.5,
-     "p_yes_now_hist": 0.045,
+     "p_yes_now_hist": 0.055,
      "p_yes_7d_ago": 0.075,
      "bid": 0.05,
      "ask": 0.06
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.045,
-     "p_yes_7d_ago": 0.045,
+     "p_yes_now_hist": 0.055,
+     "p_yes_7d_ago": 0.055,
      "bid": 0.05,
      "ask": 0.06
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.0065,
-     "p_yes_7d_ago": 0.043,
-     "bid": 0.006,
+     "p_yes_now_hist": 0.0045,
+     "p_yes_7d_ago": 0.024,
+     "bid": 0.002,
      "ask": 0.007
     },
     {
      "strike": 15.5,
-     "p_yes_now_hist": 0.006,
-     "p_yes_7d_ago": 0.0275,
+     "p_yes_now_hist": 0.0055,
+     "p_yes_7d_ago": 0.0245,
      "bid": 0.003,
-     "ask": 0.008
+     "ask": 0.009
     }
    ],
    "url": "https://polymarket.com/event/b200-average-rental-price-in-january-2027"
@@ -1337,61 +1337,61 @@
    "venue": "Polymarket",
    "chip": "B200",
    "month": "2027-02",
-   "implied_live_book": 8.725,
-   "p25": 7.5625,
-   "p75": 9.804347826086957,
+   "implied_live_book": 8.704545454545455,
+   "p25": 7.388888888888889,
+   "p75": 9.766666666666667,
    "live_status": "ok",
    "strikes_quoted": 16,
-   "volume_usd": 1054805.761641,
-   "open_interest_usd": 53996.902537999995,
+   "volume_usd": 1093603.777806,
+   "open_interest_usd": 67856.241827,
    "implied_hist_now": 8.725,
-   "implied_hist_7d_ago": 9.204545454545455,
+   "implied_hist_7d_ago": 9.1875,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.4795454545454554,
-   "wow_pct": -5.209876543209891,
+   "wow_abs": -0.46250000000000036,
+   "wow_pct": -5.034013605442178,
    "strikes": [
     {
      "strike": 3.5,
-     "p_yes_now_hist": 0.982,
+     "p_yes_now_hist": 0.9815,
      "p_yes_7d_ago": 0.965,
-     "bid": 0.974,
+     "bid": 0.973,
      "ask": 0.99
     },
     {
      "strike": 5.5,
-     "p_yes_now_hist": 0.957,
+     "p_yes_now_hist": 0.968,
      "p_yes_7d_ago": 0.935,
-     "bid": 0.946,
-     "ask": 0.969
+     "bid": 0.947,
+     "ask": 0.988
     },
     {
      "strike": 6.5,
-     "p_yes_now_hist": 0.9245,
+     "p_yes_now_hist": 0.918,
      "p_yes_7d_ago": 0.905,
-     "bid": 0.918,
-     "ask": 0.932
+     "bid": 0.896,
+     "ask": 0.927
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.84,
+     "p_yes_now_hist": 0.805,
      "p_yes_7d_ago": 0.855,
-     "bid": 0.83,
-     "ask": 0.84
+     "bid": 0.79,
+     "ask": 0.85
     },
     {
      "strike": 7.5,
-     "p_yes_now_hist": 0.76,
+     "p_yes_now_hist": 0.73,
      "p_yes_7d_ago": 0.785,
-     "bid": 0.75,
-     "ask": 0.78
+     "bid": 0.66,
+     "ask": 0.8
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.645,
+     "p_yes_now_hist": 0.655,
      "p_yes_7d_ago": 0.715,
-     "bid": 0.64,
-     "ask": 0.65
+     "bid": 0.65,
+     "ask": 0.66
     },
     {
      "strike": 8.5,
@@ -1404,64 +1404,64 @@
      "strike": 9.0,
      "p_yes_now_hist": 0.445,
      "p_yes_7d_ago": 0.545,
-     "bid": 0.44,
-     "ask": 0.45
+     "bid": 0.43,
+     "ask": 0.44
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.32,
-     "p_yes_7d_ago": 0.435,
-     "bid": 0.31,
-     "ask": 0.33
+     "p_yes_now_hist": 0.29,
+     "p_yes_7d_ago": 0.425,
+     "bid": 0.28,
+     "ask": 0.3
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.335,
-     "bid": 0.2,
-     "ask": 0.21
+     "p_yes_now_hist": 0.215,
+     "p_yes_7d_ago": 0.315,
+     "bid": 0.21,
+     "ask": 0.22
     },
     {
      "strike": 10.5,
-     "p_yes_now_hist": 0.155,
+     "p_yes_now_hist": 0.16,
      "p_yes_7d_ago": 0.225,
-     "bid": 0.15,
-     "ask": 0.16
+     "bid": 0.14,
+     "ask": 0.17
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.13,
-     "p_yes_7d_ago": 0.145,
+     "p_yes_now_hist": 0.14,
+     "p_yes_7d_ago": 0.165,
+     "bid": 0.13,
+     "ask": 0.15
+    },
+    {
+     "strike": 11.5,
+     "p_yes_now_hist": 0.135,
+     "p_yes_7d_ago": 0.115,
      "bid": 0.12,
      "ask": 0.14
     },
     {
-     "strike": 11.5,
-     "p_yes_now_hist": 0.12,
-     "p_yes_7d_ago": 0.105,
-     "bid": 0.11,
-     "ask": 0.14
-    },
-    {
      "strike": 12.0,
-     "p_yes_now_hist": 0.07,
-     "p_yes_7d_ago": 0.095,
-     "bid": 0.06,
-     "ask": 0.08
-    },
-    {
-     "strike": 12.5,
      "p_yes_now_hist": 0.06,
-     "p_yes_7d_ago": 0.085,
+     "p_yes_7d_ago": 0.075,
      "bid": 0.05,
      "ask": 0.07
     },
     {
-     "strike": 15.5,
-     "p_yes_now_hist": 0.055,
-     "p_yes_7d_ago": 0.045,
-     "bid": 0.05,
+     "strike": 12.5,
+     "p_yes_now_hist": 0.05,
+     "p_yes_7d_ago": 0.075,
+     "bid": 0.04,
      "ask": 0.06
+    },
+    {
+     "strike": 15.5,
+     "p_yes_now_hist": 0.015,
+     "p_yes_7d_ago": 0.045,
+     "bid": 0.01,
+     "ask": 0.02
     }
    ],
    "url": "https://polymarket.com/event/b200-average-rental-price-in-february-2027"
@@ -1472,23 +1472,23 @@
    "month": "2027-03",
    "implied_live_book": 8.45,
    "p25": 7.392857142857143,
-   "p75": 10.0625,
+   "p75": 10.035714285714286,
    "live_status": "ok",
    "strikes_quoted": 17,
-   "volume_usd": 1592126.689888,
-   "open_interest_usd": 97166.184962,
+   "volume_usd": 1648979.933434,
+   "open_interest_usd": 103582.73752000002,
    "implied_hist_now": 8.45,
-   "implied_hist_7d_ago": 9.107142857142858,
+   "implied_hist_7d_ago": 8.96875,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.6571428571428584,
-   "wow_pct": -7.215686274509814,
+   "wow_abs": -0.5187500000000007,
+   "wow_pct": -5.783972125435543,
    "strikes": [
     {
      "strike": 3.5,
      "p_yes_now_hist": 0.9595,
-     "p_yes_7d_ago": 0.956,
-     "bid": 0.959,
+     "p_yes_7d_ago": 0.9595,
+     "bid": 0.953,
      "ask": 0.96
     },
     {
@@ -1500,22 +1500,22 @@
     },
     {
      "strike": 6.5,
-     "p_yes_now_hist": 0.855,
+     "p_yes_now_hist": 0.875,
      "p_yes_7d_ago": 0.855,
-     "bid": 0.85,
-     "ask": 0.86
+     "bid": 0.87,
+     "ask": 0.88
     },
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.805,
-     "p_yes_7d_ago": 0.835,
+     "p_yes_7d_ago": 0.795,
      "bid": 0.8,
      "ask": 0.81
     },
     {
      "strike": 7.5,
      "p_yes_now_hist": 0.735,
-     "p_yes_7d_ago": 0.775,
+     "p_yes_7d_ago": 0.735,
      "bid": 0.73,
      "ask": 0.74
     },
@@ -1529,44 +1529,44 @@
     {
      "strike": 8.5,
      "p_yes_now_hist": 0.485,
-     "p_yes_7d_ago": 0.595,
+     "p_yes_7d_ago": 0.575,
      "bid": 0.48,
      "ask": 0.49
     },
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.425,
-     "p_yes_7d_ago": 0.515,
+     "p_yes_7d_ago": 0.495,
      "bid": 0.42,
      "ask": 0.43
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.355,
-     "p_yes_7d_ago": 0.445,
-     "bid": 0.35,
-     "ask": 0.36
+     "p_yes_now_hist": 0.365,
+     "p_yes_7d_ago": 0.395,
+     "bid": 0.36,
+     "ask": 0.37
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.255,
-     "p_yes_7d_ago": 0.375,
+     "p_yes_7d_ago": 0.345,
      "bid": 0.25,
      "ask": 0.26
     },
     {
      "strike": 10.5,
-     "p_yes_now_hist": 0.215,
-     "p_yes_7d_ago": 0.305,
-     "bid": 0.21,
-     "ask": 0.22
+     "p_yes_now_hist": 0.225,
+     "p_yes_7d_ago": 0.265,
+     "bid": 0.18,
+     "ask": 0.19
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.16,
-     "p_yes_7d_ago": 0.275,
-     "bid": 0.14,
-     "ask": 0.16
+     "p_yes_now_hist": 0.175,
+     "p_yes_7d_ago": 0.235,
+     "bid": 0.17,
+     "ask": 0.18
     },
     {
      "strike": 11.5,
@@ -1585,7 +1585,7 @@
     {
      "strike": 12.5,
      "p_yes_now_hist": 0.125,
-     "p_yes_7d_ago": 0.145,
+     "p_yes_7d_ago": 0.155,
      "bid": 0.12,
      "ask": 0.13
     },
@@ -1598,10 +1598,10 @@
     },
     {
      "strike": 16.0,
-     "p_yes_now_hist": 0.055,
+     "p_yes_now_hist": 0.065,
      "p_yes_7d_ago": 0.065,
-     "bid": 0.05,
-     "ask": 0.06
+     "bid": 0.06,
+     "ask": 0.07
     }
    ],
    "url": "https://polymarket.com/event/b200-average-rental-price-in-march-2027"
@@ -1610,24 +1610,24 @@
    "venue": "Polymarket",
    "chip": "B200",
    "month": "2027-06",
-   "implied_live_book": 8.6875,
-   "p25": 6.3500000000000005,
+   "implied_live_book": 8.478260869565217,
+   "p25": 6.1875,
    "p75": 10.642857142857142,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 1268370.657815,
-   "open_interest_usd": 59772.903351,
-   "implied_hist_now": 8.6875,
-   "implied_hist_7d_ago": 8.633333333333333,
+   "volume_usd": 1292967.91552,
+   "open_interest_usd": 63044.35397899999,
+   "implied_hist_now": 8.478260869565217,
+   "implied_hist_7d_ago": 8.607142857142858,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": 0.05416666666666714,
-   "wow_pct": 0.6274131274131234,
+   "wow_abs": -0.1288819875776408,
+   "wow_pct": -1.4973840880389777,
    "strikes": [
     {
      "strike": 1.5,
      "p_yes_now_hist": 0.965,
-     "p_yes_7d_ago": 0.9745,
+     "p_yes_7d_ago": 0.965,
      "bid": 0.96,
      "ask": 0.97
     },
@@ -1640,38 +1640,38 @@
     },
     {
      "strike": 5.0,
-     "p_yes_now_hist": 0.835,
-     "p_yes_7d_ago": 0.835,
-     "bid": 0.83,
-     "ask": 0.84
+     "p_yes_now_hist": 0.815,
+     "p_yes_7d_ago": 0.845,
+     "bid": 0.81,
+     "ask": 0.82
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.785,
-     "p_yes_7d_ago": 0.785,
-     "bid": 0.78,
-     "ask": 0.79
+     "p_yes_now_hist": 0.765,
+     "p_yes_7d_ago": 0.795,
+     "bid": 0.76,
+     "ask": 0.77
     },
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.685,
-     "p_yes_7d_ago": 0.725,
+     "p_yes_7d_ago": 0.715,
      "bid": 0.68,
      "ask": 0.69
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.555,
-     "p_yes_7d_ago": 0.595,
+     "p_yes_7d_ago": 0.585,
      "bid": 0.55,
      "ask": 0.56
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.475,
+     "p_yes_now_hist": 0.44,
      "p_yes_7d_ago": 0.445,
-     "bid": 0.47,
-     "ask": 0.48
+     "bid": 0.43,
+     "ask": 0.45
     },
     {
      "strike": 10.0,
@@ -1696,10 +1696,10 @@
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.145,
+     "p_yes_now_hist": 0.155,
      "p_yes_7d_ago": 0.185,
-     "bid": 0.14,
-     "ask": 0.15
+     "bid": 0.15,
+     "ask": 0.16
     },
     {
      "strike": 14.0,
@@ -1711,14 +1711,14 @@
     {
      "strike": 16.0,
      "p_yes_now_hist": 0.085,
-     "p_yes_7d_ago": 0.115,
+     "p_yes_7d_ago": 0.095,
      "bid": 0.08,
      "ask": 0.09
     },
     {
      "strike": 18.0,
      "p_yes_now_hist": 0.075,
-     "p_yes_7d_ago": 0.085,
+     "p_yes_7d_ago": 0.075,
      "bid": 0.07,
      "ask": 0.08
     },
@@ -1736,19 +1736,19 @@
    "venue": "Polymarket",
    "chip": "B200",
    "month": "2027-09",
-   "implied_live_book": 7.416666666666667,
+   "implied_live_book": 7.7,
    "p25": 5.409090909090909,
-   "p75": 10.875,
+   "p75": 11.1,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 270593.715962,
-   "open_interest_usd": 51553.99907299999,
-   "implied_hist_now": 7.416666666666667,
+   "volume_usd": 284880.147687,
+   "open_interest_usd": 51929.153962000004,
+   "implied_hist_now": 7.7,
    "implied_hist_7d_ago": 7.6875,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.27083333333333304,
-   "wow_pct": -3.5230352303523005,
+   "wow_abs": 0.012500000000000178,
+   "wow_pct": 0.1626016260162677,
    "strikes": [
     {
      "strike": 1.5,
@@ -1759,15 +1759,15 @@
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.905,
+     "p_yes_now_hist": 0.885,
      "p_yes_7d_ago": 0.905,
-     "bid": 0.9,
-     "ask": 0.91
+     "bid": 0.88,
+     "ask": 0.89
     },
     {
      "strike": 5.0,
      "p_yes_now_hist": 0.795,
-     "p_yes_7d_ago": 0.775,
+     "p_yes_7d_ago": 0.795,
      "bid": 0.79,
      "ask": 0.8
     },
@@ -1780,17 +1780,17 @@
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.525,
+     "p_yes_now_hist": 0.535,
      "p_yes_7d_ago": 0.555,
-     "bid": 0.52,
-     "ask": 0.53
+     "bid": 0.53,
+     "ask": 0.54
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.465,
+     "p_yes_now_hist": 0.485,
      "p_yes_7d_ago": 0.475,
-     "bid": 0.46,
-     "ask": 0.47
+     "bid": 0.48,
+     "ask": 0.49
     },
     {
      "strike": 9.0,
@@ -1801,17 +1801,17 @@
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.285,
+     "p_yes_now_hist": 0.295,
      "p_yes_7d_ago": 0.295,
-     "bid": 0.28,
-     "ask": 0.29
+     "bid": 0.29,
+     "ask": 0.3
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.245,
+     "p_yes_now_hist": 0.255,
      "p_yes_7d_ago": 0.255,
-     "bid": 0.24,
-     "ask": 0.25
+     "bid": 0.25,
+     "ask": 0.26
     },
     {
      "strike": 12.0,
@@ -1843,10 +1843,10 @@
     },
     {
      "strike": 18.0,
-     "p_yes_now_hist": 0.125,
-     "p_yes_7d_ago": 0.125,
-     "bid": 0.12,
-     "ask": 0.13
+     "p_yes_now_hist": 0.115,
+     "p_yes_7d_ago": 0.115,
+     "bid": 0.11,
+     "ask": 0.12
     },
     {
      "strike": 24.0,
@@ -1863,12 +1863,12 @@
    "chip": "B200",
    "month": "2027-12",
    "implied_live_book": 7.2,
-   "p25": 3.818181818181818,
-   "p75": 10.833333333333334,
+   "p25": 4.047619047619047,
+   "p75": 11.125,
    "live_status": "ok",
    "strikes_quoted": 16,
-   "volume_usd": 289847.084113,
-   "open_interest_usd": 51490.123229,
+   "volume_usd": 297485.296243,
+   "open_interest_usd": 51106.684292000005,
    "implied_hist_now": 7.2,
    "implied_hist_7d_ago": 7.214285714285714,
    "hist_status_now": "ok",
@@ -1885,21 +1885,21 @@
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.82,
+     "p_yes_now_hist": 0.85,
      "p_yes_7d_ago": 0.855,
-     "bid": 0.71,
+     "bid": 0.73,
      "ask": 0.88
     },
     {
      "strike": 5.0,
-     "p_yes_now_hist": 0.685,
+     "p_yes_now_hist": 0.7,
      "p_yes_7d_ago": 0.725,
-     "bid": 0.62,
-     "ask": 0.75
+     "bid": 0.68,
+     "ask": 0.72
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.645,
+     "p_yes_now_hist": 0.65,
      "p_yes_7d_ago": 0.625,
      "bid": 0.63,
      "ask": 0.67
@@ -1920,10 +1920,10 @@
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.335,
-     "p_yes_7d_ago": 0.355,
-     "bid": 0.33,
-     "ask": 0.35
+     "p_yes_now_hist": 0.345,
+     "p_yes_7d_ago": 0.345,
+     "bid": 0.27,
+     "ask": 0.42
     },
     {
      "strike": 10.0,
@@ -1934,36 +1934,36 @@
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.245,
+     "p_yes_now_hist": 0.255,
      "p_yes_7d_ago": 0.265,
      "bid": 0.24,
-     "ask": 0.25
+     "ask": 0.27
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.225,
+     "p_yes_now_hist": 0.215,
      "p_yes_7d_ago": 0.235,
      "bid": 0.2,
-     "ask": 0.24
+     "ask": 0.23
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.175,
-     "bid": 0.2,
-     "ask": 0.21
+     "p_yes_now_hist": 0.17,
+     "p_yes_7d_ago": 0.185,
+     "bid": 0.15,
+     "ask": 0.19
     },
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.17,
-     "p_yes_7d_ago": 0.175,
+     "p_yes_7d_ago": 0.185,
      "bid": 0.16,
      "ask": 0.18
     },
     {
      "strike": 16.0,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.175,
+     "p_yes_7d_ago": 0.185,
      "bid": 0.17,
      "ask": 0.18
     },
@@ -1983,9 +1983,9 @@
     },
     {
      "strike": 26.0,
-     "p_yes_now_hist": 0.076,
+     "p_yes_now_hist": 0.0825,
      "p_yes_7d_ago": 0.085,
-     "bid": 0.061,
+     "bid": 0.075,
      "ask": 0.09
     }
    ],
@@ -1995,19 +1995,19 @@
    "venue": "Polymarket",
    "chip": "B200",
    "month": "2028-12",
-   "implied_live_book": 5.25,
-   "p25": 2.0,
-   "p75": 10.88888888888889,
+   "implied_live_book": 5.5,
+   "p25": 2.235294117647059,
+   "p75": 10.928571428571429,
    "live_status": "ok",
    "strikes_quoted": 18,
-   "volume_usd": 515980.799307,
-   "open_interest_usd": 64664.599662,
-   "implied_hist_now": 5.25,
+   "volume_usd": 548397.776194,
+   "open_interest_usd": 72940.33530199999,
+   "implied_hist_now": 5.5,
    "implied_hist_7d_ago": 5.277777777777778,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.02777777777777768,
-   "wow_pct": -0.5263157894736858,
+   "wow_abs": 0.22222222222222232,
+   "wow_pct": 4.210526315789465,
    "strikes": [
     {
      "strike": 0.5,
@@ -2018,59 +2018,59 @@
     },
     {
      "strike": 1.0,
-     "p_yes_now_hist": 0.835,
+     "p_yes_now_hist": 0.855,
      "p_yes_7d_ago": 0.835,
-     "bid": 0.83,
-     "ask": 0.84
+     "bid": 0.85,
+     "ask": 0.86
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.665,
-     "p_yes_7d_ago": 0.655,
-     "bid": 0.66,
-     "ask": 0.67
+     "p_yes_now_hist": 0.685,
+     "p_yes_7d_ago": 0.665,
+     "bid": 0.68,
+     "ask": 0.69
     },
     {
      "strike": 5.0,
-     "p_yes_now_hist": 0.525,
+     "p_yes_now_hist": 0.535,
      "p_yes_7d_ago": 0.525,
-     "bid": 0.52,
-     "ask": 0.53
+     "bid": 0.53,
+     "ask": 0.54
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.425,
+     "p_yes_now_hist": 0.465,
      "p_yes_7d_ago": 0.435,
-     "bid": 0.42,
-     "ask": 0.43
+     "bid": 0.46,
+     "ask": 0.47
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.385,
+     "p_yes_now_hist": 0.395,
      "p_yes_7d_ago": 0.385,
-     "bid": 0.38,
-     "ask": 0.39
+     "bid": 0.39,
+     "ask": 0.4
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.345,
+     "p_yes_now_hist": 0.355,
      "p_yes_7d_ago": 0.315,
-     "bid": 0.34,
-     "ask": 0.35
+     "bid": 0.35,
+     "ask": 0.36
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.285,
+     "p_yes_now_hist": 0.315,
      "p_yes_7d_ago": 0.285,
-     "bid": 0.28,
-     "ask": 0.29
+     "bid": 0.31,
+     "ask": 0.32
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.295,
-     "p_yes_7d_ago": 0.245,
-     "bid": 0.29,
-     "ask": 0.3
+     "p_yes_now_hist": 0.315,
+     "p_yes_7d_ago": 0.255,
+     "bid": 0.31,
+     "ask": 0.32
     },
     {
      "strike": 11.0,
@@ -2095,15 +2095,15 @@
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.165,
+     "p_yes_now_hist": 0.175,
      "p_yes_7d_ago": 0.175,
-     "bid": 0.16,
-     "ask": 0.17
+     "bid": 0.17,
+     "ask": 0.18
     },
     {
      "strike": 16.0,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.165,
+     "p_yes_7d_ago": 0.175,
      "bid": 0.17,
      "ask": 0.18
     },
@@ -2123,15 +2123,15 @@
     },
     {
      "strike": 26.0,
-     "p_yes_now_hist": 0.165,
-     "p_yes_7d_ago": 0.175,
-     "bid": 0.16,
-     "ask": 0.17
+     "p_yes_now_hist": 0.155,
+     "p_yes_7d_ago": 0.155,
+     "bid": 0.15,
+     "ask": 0.16
     },
     {
      "strike": 32.0,
      "p_yes_now_hist": 0.115,
-     "p_yes_7d_ago": 0.135,
+     "p_yes_7d_ago": 0.115,
      "bid": 0.11,
      "ask": 0.12
     }
@@ -2142,82 +2142,82 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2026-12",
-   "implied_live_book": 10.677083333333334,
-   "p25": 10.041666666666666,
-   "p75": 11.296875,
+   "implied_live_book": 10.701923076923077,
+   "p25": 10.118421052631579,
+   "p75": 11.2375,
    "live_status": "ok",
    "strikes_quoted": 12,
-   "volume_usd": 1722168.210213,
-   "open_interest_usd": 164069.379125,
-   "implied_hist_now": 10.66304347826087,
-   "implied_hist_7d_ago": 11.016666666666667,
+   "volume_usd": 1749944.858426,
+   "open_interest_usd": 165004.09098799998,
+   "implied_hist_now": 10.682692307692308,
+   "implied_hist_7d_ago": 10.94047619047619,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.3536231884057983,
-   "wow_pct": -3.2098927843188907,
+   "wow_abs": -0.2577838827838814,
+   "wow_pct": -2.356240060266168,
    "strikes": [
     {
      "strike": 6.5,
      "p_yes_now_hist": 0.995,
-     "p_yes_7d_ago": 0.9875,
+     "p_yes_7d_ago": 0.995,
      "bid": 0.994,
      "ask": 0.996
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.905,
-     "p_yes_7d_ago": 0.905,
-     "bid": 0.9,
-     "ask": 0.91
+     "p_yes_now_hist": 0.925,
+     "p_yes_7d_ago": 0.875,
+     "bid": 0.92,
+     "ask": 0.93
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.795,
-     "p_yes_7d_ago": 0.825,
-     "bid": 0.76,
-     "ask": 0.77
+     "p_yes_7d_ago": 0.775,
+     "bid": 0.79,
+     "ask": 0.8
     },
     {
      "strike": 10.5,
-     "p_yes_now_hist": 0.575,
-     "p_yes_7d_ago": 0.735,
-     "bid": 0.58,
-     "ask": 0.59
+     "p_yes_now_hist": 0.595,
+     "p_yes_7d_ago": 0.685,
+     "bid": 0.6,
+     "ask": 0.61
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.345,
-     "p_yes_7d_ago": 0.505,
+     "p_yes_now_hist": 0.335,
+     "p_yes_7d_ago": 0.475,
      "bid": 0.34,
      "ask": 0.35
     },
     {
      "strike": 11.5,
-     "p_yes_now_hist": 0.185,
+     "p_yes_now_hist": 0.135,
      "p_yes_7d_ago": 0.355,
-     "bid": 0.18,
-     "ask": 0.19
+     "bid": 0.14,
+     "ask": 0.15
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.0515,
-     "p_yes_7d_ago": 0.225,
-     "bid": 0.05,
-     "ask": 0.053
+     "p_yes_now_hist": 0.0505,
+     "p_yes_7d_ago": 0.215,
+     "bid": 0.041,
+     "ask": 0.049
     },
     {
      "strike": 12.5,
-     "p_yes_now_hist": 0.0295,
-     "p_yes_7d_ago": 0.135,
-     "bid": 0.031,
-     "ask": 0.04
+     "p_yes_now_hist": 0.0355,
+     "p_yes_7d_ago": 0.145,
+     "bid": 0.032,
+     "ask": 0.039
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.031,
+     "p_yes_now_hist": 0.035,
      "p_yes_7d_ago": 0.105,
      "bid": 0.03,
-     "ask": 0.033
+     "ask": 0.032
     },
     {
      "strike": 13.5,
@@ -2228,17 +2228,17 @@
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.022,
-     "p_yes_7d_ago": 0.045,
+     "p_yes_now_hist": 0.0255,
+     "p_yes_7d_ago": 0.035,
      "bid": 0.021,
-     "ask": 0.023
+     "ask": 0.024
     },
     {
      "strike": 14.5,
-     "p_yes_now_hist": 0.0165,
-     "p_yes_7d_ago": 0.0265,
-     "bid": 0.016,
-     "ask": 0.017
+     "p_yes_now_hist": 0.0155,
+     "p_yes_7d_ago": 0.0245,
+     "bid": 0.015,
+     "ask": 0.016
     }
    ],
    "url": "https://polymarket.com/event/b300-average-rental-price-in-december-2026"
@@ -2247,40 +2247,40 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2027-01",
-   "implied_live_book": 10.575,
-   "p25": 9.625,
-   "p75": 11.795454545454545,
+   "implied_live_book": 10.59375,
+   "p25": 9.65909090909091,
+   "p75": 11.892857142857142,
    "live_status": "ok",
    "strikes_quoted": 16,
-   "volume_usd": 2381824.8371909996,
-   "open_interest_usd": 167630.446818,
-   "implied_hist_now": 10.575,
-   "implied_hist_7d_ago": 11.104166666666666,
+   "volume_usd": 2616549.1785509996,
+   "open_interest_usd": 165187.116882,
+   "implied_hist_now": 10.59375,
+   "implied_hist_7d_ago": 11.03125,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.5291666666666668,
-   "wow_pct": -4.765478424015013,
+   "wow_abs": -0.4375,
+   "wow_pct": -3.966005665722383,
    "strikes": [
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.967,
-     "p_yes_7d_ago": 0.9665,
-     "bid": 0.964,
+     "p_yes_now_hist": 0.965,
+     "p_yes_7d_ago": 0.9655,
+     "bid": 0.968,
      "ask": 0.97
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.845,
-     "p_yes_7d_ago": 0.895,
-     "bid": 0.84,
-     "ask": 0.85
+     "p_yes_now_hist": 0.855,
+     "p_yes_7d_ago": 0.855,
+     "bid": 0.85,
+     "ask": 0.86
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.775,
+     "p_yes_now_hist": 0.785,
      "p_yes_7d_ago": 0.805,
-     "bid": 0.77,
-     "ask": 0.78
+     "bid": 0.78,
+     "ask": 0.79
     },
     {
      "strike": 10.0,
@@ -2298,24 +2298,24 @@
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.415,
-     "p_yes_7d_ago": 0.525,
-     "bid": 0.41,
-     "ask": 0.42
+     "p_yes_now_hist": 0.435,
+     "p_yes_7d_ago": 0.505,
+     "bid": 0.43,
+     "ask": 0.44
     },
     {
      "strike": 11.5,
-     "p_yes_now_hist": 0.315,
-     "p_yes_7d_ago": 0.405,
-     "bid": 0.31,
-     "ask": 0.32
+     "p_yes_now_hist": 0.285,
+     "p_yes_7d_ago": 0.425,
+     "bid": 0.3,
+     "ask": 0.31
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.205,
+     "p_yes_now_hist": 0.225,
      "p_yes_7d_ago": 0.345,
-     "bid": 0.2,
-     "ask": 0.21
+     "bid": 0.23,
+     "ask": 0.24
     },
     {
      "strike": 12.5,
@@ -2326,52 +2326,52 @@
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.115,
+     "p_yes_now_hist": 0.125,
      "p_yes_7d_ago": 0.165,
-     "bid": 0.11,
-     "ask": 0.12
+     "bid": 0.12,
+     "ask": 0.13
     },
     {
      "strike": 13.5,
      "p_yes_now_hist": 0.095,
-     "p_yes_7d_ago": 0.125,
+     "p_yes_7d_ago": 0.115,
      "bid": 0.09,
      "ask": 0.1
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.075,
-     "p_yes_7d_ago": 0.085,
-     "bid": 0.07,
-     "ask": 0.08
+     "p_yes_now_hist": 0.065,
+     "p_yes_7d_ago": 0.105,
+     "bid": 0.06,
+     "ask": 0.07
     },
     {
      "strike": 14.5,
-     "p_yes_now_hist": 0.055,
-     "p_yes_7d_ago": 0.065,
-     "bid": 0.05,
-     "ask": 0.06
-    },
-    {
-     "strike": 15.0,
      "p_yes_now_hist": 0.045,
      "p_yes_7d_ago": 0.065,
      "bid": 0.04,
      "ask": 0.05
     },
     {
+     "strike": 15.0,
+     "p_yes_now_hist": 0.036,
+     "p_yes_7d_ago": 0.065,
+     "bid": 0.032,
+     "ask": 0.04
+    },
+    {
      "strike": 15.5,
-     "p_yes_now_hist": 0.046,
-     "p_yes_7d_ago": 0.066,
-     "bid": 0.042,
-     "ask": 0.047
+     "p_yes_now_hist": 0.035,
+     "p_yes_7d_ago": 0.067,
+     "bid": 0.031,
+     "ask": 0.039
     },
     {
      "strike": 18.5,
-     "p_yes_now_hist": 0.0305,
-     "p_yes_7d_ago": 0.036,
+     "p_yes_now_hist": 0.035,
+     "p_yes_7d_ago": 0.0355,
      "bid": 0.03,
-     "ask": 0.033
+     "ask": 0.032
     }
    ],
    "url": "https://polymarket.com/event/b300-average-rental-price-in-january-2027"
@@ -2380,61 +2380,61 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2027-02",
-   "implied_live_book": 10.725,
-   "p25": 9.125,
-   "p75": 12.210526315789474,
+   "implied_live_book": 10.794117647058822,
+   "p25": 9.323529411764707,
+   "p75": 12.375,
    "live_status": "ok",
    "strikes_quoted": 13,
-   "volume_usd": 1022451.599978,
-   "open_interest_usd": 78583.646797,
-   "implied_hist_now": 10.725,
-   "implied_hist_7d_ago": 10.9,
+   "volume_usd": 1068463.203888,
+   "open_interest_usd": 83441.694371,
+   "implied_hist_now": 10.78125,
+   "implied_hist_7d_ago": 10.934782608695652,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.1750000000000007,
-   "wow_pct": -1.6055045871559703,
+   "wow_abs": -0.15353260869565233,
+   "wow_pct": -1.4040755467196853,
    "strikes": [
     {
      "strike": 6.0,
      "p_yes_now_hist": 0.945,
-     "p_yes_7d_ago": 0.945,
+     "p_yes_7d_ago": 0.955,
      "bid": 0.94,
      "ask": 0.95
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.885,
-     "p_yes_7d_ago": 0.915,
+     "p_yes_7d_ago": 0.955,
      "bid": 0.88,
      "ask": 0.89
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.765,
+     "p_yes_now_hist": 0.805,
      "p_yes_7d_ago": 0.825,
-     "bid": 0.76,
-     "ask": 0.77
+     "bid": 0.8,
+     "ask": 0.81
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.645,
-     "p_yes_7d_ago": 0.725,
-     "bid": 0.64,
-     "ask": 0.65
+     "p_yes_now_hist": 0.625,
+     "p_yes_7d_ago": 0.715,
+     "bid": 0.63,
+     "ask": 0.64
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.445,
-     "p_yes_7d_ago": 0.475,
-     "bid": 0.44,
-     "ask": 0.45
+     "p_yes_now_hist": 0.465,
+     "p_yes_7d_ago": 0.485,
+     "bid": 0.46,
+     "ask": 0.47
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.265,
-     "p_yes_7d_ago": 0.315,
-     "bid": 0.26,
-     "ask": 0.28
+     "p_yes_now_hist": 0.3,
+     "p_yes_7d_ago": 0.345,
+     "bid": 0.28,
+     "ask": 0.31
     },
     {
      "strike": 13.0,
@@ -2445,17 +2445,17 @@
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.165,
-     "bid": 0.14,
-     "ask": 0.15
+     "p_yes_now_hist": 0.115,
+     "p_yes_7d_ago": 0.135,
+     "bid": 0.11,
+     "ask": 0.12
     },
     {
      "strike": 15.0,
      "p_yes_now_hist": 0.105,
      "p_yes_7d_ago": 0.105,
-     "bid": 0.1,
-     "ask": 0.11
+     "bid": 0.08,
+     "ask": 0.09
     },
     {
      "strike": 16.0,
@@ -2476,14 +2476,14 @@
      "p_yes_now_hist": 0.045,
      "p_yes_7d_ago": 0.055,
      "bid": 0.04,
-     "ask": 0.05
+     "ask": 0.044
     },
     {
      "strike": 25.0,
-     "p_yes_now_hist": 0.025,
+     "p_yes_now_hist": 0.022,
      "p_yes_7d_ago": 0.0255,
-     "bid": 0.021,
-     "ask": 0.029
+     "bid": 0.02,
+     "ask": 0.025
     }
    ],
    "url": "https://polymarket.com/event/b300-average-rental-price-in-february-2027"
@@ -2492,31 +2492,31 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2027-03",
-   "implied_live_book": 10.694444444444445,
+   "implied_live_book": 10.657894736842106,
    "p25": 8.944444444444445,
-   "p75": 12.653846153846153,
+   "p75": 12.55,
    "live_status": "ok",
    "strikes_quoted": 15,
-   "volume_usd": 1062120.863341,
-   "open_interest_usd": 96493.84111199998,
-   "implied_hist_now": 10.694444444444445,
+   "volume_usd": 1142660.921783,
+   "open_interest_usd": 96655.03648400001,
+   "implied_hist_now": 10.657894736842106,
    "implied_hist_7d_ago": 10.911764705882353,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.2173202614379086,
-   "wow_pct": -1.991614255765195,
+   "wow_abs": -0.25386996904024706,
+   "wow_pct": -2.326571144843237,
    "strikes": [
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.9825,
-     "p_yes_7d_ago": 0.992,
+     "p_yes_now_hist": 0.979,
+     "p_yes_7d_ago": 0.9945,
      "bid": 0.971,
-     "ask": 0.994
+     "ask": 0.987
     },
     {
      "strike": 6.0,
      "p_yes_now_hist": 0.935,
-     "p_yes_7d_ago": 0.935,
+     "p_yes_7d_ago": 0.945,
      "bid": 0.93,
      "ask": 0.94
     },
@@ -2530,7 +2530,7 @@
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.745,
-     "p_yes_7d_ago": 0.785,
+     "p_yes_7d_ago": 0.755,
      "bid": 0.74,
      "ask": 0.75
     },
@@ -2543,21 +2543,21 @@
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.445,
+     "p_yes_now_hist": 0.435,
      "p_yes_7d_ago": 0.485,
-     "bid": 0.44,
-     "ask": 0.45
+     "bid": 0.43,
+     "ask": 0.44
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.335,
+     "p_yes_now_hist": 0.305,
      "p_yes_7d_ago": 0.375,
-     "bid": 0.33,
-     "ask": 0.34
+     "bid": 0.3,
+     "ask": 0.31
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.21,
+     "p_yes_now_hist": 0.205,
      "p_yes_7d_ago": 0.235,
      "bid": 0.2,
      "ask": 0.21
@@ -2578,10 +2578,10 @@
     },
     {
      "strike": 16.0,
-     "p_yes_now_hist": 0.115,
+     "p_yes_now_hist": 0.095,
      "p_yes_7d_ago": 0.125,
-     "bid": 0.11,
-     "ask": 0.12
+     "bid": 0.09,
+     "ask": 0.1
     },
     {
      "strike": 17.0,
@@ -2593,23 +2593,23 @@
     {
      "strike": 19.0,
      "p_yes_now_hist": 0.075,
-     "p_yes_7d_ago": 0.075,
+     "p_yes_7d_ago": 0.065,
      "bid": 0.07,
      "ask": 0.08
     },
     {
      "strike": 21.0,
-     "p_yes_now_hist": 0.0525,
+     "p_yes_now_hist": 0.053,
      "p_yes_7d_ago": 0.045,
-     "bid": 0.05,
-     "ask": 0.054
+     "bid": 0.051,
+     "ask": 0.055
     },
     {
      "strike": 27.0,
-     "p_yes_now_hist": 0.035,
-     "p_yes_7d_ago": 0.0365,
-     "bid": 0.033,
-     "ask": 0.036
+     "p_yes_now_hist": 0.037,
+     "p_yes_7d_ago": 0.036,
+     "bid": 0.034,
+     "ask": 0.035
     }
    ],
    "url": "https://polymarket.com/event/b300-average-rental-price-in-march-2027"
@@ -2618,19 +2618,19 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2027-06",
-   "implied_live_book": 10.588235294117647,
-   "p25": 7.523809523809524,
-   "p75": 13.916666666666666,
+   "implied_live_book": 10.631578947368421,
+   "p25": 7.578947368421053,
+   "p75": 13.6875,
    "live_status": "ok",
    "strikes_quoted": 17,
-   "volume_usd": 166784.735451,
-   "open_interest_usd": 16577.508896,
-   "implied_hist_now": 10.588235294117647,
+   "volume_usd": 170963.123256,
+   "open_interest_usd": 16613.038896,
+   "implied_hist_now": 10.631578947368421,
    "implied_hist_7d_ago": 10.65,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.06176470588235361,
-   "wow_pct": -0.5799502899751507,
+   "wow_abs": -0.018421052631579116,
+   "wow_pct": -0.17296763034346796,
    "strikes": [
     {
      "strike": 4.0,
@@ -2642,7 +2642,7 @@
     {
      "strike": 6.0,
      "p_yes_now_hist": 0.865,
-     "p_yes_7d_ago": 0.855,
+     "p_yes_7d_ago": 0.865,
      "bid": 0.86,
      "ask": 0.87
     },
@@ -2655,10 +2655,10 @@
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.7,
+     "p_yes_now_hist": 0.71,
      "p_yes_7d_ago": 0.735,
-     "bid": 0.69,
-     "ask": 0.71
+     "bid": 0.7,
+     "ask": 0.72
     },
     {
      "strike": 9.0,
@@ -2669,10 +2669,10 @@
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.55,
+     "p_yes_now_hist": 0.56,
      "p_yes_7d_ago": 0.565,
-     "bid": 0.54,
-     "ask": 0.56
+     "bid": 0.55,
+     "ask": 0.57
     },
     {
      "strike": 11.0,
@@ -2683,10 +2683,10 @@
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.36,
-     "p_yes_7d_ago": 0.365,
+     "p_yes_now_hist": 0.355,
+     "p_yes_7d_ago": 0.375,
      "bid": 0.35,
-     "ask": 0.37
+     "ask": 0.36
     },
     {
      "strike": 13.0,
@@ -2697,17 +2697,17 @@
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.245,
+     "p_yes_now_hist": 0.225,
      "p_yes_7d_ago": 0.245,
-     "bid": 0.24,
-     "ask": 0.25
+     "bid": 0.22,
+     "ask": 0.23
     },
     {
      "strike": 15.0,
-     "p_yes_now_hist": 0.195,
-     "p_yes_7d_ago": 0.235,
-     "bid": 0.19,
-     "ask": 0.2
+     "p_yes_now_hist": 0.205,
+     "p_yes_7d_ago": 0.225,
+     "bid": 0.2,
+     "ask": 0.21
     },
     {
      "strike": 16.0,
@@ -2719,7 +2719,7 @@
     {
      "strike": 17.0,
      "p_yes_now_hist": 0.125,
-     "p_yes_7d_ago": 0.165,
+     "p_yes_7d_ago": 0.115,
      "bid": 0.12,
      "ask": 0.13
     },
@@ -2758,19 +2758,19 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2027-09",
-   "implied_live_book": 10.4,
-   "p25": 6.8,
-   "p75": 14.6,
+   "implied_live_book": 10.411764705882353,
+   "p25": 6.625,
+   "p75": 14.4,
    "live_status": "ok",
    "strikes_quoted": 17,
-   "volume_usd": 170382.508948,
-   "open_interest_usd": 29261.097244999997,
-   "implied_hist_now": 10.4,
+   "volume_usd": 184185.023071,
+   "open_interest_usd": 29382.079306,
+   "implied_hist_now": 10.38888888888889,
    "implied_hist_7d_ago": 10.071428571428571,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": 0.3285714285714292,
-   "wow_pct": 3.2624113475177463,
+   "wow_abs": 0.3174603174603181,
+   "wow_pct": 3.1520882584712417,
    "strikes": [
     {
      "strike": 4.0,
@@ -2781,17 +2781,17 @@
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.805,
+     "p_yes_now_hist": 0.795,
      "p_yes_7d_ago": 0.805,
-     "bid": 0.73,
+     "bid": 0.71,
      "ask": 0.89
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.735,
+     "p_yes_now_hist": 0.715,
      "p_yes_7d_ago": 0.755,
-     "bid": 0.72,
-     "ask": 0.75
+     "bid": 0.71,
+     "ask": 0.73
     },
     {
      "strike": 8.0,
@@ -2803,22 +2803,22 @@
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.585,
-     "p_yes_7d_ago": 0.585,
+     "p_yes_7d_ago": 0.595,
      "bid": 0.58,
      "ask": 0.59
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.53,
+     "p_yes_now_hist": 0.535,
      "p_yes_7d_ago": 0.505,
      "bid": 0.52,
-     "ask": 0.54
+     "ask": 0.55
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.455,
+     "p_yes_now_hist": 0.445,
      "p_yes_7d_ago": 0.435,
-     "bid": 0.45,
+     "bid": 0.44,
      "ask": 0.46
     },
     {
@@ -2830,38 +2830,38 @@
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.31,
+     "p_yes_now_hist": 0.32,
      "p_yes_7d_ago": 0.325,
-     "bid": 0.3,
-     "ask": 0.32
+     "bid": 0.31,
+     "ask": 0.34
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.28,
+     "p_yes_now_hist": 0.26,
      "p_yes_7d_ago": 0.275,
-     "bid": 0.27,
-     "ask": 0.29
+     "bid": 0.25,
+     "ask": 0.27
     },
     {
      "strike": 15.0,
-     "p_yes_now_hist": 0.24,
+     "p_yes_now_hist": 0.23,
      "p_yes_7d_ago": 0.225,
      "bid": 0.22,
-     "ask": 0.24
+     "ask": 0.25
     },
     {
      "strike": 16.0,
-     "p_yes_now_hist": 0.225,
+     "p_yes_now_hist": 0.22,
      "p_yes_7d_ago": 0.225,
-     "bid": 0.22,
+     "bid": 0.21,
      "ask": 0.23
     },
     {
      "strike": 17.0,
-     "p_yes_now_hist": 0.19,
-     "p_yes_7d_ago": 0.215,
-     "bid": 0.18,
-     "ask": 0.2
+     "p_yes_now_hist": 0.2,
+     "p_yes_7d_ago": 0.205,
+     "bid": 0.19,
+     "ask": 0.21
     },
     {
      "strike": 18.0,
@@ -2872,24 +2872,24 @@
     },
     {
      "strike": 20.0,
-     "p_yes_now_hist": 0.12,
+     "p_yes_now_hist": 0.095,
      "p_yes_7d_ago": 0.095,
-     "bid": 0.11,
-     "ask": 0.13
+     "bid": 0.09,
+     "ask": 0.1
     },
     {
      "strike": 22.0,
-     "p_yes_now_hist": 0.085,
+     "p_yes_now_hist": 0.075,
      "p_yes_7d_ago": 0.075,
-     "bid": 0.08,
-     "ask": 0.09
+     "bid": 0.07,
+     "ask": 0.08
     },
     {
      "strike": 28.0,
-     "p_yes_now_hist": 0.035,
+     "p_yes_now_hist": 0.0345,
      "p_yes_7d_ago": 0.035,
      "bid": 0.031,
-     "ask": 0.039
+     "ask": 0.038
     }
    ],
    "url": "https://polymarket.com/event/b300-average-rental-price-in-september-2027"
@@ -2898,26 +2898,26 @@
    "venue": "Polymarket",
    "chip": "B300",
    "month": "2027-12",
-   "implied_live_book": 10.142857142857142,
-   "p25": 6.619047619047619,
-   "p75": 14.0,
+   "implied_live_book": 9.692307692307692,
+   "p25": 6.458333333333333,
+   "p75": 14.454545454545455,
    "live_status": "ok",
    "strikes_quoted": 19,
-   "volume_usd": 182307.493631,
-   "open_interest_usd": 30083.854582,
-   "implied_hist_now": 10.142857142857142,
-   "implied_hist_7d_ago": 9.25,
+   "volume_usd": 195144.267502,
+   "open_interest_usd": 31164.182845000003,
+   "implied_hist_now": 9.6,
+   "implied_hist_7d_ago": 9.5,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": 0.8928571428571423,
-   "wow_pct": 9.652509652509655,
+   "wow_abs": 0.09999999999999964,
+   "wow_pct": 1.0526315789473717,
    "strikes": [
     {
      "strike": 2.0,
-     "p_yes_now_hist": 0.956,
+     "p_yes_now_hist": 0.9575,
      "p_yes_7d_ago": 0.955,
      "bid": 0.951,
-     "ask": 0.961
+     "ask": 0.964
     },
     {
      "strike": 4.0,
@@ -2928,73 +2928,73 @@
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.85,
-     "p_yes_7d_ago": 0.835,
-     "bid": 0.78,
-     "ask": 0.85
+     "p_yes_now_hist": 0.815,
+     "p_yes_7d_ago": 0.815,
+     "bid": 0.71,
+     "ask": 0.9
     },
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.71,
      "p_yes_7d_ago": 0.745,
-     "bid": 0.7,
-     "ask": 0.72
+     "bid": 0.64,
+     "ask": 0.73
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.65,
-     "p_yes_7d_ago": 0.615,
+     "p_yes_7d_ago": 0.625,
      "bid": 0.64,
      "ask": 0.66
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.585,
-     "p_yes_7d_ago": 0.515,
-     "bid": 0.57,
-     "ask": 0.6
+     "p_yes_now_hist": 0.545,
+     "p_yes_7d_ago": 0.535,
+     "bid": 0.54,
+     "ask": 0.55
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.515,
-     "p_yes_7d_ago": 0.455,
-     "bid": 0.51,
+     "p_yes_now_hist": 0.47,
+     "p_yes_7d_ago": 0.465,
+     "bid": 0.44,
      "ask": 0.52
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.41,
+     "p_yes_now_hist": 0.42,
      "p_yes_7d_ago": 0.405,
-     "bid": 0.4,
-     "ask": 0.42
+     "bid": 0.41,
+     "ask": 0.43
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.325,
-     "p_yes_7d_ago": 0.355,
-     "bid": 0.27,
-     "ask": 0.38
+     "p_yes_now_hist": 0.345,
+     "p_yes_7d_ago": 0.365,
+     "bid": 0.33,
+     "ask": 0.36
     },
     {
      "strike": 13.0,
-     "p_yes_now_hist": 0.275,
+     "p_yes_now_hist": 0.315,
      "p_yes_7d_ago": 0.325,
-     "bid": 0.25,
-     "ask": 0.29
+     "bid": 0.3,
+     "ask": 0.32
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.24,
+     "p_yes_now_hist": 0.275,
      "p_yes_7d_ago": 0.285,
-     "bid": 0.22,
+     "bid": 0.27,
      "ask": 0.28
     },
     {
      "strike": 15.0,
-     "p_yes_now_hist": 0.225,
+     "p_yes_now_hist": 0.215,
      "p_yes_7d_ago": 0.255,
      "bid": 0.21,
-     "ask": 0.24
+     "ask": 0.23
     },
     {
      "strike": 16.0,
@@ -3005,38 +3005,38 @@
     },
     {
      "strike": 17.0,
-     "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.235,
+     "p_yes_now_hist": 0.18,
+     "p_yes_7d_ago": 0.225,
      "bid": 0.16,
-     "ask": 0.19
+     "ask": 0.2
     },
     {
      "strike": 18.0,
      "p_yes_now_hist": 0.17,
      "p_yes_7d_ago": 0.195,
-     "bid": 0.16,
-     "ask": 0.18
+     "bid": 0.15,
+     "ask": 0.19
     },
     {
      "strike": 20.0,
      "p_yes_now_hist": 0.16,
-     "p_yes_7d_ago": 0.175,
+     "p_yes_7d_ago": 0.145,
      "bid": 0.15,
      "ask": 0.17
     },
     {
      "strike": 22.0,
-     "p_yes_now_hist": 0.12,
-     "p_yes_7d_ago": 0.155,
+     "p_yes_now_hist": 0.115,
+     "p_yes_7d_ago": 0.125,
      "bid": 0.11,
-     "ask": 0.13
+     "ask": 0.12
     },
     {
      "strike": 24.0,
-     "p_yes_now_hist": 0.11,
+     "p_yes_now_hist": 0.105,
      "p_yes_7d_ago": 0.115,
-     "bid": 0.1,
-     "ask": 0.12
+     "bid": 0.08,
+     "ask": 0.11
     },
     {
      "strike": 30.0,
@@ -3054,11 +3054,11 @@
    "month": "2028-12",
    "implied_live_book": 7.928571428571429,
    "p25": 3.888888888888889,
-   "p75": 15.125,
+   "p75": 15.11111111111111,
    "live_status": "ok",
    "strikes_quoted": 21,
-   "volume_usd": 257576.65225,
-   "open_interest_usd": 69038.889754,
+   "volume_usd": 261779.52225,
+   "open_interest_usd": 69434.32975399999,
    "implied_hist_now": 7.928571428571429,
    "implied_hist_7d_ago": 7.9375,
    "hist_status_now": "ok",
@@ -3111,28 +3111,28 @@
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.445,
-     "p_yes_7d_ago": 0.475,
+     "p_yes_7d_ago": 0.445,
      "bid": 0.44,
      "ask": 0.45
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.375,
-     "p_yes_7d_ago": 0.415,
+     "p_yes_7d_ago": 0.375,
      "bid": 0.37,
      "ask": 0.38
     },
     {
      "strike": 11.0,
      "p_yes_now_hist": 0.365,
-     "p_yes_7d_ago": 0.395,
+     "p_yes_7d_ago": 0.365,
      "bid": 0.36,
      "ask": 0.37
     },
     {
      "strike": 12.0,
      "p_yes_now_hist": 0.335,
-     "p_yes_7d_ago": 0.365,
+     "p_yes_7d_ago": 0.335,
      "bid": 0.33,
      "ask": 0.34
     },
@@ -3146,7 +3146,7 @@
     {
      "strike": 14.0,
      "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.305,
+     "p_yes_7d_ago": 0.295,
      "bid": 0.27,
      "ask": 0.28
     },
@@ -3159,10 +3159,10 @@
     },
     {
      "strike": 16.0,
-     "p_yes_now_hist": 0.215,
+     "p_yes_now_hist": 0.205,
      "p_yes_7d_ago": 0.225,
-     "bid": 0.21,
-     "ask": 0.22
+     "bid": 0.2,
+     "ask": 0.21
     },
     {
      "strike": 17.0,
@@ -3180,10 +3180,10 @@
     },
     {
      "strike": 20.0,
-     "p_yes_now_hist": 0.195,
+     "p_yes_now_hist": 0.185,
      "p_yes_7d_ago": 0.195,
-     "bid": 0.19,
-     "ask": 0.2
+     "bid": 0.18,
+     "ask": 0.19
     },
     {
      "strike": 22.0,
@@ -3220,110 +3220,110 @@
    "venue": "Polymarket",
    "chip": "H200",
    "month": "2026-12",
-   "implied_live_book": 6.067708333333333,
-   "p25": 5.721153846153846,
-   "p75": 6.375,
+   "implied_live_book": 6.176136363636363,
+   "p25": 5.868055555555555,
+   "p75": 6.528846153846154,
    "live_status": "ok",
    "strikes_quoted": 13,
-   "volume_usd": 2235926.002666,
-   "open_interest_usd": 208498.946292,
-   "implied_hist_now": 6.0625,
-   "implied_hist_7d_ago": 6.6875,
+   "volume_usd": 2433460.8401809996,
+   "open_interest_usd": 180086.854516,
+   "implied_hist_now": 6.176136363636363,
+   "implied_hist_7d_ago": 6.738636363636363,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.625,
-   "wow_pct": -9.345794392523366,
+   "wow_abs": -0.5625,
+   "wow_pct": -8.347386172006743,
    "strikes": [
     {
      "strike": 5.0,
-     "p_yes_now_hist": 0.9755,
-     "p_yes_7d_ago": 0.9945,
-     "bid": 0.971,
-     "ask": 0.98
+     "p_yes_now_hist": 0.9815,
+     "p_yes_7d_ago": 0.9755,
+     "bid": 0.981,
+     "ask": 0.982
     },
     {
      "strike": 5.25,
-     "p_yes_now_hist": 0.935,
-     "p_yes_7d_ago": 0.965,
-     "bid": 0.93,
-     "ask": 0.94
+     "p_yes_now_hist": 0.9545,
+     "p_yes_7d_ago": 0.9655,
+     "bid": 0.954,
+     "ask": 0.955
     },
     {
      "strike": 5.5,
-     "p_yes_now_hist": 0.865,
+     "p_yes_now_hist": 0.905,
      "p_yes_7d_ago": 0.915,
-     "bid": 0.86,
-     "ask": 0.87
+     "bid": 0.9,
+     "ask": 0.91
     },
     {
      "strike": 5.75,
-     "p_yes_now_hist": 0.735,
-     "p_yes_7d_ago": 0.855,
-     "bid": 0.73,
-     "ask": 0.74
+     "p_yes_now_hist": 0.835,
+     "p_yes_7d_ago": 0.865,
+     "bid": 0.83,
+     "ask": 0.84
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.565,
-     "p_yes_7d_ago": 0.815,
-     "bid": 0.56,
-     "ask": 0.57
+     "p_yes_now_hist": 0.655,
+     "p_yes_7d_ago": 0.795,
+     "bid": 0.65,
+     "ask": 0.66
     },
     {
      "strike": 6.25,
-     "p_yes_now_hist": 0.305,
-     "p_yes_7d_ago": 0.725,
-     "bid": 0.32,
-     "ask": 0.33
+     "p_yes_now_hist": 0.435,
+     "p_yes_7d_ago": 0.705,
+     "bid": 0.43,
+     "ask": 0.44
     },
     {
      "strike": 6.5,
-     "p_yes_now_hist": 0.175,
+     "p_yes_now_hist": 0.265,
      "p_yes_7d_ago": 0.605,
-     "bid": 0.17,
-     "ask": 0.18
+     "bid": 0.26,
+     "ask": 0.27
     },
     {
      "strike": 6.75,
-     "p_yes_now_hist": 0.115,
-     "p_yes_7d_ago": 0.465,
-     "bid": 0.11,
-     "ask": 0.12
+     "p_yes_now_hist": 0.135,
+     "p_yes_7d_ago": 0.495,
+     "bid": 0.13,
+     "ask": 0.14
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.075,
+     "p_yes_now_hist": 0.065,
      "p_yes_7d_ago": 0.365,
-     "bid": 0.07,
-     "ask": 0.08
+     "bid": 0.06,
+     "ask": 0.07
     },
     {
      "strike": 7.25,
-     "p_yes_now_hist": 0.055,
-     "p_yes_7d_ago": 0.285,
-     "bid": 0.05,
-     "ask": 0.06
+     "p_yes_now_hist": 0.045,
+     "p_yes_7d_ago": 0.235,
+     "bid": 0.04,
+     "ask": 0.05
     },
     {
      "strike": 7.5,
-     "p_yes_now_hist": 0.035,
-     "p_yes_7d_ago": 0.225,
-     "bid": 0.03,
-     "ask": 0.04
-    },
-    {
-     "strike": 7.75,
-     "p_yes_now_hist": 0.0265,
-     "p_yes_7d_ago": 0.155,
-     "bid": 0.023,
+     "p_yes_now_hist": 0.0255,
+     "p_yes_7d_ago": 0.185,
+     "bid": 0.021,
      "ask": 0.03
     },
     {
+     "strike": 7.75,
+     "p_yes_now_hist": 0.0145,
+     "p_yes_7d_ago": 0.135,
+     "bid": 0.011,
+     "ask": 0.018
+    },
+    {
      "strike": 8.0,
-     "p_yes_now_hist": 0.0135,
-     "p_yes_7d_ago": 0.0955,
+     "p_yes_now_hist": 0.0145,
+     "p_yes_7d_ago": 0.087,
      "bid": 0.013,
-     "ask": 0.014
+     "ask": 0.016
     }
    ],
    "url": "https://polymarket.com/event/h200-average-rental-price-in-december-2026"
@@ -3332,19 +3332,19 @@
    "venue": "Polymarket",
    "chip": "H200",
    "month": "2027-09",
-   "implied_live_book": 5.695652173913043,
-   "p25": 3.5,
+   "implied_live_book": 5.85,
+   "p25": 3.4347826086956523,
    "p75": 8.384615384615385,
    "live_status": "ok",
    "strikes_quoted": 8,
-   "volume_usd": 174075.600222,
-   "open_interest_usd": 17211.63499,
-   "implied_hist_now": 5.695652173913044,
+   "volume_usd": 181617.417309,
+   "open_interest_usd": 16401.468284000002,
+   "implied_hist_now": 5.85,
    "implied_hist_7d_ago": 5.961538461538462,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.26588628762541777,
-   "wow_pct": -4.460028050490883,
+   "wow_abs": -0.11153846153846203,
+   "wow_pct": -1.870967741935492,
    "strikes": [
     {
      "strike": 2.0,
@@ -3355,29 +3355,29 @@
     },
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.695,
+     "p_yes_now_hist": 0.685,
      "p_yes_7d_ago": 0.755,
-     "bid": 0.69,
-     "ask": 0.7
+     "bid": 0.68,
+     "ask": 0.69
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.465,
+     "p_yes_now_hist": 0.485,
      "p_yes_7d_ago": 0.495,
-     "bid": 0.46,
-     "ask": 0.47
+     "bid": 0.48,
+     "ask": 0.49
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.275,
-     "p_yes_7d_ago": 0.335,
+     "p_yes_7d_ago": 0.325,
      "bid": 0.27,
      "ask": 0.28
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.185,
+     "p_yes_7d_ago": 0.205,
      "bid": 0.14,
      "ask": 0.15
     },
@@ -3414,14 +3414,14 @@
    "p75": 8.875,
    "live_status": "ok",
    "strikes_quoted": 10,
-   "volume_usd": 242204.52165500002,
-   "open_interest_usd": 32357.517778,
+   "volume_usd": 245808.68165500002,
+   "open_interest_usd": 32033.733878000003,
    "implied_hist_now": 5.65,
-   "implied_hist_7d_ago": 5.875,
+   "implied_hist_7d_ago": 5.88,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.22499999999999964,
-   "wow_pct": -3.8297872340425476,
+   "wow_abs": -0.22999999999999954,
+   "wow_pct": -3.911564625850328,
    "strikes": [
     {
      "strike": 2.0,
@@ -3433,7 +3433,7 @@
     {
      "strike": 4.0,
      "p_yes_now_hist": 0.665,
-     "p_yes_7d_ago": 0.725,
+     "p_yes_7d_ago": 0.735,
      "bid": 0.66,
      "ask": 0.67
     },
@@ -3447,23 +3447,23 @@
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.285,
-     "p_yes_7d_ago": 0.335,
+     "p_yes_7d_ago": 0.325,
      "bid": 0.28,
      "ask": 0.29
     },
     {
      "strike": 10.0,
      "p_yes_now_hist": 0.205,
-     "p_yes_7d_ago": 0.235,
+     "p_yes_7d_ago": 0.195,
      "bid": 0.2,
      "ask": 0.21
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.215,
-     "bid": 0.17,
-     "ask": 0.18
+     "p_yes_now_hist": 0.155,
+     "p_yes_7d_ago": 0.185,
+     "bid": 0.15,
+     "ask": 0.16
     },
     {
      "strike": 14.0,
@@ -3474,10 +3474,10 @@
     },
     {
      "strike": 16.0,
-     "p_yes_now_hist": 0.085,
+     "p_yes_now_hist": 0.075,
      "p_yes_7d_ago": 0.075,
-     "bid": 0.08,
-     "ask": 0.09
+     "bid": 0.07,
+     "ask": 0.08
     },
     {
      "strike": 18.0,
@@ -3500,19 +3500,19 @@
    "venue": "Polymarket",
    "chip": "H200",
    "month": "2028-12",
-   "implied_live_book": 3.8666666666666663,
-   "p25": 1.5199999999999996,
-   "p75": 10.0,
+   "implied_live_book": 2.909090909090909,
+   "p25": 1.3939393939393936,
+   "p75": 10.142857142857142,
    "live_status": "ok",
    "strikes_quoted": 12,
-   "volume_usd": 199315.300919,
-   "open_interest_usd": 12651.14013,
-   "implied_hist_now": 3.9032258064516125,
+   "volume_usd": 203333.899107,
+   "open_interest_usd": 12233.564693,
+   "implied_hist_now": 3.0952380952380953,
    "implied_hist_7d_ago": 4.357142857142858,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.4539170506912451,
-   "wow_pct": -10.417768376520375,
+   "wow_abs": -1.2619047619047623,
+   "wow_pct": -28.961748633879793,
    "strikes": [
     {
      "strike": 1.0,
@@ -3523,51 +3523,51 @@
     },
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.57,
+     "p_yes_now_hist": 0.505,
      "p_yes_7d_ago": 0.595,
-     "bid": 0.55,
-     "ask": 0.58
+     "bid": 0.42,
+     "ask": 0.55
     },
     {
      "strike": 5.0,
-     "p_yes_now_hist": 0.415,
+     "p_yes_now_hist": 0.4,
      "p_yes_7d_ago": 0.455,
-     "bid": 0.4,
-     "ask": 0.43
+     "bid": 0.39,
+     "ask": 0.41
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.32,
-     "p_yes_7d_ago": 0.365,
-     "bid": 0.31,
-     "ask": 0.33
+     "p_yes_now_hist": 0.35,
+     "p_yes_7d_ago": 0.345,
+     "bid": 0.34,
+     "ask": 0.36
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.27,
+     "p_yes_now_hist": 0.295,
      "p_yes_7d_ago": 0.285,
-     "bid": 0.27,
-     "ask": 0.28
+     "bid": 0.28,
+     "ask": 0.3
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.225,
+     "p_yes_now_hist": 0.22,
      "p_yes_7d_ago": 0.225,
-     "bid": 0.22,
+     "bid": 0.21,
      "ask": 0.23
     },
     {
      "strike": 13.0,
      "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.175,
+     "p_yes_7d_ago": 0.185,
      "bid": 0.17,
      "ask": 0.18
     },
     {
      "strike": 15.0,
-     "p_yes_now_hist": 0.155,
-     "p_yes_7d_ago": 0.145,
-     "bid": 0.15,
+     "p_yes_now_hist": 0.15,
+     "p_yes_7d_ago": 0.185,
+     "bid": 0.14,
      "ask": 0.16
     },
     {
@@ -3605,19 +3605,19 @@
    "venue": "Polymarket",
    "chip": "H200",
    "month": "2027-03",
-   "implied_live_book": 5.829268292682927,
-   "p25": 4.529411764705882,
-   "p75": 7.25,
+   "implied_live_book": 5.976190476190476,
+   "p25": 4.55,
+   "p75": 7.28,
    "live_status": "ok",
    "strikes_quoted": 10,
-   "volume_usd": 657987.957432,
-   "open_interest_usd": 49328.721333,
-   "implied_hist_now": 5.825,
+   "volume_usd": 698169.346102,
+   "open_interest_usd": 54955.481298,
+   "implied_hist_now": 5.976190476190476,
    "implied_hist_7d_ago": 6.475,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.6499999999999995,
-   "wow_pct": -10.03861003861003,
+   "wow_abs": -0.49880952380952337,
+   "wow_pct": -7.703621989336273,
    "strikes": [
     {
      "strike": 3.0,
@@ -3628,66 +3628,66 @@
     },
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.835,
+     "p_yes_now_hist": 0.785,
      "p_yes_7d_ago": 0.895,
-     "bid": 0.83,
-     "ask": 0.85
+     "bid": 0.77,
+     "ask": 0.84
     },
     {
      "strike": 5.0,
-     "p_yes_now_hist": 0.665,
+     "p_yes_now_hist": 0.705,
      "p_yes_7d_ago": 0.755,
-     "bid": 0.66,
-     "ask": 0.68
+     "bid": 0.7,
+     "ask": 0.71
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.465,
+     "p_yes_now_hist": 0.495,
      "p_yes_7d_ago": 0.595,
-     "bid": 0.46,
-     "ask": 0.47
+     "bid": 0.49,
+     "ask": 0.5
     },
     {
      "strike": 7.0,
-     "p_yes_now_hist": 0.255,
+     "p_yes_now_hist": 0.285,
      "p_yes_7d_ago": 0.395,
-     "bid": 0.27,
-     "ask": 0.28
+     "bid": 0.28,
+     "ask": 0.29
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.175,
-     "p_yes_7d_ago": 0.255,
-     "bid": 0.17,
-     "ask": 0.18
+     "p_yes_now_hist": 0.165,
+     "p_yes_7d_ago": 0.265,
+     "bid": 0.15,
+     "ask": 0.17
     },
     {
      "strike": 9.0,
-     "p_yes_now_hist": 0.1,
-     "p_yes_7d_ago": 0.155,
-     "bid": 0.09,
-     "ask": 0.11
+     "p_yes_now_hist": 0.09,
+     "p_yes_7d_ago": 0.165,
+     "bid": 0.07,
+     "ask": 0.09
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.045,
-     "p_yes_7d_ago": 0.095,
-     "bid": 0.04,
-     "ask": 0.05
+     "p_yes_now_hist": 0.051,
+     "p_yes_7d_ago": 0.105,
+     "bid": 0.042,
+     "ask": 0.057
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.045,
+     "p_yes_now_hist": 0.05,
      "p_yes_7d_ago": 0.065,
-     "bid": 0.04,
-     "ask": 0.05
+     "bid": 0.049,
+     "ask": 0.051
     },
     {
      "strike": 12.0,
-     "p_yes_now_hist": 0.044,
-     "p_yes_7d_ago": 0.037,
-     "bid": 0.04,
-     "ask": 0.048
+     "p_yes_now_hist": 0.038,
+     "p_yes_7d_ago": 0.0355,
+     "bid": 0.037,
+     "ask": 0.039
     }
    ],
    "url": "https://polymarket.com/event/h200-average-rental-price-in-march-2027"
@@ -3697,53 +3697,53 @@
    "chip": "H200",
    "month": "2027-06",
    "implied_live_book": 5.955555555555556,
-   "p25": 3.7362637362637363,
+   "p25": 3.7333333333333334,
    "p75": 7.96,
    "live_status": "ok",
    "strikes_quoted": 8,
-   "volume_usd": 336883.345924,
-   "open_interest_usd": 19005.249848,
+   "volume_usd": 357807.83498,
+   "open_interest_usd": 16878.591282,
    "implied_hist_now": 5.955555555555556,
-   "implied_hist_7d_ago": 6.28,
+   "implied_hist_7d_ago": 6.346153846153847,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.32444444444444454,
-   "wow_pct": -5.166312809624918,
+   "wow_abs": -0.390598290598291,
+   "wow_pct": -6.1548821548821575,
    "strikes": [
     {
      "strike": 2.0,
-     "p_yes_now_hist": 0.9445,
-     "p_yes_7d_ago": 0.944,
+     "p_yes_now_hist": 0.945,
+     "p_yes_7d_ago": 0.9445,
      "bid": 0.941,
-     "ask": 0.954
+     "ask": 0.949
     },
     {
      "strike": 4.0,
      "p_yes_now_hist": 0.72,
-     "p_yes_7d_ago": 0.835,
+     "p_yes_7d_ago": 0.795,
      "bid": 0.71,
      "ask": 0.73
     },
     {
      "strike": 6.0,
      "p_yes_now_hist": 0.495,
-     "p_yes_7d_ago": 0.535,
+     "p_yes_7d_ago": 0.545,
      "bid": 0.49,
      "ask": 0.5
     },
     {
      "strike": 8.0,
-     "p_yes_now_hist": 0.225,
+     "p_yes_now_hist": 0.245,
      "p_yes_7d_ago": 0.285,
      "bid": 0.24,
      "ask": 0.25
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.165,
+     "p_yes_now_hist": 0.09,
      "p_yes_7d_ago": 0.165,
-     "bid": 0.13,
-     "ask": 0.19
+     "bid": 0.12,
+     "ask": 0.15
     },
     {
      "strike": 12.0,
@@ -3754,16 +3754,16 @@
     },
     {
      "strike": 14.0,
-     "p_yes_now_hist": 0.0405,
+     "p_yes_now_hist": 0.0455,
      "p_yes_7d_ago": 0.0625,
-     "bid": 0.076,
-     "ask": 0.092
+     "bid": 0.04,
+     "ask": 0.051
     },
     {
      "strike": 16.0,
-     "p_yes_now_hist": 0.0365,
-     "p_yes_7d_ago": 0.037,
-     "bid": 0.032,
+     "p_yes_now_hist": 0.036,
+     "p_yes_7d_ago": 0.0395,
+     "bid": 0.031,
      "ask": 0.041
     }
    ],
@@ -3773,47 +3773,47 @@
    "venue": "Polymarket",
    "chip": "H200",
    "month": "2027-02",
-   "implied_live_book": 5.9399999999999995,
-   "p25": 4.85,
+   "implied_live_book": 6.0576923076923075,
+   "p25": 5.020833333333333,
    "p75": 7.045454545454546,
    "live_status": "ok",
    "strikes_quoted": 9,
-   "volume_usd": 537251.456484,
-   "open_interest_usd": 26512.204548,
-   "implied_hist_now": 5.86,
+   "volume_usd": 553350.1301139999,
+   "open_interest_usd": 29061.869708000002,
+   "implied_hist_now": 5.980769230769231,
    "implied_hist_7d_ago": 6.479166666666667,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.6191666666666666,
-   "wow_pct": -9.556270096463027,
+   "wow_abs": -0.4983974358974361,
+   "wow_pct": -7.692307692307699,
    "strikes": [
     {
      "strike": 3.0,
-     "p_yes_now_hist": 0.9525,
+     "p_yes_now_hist": 0.9235,
      "p_yes_7d_ago": 0.985,
-     "bid": 0.934,
-     "ask": 0.973
+     "bid": 0.859,
+     "ask": 0.988
     },
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.835,
+     "p_yes_now_hist": 0.865,
      "p_yes_7d_ago": 0.935,
-     "bid": 0.83,
-     "ask": 0.84
+     "bid": 0.86,
+     "ask": 0.87
     },
     {
      "strike": 5.0,
-     "p_yes_now_hist": 0.715,
+     "p_yes_now_hist": 0.755,
      "p_yes_7d_ago": 0.805,
-     "bid": 0.73,
-     "ask": 0.74
+     "bid": 0.75,
+     "ask": 0.76
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.465,
+     "p_yes_now_hist": 0.495,
      "p_yes_7d_ago": 0.615,
-     "bid": 0.48,
-     "ask": 0.49
+     "bid": 0.51,
+     "ask": 0.52
     },
     {
      "strike": 7.0,
@@ -3825,30 +3825,30 @@
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.145,
-     "p_yes_7d_ago": 0.255,
+     "p_yes_7d_ago": 0.235,
      "bid": 0.14,
      "ask": 0.15
     },
     {
      "strike": 9.0,
      "p_yes_now_hist": 0.085,
-     "p_yes_7d_ago": 0.155,
+     "p_yes_7d_ago": 0.125,
      "bid": 0.08,
      "ask": 0.09
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.065,
+     "p_yes_now_hist": 0.0305,
      "p_yes_7d_ago": 0.075,
-     "bid": 0.06,
-     "ask": 0.07
+     "bid": 0.03,
+     "ask": 0.031
     },
     {
      "strike": 11.0,
-     "p_yes_now_hist": 0.045,
+     "p_yes_now_hist": 0.0265,
      "p_yes_7d_ago": 0.0355,
-     "bid": 0.04,
-     "ask": 0.05
+     "bid": 0.022,
+     "ask": 0.03
     }
    ],
    "url": "https://polymarket.com/event/h200-average-rental-price-in-february-2027"
@@ -3857,80 +3857,80 @@
    "venue": "Polymarket",
    "chip": "H200",
    "month": "2027-01",
-   "implied_live_book": 5.838235294117647,
-   "p25": 5.178571428571429,
-   "p75": 6.865384615384615,
+   "implied_live_book": 6.118421052631579,
+   "p25": 5.303571428571429,
+   "p75": 6.875,
    "live_status": "ok",
    "strikes_quoted": 13,
-   "volume_usd": 1444890.7105329998,
-   "open_interest_usd": 88912.91599799998,
-   "implied_hist_now": 5.802631578947368,
-   "implied_hist_7d_ago": 6.520833333333333,
+   "volume_usd": 1549863.634725,
+   "open_interest_usd": 87829.96431200001,
+   "implied_hist_now": 6.118421052631579,
+   "implied_hist_7d_ago": 6.485294117647059,
    "hist_status_now": "ok",
    "hist_status_7d": "ok",
-   "wow_abs": -0.7182017543859649,
-   "wow_pct": -11.013956616781574,
+   "wow_abs": -0.3668730650154801,
+   "wow_pct": -5.656999641962046,
    "strikes": [
     {
      "strike": 4.0,
-     "p_yes_now_hist": 0.9715,
+     "p_yes_now_hist": 0.973,
      "p_yes_7d_ago": 0.975,
      "bid": 0.971,
      "ask": 0.975
     },
     {
      "strike": 4.5,
-     "p_yes_now_hist": 0.9005,
+     "p_yes_now_hist": 0.908,
      "p_yes_7d_ago": 0.965,
-     "bid": 0.9,
+     "bid": 0.906,
      "ask": 0.91
     },
     {
      "strike": 5.0,
-     "p_yes_now_hist": 0.825,
+     "p_yes_now_hist": 0.835,
      "p_yes_7d_ago": 0.895,
-     "bid": 0.82,
-     "ask": 0.83
+     "bid": 0.83,
+     "ask": 0.84
     },
     {
      "strike": 5.5,
-     "p_yes_now_hist": 0.615,
+     "p_yes_now_hist": 0.695,
      "p_yes_7d_ago": 0.825,
-     "bid": 0.61,
-     "ask": 0.62
+     "bid": 0.69,
+     "ask": 0.7
     },
     {
      "strike": 6.0,
-     "p_yes_now_hist": 0.425,
+     "p_yes_now_hist": 0.545,
      "p_yes_7d_ago": 0.665,
-     "bid": 0.44,
-     "ask": 0.45
+     "bid": 0.54,
+     "ask": 0.55
     },
     {
      "strike": 6.5,
-     "p_yes_now_hist": 0.305,
-     "p_yes_7d_ago": 0.505,
-     "bid": 0.34,
-     "ask": 0.35
+     "p_yes_now_hist": 0.355,
+     "p_yes_7d_ago": 0.495,
+     "bid": 0.35,
+     "ask": 0.36
     },
     {
      "strike": 7.0,
      "p_yes_now_hist": 0.215,
-     "p_yes_7d_ago": 0.385,
+     "p_yes_7d_ago": 0.355,
      "bid": 0.21,
      "ask": 0.22
     },
     {
      "strike": 7.5,
-     "p_yes_now_hist": 0.135,
-     "p_yes_7d_ago": 0.265,
-     "bid": 0.14,
-     "ask": 0.15
+     "p_yes_now_hist": 0.155,
+     "p_yes_7d_ago": 0.235,
+     "bid": 0.15,
+     "ask": 0.16
     },
     {
      "strike": 8.0,
      "p_yes_now_hist": 0.105,
-     "p_yes_7d_ago": 0.145,
+     "p_yes_7d_ago": 0.155,
      "bid": 0.1,
      "ask": 0.11
     },
@@ -3950,15 +3950,15 @@
     },
     {
      "strike": 9.5,
-     "p_yes_now_hist": 0.042,
-     "p_yes_7d_ago": 0.055,
+     "p_yes_now_hist": 0.0415,
+     "p_yes_7d_ago": 0.0545,
      "bid": 0.041,
-     "ask": 0.044
+     "ask": 0.042
     },
     {
      "strike": 10.0,
-     "p_yes_now_hist": 0.026,
-     "p_yes_7d_ago": 0.036,
+     "p_yes_now_hist": 0.0255,
+     "p_yes_7d_ago": 0.037,
      "bid": 0.021,
      "ask": 0.03
     }
@@ -3987,10 +3987,10 @@
    "open_markets": 0
   },
   "KXB200MS": {
-   "markets": 214,
-   "events": 12,
+   "markets": 195,
+   "events": 11,
    "status_counts": {
-    "finalized": 214
+    "finalized": 195
    },
    "early_closed_events": 9,
    "can_close_early": true,
@@ -4005,10 +4005,10 @@
    "open_markets": 0
   },
   "KXH100MS": {
-   "markets": 112,
-   "events": 12,
+   "markets": 103,
+   "events": 11,
    "status_counts": {
-    "finalized": 112
+    "finalized": 103
    },
    "early_closed_events": 9,
    "can_close_early": true,
@@ -4023,10 +4023,10 @@
    "open_markets": 0
   },
   "KXH200MS": {
-   "markets": 171,
-   "events": 12,
+   "markets": 160,
+   "events": 11,
    "status_counts": {
-    "finalized": 171
+    "finalized": 160
    },
    "early_closed_events": 9,
    "can_close_early": true,
@@ -4041,10 +4041,10 @@
    "open_markets": 0
   },
   "KXRTX5090MS": {
-   "markets": 111,
-   "events": 12,
+   "markets": 103,
+   "events": 11,
    "status_counts": {
-    "finalized": 111
+    "finalized": 103
    },
    "early_closed_events": 9,
    "can_close_early": true,
@@ -4061,16 +4061,12 @@
  },
  "ornn": {
   "H100 SXM": {
-   "settle_date": "2026-12-07",
-   "value": 2.96,
-   "wow_base_date": "2026-11-30",
-   "wow_base": 3.13,
-   "wow_pct": -5.4,
+   "settle_date": "2026-12-08",
+   "value": 2.98,
+   "wow_base_date": "2026-12-01",
+   "wow_base": 2.87,
+   "wow_pct": 3.8,
    "series_30d": [
-    [
-     "2026-11-08",
-     3.37
-    ],
     [
      "2026-11-09",
      3.3
@@ -4186,20 +4182,20 @@
     [
      "2026-12-07",
      2.96
+    ],
+    [
+     "2026-12-08",
+     2.98
     ]
    ]
   },
   "H200": {
-   "settle_date": "2026-12-07",
-   "value": 5.81,
-   "wow_base_date": "2026-11-30",
-   "wow_base": 6.7,
-   "wow_pct": -13.3,
+   "settle_date": "2026-12-08",
+   "value": 6.14,
+   "wow_base_date": "2026-12-01",
+   "wow_base": 6.76,
+   "wow_pct": -9.2,
    "series_30d": [
-    [
-     "2026-11-08",
-     6.82
-    ],
     [
      "2026-11-09",
      7.17
@@ -4315,20 +4311,20 @@
     [
      "2026-12-07",
      5.81
+    ],
+    [
+     "2026-12-08",
+     6.14
     ]
    ]
   },
   "B200": {
-   "settle_date": "2026-12-07",
-   "value": 8.67,
-   "wow_base_date": "2026-11-30",
-   "wow_base": 9.25,
-   "wow_pct": -6.3,
+   "settle_date": "2026-12-08",
+   "value": 8.69,
+   "wow_base_date": "2026-12-01",
+   "wow_base": 8.95,
+   "wow_pct": -2.9,
    "series_30d": [
-    [
-     "2026-11-08",
-     9.94
-    ],
     [
      "2026-11-09",
      9.9
@@ -4444,20 +4440,20 @@
     [
      "2026-12-07",
      8.67
+    ],
+    [
+     "2026-12-08",
+     8.69
     ]
    ]
   },
   "B300": {
-   "settle_date": "2026-12-07",
-   "value": 10.56,
-   "wow_base_date": "2026-11-30",
-   "wow_base": 10.81,
-   "wow_pct": -2.3,
+   "settle_date": "2026-12-08",
+   "value": 10.67,
+   "wow_base_date": "2026-12-01",
+   "wow_base": 10.71,
+   "wow_pct": -0.4,
    "series_30d": [
-    [
-     "2026-11-08",
-     12.4
-    ],
     [
      "2026-11-09",
      12.37
@@ -4573,6 +4569,10 @@
     [
      "2026-12-07",
      10.56
+    ],
+    [
+     "2026-12-08",
+     10.67
     ]
    ]
   }
@@ -4589,14 +4589,12 @@
   "Kalshi KXH100MS KXH100MS-26DEC (2026-12): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXH100MS KXH100MS-26NOV (2026-11): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXH100MS KXH100MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
-  "Kalshi KXH100MS KXH100MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-27JUN (2027-06): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-27APR (2027-04): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-27JUL (2027-07): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-27MAR (2027-03): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-27FEB (2027-02): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-27JAN (2027-01): no live markets (settled/closed); omitted from CSV",
-  "Kalshi KXB200MS KXB200MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-26DEC (2026-12): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXB200MS KXB200MS-26NOV (2026-11): no live markets (settled/closed); omitted from CSV",
@@ -4613,7 +4611,6 @@
   "Kalshi KXH200MS KXH200MS-27APR (2027-04): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXH200MS KXH200MS-27FEB (2027-02): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXH200MS KXH200MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
-  "Kalshi KXH200MS KXH200MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXA100MS KXA100MS-27AUG (2027-08): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXA100MS KXA100MS-27JUL (2027-07): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXA100MS KXA100MS-27JUN (2027-06): no live markets (settled/closed); omitted from CSV",
@@ -4629,7 +4626,6 @@
   "Kalshi KXRTX5090MS KXRTX5090MS-27AUG (2027-08): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXRTX5090MS KXRTX5090MS-27JUL (2027-07): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXRTX5090MS KXRTX5090MS-26OCT (2026-10): no live markets (settled/closed); omitted from CSV",
-  "Kalshi KXRTX5090MS KXRTX5090MS-26SEP (2026-09): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXRTX5090MS KXRTX5090MS-27MAY (2027-05): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXRTX5090MS KXRTX5090MS-26DEC (2026-12): no live markets (settled/closed); omitted from CSV",
   "Kalshi KXRTX5090MS KXRTX5090MS-26NOV (2026-11): no live markets (settled/closed); omitted from CSV",
