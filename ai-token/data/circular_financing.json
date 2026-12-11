@@ -1,15 +1,21 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-10T05:49:59+01:00",
+ "as_of": "2026-12-11T05:52:43+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "Nvidia's delayed Q3 10-Q, filed on 9 Dec, says its neocloud partners have experienced delays in planned capital raising and that it has agreed to buy capacity they cannot sell; its guarantees total $118.0bn, $105.0bn of them for OpenAI's SB Energy leases, and its $32bn neocloud commitments are mostly not yet in effect (V, 10-Q). Hours later, Nscale said work at its West Virginia campus for Anthropic is expected to pause while it addresses project financing, with a restart expected after financing closes in Q1 2027 (V as text, company statement via WSAZ and WV MetroNews); Anthropic's prospectus puts its aggregate Nscale commitment at up to approximately $44.6bn over terms extending into 2033 (V, 424B4); a Nvidia-backed bridge loan is reported unclosed (U, single paywalled origin). Broadcom's Q4 AI semiconductor revenue rose 245% to $22.3bn (V), while the CFO said its residual-value guarantees on two AI customers' compute leases, one of them Anthropic, are expected to rise from $1.5bn to about $50bn by end-FY2027 (V, third-party transcript); the 27 Oct 8-K put the first SPV backstop at approximately $43bn, with no reconciliation. Loop equities closed higher on 9 Dec, Nebius +8.2% and CoreWeave +4.6%, while Microsoft fell 4.0% (closes V, changes d). CoreWeave's $3.0bn offering closed on 9 Dec (V, 8-K), and Nvidia's public-tape 5y CDS printed 138.5bp on 9 Dec, down from 142.0bp (V as tape print). The alert stays Elevated, not Critical: supplier and neocloud signals now confirm each other, but there is no fresh credit-market confirmation and the OpenAI revenue and funding legs remain unverified (U).",
-  "as_of": "2026-12-10T05:49:59+01:00"
+  "text": "Nvidia's CEO told the House Intelligence Committee on 10 Dec that, for regional cloud providers, Nvidia will supply complete systems and retain ownership of them for their entire useful life, which would put more of the build-out's residual risk on the supplier's own balance sheet (V as text, prepared remarks quoted by Yahoo Finance and BBC). This comes a day after Nvidia's 10-Q said neocloud partners have faced delays in planned capital raising, and that its guarantees total $118.0bn, $105.0bn of them for OpenAI's SB Energy leases (V, 10-Q), and after Nscale paused its West Virginia campus for Anthropic pending project financing (V as text). On 10 Dec Nebius closed 9.9% lower, CoreWeave 6.4% and Nvidia 5.5%, while Broadcom rose 2.0% (U, public quotes; changes d), and on 11 Dec Taiwan's benchmark fell about 5.5% and SoftBank about 5% intraday (U). Latest public-tape 5y CDS prints are unchanged at Oracle 392bp (4 Dec) and Nvidia 138bp (9 Dec) (V as tape prints), so there is no fresh credit confirmation. The alert stays Elevated, not Critical; the OpenAI revenue and funding legs remain unverified (U).",
+  "as_of": "2026-12-11T05:41:47+01:00"
  },
  "status": {
-  "current_user_alert": "Elevated (20 Nov), reaffirmed 10 Dec AM; Critical not confirmed. New two-node signal: Nvidia's 10-Q newly says neocloud partners face capital-raising delays (V, new vs Q2 10-Q) and Nscale says work at its Anthropic campus is expected to pause while it addresses project financing (V as text, company statement via local media). New Watch at Broadcom: residual-value guarantees on two AI customers' compute leases, one of them Anthropic, from $1.5bn to about $50bn by end-FY27 (V, third-party transcript). CoreWeave's $3.0bn offering closed on 9 Dec (V, 8-K). Nvidia 5y CDS 138.5bp on 9 Dec, tighter (V as tape print); no credit confirmation of a higher tier.",
-  "current_user_alert_as_of": "2026-12-10T05:49:59+01:00",
+  "current_user_alert": "Elevated (20 Nov), reaffirmed 11 Dec AM; Critical not confirmed. New Watch at Nvidia: its CEO told the House Intelligence Committee on 10 Dec that for regional cloud providers Nvidia will supply complete systems and retain ownership for their useful life (V as text). 10 Dec closes: Nebius -9.9%, CoreWeave -6.4%, Nvidia -5.5% (U); Asia lower on 11 Dec, SoftBank about -5% (U). No new 5y CDS prints for Oracle or Nvidia; no fresh credit confirmation. | Elevated (20 Nov), reaffirmed 10 Dec AM; Critical not confirmed. New two-node signal: Nvidia's 10-Q newly says neocloud partners face capital-raising delays (V, new vs Q2 10-Q) and Nscale says work at its Anthropic campus is expected to pause while it addresses project financing (V as text, company statement via local media). New Watch at Broadcom: residual-value guarantees on two AI customers' compute leases, one of them Anthropic, from $1.5bn to about $50bn by end-FY27 (V, third-party transcript). CoreWeave's $3.0bn offering closed on 9 Dec (V, 8-K). Nvidia 5y CDS 138.5bp on 9 Dec, tighter (V as tape print); no credit confirmation of a higher tier. | PM 10 Dec: no new verified Watch-or-higher signal; neocloud and Nvidia equities lower intraday (U), Fed +25bp and CPI 3.7% (V), no newer public-tape CDS prints.",
+  "current_user_alert_as_of": "2026-12-11T05:41:47+01:00",
   "outstanding_watches": [
+   {
+    "date": "2026-12-11",
+    "tier": "Elevated reaffirmed (new Watch at Nvidia; Critical not confirmed)",
+    "headline": "Nvidia to retain ownership of systems supplied to regional cloud providers for their useful life (V as text, full statement consistent across three reproductions; no 8-K, V EDGAR); broad sell-off 10 Dec and Asia 11 Dec (U); no 10 Dec 5y CDS prints for Oracle/Nvidia (V)",
+    "quality": "V/U"
+   },
    {
     "date": "2026-12-09",
     "tier": "Elevated reaffirmed (new Watch at SoftBank; Critical not confirmed)",
@@ -163,6 +169,269 @@
   ]
  },
  "items": [
+  {
+   "id": "asia-selloff-2026-12-11",
+   "tone": "negative",
+   "event_time": "2026-12-11T04:46:00+01:00",
+   "as_of": "2026-12-11",
+   "node": "SoftBank / Nvidia / AI supply chain",
+   "title": "11 Dec Asia session: Taiwan's benchmark -5.5%, KOSPI down as much as 5% and Nikkei 225 -3.3%, SoftBank Group -5% intraday, as AI-infrastructure funding fears from the Nscale pause spread from Wall Street; Blue Owl reportedly shelved a planned sale of Stack Infrastructure's Asia-Pacific assets (U, Investing.com via Yahoo Finance, 11 Dec 03:46 GMT)",
+   "relationship": "Equity mark-down channel at SoftBank (OpenAI investor) and the GPU supply chain; private data-center asset sales stalling would tighten a funding route for the build-out.",
+   "figures": [
+    {
+     "label": "Taiwan benchmark index, 11 Dec",
+     "value": "-5.5%",
+     "unit": "%",
+     "quality": "U"
+    },
+    {
+     "label": "SoftBank Group (9984.T), 11 Dec",
+     "value": "-5% (article); 3,312 vs 3,458 prior close (-4.2%, d)",
+     "unit": "JPY / %",
+     "quality": "U"
+    },
+    {
+     "label": "Nasdaq 100 futures, 02:37 GMT",
+     "value": "about -1%",
+     "unit": "%",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/asia-stocks-tumble-ai-funding-034638381.html"
+    }
+   ]
+  },
+  {
+   "id": "nebius-highridge-pjm-2026-12-11",
+   "tone": "neutral",
+   "event_time": "2026-12-11T01:37:00+01:00",
+   "as_of": "2026-12-11",
+   "node": "Nebius",
+   "title": "PPL's 2026 local-plan submission to PJM lists a projected in-service date of 30 May 2028 (project status \"Conceptual\") for transmission infrastructure near Gordon/Frackville, PA that appears to serve Nebius's Highridge campus, against a Nebius project-site target of 260 MW by year-end 2027 (date V, PPL 2026 submission, need PPL-2025-0008, stage date 13 Mar 2026, in the PJM TEAC folder of 6 Oct 2026; the link to Nebius is an inference, as the filing does not name the customer)",
+   "relationship": "Capacity-delay channel: later energisation would push out contract-backed revenue that neoclouds use to fund construction and GPU purchases.",
+   "figures": [
+    {
+     "label": "Projected transmission in-service date",
+     "value": "30 May 2028",
+     "unit": "date",
+     "quality": "V"
+    },
+    {
+     "label": "Highridge target on Nebius project site",
+     "value": "260 MW by year-end 2027",
+     "unit": "MW",
+     "quality": "V"
+    },
+    {
+     "label": "Transmission cost estimate (PPL-2025-0008)",
+     "value": "$231.65 M",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "New owned sites listed for 2027 capacity in Nebius Q3 letter",
+     "value": "Missouri, Lappeenranta, second Mäntsälä site, Alabama",
+     "unit": "text",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://blockspace.media/"
+    },
+    {
+     "title": null,
+     "url": "https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261006/20261006-informational-only---ppl-local-plan-submission-of-the-supplemental-projects-for-2026.pdf"
+    },
+    {
+     "title": null,
+     "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm"
+    }
+   ]
+  },
+  {
+   "id": "close-tape-2026-12-10",
+   "tone": "negative",
+   "event_time": "2026-12-10T22:00:00+01:00",
+   "as_of": "2026-12-10",
+   "node": "Nvidia / CoreWeave / Nebius / AMD / Oracle / Broadcom / Microsoft / Anthropic / Alphabet / Amazon",
+   "title": "10 Dec closes: Nebius 90.23 (-9.9%), AMD 407.45 (-6.9%), CoreWeave 43.93 (-6.4%), Nvidia 125.57 (-5.5%), Alphabet 271.98 (-3.7%), Microsoft 441.60 (-3.6%), Amazon 249.89 (-3.0%), Oracle 96.76 (-2.6%), Anthropic (Nasdaq: ANT) 116.20 (-1.9%), Broadcom 322.66 (+2.0%) vs 9 Dec closes (U, public quote feed; changes d). Nasdaq Composite -3%, S&P 500 -2.9%, Dow -3.1% (U)",
+   "relationship": "Equity mark-down channel across suppliers, neoclouds and hyperscalers; Broadcom diverges after results.",
+   "figures": [
+    {
+     "label": "Nebius close",
+     "value": "90.23 vs 100.11 (-9.9%)",
+     "unit": "USD / %",
+     "quality": "U"
+    },
+    {
+     "label": "CoreWeave close",
+     "value": "43.93 vs 46.94 (-6.4%)",
+     "unit": "USD / %",
+     "quality": "U"
+    },
+    {
+     "label": "Nvidia close",
+     "value": "125.57 vs 132.82 (-5.5%)",
+     "unit": "USD / %",
+     "quality": "U"
+    },
+    {
+     "label": "Oracle close",
+     "value": "96.76 vs 99.35 (-2.6%)",
+     "unit": "USD / %",
+     "quality": "U"
+    },
+    {
+     "label": "CoreWeave 5y CDS, 10 Dec tape",
+     "value": "20.5 (single trade)",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "SoftBank CDS, 10 Dec",
+     "value": "lower (no level given)",
+     "unit": "direction",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://finance.yahoo.com/quote/NVDA/history/"
+    },
+    {
+     "title": null,
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": null,
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": null,
+     "url": "https://finance.yahoo.com/markets/stocks/"
+    },
+    {
+     "title": null,
+     "url": "https://c-eye.co.jp/topics-eq/127292"
+    }
+   ]
+  },
+  {
+   "id": "nvidia-retain-ownership-model-2026-12-10",
+   "tone": "negative",
+   "event_time": "2026-12-10T19:45:00+01:00",
+   "as_of": "2026-12-10",
+   "node": "Nvidia / neoclouds",
+   "title": "Nvidia CEO's prepared statement to the House Intelligence Committee (10 Dec): for regional cloud providers Nvidia will \"supply complete, integrated computer systems and retain ownership of them for their entire useful life\", calling it \"a significant change in how we do business\" (V as text: the full statement matches across three independent reproductions, GSM crediting Punchbowl News, The Verge and Hindustan Times, and is quoted by Yahoo Finance and BBC; not checked against the committee original, whose witness PDF is a scan with no text layer)",
+   "relationship": "Vendor-ownership channel: Nvidia moves from seller to owner-lessor of systems its customers use, so end-demand shortfalls would land more directly on Nvidia; it may also ease neocloud funding needs.",
+   "figures": [
+    {
+     "label": "Business-model change",
+     "value": "retain ownership for the systems' entire useful life",
+     "unit": "text",
+     "quality": "V"
+    },
+    {
+     "label": "Scope named in the statement",
+     "value": "\"regional cloud providers\" (undefined; no provider named)",
+     "unit": "text",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia 8-K filings after 9 Dec",
+     "value": "none",
+     "unit": "count",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://finance.yahoo.com/"
+    },
+    {
+     "title": null,
+     "url": "https://www.bbc.com/news"
+    },
+    {
+     "title": null,
+     "url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing"
+    },
+    {
+     "title": null,
+     "url": "https://gsmglobalnews.com/article/d20261210-huangintel2.html"
+    },
+    {
+     "title": null,
+     "url": "https://www.hindustantimes.com/world-news/us-news/jensen-huang-hearing-read-nvidia-ceo-s-prepared-statement-before-us-house-intelligence-committee-101796936356720.html"
+    },
+    {
+     "title": null,
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810"
+    }
+   ]
+  },
+  {
+   "id": "intraday-tape-2026-12-10",
+   "tone": "negative",
+   "event_time": "2026-12-10T16:22:00+01:00",
+   "as_of": "2026-12-10",
+   "node": "Nvidia / CoreWeave / Nebius / AMD / Oracle / Broadcom / Anthropic / Microsoft",
+   "title": "10 Dec early US session (~10:22 ET, 16:22 Zurich): neocloud and GPU-supplier equities lower again after the Nscale pause and Nvidia 10-Q, while Broadcom and Oracle rose. Nebius 95.19 (-4.9%), CoreWeave 45.25 (-3.6%), Nvidia 128.33 (-3.4%), AMD 424.23 (-3.1%), Microsoft 456.36 (-0.3%), Oracle 100.50 (+1.2%), Anthropic (Nasdaq: ANT) 121.61 (+2.7%), Broadcom 330.75 (+4.5%) vs 9 Dec closes (U, intraday quotes, not closes; changes d)",
+   "relationship": "Equity mark-down channel at the neocloud and GPU-supplier nodes; Broadcom (custom-chip supplier) diverges after its Q4 results.",
+   "figures": [
+    {
+     "label": "Nebius intraday vs 9 Dec close",
+     "value": "95.19 vs 100.11 (-4.9%)",
+     "unit": "USD / %",
+     "quality": "U"
+    },
+    {
+     "label": "CoreWeave intraday vs 9 Dec close",
+     "value": "45.25 vs 46.94 (-3.6%)",
+     "unit": "USD / %",
+     "quality": "U"
+    },
+    {
+     "label": "Nvidia intraday vs 9 Dec close",
+     "value": "128.33 vs 132.82 (-3.4%)",
+     "unit": "USD / %",
+     "quality": "U"
+    },
+    {
+     "label": "Broadcom intraday vs 9 Dec close",
+     "value": "330.75 vs 316.37 (+4.5%)",
+     "unit": "USD / %",
+     "quality": "U"
+    },
+    {
+     "label": "Oracle 5y CDS, latest public-tape print",
+     "value": "392 (4 Dec)",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": null,
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": null,
+     "url": "https://irates.today/name/nvidia.html"
+    }
+   ]
+  },
   {
    "id": "nscale-anthropic-monarch-pause-2026-12-10",
    "tone": "negative",
@@ -356,6 +625,39 @@
     {
      "title": null,
      "url": "https://irates.today/name/nvidia.html"
+    }
+   ]
+  },
+  {
+   "id": "fomc-hike-cpi-2026-12-09",
+   "tone": "negative",
+   "event_time": "2026-12-09T20:00:00+01:00",
+   "as_of": "2026-12-09",
+   "node": "Macro / official flags (all loop nodes)",
+   "title": "FOMC raises the federal funds target range by 1/4 point to 4.00-4.25% by a 12-0 vote (statement 9 Dec, 14:00 ET = 20:00 Zurich); BLS November CPI (10 Dec): headline -0.1% m/m SA, +3.7% y/y NSA; core +0.2% m/m, +2.9% y/y (V, primary releases)",
+   "relationship": "Refinancing and cost-of-capital channel for debt-funded AI infrastructure.",
+   "figures": [
+    {
+     "label": "Federal funds target range",
+     "value": "4.00-4.25% (+25bp)",
+     "unit": "%",
+     "quality": "V"
+    },
+    {
+     "label": "US CPI, November",
+     "value": "+3.7% y/y NSA; core +2.9% y/y",
+     "unit": "%",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+     "title": null,
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm"
     }
    ]
   },
@@ -1291,6 +1593,99 @@
    ]
   },
   {
+   "id": "nvidia-nt10q-material-weakness-2026-12-04",
+   "tone": "negative",
+   "event_time": "2026-12-04T22:45:13+01:00",
+   "as_of": "2026-12-04",
+   "node": "Nvidia (supplier) / OpenAI, CoreWeave and other guaranteed counterparties",
+   "title": "Nvidia files Form 12b-25 (NT 10-Q) on 4 Dec, 22:45 Zurich: the Q3 FY2027 10-Q (quarter ended 25 Oct) is late; the company discloses an ongoing board investigation (CEO relationships, export-control compliance), internal-control material weaknesses and a 3 Dec non-reliance determination, states the weaknesses did not result in a misstatement of previously issued financial statements, and says it intends to file within the extension period, to Wed 9 Dec (d) (V, company filing)",
+   "relationship": "Nvidia is the largest supplier in the loop, and the 10-Q is where it sizes its guarantees and stakes in customers. The $118.0bn guarantee and credit-support book as of 25 Oct (V, 17 Nov CFO commentary; SB Energy/OpenAI $105.0bn of it) is next updated in that 10-Q, which is now delayed. The same instrument is called 'residual value guaranties' in the 17 Aug 8-K and 'credit support' in the 10-Q and CFO commentary [WIDERSPRÜCHLICH naming]. The filing itself is about governance and export-control compliance, not about customers: it says the control weaknesses concern how information on certain relationships reaches financial reporting staff, 'including whether related party disclosures may be required'. Transmission channel: disclosure and opacity. Until the 10-Q is filed, the size of the guarantee book, related-party disclosures and receivables (DSO) cannot be checked against the 25 Oct quarter-end, while one guaranteed customer's revenue is reported to trail its own outlook (U, single origin). Circular financing is not alleged by this filing, and the company states no findings and no misstatement of previously issued statements.",
+   "figures": [
+    {
+     "label": "NT 10-Q (Form 12b-25) accepted",
+     "value": "4 Dec 2026, 22:45:13 Zurich (21:45:13 UTC, 16:45:13 ET)",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Form 10-Q for the quarter ended 25 Oct",
+     "value": "not filed as of 5 Dec 08:04 Zurich",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Other Nvidia filings",
+     "value": "no 8-K since 23 Nov (Items 5.02, 9.01); no Item 4.02 8-K",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Board investigation",
+     "value": "commenced 8 Nov 2026 after media reports; ongoing",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Internal-control findings",
+     "value": "material weaknesses in ICFR: tone at the top; senior management did not report relationships; controls on passing relationship information to financial reporting staff and on escalating Speak Up Hotline reports",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Non-reliance determined 3 Dec 2026",
+     "value": "management's ICFR conclusion in the FY2026 10-K (as of 25 Jan 2026), the auditor's ICFR report in that 10-K, and disclosure-controls conclusions in that 10-K and the Q1 and Q2 10-Qs",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Additional reviews",
+     "value": "re-evaluation of certain shipments of controlled products in Taiwan, 'and any associated accounting, financial reporting and control implications'; review of disclosures after US Congressional hearings",
+     "unit": "",
+     "quality": "V"
+    },
+    {
+     "label": "Guarantee and credit-support book as of 25 Oct (17 Nov CFO commentary)",
+     "value": "118.0 total; SB Energy/OpenAI 105.0 unchanged",
+     "unit": "USD bn",
+     "quality": "V"
+    },
+    {
+     "label": "NVDA close 4 Dec",
+     "value": "138.81 (-7.81% vs 150.57)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "NVDA 5y CDS print, 4 Dec",
+     "value": "137.0 (2 five-year prints; 5 in all tenors)",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "SEC EDGAR: Nvidia Form 12b-25 (NT 10-Q), accepted 4 Dec 2026 21:45:13 UTC, quarter ended 25 Oct 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    },
+    {
+     "title": "SEC EDGAR submissions API: Nvidia (CIK 0001045810), read 5 Dec 2026",
+     "url": "https://data.sec.gov/submissions/CIK0001045810.json"
+    },
+    {
+     "title": "SEC EDGAR: Nvidia 8-K, 17 Nov 2026, Item 2.02, and Exhibit 99.2 CFO commentary",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+    },
+    {
+     "title": "Nasdaq.com: NVDA historical quotes (4 Dec 2026 close)",
+     "url": "https://www.nasdaq.com/market-activity/stocks/nvda/historical"
+    },
+    {
+     "title": "irates.today: Nvidia CDS tape",
+     "url": "https://irates.today/name/nvidia.html"
+    }
+   ]
+  },
+  {
    "id": "softbank-cds-2009-high-2026-12-07",
    "tone": "negative",
    "event_time": "2026-12-04T22:30:00+01:00",
@@ -1397,99 +1792,6 @@
     {
      "title": null,
      "url": "https://stocktwits.com/news-articles/markets/equity/orcl-dips-to-over-3-year-low-debt-fears-rise-ahead-of-q2-results-as-open-ai-growth-concerns-rattle-investors/cN5WRvSR9ta"
-    }
-   ]
-  },
-  {
-   "id": "nvidia-nt10q-material-weakness-2026-12-04",
-   "tone": "negative",
-   "event_time": "2026-12-04T22:45:13+01:00",
-   "as_of": "2026-12-04",
-   "node": "Nvidia (supplier) / OpenAI, CoreWeave and other guaranteed counterparties",
-   "title": "Nvidia files Form 12b-25 (NT 10-Q) on 4 Dec, 22:45 Zurich: the Q3 FY2027 10-Q (quarter ended 25 Oct) is late; the company discloses an ongoing board investigation (CEO relationships, export-control compliance), internal-control material weaknesses and a 3 Dec non-reliance determination, states the weaknesses did not result in a misstatement of previously issued financial statements, and says it intends to file within the extension period, to Wed 9 Dec (d) (V, company filing)",
-   "relationship": "Nvidia is the largest supplier in the loop, and the 10-Q is where it sizes its guarantees and stakes in customers. The $118.0bn guarantee and credit-support book as of 25 Oct (V, 17 Nov CFO commentary; SB Energy/OpenAI $105.0bn of it) is next updated in that 10-Q, which is now delayed. The same instrument is called 'residual value guaranties' in the 17 Aug 8-K and 'credit support' in the 10-Q and CFO commentary [WIDERSPRÜCHLICH naming]. The filing itself is about governance and export-control compliance, not about customers: it says the control weaknesses concern how information on certain relationships reaches financial reporting staff, 'including whether related party disclosures may be required'. Transmission channel: disclosure and opacity. Until the 10-Q is filed, the size of the guarantee book, related-party disclosures and receivables (DSO) cannot be checked against the 25 Oct quarter-end, while one guaranteed customer's revenue is reported to trail its own outlook (U, single origin). Circular financing is not alleged by this filing, and the company states no findings and no misstatement of previously issued statements.",
-   "figures": [
-    {
-     "label": "NT 10-Q (Form 12b-25) accepted",
-     "value": "4 Dec 2026, 22:45:13 Zurich (21:45:13 UTC, 16:45:13 ET)",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Form 10-Q for the quarter ended 25 Oct",
-     "value": "not filed as of 5 Dec 08:04 Zurich",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Other Nvidia filings",
-     "value": "no 8-K since 23 Nov (Items 5.02, 9.01); no Item 4.02 8-K",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Board investigation",
-     "value": "commenced 8 Nov 2026 after media reports; ongoing",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Internal-control findings",
-     "value": "material weaknesses in ICFR: tone at the top; senior management did not report relationships; controls on passing relationship information to financial reporting staff and on escalating Speak Up Hotline reports",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Non-reliance determined 3 Dec 2026",
-     "value": "management's ICFR conclusion in the FY2026 10-K (as of 25 Jan 2026), the auditor's ICFR report in that 10-K, and disclosure-controls conclusions in that 10-K and the Q1 and Q2 10-Qs",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Additional reviews",
-     "value": "re-evaluation of certain shipments of controlled products in Taiwan, 'and any associated accounting, financial reporting and control implications'; review of disclosures after US Congressional hearings",
-     "unit": "",
-     "quality": "V"
-    },
-    {
-     "label": "Guarantee and credit-support book as of 25 Oct (17 Nov CFO commentary)",
-     "value": "118.0 total; SB Energy/OpenAI 105.0 unchanged",
-     "unit": "USD bn",
-     "quality": "V"
-    },
-    {
-     "label": "NVDA close 4 Dec",
-     "value": "138.81 (-7.81% vs 150.57)",
-     "unit": "USD",
-     "quality": "V"
-    },
-    {
-     "label": "NVDA 5y CDS print, 4 Dec",
-     "value": "137.0 (2 five-year prints; 5 in all tenors)",
-     "unit": "bp",
-     "quality": "V"
-    }
-   ],
-   "sources": [
-    {
-     "title": "SEC EDGAR: Nvidia Form 12b-25 (NT 10-Q), accepted 4 Dec 2026 21:45:13 UTC, quarter ended 25 Oct 2026",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
-    },
-    {
-     "title": "SEC EDGAR submissions API: Nvidia (CIK 0001045810), read 5 Dec 2026",
-     "url": "https://data.sec.gov/submissions/CIK0001045810.json"
-    },
-    {
-     "title": "SEC EDGAR: Nvidia 8-K, 17 Nov 2026, Item 2.02, and Exhibit 99.2 CFO commentary",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
-    },
-    {
-     "title": "Nasdaq.com: NVDA historical quotes (4 Dec 2026 close)",
-     "url": "https://www.nasdaq.com/market-activity/stocks/nvda/historical"
-    },
-    {
-     "title": "irates.today: Nvidia CDS tape",
-     "url": "https://irates.today/name/nvidia.html"
     }
    ]
   },
@@ -5275,6 +5577,8 @@
   }
  ],
  "caveats": [
+  "11 Dec AM scan (05:41 Zurich): the Nvidia ownership-model item rests on prepared remarks whose full text matches across three independent reproductions (V as text); the committee's witness PDF is a scan and was not checked against the original. \"Regional cloud providers\" is undefined, coverage of US neoclouds is U, and accounting treatment is not disclosed. No Nvidia 8-K after 9 Dec (V, EDGAR). The Nebius Highridge 30 May 2028 date is from PPL's 2026 submission (V), but the customer is not named and the project is \"Conceptual\". CoreWeave's single 20.5bp 5y print on 10 Dec is a likely artefact (d) and not informative; SoftBank CDS reportedly lower on 10 Dec without a level (U). Equity quotes remain U (public quote feed), changes (d).",
+  "10 Dec PM scan (sweep 16:20 Zurich, US session open). No new verified Watch-or-higher signal. Intraday equity quotes are U (public quote feed), changes (d). Fed and CPI figures are V from the primary releases. Oracle 5y CDS above 400bp and SoftBank 5y CDS around 620bp were cited on 10 Dec in a news relay and on X from commercial-terminal data (U, excluded as levels); the public tape shows no Oracle 5y print after 4 Dec (392bp), so a new Oracle CDS high is a data gap, not a verified print. A third-party note on CoreWeave's recent funding was not used (licensed research). The Reuters feed could not be fetched from the box; coverage came via relays. No new Groundbrkr post.",
   "10 Dec AM scan (scan 05:42 Zurich). Nvidia 10-Q figures are V from the EDGAR filing (accession 0001045810-26-000101). The neocloud delay/capital-access sentences are new versus the Q2 10-Q (acc. 0001045810-26-000075); the purchase-capacity sentence is not new in substance (V, text search of both filings only). The Nscale pause statement is V as text through WSAZ and WV MetroNews quotes of the company statement; the original post was not opened. Anthropic's Nscale commitment is 'up to approximately $44.6 billion over terms extending into 2033' (V, 424B4 acc. 0001628280-26-074944); the press '$45bn over six years' is not in the filing. The Nvidia-backed bridge loan for Nscale is U (single paywalled origin). Broadcom's ~$50bn end-FY27 residual-value guarantee figure and the naming of Anthropic are V from a third-party call transcript only; the 27 Oct 8-K states approximately $43bn for the first SPV backstop, and no reconciliation was found. CoreWeave's $3.0bn offering closed on 9 Dec (V, 8-K acc. 0001769628-26-000490). Nvidia public-tape 5y CDS 138.5bp on 9 Dec (4 five-year prints; prints, not marks).",
   "9 Dec AM scan. DOJ: the superseding indictment (S2 26 Cr. 100 (ER)) is a scanned image PDF, read visually; three individuals are charged, and Nvidia and Megaspeed are not defendants (V, DOJ release and indictment). The 'approximately $2.5 billion' (indictment ¶5; DOJ release 'over approximately $2.5 billion') is tied to the March 2026 charge against Liaw and Chang for diverting servers of a 'U.S. Manufacturer'; no separate figure for Shao or Megaspeed was found. Indictment ¶6 describes Megaspeed's earlier preferred access at Nvidia as a cloud partner and a Nvidia no-sell list in or about June 2025 (V as indictment text, an allegation); no filing gives a quantified link from Megaspeed to Nvidia revenue or receivables (U). The 'U.S. Manufacturer' is not named in the DOJ documents; its 8 Dec statement is a press release, not an SEC filing. Nvidia 10-Q: EDGAR read 05:42 Zurich 9 Dec shows no 10-Q, 8-K or further NT; the deadline is 9 Dec and EDGAR accepts until 23:30 Zurich (V). The S-3 consequence of a late filing is an own reading (d) of 17 CFR 239.13(a)(3)(ii) and Rule 12b-25(b)/(d); Nvidia's WKSI status not checked (U). CDS: public swap-data tape values are SEC/DTCC tape prints, not marks, and thin (CoreWeave 2 five-year prints, Nvidia 1 five-year print on 8 Dec); Oracle has no 5y print after 4 Dec although its 7 and 8 Dec rows show prints across tenors. CNBC's Nvidia CDS (135.675bp) and bond yield (5.684%) are from a data provider not named in the text (U) and are not mixed with the tape series. Applied Digital: pricing, coupon, issue price and use of proceeds V from the 8 Dec 8-K; yield not stated; closing expected around 11 Dec.",
   "8 Dec AM scan (05:45 Zurich). The Nvidia further-delay report is a single-origin anonymous-source exclusive dated 8 Dec 03:22 Zurich (U); relays all cite it, and Reuters said it could not verify it; Nvidia's spokesperson declined to comment. EDGAR shows no 10-Q, 8-K or further NT since the 4 Dec NT 10-Q; the only later filing is a director Form 144 on 7 Dec (V, EDGAR read 8 Dec ~05:53 Zurich). 7 Dec prices are public quote-feed closes (U) with changes vs 4 Dec (d). The CoreWeave 2031 bond price (79.90, ~15.9% yield to worst) is a TRACE print as displayed by a secondary bond-data aggregator; FINRA direct was not reachable (U), not a mark. The public swap-data tape shows no five-year CDS print after 4 Dec for Oracle, CoreWeave or Nvidia (4 Dec: 391.5bp, 1,207.8bp, 137.0bp; tape prints, not marks); the CoreWeave record lists a 7 Dec line with one print across all tenors but no five-year spread. The BIS Quarterly Review was released on 7 Dec 2026 (overview page and PDF metadata, V); a 14 September badge on the chapter page is inconsistent and likely stale. Box B gives +36bp (AI hyperscalers) and +64bp (other AI firms) for 1 Jun-21 Oct; the 'almost eight times' 2023 long-term issuance comparison is in the main chapter text (Graph 5.B: Amazon, Apple, Google, IBM, Meta, Microsoft, Nvidia and Oracle; data to 23 Oct).",

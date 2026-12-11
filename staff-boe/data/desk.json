@@ -33,7 +33,7 @@
   "as_of": "2026-11-08T09:00:00+01:00",
   "source": "BoE Staff Desk report, 8 Nov 2026"
  },
- "nowcast_hint": "Own estimates as of 8 November; the October CPI headline has since been published (3.6%, ONS, 18 Nov). Intervals are approximate judgment ranges labelled 68%, without validated statistical coverage.",
+ "nowcast_hint": "Own estimates as of 8 November; the October CPI headline has since been published (3.6%, ONS, 18 Nov). Intervals are approximate judgment ranges labelled 68%, without validated statistical coverage. [Refresh: UK October 2026 CPI headline 3.6% published by ONS.]",
  "nowcast_note": "GDP bridge: average monthly GDP in Q3 divided by the Q2 average, minus one. CPI calculation: assumed monthly price change applied to the latest index, divided by the prior-year index. Other estimates are judgment, not fitted models. BoE staff Q3 GDP of 0.7% is from the November MPR. A full surprises-versus-consensus table is not available; the desk stated that consensus is unavailable and no surprise versus consensus is inferred.",
  "nowcasts": [
   {
@@ -76,16 +76,16 @@
    "value": "3.6 (published; own estimate 3.7)",
    "unit": "%",
    "quality": "d",
-   "status": "published 18 Nov 2026 (ONS D7G7, V); own 8 Nov estimate was 3.7 (error +0.1 pp, d)",
+   "status": "published (ONS D7G7, V); own estimate was 3.7 (error +0.1 pp, d)",
    "period": "Oct 2026",
    "interval": "3.5–3.9 (approx. 68%)",
    "prior": "September: 3.5%",
-   "source": "ONS CPI annual rate D7G7 (RM pull 8 Dec 2026, 06:20); own estimate 8 Nov",
+   "source": "ONS CPI annual rate D7G7 (Research Manager pull); own estimate as filed",
    "as_of": "8 Nov 2026, 09:00 CET",
    "rationale": "Energy-cap increase, fuel prices and base effects; upside skew. Energy CPI weights were not retrieved; the fuel calculation mixes RAC and ONS sources, reducing confidence.",
    "headline": true,
    "kpi_label": "October CPI, staff",
-   "kpi_note": "Published 3.6% (18 Nov) · own estimate 3.7% · error +0.1 pp"
+   "kpi_note": "Published 3.6% · own estimate 3.7% · error +0.1 pp"
   },
   {
    "id": "cpi-core",
@@ -109,7 +109,7 @@
    "value": "3.8",
    "unit": "%",
    "quality": "d",
-   "status": "published 18 Nov 2026; actual not yet in the RM pull (D7G7 headline only) — own 8 Nov estimate shown, pending BoE Staff Desk update",
+   "status": "published; actual not yet in the Research Manager pull (D7G7 headline only) — own estimate shown, pending BoE Staff Desk update",
    "period": "Oct 2026",
    "interval": "3.5–4.1 (approx. 68%)",
    "prior": "September: 3.7%",
@@ -516,5 +516,48 @@
   "commentary_as_of": "Policy call 30 Nov 2026, 20:07 Europe/Zurich; other commentary 8 Nov 2026, 09:00 Europe/Zurich",
   "stamp": "Data refreshed 2026-11-26, policy call as of 30 Nov 2026, 20:07 Europe/Zurich, other commentary as of 8 Nov 2026, 09:00 Europe/Zurich",
   "latest": "IHYQ Q3 0.7 (vintage 2026-11-12, date 2026-09-30); ECYX Sep 0.2 (vintage 2026-11-12, date 2026-09-01); MGSX July to September 2026 4.6 (vintage 2026-11-17, row 2026 AUG); boe:MGSX last 2026-08-01=4.6; ons:D7G7 last 2026-10-01=3.6; inflation breadth (d) data 2026-10"
+ },
+ "inflation_cards_refresh": {
+  "schema": 1,
+  "nowcast": {
+   "CPI_card": {
+    "month": "2026-12",
+    "h": null,
+    "c": null,
+    "sealed": false
+   },
+   "PCE": {
+    "month": "2026-10",
+    "h": 0.346061023741248,
+    "c": 0.3302409052171201,
+    "stage": "B2"
+   },
+   "PPI": {
+    "month": "2026-10",
+    "h": 0.44555892930915836,
+    "c": 0.3049669678734535
+   }
+  },
+  "actuals": {
+   "CPI": "2026-11",
+   "UK": "2026-10",
+   "CH": "2026-11",
+   "PCE": "2026-10",
+   "PPI": "2026-10"
+  },
+  "model_sources": {
+   "model_pce": {
+    "file": "000004-a4a0693f183b075351a29e8aff6d65ccda81b45db200849f37bc63053f52076d.json",
+    "sha256": "a4a0693f183b0753",
+    "sealed": true,
+    "month": "2026-10"
+   },
+   "model_ppi": {
+    "file": "000001-daddf981e3ee25bcc7dce20dda4361040dde11371e0f97b97375e96664245c51.json",
+    "sha256": "daddf981e3ee25bc",
+    "sealed": true,
+    "month": "2026-10"
+   }
+  }
  }
 }

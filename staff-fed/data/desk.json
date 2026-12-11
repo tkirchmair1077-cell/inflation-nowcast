@@ -1209,10 +1209,10 @@
   "schema": 1,
   "nowcast": {
    "CPI_card": {
-    "month": "2026-11",
-    "h": 0.09232126363262602,
-    "c": 0.3015483967749642,
-    "sealed": true
+    "month": "2026-12",
+    "h": null,
+    "c": null,
+    "sealed": false
    },
    "PCE": {
     "month": "2026-10",
@@ -1227,19 +1227,13 @@
    }
   },
   "actuals": {
-   "CPI": "2026-10",
+   "CPI": "2026-11",
    "UK": "2026-10",
    "CH": "2026-11",
    "PCE": "2026-10",
    "PPI": "2026-10"
   },
   "model_sources": {
-   "model_cpi": {
-    "file": "000005-3575e90a707a4d29f3107c09c0f874c5203b2051ed3af36b8b1fa0ece60de11a.json",
-    "sha256": "3575e90a707a4d29",
-    "sealed": true,
-    "month": "2026-11"
-   },
    "model_pce": {
     "file": "000004-a4a0693f183b075351a29e8aff6d65ccda81b45db200849f37bc63053f52076d.json",
     "sha256": "a4a0693f183b0753",
