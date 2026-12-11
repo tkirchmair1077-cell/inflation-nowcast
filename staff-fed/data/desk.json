@@ -271,19 +271,19 @@
    "id": "ur",
    "category": "labour",
    "variable": "Unemployment rate",
-   "value": "4.1",
+   "value": "4.0",
    "unit": "%",
    "quality": "V",
-   "status": "BLS October; staff Q4 average also 4.1",
-   "period": "Oct 2026 / 2026 Q4 average",
+   "status": "BLS November; staff Q4 average 4.1 (baseline unchanged)",
+   "period": "Nov 2026 / 2026 Q4 average",
    "interval": "–",
-   "prior": "—",
-   "source": "BLS Employment Situation (Oct); staff baseline",
-   "as_of": "Baseline unchanged 3 Dec",
-   "rationale": "October UR 4.1% (V); staff 2026 Q4 average 4.1 (own estimate). November report due Fri 4 Dec.",
+   "prior": "4.1 (Oct)",
+   "source": "BLS Employment Situation (Nov, 4 Dec 2026); staff baseline",
+   "as_of": "BLS 4 Dec; baseline unchanged",
+   "rationale": "November UR 4.0% (V; October 4.1%, BLS 4 Dec 2026); staff 2026 Q4 average 4.1 (own estimate; baseline not revised here).",
    "headline": true,
    "kpi_label": "Unemployment",
-   "kpi_note": "BLS October · V"
+   "kpi_note": "BLS November · V"
   },
   {
    "id": "funds",
@@ -606,7 +606,7 @@
   },
   {
    "item": "Survey-consensus figures and surprise-versus-consensus calculations",
-   "reason": "Survey forecast figures are not published here, except the economists’ median forecast for November payrolls (+92k, 30 Nov) shown next to the staff estimate in part 3."
+   "reason": "Survey forecast figures are not published here."
   },
   {
    "item": "Secondary unofficial PCE estimates from private accounts",
