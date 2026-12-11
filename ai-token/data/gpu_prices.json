@@ -1,7 +1,7 @@
 {
  "feed": "gpu_list_prices",
  "schema_version": "0.1-draft",
- "as_of": "2026-12-01T06:31:57+01:00",
+ "as_of": "2026-12-11T09:12:26+01:00",
  "timezone": "Europe/Zurich",
  "title": "GPU rental list prices (public provider pricing pages)",
  "rows": [
@@ -12,9 +12,9 @@
    "usd_per_gpu_hr": 4.59,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://lambda.ai/pricing",
-   "retrieved": "2026-12-01T06:31:57+01:00",
+   "retrieved": "2026-12-11T09:12:26+01:00",
    "quality": "V",
-   "wow_base_date": "2026-11-24",
+   "wow_base_date": "2026-12-04",
    "wow_pct": null
   },
   {
@@ -24,9 +24,9 @@
    "usd_per_gpu_hr": 7.69,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://lambda.ai/pricing",
-   "retrieved": "2026-12-01T06:31:57+01:00",
+   "retrieved": "2026-12-11T09:12:26+01:00",
    "quality": "V",
-   "wow_base_date": "2026-11-24",
+   "wow_base_date": "2026-12-04",
    "wow_pct": null
   },
   {
@@ -36,9 +36,9 @@
    "usd_per_gpu_hr": 4.39,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-01T06:31:57+01:00",
+   "retrieved": "2026-12-11T09:12:26+01:00",
    "quality": "V",
-   "wow_base_date": "2026-11-24",
+   "wow_base_date": "2026-12-04",
    "wow_pct": null
   },
   {
@@ -48,9 +48,9 @@
    "usd_per_gpu_hr": 2.69,
    "basis": "'from' price, marketplace floor",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-01T06:31:57+01:00",
+   "retrieved": "2026-12-11T09:12:26+01:00",
    "quality": "V",
-   "wow_base_date": "2026-11-24",
+   "wow_base_date": "2026-12-04",
    "wow_pct": null
   },
   {
@@ -60,9 +60,9 @@
    "usd_per_gpu_hr": 5.29,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-01T06:31:57+01:00",
+   "retrieved": "2026-12-11T09:12:26+01:00",
    "quality": "V",
-   "wow_base_date": "2026-11-24",
+   "wow_base_date": "2026-12-04",
    "wow_pct": null
   },
   {
@@ -72,21 +72,21 @@
    "usd_per_gpu_hr": 8.99,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-01T06:31:57+01:00",
+   "retrieved": "2026-12-11T09:12:26+01:00",
    "quality": "V",
-   "wow_base_date": "2026-11-24",
+   "wow_base_date": "2026-12-04",
    "wow_pct": null
   },
   {
    "chip": "B300",
    "provider": "Runpod",
    "product": "Secure Cloud pod, on-demand",
-   "usd_per_gpu_hr": 10.49,
+   "usd_per_gpu_hr": 9.29,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-01T06:31:57+01:00",
+   "retrieved": "2026-12-11T09:12:26+01:00",
    "quality": "V",
-   "wow_base_date": "2026-11-24",
+   "wow_base_date": "2026-12-04",
    "wow_pct": null
   },
   {
@@ -96,9 +96,9 @@
    "usd_per_gpu_hr": 12.29,
    "basis": "list price per VM-hour ÷ 8 GPUs (d); VM list price 98.32 USD/h, effective since 2023-12-01",
    "source_url": "https://prices.azure.com/api/retail/prices",
-   "retrieved": "2026-12-01T06:31:57+01:00",
+   "retrieved": "2026-12-11T09:12:26+01:00",
    "quality": "(d)",
-   "wow_base_date": "2026-11-24",
+   "wow_base_date": "2026-12-04",
    "wow_pct": null
   }
  ],

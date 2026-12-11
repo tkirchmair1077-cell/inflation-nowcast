@@ -21,20 +21,20 @@
  "freshness": {
   "status": "current",
   "dot": "amber",
-  "label": "Data refreshed 10 Dec 2026, 06:12 Europe/Zurich",
-  "banner": "<b>Data refreshed 10 Dec 2026, 06:12 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026, ~06:30 Europe/Zurich (2.1 Summary; FOMC section 9 Dec).</span> Data run: manifest 20261210T050936Z_daily (06:12 Europe/Zurich; status \"ok_with_warnings\", whose only warning is FIPI-EA (ECB page, non-blocking). Leading-indicator and 10-year charts are dated in their own captions; sections outside the written staff view (part 1) and the staff view detail keep their own dates.",
+  "label": "Last automatic run 10 Dec 2026, 06:12 Europe/Zurich · tiles carry their own as-of dates",
+  "banner": "<b>Last automatic data run: 10 Dec 2026, 06:12 Europe/Zurich</b> (the time of the run, not the date of each data point). <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026, ~15:00 Europe/Zurich (January call in the FOMC section re-derived after the November CPI; 2.1 Summary; the rest of the FOMC section is of 9 Dec).</span> Tiles refreshed by hand on 10 Dec 2026, ~12:00 Europe/Zurich, with their own dates: GDPNow (9 Dec run), cyclical payrolls (to Nov), labour claims chart (week ended 5 Dec, redrawn 11 Dec), 10-year decomposition text (8–9 Dec), key data and calendar. Run manifest 20261210T050936Z_daily (status \"ok_with_warnings\"; only warning: FIPI-EA, ECB page, non-blocking). Not refreshed, update pending: the inflation-pressure gauge (As of 12 Nov, update pending), other leading-indicator charts (as of 23 Nov, update pending), NY Fed Staff Nowcast (carried from 27 Nov, update pending). Each section and chart caption states its own as-of date.",
   "data_refreshed_at": "2026-12-10T06:12:31",
-  "data_refreshed_display": "10 Dec 2026, 06:12 Europe/Zurich",
+  "data_refreshed_display": "10 Dec 2026, 06:12 Europe/Zurich (run time, not the data date)",
   "commentary_older_badge": ""
  },
  "summary": {
   "heading": "Current state (9 Dec 2026)",
   "as_of": "2026-12-09T06:47:00+01:00",
   "source": "Fed Staff Desk daily comment, public version, 9 Dec 2026",
-  "text": "Bottom line. Material tracker move: the Atlanta Fed GDPNow estimate for Q4 2026 fell to 1.61% SAAR from 3.10% (FRED GDPNOW, obs 2026-10-01; prior value as of the 2 Dec run). The new run date is not in the FRED series (U). That puts GDPNow 1.4 pp below the staff Q4 baseline of 3.0 (d). Rates barely moved: 10y 5.01% (DGS10, 7 Dec; Treasury CMT 5.01, 8 Dec). The ACM term premium rose 4 bp to 0.67 and real yields were flat. Staff baseline unchanged pending review. FOMC 9 Dec: +25 bp to 4.00–4.25%, 12-0, as in the pre-meeting call (+25 bp ~85%, d); January 2027 call: hold ~65% / +25 bp ~32% / cut ~3% (d). This is the staff view, not the committee’s SEP (9 Dec)."
+  "text": "Bottom line. Material tracker move: the Atlanta Fed GDPNow estimate for Q4 2026 fell to 1.51% SAAR on 9 Dec (1.61% on 8 Dec; 3.10% on the 1 Dec run) (Atlanta Fed GDPNow page, updated 9 Dec; FRED GDPNOW obs 2026-10-01 = 1.508). That puts GDPNow 1.5 pp below the staff Q4 baseline of 3.0 (d). Rates barely moved: 10y 5.01% (DGS10, 7 Dec; Treasury CMT 5.01, 8 Dec). The ACM term premium rose 4 bp to 0.67 and real yields were flat. Staff baseline unchanged pending review. FOMC 9 Dec: +25 bp to 4.00–4.25%, 12-0, as in the pre-meeting call (+25 bp ~85%, d); January 2027 call (re-derived 10 Dec after the November CPI): hold ~60% / +25 bp ~37% / cut ~3% (d). This is the staff view, not the committee’s SEP (9 Dec)."
  },
  "nowcast_hint": "Model nowcasts are not official Reserve Bank or FOMC forecasts. Third-party inflation-nowcast model readings are omitted from this public page. The CPI, PCE and PPI research cards are the sealed figures (CPI frozen Nov 2026, PPI sealed Oct 2026, PCE stage B2 sealed Oct 2026) with the published actuals where available; the provisional unsealed CPI nowcast is on the Nowcasts page.",
- "nowcast_note": "GDPNow and the NY Fed Staff Nowcast are carried values (GDPNow from the 2 Dec run, NY Fed 27 Nov); neither changed in today’s manifests. Early-quarter GDPNow has high revision risk.",
+ "nowcast_note": "GDPNow is the 9 Dec 2026 run (Atlanta Fed page; next update 16 Dec); the NY Fed Staff Nowcast is carried from 27 Nov (not refreshed). Early-quarter GDPNow has high revision risk.",
  "nowcasts": [
   {
    "id": "cpi-nowcast",
@@ -48,8 +48,8 @@
    "interval": "–",
    "prior": "–",
    "source": "Inflation Nowcasts page, NOWCAST_DATA (inline on the live page)",
-   "as_of": "Frozen 8 Dec 2026 09:14 Zurich, before the BLS release",
-   "rationale": "Own model (d), not certified. BLS first release (10 Nov 2026): headline +0.4, core +0.3 m/m SA (V). y/y n/a: BLS could not publish 12-month change (no Oct-2025 index) (V).",
+   "as_of": "Frozen 8 Dec 2026 09:14 Zurich, before the BLS release; actual: BLS 10 Dec 2026",
+   "rationale": "Own model (d), not certified. BLS first release (10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core +0.2% m/m SA, +2.9% y/y (V). Frozen nowcast 0.09 / 0.30 m/m; y/y is not modelled.",
    "headline": false,
    "kpi_group": "inflation_nowcast",
    "kpi_label": "CPI",
@@ -70,15 +70,24 @@
    "status_note": "Auditor recheck pending, not validated for trading",
    "release": {
     "reference": "Nov 2026",
-    "dateLabel": "BLS release for Nov 2026 pending"
+    "dateLabel": "BLS release 10 Dec 2026, 14:30 Zurich (USDL-26-1764)"
    },
-   "actual": null,
+   "actual": {
+    "headline_mm": -0.1,
+    "core_mm": 0.2,
+    "headline_yy": 3.7,
+    "core_yy": 2.9,
+    "quality": "V",
+    "yy_note": "BLS 10 Dec 2026 (USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core +0.2% m/m SA, +2.9% y/y (V). Error of the frozen nowcast 0.09 / 0.30 (nowcast − actual): headline +0.19 pp, core +0.10 pp (d).",
+    "note": "BLS first release (10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core (all items less food and energy) +0.2% m/m SA, +2.9% y/y (V). Error of the frozen nowcast (nowcast − actual): headline +0.19 pp, core +0.10 pp (d); y/y not modelled."
+   },
    "card_notes": [
-    "Nowcast = own model, frozen 8 Dec 2026 09:14 Zurich before the release (d), SHA 3575e90a…. Not certified."
+    "Nowcast = own model, frozen 8 Dec 2026 09:14 Zurich before the release (d), SHA 3575e90a…. Not certified.",
+    "Actual (BLS 10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA (+3.7% y/y), core +0.2% m/m SA (+2.9% y/y) (V). Error vs frozen nowcast (nowcast − actual): headline +0.19 pp, core +0.10 pp (d)."
    ],
    "page_url": "../",
    "page_label": "Main nowcast page",
-   "cardCaption": "Realised vs nowcast · y/y n/a"
+   "cardCaption": "Realised vs nowcast · y/y 3.7% / 2.9% (BLS, V)"
   },
   {
    "id": "pce-nowcast",
@@ -196,7 +205,7 @@
    "prior": "—",
    "source": "Staff judgment; Page of 13 Nov",
    "as_of": "Unchanged 3 Dec",
-   "rationale": "Staff baseline unchanged. GDPNow 3.10 is 0.1 above staff (3 Dec comment).",
+   "rationale": "Staff baseline unchanged. GDPNow 1.51 (9 Dec run) is 1.5 pp below staff (d).",
    "headline": true,
    "kpi_label": "Q4 GDP, staff",
    "kpi_note": "Own estimate, unchanged 3 Dec · SAAR"
@@ -205,19 +214,19 @@
    "id": "gdpnow",
    "category": "GDP",
    "variable": "Q4 2026 GDP, SAAR (Atlanta GDPNow)",
-   "value": "3.10",
+   "value": "1.5",
    "unit": "%",
    "quality": "V",
-   "status": "carried, not changed in today’s manifests",
+   "status": "updated 10 Dec 2026 (9 Dec run); next Atlanta Fed update 16 Dec",
    "period": "Q4 2026",
    "interval": "–",
-   "prior": "—",
-   "source": "FRED GDPNOW (Atlanta Fed), pulled in the 2 Dec run",
-   "as_of": "Carried to 3 Dec",
-   "rationale": "0.1 above staff (3 Dec comment).",
+   "prior": "1.6 (8 Dec run); 3.1 (1 Dec run)",
+   "source": "Atlanta GDPNow page and FRED GDPNOW (1.5080)",
+   "as_of": "FRED obs quarter 2026-10-01 (Q4 2026); Atlanta Fed run 9 Dec 2026; retrieved 2026-12-10",
+   "rationale": "1.51 unrounded (FRED 1.5080) is 1.5 pp below staff 3.0 (d). Atlanta Fed commentary 9 Dec: residential investment nowcast −10.0% (from −7.4%) after Census and NAR data. Early-quarter nowcast; high revision risk.",
    "headline": true,
    "kpi_label": "GDPNow",
-   "kpi_note": "Atlanta Fed via FRED · 2 Dec run (carried) · V"
+   "kpi_note": "Atlanta Fed via FRED · obs quarter Q4 2026, 9 Dec run, retrieved 10 Dec 2026 · V"
   },
   {
    "id": "nyfed",
@@ -292,16 +301,16 @@
    "value": "4.00–4.25",
    "unit": "%",
    "quality": "V",
-   "status": "Decided 9 Dec: +25 bp, 12-0 (as in the staff call). Next: Jan 2027 call hold ~65% / +25 bp ~32% / cut ~3% (d)",
+   "status": "Decided 9 Dec: +25 bp, 12-0 (as in the staff call). Next: Jan 2027 call hold ~60% / +25 bp ~37% / cut ~3% (d), re-derived 10 Dec after the November CPI",
    "period": "Current (9 Dec decision) / 2026 year-end",
    "interval": "–",
    "prior": "3.75–4.00 (held 28 Oct, 10–2)",
    "source": "Fed statement 9 Dec, V; Jan call own estimate (d)",
-   "as_of": "Decision 9 Dec 2026, 20:00 Europe/Zurich; Jan call 9 Dec ~22:30",
-   "rationale": "Pre-meeting call was +25 bp ~85% / hold ~12% / +50 bp ~3% (d); outcome +25 bp. Jan call is a press-conference-informed own estimate (d), not yet re-derived with speakers, barometer or market pricing.",
+   "as_of": "Decision 9 Dec 2026, 20:00 Europe/Zurich; Jan call re-derived 10 Dec 2026 ~14:50",
+   "rationale": "Pre-meeting call was +25 bp ~85% / hold ~12% / +50 bp ~3% (d); outcome +25 bp. The Jan call was re-derived on 10 Dec after the November CPI with speakers, a recomputed speaker scoring, a Taylor-type check and market pricing (own estimate (d)). Modal outcome hold; market pricing leans to +25 bp (U).",
    "headline": true,
    "kpi_label": "Policy rate",
-   "kpi_note": "4.00–4.25% · 9 Dec: +25 bp, 12-0 · Jan call hold ~65% (d)"
+   "kpi_note": "4.00–4.25% · 9 Dec: +25 bp, 12-0 · Jan call hold ~60% (d)"
   }
  ],
  "baseline_hint": "Unchanged vs the Page of 13 Nov (3 Dec comment). The official column is the FOMC SEP of 16 Sep (medians). Rows the 3 Dec comment does not restate are not shown.",
@@ -335,7 +344,7 @@
    "official": "4.1",
    "quality": "d",
    "source": "Staff baseline, Page of 13 Nov; confirmed unchanged in the 3 Dec comment",
-   "as_of": "Page 13 Nov; unchanged 3 Dec"
+   "as_of": "Page 13 Nov; unchanged 3 Dec; the latest BLS unemployment rate (4.0%, V) is not yet in the baseline, update pending"
   },
   {
    "variable": "2026 PCE / core PCE, Q4/Q4",
@@ -348,151 +357,168 @@
    "as_of": "Page 13 Nov; unchanged 3 Dec"
   }
  ],
- "recent_hint": "US-relevant data diff in the 3 Dec manifests (observations to 1–2 Dec). No US activity or inflation release today.",
- "recent_note": "Official Treasury par yields are not available this morning (10y_pull failed); FRED and NY Fed ACM vintages are used. Brent is a FRED/EIA daily series with about one day’s lag; WTI and futures are not available.",
+ "recent_hint": "US market data to 9 Dec 2026 (Treasury, FRED) and 8 Dec 2026 (ACM, Brent); labour data BLS 4 Dec. Refreshed 10 Dec 2026, ~12:00 Europe/Zurich.",
+ "recent_note": "Treasury par and real yields and FRED spreads are as of 10 Dec, NY Fed ACM as of 9 Dec, Brent as of 8 Dec (latest EIA/FRED observation); they come from different publishers and dates, and changes are only shown within one publisher. Kim-Wright ends 4 Dec (weekly Board file), update pending. November CPI (BLS, released 10 Dec; see 2.1 and the CPI card in 2.2) and the 10 Dec jobless claims (3.1) are not rows in this table.",
  "recent_data": [
   {
-   "release": "10y UST (DGS10)",
-   "date": "FRED, 1 Dec (prior 30 Nov)",
+   "release": "FOMC target range, upper bound",
+   "date": "9 Dec 2026 (FOMC statement)",
    "quality": "V",
-   "actual": "5.06",
-   "prior": "4.93",
-   "why": "+13 bp; back near the 19 Nov 5.04 / 12 Nov 5.10 highs"
+   "actual": "4.25",
+   "prior": "4.00",
+   "why": "+25 bp, 12-0; range 4.00–4.25"
   },
   {
-   "release": "10y real (DFII10)",
-   "date": "FRED, 1 Dec",
+   "release": "10y UST par yield (Treasury CMT)",
+   "date": "US Treasury, 10 Dec (prior 9 Dec)",
    "quality": "V",
-   "actual": "2.88",
-   "prior": "2.78",
-   "why": "+10 bp: most of the move is real"
+   "actual": "4.93",
+   "prior": "4.92",
+   "why": "+1 bp (d)"
   },
   {
-   "release": "10y breakeven (T10YIE)",
-   "date": "FRED, 1 Dec",
+   "release": "10y real (Treasury real CMT)",
+   "date": "US Treasury, 10 Dec (prior 9 Dec)",
    "quality": "V",
-   "actual": "2.17",
-   "prior": "2.20 (prior observation dated 1 Nov, U)",
-   "why": "Stable; DGS10 − DFII10 = 2.18 (d)"
+   "actual": "2.80",
+   "prior": "2.81",
+   "why": "−1 bp (d)"
+  },
+  {
+   "release": "10y breakeven (CMT − real)",
+   "date": "Staff calculation (d), 10 Dec (prior 9 Dec)",
+   "quality": "d",
+   "actual": "2.13",
+   "prior": "2.11",
+   "why": "+2 bp (d); contained"
   },
   {
    "release": "5y breakeven (T5YIE)",
-   "date": "FRED, 2 Dec (prior 30 Nov)",
+   "date": "FRED, 10 Dec (prior 9 Dec)",
    "quality": "V",
-   "actual": "2.19",
-   "prior": "2.17",
-   "why": "+2 bp, small"
-  },
-  {
-   "release": "ACM 10y term premium (daily)",
-   "date": "NY Fed ACM, 1 Dec",
-   "quality": "V",
-   "actual": "0.66",
-   "prior": "0.63",
-   "why": "+3 bp"
-  },
-  {
-   "release": "ACM 10y risk-neutral yield",
-   "date": "NY Fed ACM, 1 Dec",
-   "quality": "V",
-   "actual": "4.36",
-   "prior": "4.32",
-   "why": "+4 bp; expected-path component edges up again"
-  },
-  {
-   "release": "ACM 10y fitted yield",
-   "date": "NY Fed ACM, 1 Dec",
-   "quality": "V",
-   "actual": "5.02",
-   "prior": "4.96",
-   "why": "DGS10 − ACM = +0.04 (d) residual"
-  },
-  {
-   "release": "ACM monthly term premium / risk-neutral (Nov)",
-   "date": "NY Fed ACM, 30 Nov",
-   "quality": "V",
-   "actual": "0.63 / 4.33",
-   "prior": "0.68 / 4.23 (Oct)",
-   "why": "Over November: term premium −5 bp, risk-neutral +10 bp (d): the yield rise came from policy expectations"
+   "actual": "2.14",
+   "prior": "2.14",
+   "why": "unchanged (d)"
   },
   {
    "release": "10y−3m (T10Y3M)",
-   "date": "FRED, 2 Dec (prior 30 Nov)",
+   "date": "FRED, 10 Dec (prior 9 Dec)",
    "quality": "V",
-   "actual": "0.74",
-   "prior": "0.61",
-   "why": "Steeper by 13 bp"
+   "actual": "0.57",
+   "prior": "0.54",
+   "why": "+3 bp (d); not inverted"
   },
   {
    "release": "10y−2y (T10Y2Y)",
-   "date": "FRED, 2 Dec",
+   "date": "FRED, 10 Dec (prior 9 Dec)",
    "quality": "V",
-   "actual": "0.21",
-   "prior": "0.19",
-   "why": "Small"
+   "actual": "0.15",
+   "prior": "0.14",
+   "why": "+1 bp (d)"
+  },
+  {
+   "release": "ACM 10y term premium (daily)",
+   "date": "NY Fed ACM, 9 Dec (prior 8 Dec)",
+   "quality": "V",
+   "actual": "0.59",
+   "prior": "0.61",
+   "why": "−2.0 bp (d)"
+  },
+  {
+   "release": "ACM 10y risk-neutral yield",
+   "date": "NY Fed ACM, 9 Dec (prior 8 Dec)",
+   "quality": "V",
+   "actual": "4.36",
+   "prior": "4.36",
+   "why": "−0.3 bp (d)"
+  },
+  {
+   "release": "Kim-Wright 10y term premium",
+   "date": "Board, 4 Dec (prior 3 Dec)",
+   "quality": "V",
+   "actual": "0.90",
+   "prior": "0.93",
+   "why": "−2.8 bp"
   },
   {
    "release": "Brent (DCOILBRENTEU)",
-   "date": "FRED/EIA, 1 Dec (prior 24 Nov)",
+   "date": "FRED/EIA, 8 Dec (prior 7 Dec)",
    "quality": "V",
-   "actual": "98.28",
-   "prior": "91.80",
-   "why": "+7.1% (d); peak 99.91 on 27 Nov"
+   "actual": "101.36",
+   "prior": "95.19",
+   "why": "+6.5% (d); back above 100"
+  },
+  {
+   "release": "GDPNow Q4 (Atlanta Fed)",
+   "date": "9 Dec 2026 run (prior 8 Dec)",
+   "quality": "V",
+   "actual": "1.51",
+   "prior": "1.61",
+   "why": "−0.10; 1.5 pp below staff 3.0 (d)"
+  },
+  {
+   "release": "Nonfarm payrolls, Nov (BLS)",
+   "date": "BLS Employment Situation, 4 Dec",
+   "quality": "V",
+   "actual": "−6k",
+   "prior": "+144k (Oct, current vintage)",
+   "why": "Slightly negative print; U-3 4.0% (Oct 4.1%)"
   }
  ],
- "calendar_hint": "From the 3 Dec comment (times Europe/Zurich).",
- "calendar_note": "Times marked (U) are not verified.",
+ "calendar_hint": "Next releases from 11 Dec 2026 (times Europe/Zurich; BLS schedule of 7 Dec 2026, V).",
+ "calendar_note": "BEA dates carried from the earlier page (U). The November CPI actuals (BLS, released 10 Dec 2026) are on the CPI card (2.2) and in 2.1; the staff read of the release is pending.",
  "calendar": [
   {
-   "date": "Thu 3 Dec 2026",
-   "event": "Initial claims",
-   "time": "14:30 (U)",
-   "why": "Labour."
-  },
-  {
-   "date": "Fri 4 Dec 2026",
-   "event": "Employment Situation, November (BLS)",
+   "date": "Tue 15 Dec 2026",
+   "event": "Producer Price Index, November (BLS)",
    "time": "14:30",
-   "why": "Only remaining flip trigger for the December call."
+   "why": "PCE mapping."
   },
   {
-   "date": "Wed 9 Dec 2026",
-   "event": "FOMC statement and SEP",
-   "time": "20:00",
-   "why": "Decision."
+   "date": "Wed 16 Dec 2026",
+   "event": "Atlanta Fed GDPNow update; Employer Costs for Employee Compensation, Q3 (BLS)",
+   "time": "GDPNow time not stated; ECEC 16:00",
+   "why": "Q4 tracking after the 9 Dec 1.51; labour costs."
   },
   {
-   "date": "Thu 10 Dec 2026",
-   "event": "November CPI",
+   "date": "Thu 17 Dec 2026",
+   "event": "Import and Export Price Indexes, November (BLS)",
+   "time": "14:30",
+   "why": "Goods-price pass-through."
+  },
+  {
+   "date": "Wed 23 Dec 2026",
+   "event": "GDP Q3 third estimate and personal income and outlays, November (BEA)",
    "time": "14:30 (U)",
-   "why": "First read on the energy pass-through."
+   "why": "November core PCE versus the SEP."
   }
  ],
  "staff_hint": "9 Dec 2026 comment: drivers, risk balance and the daily call-fit check. Staff-style view, not Fed Board staff work and not the FOMC SEP.",
  "staff_view": {
-  "lead": "Post-decision (9 Dec, ~22:30): the FOMC raised the target range by 25 bp to 4.00–4.25%, 12-0, as in the staff call (+25 bp ~85% (d)). Next, January 2027 call: hold ~65% / +25 bp ~32% / cut ~3% (d), a press-conference-informed estimate; the full re-derivation follows on 10 Dec. The pre-meeting December call elsewhere on this page is superseded. This is the staff view, not the committee’s projections (SEP, 9 Dec).",
+  "lead": "Post-decision (9 Dec): the FOMC raised the target range by 25 bp to 4.00–4.25%, 12-0, as in the staff call (+25 bp ~85% (d)). Next, January 2027 call, re-derived 10 Dec after the November CPI: hold ~60% / +25 bp ~37% / cut ~3% (d); modal outcome hold, while market pricing leans to +25 bp (U). The pre-meeting December call elsewhere on this page is superseded. This is the staff view, not the committee’s projections (SEP, 9 Dec).",
   "bullets": [
-   "FOMC 9 Dec (post-decision): +25 bp to 4.00–4.25%, 12-0. SEP median funds rate 4.6 for end-2027 (Sept 4.1) is the committee’s view. The Chair did not endorse the dots and gave no January pre-commitment (opening statement official, preliminary; Q&A from unofficial captions (U)). January call hold ~65% / +25 bp ~32% / cut ~3% (d).",
+   "FOMC 9 Dec (post-decision): +25 bp to 4.00–4.25%, 12-0. SEP median funds rate 4.6 for end-2027 (Sept 4.1) is the committee’s view. The Chair did not endorse the dots and gave no January pre-commitment (opening statement official, preliminary; Q&A from unofficial captions (U)). January call (re-derived 10 Dec after the November CPI) hold ~60% / +25 bp ~37% / cut ~3% (d).",
+   "Versus the market (January call): our modal outcome (hold) differs from the market’s (market pricing leans to +25 bp) (U). Our drivers, the strongest counter-argument and the kill criteria are in the FOMC section 5, “Why we differ from the market” (d).",
    "Growth: the GDPNow drop is the main delta. Together with Nov payrolls −6k (BLS, 4 Dec), the growth risk tilts to the downside (changed from balanced).",
    "Rates: the 10y held at 5.01 while term premium rose and the curve flattened 4 bp. Markets are not pricing in a growth scare at the long end.",
    "Inflation: breakevens 2.06–2.13 are contained. Inflation risk stays tilted up (energy, from 3 Dec).",
-   "Pre-meeting call-fit check (9 Dec morning; outcome +25 bp realised): desk +25 bp (~85%, d); market top outcome also +25 bp; same, no flag. Gap below 25 pp (d). Market pricing figures are not shown (licensed source, internal only).",
-   "Taylor-type check: Inertial 3.90–4.28% (d, 13 Nov); no new rule inputs; lower output gap would pull the band down (d).",
-   "Nowcast vs projection: GDPNow 1.61 vs staff 3.0; tightening condition weakened: activity no longer runs above the staff projection.",
-   "Decision-makers: Blackout; no FOMC rows in today’s cb_comms inbox (ECB/Lane only); headline ledger has no new rows; barometer not recomputed; voters +0.80 (30 Nov, d).",
+   "Pre-meeting call-fit check (9 Dec morning; outcome +25 bp realised): desk +25 bp (~85%, d); market top outcome also +25 bp; same, no flag. Gap below 25 pp (d).",
+   "Taylor-type check (10 Dec, d): inertial rule 4.34% against the 4.125% midpoint (about 21 bp above), non-inertial 5.55%; inputs core PCE 3.3% (Chair, V), unemployment 4.0% (BLS, V), SEP longer-run rates (V). Diagnostic only.",
+   "Nowcast vs projection: GDPNow 1.51 (9 Dec run) vs staff 3.0; tightening condition weakened: activity no longer runs above the staff projection.",
+   "Decision-makers: blackout 28 Nov–10 Dec, ends 11 Dec 05:59 CET; no new remarks. Speaker scoring recomputed on 10 Dec on the latest official remarks (Desk scale, d): hawkish lean; several remarks pre-date the December hike and the 2027 voter roster is less hawkish than the 2026 one.",
    "Pre-meeting (9 Dec morning; +25 bp realised): The call is kept at +25 bp because the inflation overshoot (PCE 3.7, core ~3.3) still dominates. Hold rises to ~12% (d) on weaker growth (GDPNow) and payrolls.",
-   "Baseline: Unchanged vs the Page of 13 Nov: Q4 GDP 3.0 SAAR; 2026 GDP Q4/Q4 2.7 (d); UR Q4 4.1; PCE 3.7; core PCE ~3.3 (d). Review flag: if GDPNow at ~1.6 is confirmed on the Atlanta Fed page, Q4 GDP 3.0 is at risk of a downward revision. The staff do not revise inside the FOMC day comment; this goes to the post-FOMC baseline update.",
-   "Change log: Baseline unchanged; Page not edited. Nowcast: GDPNow Q4 3.10 → 1.61. Call probabilities 90/6/4 → 85/12/3 (d). Growth risk balanced → downside. Barometer: no new FOMC evidence."
+   "Baseline: Unchanged vs the Page of 13 Nov: Q4 GDP 3.0 SAAR; 2026 GDP Q4/Q4 2.7 (d); UR Q4 4.1; PCE 3.7; core PCE ~3.3 (d). Review flag: with GDPNow at 1.51 (9 Dec run, read on the Atlanta Fed page), Q4 GDP 3.0 is at risk of a downward revision. The staff do not revise inside the FOMC day comment; this goes to the post-FOMC baseline update.",
+   "Change log: Baseline unchanged; Page not edited. Nowcast: GDPNow Q4 3.10 → 1.61 (8 Dec) → 1.51 (9 Dec run). Call probabilities 90/6/4 → 85/12/3 (d). Growth risk balanced → downside. Barometer: no new FOMC evidence."
   ],
   "policy": "",
   "taylor": {
    "title": "Taylor-type diagnostic (d)",
-   "note": "No new rule inputs on 3 Dec; oil is a headline-inflation risk, not yet a rule input. Not optimal-policy estimates.",
+   "note": "Recomputed 10 Dec 2026. Diagnostic only, not optimal-policy estimates (d).",
    "rows": [
     {
-     "label": "Carried from the 13 Nov review; not recalculated",
-     "inputs": "No new rule inputs on 3 Dec",
-     "result": "Inertial rules 3.90–4.28% (d, 13 Nov review)"
+     "label": "Recomputed 10 Dec 2026 (d)",
+     "inputs": "Core PCE 3.3% y/y (Chair, opening statement (V)); unemployment 4.0% (BLS) vs longer-run 4.2%; longer-run funds rate 3.4% (SEP (V))",
+     "result": "Inertial rule 4.34% vs midpoint 4.125%; non-inertial rule 5.55% (d)"
     }
    ]
   }
@@ -504,7 +530,7 @@
    "wide": true,
    "title": "US CPI nowcast vs actual — pseudo out-of-sample backtest",
    "subtitle": "Staff inflation-nowcast model, current vintage (not real-time). The chart shows 2018–September 2026; the error statistics are the full-sample figures from the already-produced 6 Nov 2026 backtest report (February 2005–September 2026, n=257). This is the model’s historical error, not a track record of the staff-judgment nowcasts in the table above.",
-   "caption": "Source: staff inflation-nowcast model, already-produced pseudo out-of-sample backtest (report label: current vintage, not real-time). As of 6 Nov 2026, 10:46 Europe/Zurich (report timestamp 2026-11-06T09:46:12Z). Actuals: BLS CPI, current vintage, seasonally adjusted, percent month-on-month. The chart is drawn from the already-produced step file; RMSE, MAE and related figures are taken from the already-produced backtest report (same rounding) and its summary JSON. No new model was estimated. This backtest uses revised history, not a real-time vintage. The model in this backtest is a univariate AR(1) on each component’s month-on-month SA series; in production the food component uses persistence and the energy component a gasoline bridge. The October 2025 CPI publication gap, and the non-adjacent November 2025 month, are skipped (shaded band, September 2025–January 2026). US headline model RMSE in the 2023+ sub-period was 0.209 (n=42), as in the same report. A quasi-real-time evaluation against first-release actuals was also produced on 6 Nov 2026, 10:00 Europe/Zurich: US headline RMSE 0.275, n=138. The backtest ends at September 2026 and does not include the October CPI released on 10 Nov. Quality of error statistics: (d).",
+   "caption": "As of the 6 Nov 2026 backtest (actuals to Sep 2026), update pending: newer CPI actuals are released but not yet in this chart. Source: staff inflation-nowcast model, already-produced pseudo out-of-sample backtest (report label: current vintage, not real-time). As of 6 Nov 2026, 10:46 Europe/Zurich (report timestamp 2026-11-06T09:46:12Z). Actuals: BLS CPI, current vintage, seasonally adjusted, percent month-on-month. The chart is drawn from the already-produced step file; RMSE, MAE and related figures are taken from the already-produced backtest report (same rounding) and its summary JSON. No new model was estimated. This backtest uses revised history, not a real-time vintage. The model in this backtest is a univariate AR(1) on each component’s month-on-month SA series; in production the food component uses persistence and the energy component a gasoline bridge. The October 2025 CPI publication gap, and the non-adjacent November 2025 month, are skipped (shaded band, September 2025–January 2026). US headline model RMSE in the 2023+ sub-period was 0.209 (n=42), as in the same report. A quasi-real-time evaluation against first-release actuals was also produced on 6 Nov 2026, 10:00 Europe/Zurich: US headline RMSE 0.275, n=138. The backtest ends at September 2026 and does not include the October CPI released on 10 Nov. Quality of error statistics: (d).",
    "stats": [
     {
      "series": "Headline, SA",
@@ -560,10 +586,10 @@
  ],
  "charts_note": "",
  "caveats": [
-  "9 Dec FOMC section: the official press-conference transcript is preliminary and covers the opening statement only; Q&A quotes come from unofficial C-SPAN live captions (U). The January 2027 probabilities (65/32/3) are own estimates (d), without speaker check, recomputed barometer or market pricing.",
+  "9 Dec FOMC section: the official press-conference transcript is preliminary and covers the opening statement only; Q&A quotes come from unofficial C-SPAN live captions (U). The January 2027 probabilities (60/37/3, re-derived 10 Dec after the November CPI) are own estimates (d). The speaker scoring is the Desk’s own scale (d); some remarks date from September–October. Market pricing was read shortly after the CPI release and is not a settled level (U).",
   "9 Dec FOMC section: the NY Fed Staff Nowcast (2.986) is carried from 27 Nov; GDPNow 1.51 is read from the Atlanta Fed page arrays (9 Dec). The prior range 3.75–4.00 follows from the statement’s +¼ pp step and the page (held 28 Oct).",
-  "9 Dec comment: The GDPNow run date and component drivers were not verified: FRED shows only the quarter’s value, and the Atlanta Fed page is rendered by JavaScript and couldn’t be read in this run (U). A drop of ~1.5 pp in one update is large and should be confirmed before any baseline revision.",
-  "9 Dec comment: Market pricing for 9 Dec was not refreshed (last internal read 4 Dec, U; licensed, internal only).",
+  "9 Dec comment: GDPNow was read on the Atlanta Fed page on 10 Dec 2026: 1.5% on 9 Dec, down from 1.6% on 8 Dec and 3.1% on 1 Dec; the 9 Dec commentary names residential investment (−10.0% from −7.4%). FRED GDPNOW shows only the quarter’s value (1.508). A drop of ~1.5 pp over one week is large; confirm before any baseline revision.",
+  "9 Dec comment: Market pricing for 9 Dec was not refreshed (last read 4 Dec, U).",
   "9 Dec comment: Vintages differ: DGS10/DFII10/ACM as of 7 Dec; Treasury CMT/real and FRED spreads as of 8 Dec; BKEVEN10 and KW as of 4 Dec (weekly).",
   "9 Dec comment: Call probabilities, the barometer, the Taylor range, spreads and differences are own derivations or carried (d).",
   "9 Dec comment: The daily manifest status is \"failed\" only because of FIPI-EA (euro area), not US data.",
@@ -571,20 +597,20 @@
   "Pipeline failure (US, blocking): 10y_pull failed again (Treasury daily-yield CSV returns an HTML 404 page). Official Treasury par yields are not available; the 10y figures are FRED/ACM vintages.",
   "The T10YIE prior observation is dated 1 Nov in the manifest (likely a gap in the old file), so its prior value is U.",
   "Brent is a FRED/EIA daily series with a lag of about 1 day. WTI and futures: not available.",
-  "Market pricing comes from a licensed source via secondary reports (30 Nov). It is U, and its figures are not shown publicly. Today’s pricing and OIS: not available. Today’s 10y and curve move suggests pricing was not pushed toward a hold, but that is not verified.",
-  "Private payrolls and the business-survey releases of 2 Dec are not in the manifests: not available (licensed, internal).",
+  "Market pricing was last read on 30 Nov (U). Today’s pricing: not available. Today’s 10y and curve move suggests pricing was not pushed toward a hold, but that is not verified.",
+  "Private payrolls and the business-survey releases of 2 Dec are not in the manifests: not available.",
   "Call probabilities, the barometer, the Taylor range, and the differences and percentages are own derivations or carried estimates (d). The hawk–dove barometer was not recomputed on 3 Dec (Fed in blackout since 28 Nov).",
   "BLS published no October CPI year-on-year change (October 2025 gap). Unrounded CPI 0.350 / 0.296 (d) is carried from the 10 Nov staff draft’s API derivation, not re-fetched on 12 Nov.",
   "Atlanta GDPNow and the New York Fed Staff Nowcast are model outputs, not official FOMC forecasts. Taylor figures are carried, not recalculated, and are not optimal-policy estimates.",
   "The US CPI nowcast-versus-actual chart and its error statistics come from the staff inflation-nowcast model’s already-produced pseudo out-of-sample backtest of 6 Nov 2026, 10:46 Europe/Zurich. That backtest uses revised (current-vintage) history, not a real-time vintage, and is not a track record of the staff-judgment nowcasts in the table. It ends at September 2026 and does not include the October CPI released on 10 Nov.",
-  "Leading-indicator charts on this page are as of 23 Nov 2026, 07:26 Europe/Zurich, redrawn from the leading_indicators tidy pull of the same date (public sources only). They were originally added from the Fed Staff Desk note leading_indicators_2026-11-12.md, after the 07:40 cutoff on 12 Nov. Every chart carries a source credit and a “Shown without endorsement by …” line. The best-lag correlation boxes inside the charts are carried from the 12 Nov analysis and were not recomputed on the 23 Nov data.",
+  "Leading-indicator charts on this page (except the initial-claims chart, redrawn 11 Dec 2026) are as of 23 Nov 2026, 07:26 Europe/Zurich, redrawn from the leading_indicators tidy pull of the same date (public sources only). They were originally added from the Fed Staff Desk note leading_indicators_2026-11-12.md, after the 07:40 cutoff on 12 Nov. Every chart carries a source credit and a “Shown without endorsement by …” line. The best-lag correlation boxes inside the charts are carried from the 12 Nov analysis and were not recomputed on the 23 Nov data.",
   "Several full-sample leads on the leading-indicator charts are driven by 2020–23. Where the pre-pandemic lead is the economically meaningful one and the full-sample best lag is contemporaneous under the 2020 spike, the chart is shifted by the pre-pandemic lead and says so. The 10-year minus 3-month Treasury spread is not shifted, because its linear correlation with quarterly real GDP growth is near zero (d).",
   "The Chicago Fed National Financial Conditions Index (NFCI) and its nonfinancial-leverage subindex are shown as the latest vintage only (FRED vintage 12 Nov 2026). There is no real-time vintage test.",
   "There is no October 2026 year-on-year figure for CPI (headline or core) or for import prices excluding fuels, because October 2025 is missing at source. Those gaps are not imputed and are hatched on the charts. The October 2026 import-price level was not in the 17:24 delivery.",
   "The Richmond survey chart is a staff chart of the published manufacturing and non-manufacturing price series, plus an equal-weight staff construction (d) of prices received in months where both sectors exist. It is not an official index and is not given an official index name.",
   "The 1-year expected inflation series is a Federal Reserve Bank of Cleveland model product (DOI: https://doi.org/10.26509/frbc-infexp), shown without endorsement by the Bank, for noncommercial use. This page charts only the published output.",
   "The Atlanta Business Inflation Expectations (BIE) year-ahead unit-cost series is shown without endorsement by the Federal Reserve Bank of Atlanta, for noncommercial use.",
-  "The last initial-claims week on the labour leading-indicator chart, ended 14 Nov 2026 (weekly 203,000 and 4-week average 197,750), is an advance figure and is subject to revision. The week ended 7 Nov was revised on 19 Nov 2026 (weekly 200,000 to 202,000; 4-week average 195,250 to 195,750).",
+  "The last initial-claims week on the labour leading-indicator chart, ended 5 Dec 2026 (weekly 193,000 and 4-week average 191,750), is an advance figure (DOL release of 10 Dec 2026, USDL 26-1767-NAT) and is subject to revision; the claims chart was redrawn on 11 Dec 2026 (continuing claims are not charted). The best-lag boxes in it were not recomputed.",
   "November 2026 monthly averages for the 5-year breakeven and the 10-year minus 3-month spread use n=10 trading days through 16 Nov (incomplete, d). The November NFCI and leverage averages use n=1 week (6 Nov).",
   "Data and sources – caveats (leading indicators, 23 Nov 2026 pull): new observations versus the 17 Nov charts are T5YIE (last 20 Nov 2026, 2.18), T10Y3M (last 20 Nov 2026, 0.60), initial claims and the 4-week average (week ended 14 Nov 2026, advance), NFCI and nonfinancial leverage (week ended 13 Nov 2026), the Atlanta Fed BIE (14 Nov 2026 survey, 2.51%), and building permits and housing starts (Oct 2026: 1,295k and 1,309k). Revised: claims for the week ended 7 Nov (ICSA 200,000 to 202,000; IC4WSA 195,250 to 195,750), NFCI for the week of 6 Nov (-0.462 to -0.473) and housing starts for Sep 2026 (1,221k to 1,191k). The staff (d) November monthly averages of T5YIE (2.28%) and T10Y3M (0.71%) now use n=14 trading days through 20 Nov, and the NFCI and leverage averages use n=2 weeks; all are incomplete months. No new observation for GSCPI (Oct 2026), Richmond survey prices (Oct 2026), the Federal Reserve Bank of Cleveland 1-year expected inflation series (Nov 2026; 3.04), ECI wages (Q3 2026 / July), temporary-help employment and manufacturing hours (Oct 2026), JOLTS openings (Sep 2026) or SLOOS (Oct 2026). Import prices excluding fuels now have an Oct 2026 level of 138.5, but y/y stays n/a because Oct 2025 is a source gap; the chart still ends at Sep 2026 y/y. October core PCE is not yet out (due 25 Nov). No series in this pack is missing after the pull.",
   "Correlations on the leading-indicator charts are pairwise-complete Pearson (d) and are not a forecast evaluation. Correlation is not causation. Lead stability is not assumed.",
@@ -626,24 +652,24 @@
   }
  ],
  "gaps": [
-  "Official press-conference Q&A text not yet posted (9 Dec ~21:50 CET); Q&A quotes unofficial (U). Jan 2027 call not yet re-derived with speakers, barometer and market pricing (10 Dec 06:20 run).",
-  "Market pricing for 9 Dec: figures not shown publicly (licensed source, internal only); 9 Dec comment: not refreshed that morning.",
+  "Official press-conference Q&A text not yet posted (checked 10 Dec ~14:37 CET); Q&A quotes are caption-based and unofficial (U).",
+  "Market pricing for 9 Dec: not refreshed that morning (9 Dec comment).",
   "Hawk–dove barometer not recomputed on 9 Dec (blackout).",
-  "Market pricing for 3 Dec and OIS: not available.",
+  "Market pricing for 3 Dec: not available.",
   "Official Treasury par yields for 1–2 Dec: not available (pipeline failure).",
   "WTI and futures: not available.",
   "Hawk–dove barometer not recomputed on 3 Dec (blackout)."
  ],
  "leading_indicators": {
-  "hint": "Staff charts and staff reads versus the 6 Nov baseline. As of 2026-12-01 06:13:24 Europe/Zurich. Source: leading_indicators tidy (Research Manager). Public sources only.",
-  "as_of": "2026-12-01T06:13:31+01:00",
-  "as_of_display": "2026-12-01 06:13:24 Europe/Zurich",
+  "hint": "Staff charts and staff reads versus the 6 Nov baseline. Labour charts redrawn 11 Dec 2026 (claims to the week ended 5 Dec; temporary help, manufacturing hours and payrolls to November; job openings to October); inflation and growth charts as of 23 Nov 2026, update pending. Source: leading_indicators tidy (Research Manager). Public sources only.",
+  "as_of": "2026-12-11",
+  "as_of_display": "labour charts 11 Dec 2026; inflation and growth charts 23 Nov 2026",
   "source": "leading_indicators_2026-11-12.md",
   "blocks": [
    {
     "id": "inflation",
     "title": "Inflation",
-    "read": "Mixed, not a clean easing versus the 6 Nov 3.2% core baseline. The 5-year breakeven is softer (T5YIE 2.18 on 20 Nov, from 2.25 on 10 Nov); the Atlanta Fed BIE year-ahead unit-cost mean rose to 2.51% in the November survey (from 2.30% in October); Richmond survey prices and import prices are firmer; GSCPI is still tight but off its September high; Cleveland is near the baseline.",
+    "read": "As of 23 Nov 2026 (charts and text not refreshed on 10 Dec; see 2.1 and 2.5 for current data). Mixed, not a clean easing versus the 6 Nov 3.2% core baseline. The 5-year breakeven is softer (T5YIE 2.18 on 20 Nov, from 2.25 on 10 Nov); the Atlanta Fed BIE year-ahead unit-cost mean rose to 2.51% in the November survey (from 2.30% in October); Richmond survey prices and import prices are firmer; GSCPI is still tight but off its September high; Cleveland is near the baseline.",
     "charts": [
      {
       "file": "charts/leading_gscpi.png",
@@ -708,34 +734,34 @@
    {
     "id": "labour",
     "title": "Labour",
-    "read": "Labour indicators are consistent with a still-firm labour market at the 4.1% UR baseline. Initial claims remain low: the 4-week average was 197,750 in the week ended 14 Nov (advance), up slightly from 195,750 for the week ended 7 Nov (revised). Nothing here is a clear softening that would undermine the 6 Nov tightening bias on labour-market grounds.",
+    "read": "Initial claims remain low: the 4-week average was 191,750 in the week ended 5 Dec (advance; DOL release of 10 Dec, USDL 26-1767-NAT), down from 194,000 in the week ended 28 Nov; weekly initial claims were 193,000 (advance) after 181,000. Continuing claims were 1,661,000 in the week ended 28 Nov (advance), down from 1,712,000 in the week ended 21 Nov (revised from 1,730,000). This claims chart does not capture the weak November payrolls (−6k, BLS 4 Dec) or U-3 at 4.0%; read it with the labour sections above. Temporary-help employment was 2,510.1k in November, +1.8% y/y (d), against payrolls +0.5% y/y (d); the job-openings rate was 4.6% in October; manufacturing weekly hours were 41.9 in November (3-month average 41.9, d). These three charts were redrawn on 11 Dec 2026 from BLS data via FRED (Employment Situation of 4 Dec, JOLTS of 1 Dec).",
     "charts": [
      {
       "file": "charts/leading_claims.png",
       "title": "Initial claims, 4-week average (advanced 8 months, d) vs the unemployment rate",
-      "caption": "Source: U.S. Employment and Training Administration, 4-Week Moving Average of Initial Claims [IC4WSA] and Initial Claims [ICSA], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/IC4WSA and https://fred.stlouisfed.org/series/ICSA, 23 November 2026. Shown without endorsement by the U.S. Department of Labor or the Federal Reserve Bank of St. Louis. Unemployment rate: BLS via FRED [UNRATE]. IC4WSA is the published 4-week average, not a staff calculation. Monthly average is a staff construction (d)."
+      "caption": "Source: U.S. Employment and Training Administration, 4-Week Moving Average of Initial Claims [IC4WSA] and Initial Claims [ICSA], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/IC4WSA and https://fred.stlouisfed.org/series/ICSA, 11 December 2026 (weekly data to the week ended 5 Dec 2026). Shown without endorsement by the U.S. Department of Labor or the Federal Reserve Bank of St. Louis. Unemployment rate: BLS via FRED [UNRATE]. IC4WSA is the published 4-week average, not a staff calculation. Monthly average is a staff construction (d)."
      },
      {
       "file": "charts/leading_temphelps.png",
       "title": "Temporary-help employment y/y (advanced 5 months, d) vs nonfarm payrolls y/y",
-      "caption": "Source: U.S. Bureau of Labor Statistics, All Employees, Temporary Help Services [TEMPHELPS] and All Employees, Total Nonfarm [PAYEMS], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/TEMPHELPS and https://fred.stlouisfed.org/series/PAYEMS, 23 November 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source. y/y figures are staff constructions (d)."
+      "caption": "Source: U.S. Bureau of Labor Statistics, All Employees, Temporary Help Services [TEMPHELPS] and All Employees, Total Nonfarm [PAYEMS], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/TEMPHELPS and https://fred.stlouisfed.org/series/PAYEMS, 10 December 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source. y/y figures are staff constructions (d)."
      },
      {
       "file": "charts/leading_jtsjor.png",
       "title": "JOLTS job-openings rate (advanced 5 months, d) vs the unemployment rate",
-      "caption": "Source: U.S. Bureau of Labor Statistics, Job Openings: Total Nonfarm [JTSJOR] and Unemployment Rate [UNRATE], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/JTSJOR and https://fred.stlouisfed.org/series/UNRATE, 23 November 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source."
+      "caption": "Source: U.S. Bureau of Labor Statistics, Job Openings: Total Nonfarm [JTSJOR] and Unemployment Rate [UNRATE], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/JTSJOR and https://fred.stlouisfed.org/series/UNRATE, 10 December 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source."
      },
      {
       "file": "charts/leading_awhman.png",
       "title": "Manufacturing weekly hours, 3-month average (advanced 2 months, d) vs payrolls y/y",
-      "caption": "Source: U.S. Bureau of Labor Statistics, Average Weekly Hours of Production and Nonsupervisory Employees, Manufacturing [AWHMAN] and All Employees, Total Nonfarm [PAYEMS], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/AWHMAN and https://fred.stlouisfed.org/series/PAYEMS, 23 November 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source. 3-month average and y/y are staff constructions (d)."
+      "caption": "Source: U.S. Bureau of Labor Statistics, Average Weekly Hours of Production and Nonsupervisory Employees, Manufacturing [AWHMAN] and All Employees, Total Nonfarm [PAYEMS], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/AWHMAN and https://fred.stlouisfed.org/series/PAYEMS, 10 December 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source. 3-month average and y/y are staff constructions (d)."
      }
     ]
    },
    {
     "id": "growth",
     "title": "Growth",
-    "read": "Financial conditions and the curve are consistent with continued expansion around the 3.0% Q4 baseline; the 10-year minus 3-month spread narrowed to 0.60 on 20 Nov (0.78 on 16 Nov) but is not inverted; NFCI was -0.478 for the week of 13 Nov (looser than average); housing is mixed in October (permits 1,295k, -8.7% y/y; starts 1,309k, +2.8% y/y); there is no inversion and no credit crunch.",
+    "read": "As of 23 Nov 2026 (charts and text not refreshed on 10 Dec; see 3.x and 4.1 for current data). Financial conditions and the curve are consistent with continued expansion around the 3.0% Q4 baseline; the 10-year minus 3-month spread narrowed to 0.60 on 20 Nov (0.78 on 16 Nov) but is not inverted; NFCI was -0.478 for the week of 13 Nov (looser than average); housing is mixed in October (permits 1,295k, -8.7% y/y; starts 1,309k, +2.8% y/y); there is no inversion and no credit crunch.",
     "charts": [
      {
       "file": "charts/leading_t10y3m.png",
@@ -762,11 +788,11 @@
   ]
  },
  "ust10y_decomposition": {
-  "hint": "H.15 and NY Fed ACM through 4 Dec 2026; Board Kim-Wright through 27 Nov 2026. Source: Research Manager ust10y tidy. Fetched 24 Nov 2026, 06:45:26 Europe/Zurich.",
-  "as_of": "2026-12-04",
-  "as_of_display": "H.15 and ACM 4 Dec 2026; Kim-Wright 27 Nov 2026",
+  "hint": "H.15 and NY Fed ACM through 8 Dec 2026; Board Kim-Wright through 4 Dec 2026; Treasury par yield 9 Dec 2026 in the text only. Source: Research Manager ust10y tidy, charts redrawn 10 Dec 2026 06:12 Europe/Zurich (chart footers still print the earlier fetch date).",
+  "as_of": "2026-12-08",
+  "as_of_display": "H.15 and ACM 8 Dec 2026; Kim-Wright 4 Dec 2026; Treasury par 9 Dec 2026 (text); decomposition charts as of 8 Dec, update pending (newer daily Treasury and ACM values are in the key-data table)",
   "source": "ust10y_decomposition_charts_2026-11-12.md",
-  "read": "Read as of 19 Nov, not updated on 3 Dec (the 3 Dec 10-year move is in part 1): Over the latest H.15 session (18–19 November) the 10-year fell 3 bp (5.07% to 5.04%): the real yield was unchanged (2.88%) and the staff breakeven (d) fell 3 bp (2.19% to 2.16%). In ACM terms the expected-rate component fell about 2 bp (4.34% to 4.32%) and the term premium rose less than 1 bp (0.69% to 0.70%) (d). Kim-Wright, weekly, shows a term premium of 0.99% on 13 November. Over the week (12–19 November) the 10-year fell 6 bp (5.10% to 5.04%), real +2 bp, staff breakeven −8 bp. Over the month (20 October–19 November) the 10-year fell 8 bp (5.12% to 5.04%), real +11 bp, staff breakeven −19 bp. Term-premium levels differ by model, so Split B depends on the model.",
+  "read": "Read as of H.15 and NY Fed ACM 8 December 2026 and Kim-Wright 4 December 2026 (the Board file ends 4 December); the charts below were redrawn in the 10 December 06:12 run. Over the latest H.15 session (7–8 December) the 10-year was unchanged at 5.01%: the real yield fell 1 bp (2.89% to 2.88%) and the staff breakeven (d) rose 1 bp (2.12% to 2.13%). In ACM terms the expected-rate component was unchanged (4.36% to 4.36%) and the term premium fell 6 bp (0.67% to 0.61%), with the fitting residual +6 bp (d). Over the week (1–8 December) the 10-year fell 5 bp (5.06% to 5.01%): real unchanged, staff breakeven −5 bp; ACM expected rate 0 bp, term premium −5 bp. Over the month (5 November–8 December) the 10-year rose 17 bp (4.84% to 5.01%): real +28 bp, staff breakeven −11 bp; ACM expected rate +21 bp, term premium −10 bp, residual +7 bp (d). Kim-Wright (Board, 4 December): term premium 0.90% (0.93% on 3 December); over its week (27 November–4 December) term premium +3 bp and expected rate +2 bp, 10-year +7 bp. After the chart end: the Treasury par yield for 10 years was 4.92% on 9 December (FOMC day), −9 bp versus 5.01% on 8 December (U.S. Treasury; not in the charts and not decomposed). Term-premium levels differ by model (ACM 0.61% on 8 December, Kim-Wright 0.90% on 4 December), so Split B depends on the model. The chart footers still print the earlier fetch date (24 November); the data end dates are the ones stated here.",
   "blocks": [
    {
     "id": "split_a",
@@ -844,10 +870,10 @@
   ]
  },
  "data_refresh": {
-  "data_as_of": "2026-12-02",
-  "commentary_as_of": "9 Dec 2026, ~06:47 Europe/Zurich",
-  "stamp": "Commentary 9 Dec 2026 ~06:47 Europe/Zurich; data run 20261209T051328Z_daily",
-  "latest": "FRED DGS10 5.06 on 2026-12-01; ACM 2026-12-01; Brent 98.28 on 2026-12-01"
+  "data_as_of": "2026-12-09",
+  "commentary_as_of": "10 Dec 2026, ~06:30 Europe/Zurich (2.1 Summary); FOMC section 9 Dec",
+  "stamp": "Run 20261210T050936Z_daily; tiles refreshed by hand 10 Dec 2026 ~12:00 Europe/Zurich",
+  "latest": "Treasury 10y 4.92 on 2026-12-09; FRED DGS10 5.01, ACM TP 0.615 and Brent 101.36 on 2026-12-08; GDPNow 1.51 (9 Dec run)"
  },
  "fedspeak_barometer": {
   "title": "Fedspeak hawk–dove barometer",
@@ -1258,11 +1284,12 @@
    "date": "2026-12-09"
   },
   "jan_2027_call": {
-   "hold": "~65%",
-   "plus25": "~32%",
+   "hold": "~60%",
+   "plus25": "~37%",
    "cut": "~3%",
    "mark": "d",
-   "note": "press-conference-informed own estimate; not yet re-derived with speakers, barometer, market pricing"
+   "note": "own estimate, re-derived 10 Dec 2026 after the November CPI with speakers, a recomputed speaker scoring, a Taylor-type check and market pricing; modal outcome hold; market pricing leans to +25 bp (U); staff view, not the SEP",
+   "as_of": "2026-12-10T14:50:00+01:00"
   },
   "pre_meeting_call": {
    "plus25": "~85%",

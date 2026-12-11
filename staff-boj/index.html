@@ -363,7 +363,7 @@ footer{margin:10px 0 48px}
     </div>
     </div>
     <div class="br-vb">
-      <h4>⚠ Datenlage und Quellen – Vorbehalte (inflation breadth)</h4>
+      <h4>⚠ Data and sources – caveats (inflation breadth)</h4>
       <p>This is a research prototype. It is not sealed and is not a trade input. Official indexes and weights are <b>V</b>. Shares, diffusion and z-scores are authors' calculations <b>(d)</b>. Judgement is marked <b>(j)</b>. Unverified items are <b>U</b>. Missing official values are <b>n/a</b>. Nothing here is a recommendation.</p>
 <p>Thresholds are strict greater-than / less-than. Weights are renormalised each period over items with a published rate and a strictly positive weight. The z-score is the latest diffusion minus the 2011–2019 mean, divided by the 2011–2019 standard deviation (d).</p>
 <p>Japan series notes: thresholds are strict greater than 2% and less than 0%. The plotted shares are a 3-month trailing average of monthly shares. The partition is 104 mixed leaves (finest minor groups plus mid-class leaves with no minor-group child); latest n used / n target is 104 / 104. Official 2005 weights are n/a; 2010 weights are held through December 2010 (j). No concordance between classification vintages was invented. Fresh food and energy are included; memorandum items are excluded.</p>
@@ -519,7 +519,7 @@ footer{margin:10px 0 48px}
 
 <footer class="wrap">
   <div class="caveat" id="caveat">
-    <h2 id="hCaveat">⚠ Datenlage und Quellen – Vorbehalte</h2>
+    <h2 id="hCaveat">⚠ Data and sources – caveats</h2>
     <div id="caveatBody"></div>
     <p class="fine" id="caveatFine"></p>
   </div>
@@ -527,7 +527,543 @@ footer{margin:10px 0 48px}
 </footer>
 
 <script>
-const EMBEDDED = /*__EMBEDDED__*/ {"schema_version":"1.0","feed":"staff_desk","desk":"boj","lang":"de","bot":{"name":"BoJ Staff Desk","id":"625ed69c-7d10-479a-a8c1-ce3ee8025861"},"title":"BoJ Staff Desk — Japan-Nowcast (1. Nov. 2026, Erstlauf)","short_title":"BoJ Staff Desk","subtitle":"Japan · Staff-Recherche im BoJ-Stil · keine offizielle Arbeit der Bank of Japan und kein Outlook-Ersatz · nur öffentliche Quellen · keine Anlageberatung","as_of":"2026-11-01","as_of_display":"1. Nov. 2026","timezone":"Europe/Zurich","source":{"label":"Japan-Nowcast im BoJ-Stil, Erstlauf (Page, 1. Nov. 2026) und boj_nowcast_2026-11-01.json","file":"Japan-Nowcast im BoJ-Stil – Stand 1. Nov. 2026 (Erstlauf); boj_nowcast_2026-11-01.json","prepared":"Alle Abrufe am 1.11.2026 (Europe/Zurich); nur bis dahin veröffentlichte Daten. Erstlauf, daher keine Zerlegung gegenüber einem vorherigen Nowcast."},"freshness":{"status":"stale","dot":"red","label":"Data refreshed 26 Nov 2026, 07:32 Europe/Zurich","banner":"<b>Data refreshed 26 Nov 2026, 07:32 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 1. Nov. 2026.</span> <span class=\"commentary-older\">Commentary older than data – as of 1 Nov</span> Kein neuer Desk-Stand bis zum 12. November. Der Nominallohn-Nowcast für September bezog sich auf die Veröffentlichung am 6.11.; BIP Q3 ist für den 16.11. (08:50 JST) und der nationale VPI Oktober für den 20.11. (08:30 JST) vorgesehen.","data_refreshed_at":"2026-11-26T07:32:32","data_refreshed_display":"26 Nov 2026, 07:32 Europe/Zurich","commentary_older_badge":"Commentary older than data – as of 1 Nov"},"summary":{"heading":"Aktueller Stand (1. Nov. 2026 — veraltet)","text":"Erstlauf vom 1. November 2026, seither nicht aktualisiert. Urteil: Kern-VPI national (ohne Frischwaren) im Oktober etwa 2,1 % J/J (Modell R2 2,0 %; empirisches 68-%-Band um R2 1,8–2,2 %); Kern-Kern etwa 2,2 %. Reales BIP Q3 etwa −0,1 % Q/Q (Szenarioband −0,5 bis +0,3 %); die eigene Bridge-Gegenprobe über den Handel ergibt +0,25 % und dient nicht als Punktschätzung. Arbeitslosenquote Oktober 2,4 % (Urteil; September beobachtet 2,4 %, V). Der Oktober-Nowcast liegt klar unter dem Pfad, den die BoJ-Jahresprojektion impliziert (Outlook 30.10., Median Kern-VPI GJ 2026: 2,5 %). Leitzins am 30.10. unverändert bei etwa 1,25 % (8–1). Staff-Sicht, keine offizielle BoJ-Prognose. Beobachtung, eigene Hilfsrechnung und Urteil sind getrennt ausgewiesen. Keine BoJ-Modelle.","as_of":"2026-11-01","source":"BoJ Staff Desk, Erstlauf 1. Nov. 2026"},"nowcast_hint":"Alle Werte sind Nowcasts für bereits abgelaufene, am 1.11. noch nicht veröffentlichte Zeiträume. Empirische 68-%-Bänder nur beim VPI (n=11) und bei der BIP-Bridge (n=61); übrige Bänder sind Szenariobänder (Urteil).","nowcast_note":"Definitionen (Statistikamt, Basis 2025): Kern-VPI = Gesamtindex ohne Frischwaren. Kern-Kern-VPI = ohne Frischwaren und Energie. Für «ohne Lebensmittel und Energie» gibt es keinen Nowcast, weil die nationale Reihe in dieser Sitzung nicht abgerufen wurde. Vorheriger Nowcast: n/a (Erstlauf).","nowcasts":[{"id":"cpi-core","category":"inflation","variable":"Kern-VPI national (ohne Frischwaren), J/J","value":"2,1","unit":"%","quality":"d","status":"Urteil; Veröffentlichung 20.11.","period":"Okt. 2026 (Veröff. 20.11.2026, 08:30 JST)","interval":"Empirisch 68 % um R2: 1,8–2,2 % (RMSE 0,23 pp, n=11); Szenarioband Urteil 1,9–2,4 %","prior":"n/a (Erstlauf); national Sep. 2,1 % (V)","source":"Staff-Urteil; Modell R2 (Delta-Bridge) 2,0 %; Modell R1 (Persistenz) 2,1 %","as_of":"1. Nov. 2026","rationale":"Tokio-Kern Oktober 2,6 % (Sep. 2,7 %, V). Treiber: Energiesubventionsabbau (+), Reis/Lebensmittel (−). Kleine Stichprobe n=11; das 68-%-Band ist nur grob belastbar.","headline":true,"kpi_label":"Kern-VPI Okt., Urteil","kpi_note":"2,1 % · Modell R2 2,0 % · Stand 1.11., veraltet · Veröff. 20.11."},{"id":"cpi-corecore","category":"inflation","variable":"Kern-Kern-VPI national (ohne Frischwaren und Energie), J/J","value":"2,2","unit":"%","quality":"d","status":"Urteil; Veröffentlichung 20.11.","period":"Okt. 2026 (20.11.2026)","interval":"Empirisch 68 % um R2: 1,9–2,3 % (RMSE 0,20 pp, n=11); Szenarioband Urteil 2,0–2,4 %","prior":"n/a (Erstlauf); national Sep. 2,4 % (V)","source":"Staff-Urteil; Modell R2 2,1 %; Modell R1 2,4 %","as_of":"1. Nov. 2026","rationale":"Tokio-Kern-Kern 2,9 → 2,6 %; Lebensmittel ohne Frischwaren Tokio 3,6 → 3,0 % (V)."},{"id":"gdp-q3","category":"GDP","variable":"Reales BIP, Q/Q","value":"−0,1","unit":"%","quality":"d","status":"Urteil; Veröffentlichung 16.11.","period":"Q3 2026 (1. vorl. Schätzung, 16.11.2026, 08:50 JST)","interval":"Szenarioband −0,5 bis +0,3 %; empirisch 68 % um Bridge −0,2 bis +1,2 % (n=61)","prior":"n/a (Erstlauf)","source":"Staff-Urteil; Bridge (Handel) +0,25 % (eigene Hilfsrechnung, kein BoJ-Modell)","as_of":"1. Nov. 2026","rationale":"Konsum schwach, Importe stark, Industrieproduktion +0,3 % Q/Q (Industrieproduktion aus Sekundärquelle, U). Die Bridge ist kaum besser als ein naiver Mittelwert (RMSE 0,79 pp gegenüber 0,87) und dient nur als Gegenprobe, nicht als Punktschätzung. Annualisiert (nur ergänzend): −0,4 % (Szenarioband −2,0 bis +1,2 %), Umrechnung (1+q)^4−1.","headline":true,"kpi_label":"BIP Q3, Urteil","kpi_note":"−0,1 % Q/Q · Band −0,5 bis +0,3 · Bridge +0,25 % · Veröff. 16.11."},{"id":"cons","category":"GDP","variable":"Privater Konsum, Q/Q","value":"−0,3","unit":"%","quality":"d","status":"Urteil","period":"Q3 2026","interval":"Szenarioband −0,7 bis +0,1 %","prior":"n/a (Erstlauf)","source":"Staff-Urteil; BoJ-Konsumaktivitätsindex Jul.–Aug. −0,6 % gegenüber Q2 (V)","as_of":"1. Nov. 2026","rationale":"Harte Konsumdaten sind schwächer als der qualitative Sakura-Befund. Haushaltsausgaben August real −3,1 % J/J (9. Minus in Folge, V)."},{"id":"nx","category":"GDP","variable":"Außenbeitrag, Beitrag in Prozentpunkten","value":"−0,4","unit":"pp","quality":"d","status":"Urteil; Hilfsrechnung −0,38","period":"Q3 2026","interval":"Szenarioband −0,8 bis 0,0 pp","prior":"n/a (Erstlauf)","source":"Staff-Urteil; eigene Hilfsrechnung −0,38 aus BoJ-Reihen für reale Exporte (+1,0 %) und Importe (+4,0 %) Q/Q","as_of":"1. Nov. 2026","rationale":"Starker Importanstieg. Unternehmensinvestitionen (ohne Wohnbau) +0,5 % Q/Q (Urteil, Band −0,5 bis +1,5); Wohnbau 0,0 % (keine Indikatoren abgerufen); private Lager +0,1 pp (Urteil)."},{"id":"ur","category":"labour","variable":"Arbeitslosenquote (saisonbereinigt)","value":"2,4","unit":"%","quality":"d","status":"Urteil; Veröffentlichung 1.12.","period":"Okt. 2026 (LFS, 01.12.2026, 08:30 JST)","interval":"Szenarioband 2,3–2,6 %","prior":"Sep. 2,4 %, Aug. 2,5 % (V)","source":"Staff-Urteil; LFS September (stat.go.jp, 30.10.)","as_of":"1. Nov. 2026","rationale":"Tankan-Beschäftigungs-DI −38. Erwerbstätige September +0,33 Mio. auf 68,96 Mio. (Höchststand seit 1953, V). Urteil Oktober: +0,30 Mio. (Band +0,15 bis +0,45).","headline":true,"kpi_label":"Arbeitslosenquote Okt., Urteil","kpi_note":"2,4 % · Band 2,3–2,6 · Sep. beobachtet 2,4 % · Veröff. 1.12."},{"id":"jobs","category":"labour","variable":"Stellenangebote je Bewerber (saisonbereinigt)","value":"1,19","unit":"","quality":"d","status":"Urteil; Termin nicht verifiziert","period":"Okt. 2026","interval":"Szenarioband 1,17–1,21","prior":"Sep. 1,19 (+0,01) (V)","source":"Staff-Urteil; MHLW September, 30.10.","as_of":"1. Nov. 2026","rationale":"Neuangebote −0,4 % J/J, drittes Minus in Folge. Veröffentlichungstermin Oktober nicht verifiziert."},{"id":"wages","category":"labour","variable":"Nominallohn, Gesamtbarverdienst, J/J","value":"+3,5","unit":"%","quality":"d","status":"Urteil; Veröffentlichung war am 6.11. — nicht aktualisiert","period":"Sep. 2026 (MLS vorläufig, 06.11.2026, 08:30 JST)","interval":"Szenarioband +2,5 bis +4,5 %","prior":"Aug. final +3,9 % (V, 23.10.)","source":"Staff-Urteil, 1. Nov.","as_of":"1. Nov. 2026","rationale":"Tarifliche Grundvergütung September: Urteil +3,8 % (Band 3,3–4,2); August +3,8 % (V). Reallohn September: Urteil +1,1 % (Band 0,0–2,0), Annahme Deflator etwa 2,4 %. Dieser Nowcast wurde nach der fälligen Veröffentlichung am 6.11. nicht aktualisiert."},{"id":"rate","category":"policy","variable":"Leitzins (Policy-Zinssatz)","value":"etwa 1,25","unit":"%","quality":"V","status":"30.10. unverändert (8–1)","period":"Stand 30.10.2026","interval":"–","prior":"Anhebung auf etwa 1,0 % am 16.6.; auf etwa 1,25 % am 18.9. (7–2)","source":"BoJ-Statement 30.10.2026 (Volltext des Outlook Reports erst 2.11.)","as_of":"30.10.2026, abgerufen 1.11.","rationale":"Am 30.10. unverändert (8–1; ein Mitglied beantragte 1,5 %). Die BoJ will den Leitzins «weiter anheben». ETF-Verkäufe werden ab Jan. 2027 erhöht. Marktpreise aus Sekundärquellen sind auf dieser öffentlichen Seite nicht wiedergegeben.","headline":true,"kpi_label":"Leitzins","kpi_note":"etwa 1,25 % · 30.10. unverändert (8–1) · V"}],"baseline_hint":"Keine eigene Desk-Baseline. Offizielle Spalte: Outlook Report vom 30.10.2026, Median der Mehrheit der Board-Mitglieder (in Klammern Juli 2026).","baseline_note":"Die geplante Senkung der Verbrauchsteuer auf Lebensmittel ist in den BoJ-Projektionen nicht enthalten. Laut BoJ würde sie den Kern-VPI im GJ 2027 um 1,3 pp und den Kern-Kern-VPI um 1,4 pp senken. Eigene Näherung (d): für einen GJ-2026-Median von 2,5 % beim Kern-VPI müsste der Durchschnitt Oktober 2026 bis März 2027 bei etwa 3,3 % liegen (Apr.–Sep. Mittel 1,67 %). Der Oktober-Nowcast (2,1 %) liegt deutlich darunter.","baseline":[{"variable":"Reales BIP (BoJ-Outlook, GJ)","staff":"kein Desk-Pfad","previous":"–","change":"–","official":"GJ 2026: 0,7 % (Juli 0,6); GJ 2027: 0,7 % (Juli 0,8); GJ 2028: 0,8 % (Juli 0,8)","quality":"V","source":"Outlook Report 30.10.2026","as_of":"30.10.2026"},{"variable":"Kern-VPI (BoJ-Outlook, GJ)","staff":"Okt.-Nowcast 2,1 % liegt unter dem implizierten Winterpfad (d)","previous":"–","change":"–","official":"GJ 2026: 2,5 % (Juli 2,5); GJ 2027: 2,6 % (Juli 2,4); GJ 2028: 2,0 % (Juli 2,0)","quality":"V","source":"Outlook Report 30.10.2026","as_of":"30.10.2026"},{"variable":"Kern-Kern-VPI (BoJ-Outlook, GJ)","staff":"Okt.-Nowcast 2,2 %","previous":"–","change":"–","official":"GJ 2026: 2,4 % (Juli 2,5); GJ 2027: 2,7 % (Juli 2,6); GJ 2028: 2,3 % (Juli 2,2)","quality":"V","source":"Outlook Report 30.10.2026","as_of":"30.10.2026"}],"recent_hint":"Beobachtete Daten mit Stand 1. November 2026. Keine Aktualisierung nach den späteren Veröffentlichungsterminen.","recent_note":"Industrieproduktion, Einzelhandel und Shuntō-Endergebnis stammen teilweise aus Sekundärquellen (U), soweit unten so gekennzeichnet. Konsensumfragen und PMI-Werte sind nicht gezeigt.","recent_data":[{"release":"Importpreise, Yen-Basis, J/J — BoJ CGPI (offizielle Jahresveränderung)","date":"1 Oct 2026 (Monatsbericht 12. Nov. 2026)","quality":"V","actual":"Yen-Basis +24,8 % J/J im Oktober 2026 (Index 199,0). Vertragswährung im Monatsbericht 19,2 % (in der Tidy-Datei 19,25 % (d)).","prior":"Die 1.-Nov.-Notiz nannte +24,5 % J/J (damals vorliegender Stand).","why":"Offizieller Oktober-Druck, bestätigt im Monatsbericht vom 12. November 2026. Der Desk-Text vom 1. November bleibt unverändert; dieser Eintrag ergänzt nur die amtliche Zahl."},{"release":"VPI national September (Basis 2025) — Statistikamt","date":"23.10.2026","quality":"V","actual":"Kern 2,1 % J/J; Kern-Kern 2,4 % J/J.","prior":"–","why":"Ausgangspunkt für den Oktober-Nowcast."},{"release":"VPI Tokio Oktober, vorläufig (Monatsmitte) — Statistikamt","date":"30.10.2026","quality":"V","actual":"Kern 2,6 % (Sep. 2,7 %); Kern-Kern 2,6 % (Sep. 2,9 %); Lebensmittel ohne Frischwaren 3,0 % (von 3,6 %). Energie in Tokio −1,9 → +2,2 % J/J (Subventionsabbau).","prior":"September wie angegeben","why":"Leitindikator, kein direkter Ersatz für den nationalen VPI."},{"release":"Arbeitskräfteerhebung September — Statistikamt","date":"30.10.2026","quality":"V","actual":"Arbeitslosenquote 2,4 % (Aug. 2,5 %); Erwerbstätige +0,33 Mio. auf 68,96 Mio.; Erwerbsquote 64,5 % (eigene Rechnung, d).","prior":"August ALQ 2,5 %","why":"Enger Arbeitsmarkt; Ausgangspunkt für den Oktober-Nowcast."},{"release":"Stellenangebote September — MHLW; Tankan September — BoJ","date":"30.10. bzw. 01.10.2026","quality":"V","actual":"Stellenquote 1,19; Neuangebote −0,4 % J/J. Tankan-Beschäftigungs-DI −38 (Prognose −41). Output-Lücke Q2 +0,55 % (BoJ, 5.10.).","prior":"–","why":"Knappheit überwiegend strukturell; leichte zyklische Abkühlung bei Neuangeboten."},{"release":"Monthly Labour Survey August, final — MHLW; Shuntō 2026","date":"MLS 23.10.2026; Shuntō-Endergebnis 3.7.2026 (U, Sekundärquellen)","quality":"V","actual":"MLS Aug.: Gesamtbarverdienst +3,9 %, tarifliche Grundvergütung +3,8 %, Sonderzahlungen +1,8 %, Reallohn +1,6 % (Deflator VPI ohne imputierte Mieten). Shuntō (U): insgesamt 5,01 %, Basislohn 3,50 %.","prior":"–","why":"Lohndynamik stützt eine Inflation um 2 %. Der September-Nowcast (Veröff. 6.11.) wurde nicht aktualisiert."},{"release":"Preise und Außenhandel — BoJ","date":"CGPI 13.10.; SPPI 27.10.; reale Exporte/Importe bis Sep.","quality":"V","actual":"Importpreise in Yen +24,5 % J/J (Vertragswährung +17,9 %); inländischer Erzeugerpreisindex +6,8 % J/J (Aug. 7,6 %); SPPI +3,7 % (ohne internat. Transport +2,9 %). Reale Exporte +1,0 %, reale Importe +4,0 % Q/Q.","prior":"–","why":"Kostendruck überwiegend importiert und energiebedingt; der Dienstleistungskanal trägt ebenfalls."}],"calendar_hint":"Termine laut e-Stat-Kalender, wie im Erstlauf festgehalten. Können kurzfristig geändert werden.","calendar_note":"MLS September war am 6.11. fällig; ein aktualisierter Desk-Stand liegt nicht vor. Der Termin der Stellenquote Oktober ist nicht verifiziert.","calendar":[{"date":"6. Nov. 2026","event":"Monthly Labour Survey, September (vorläufig)","time":"08:30 JST","why":"War am 6.11. fällig. Der Lohn-Nowcast vom 1.11. wurde nicht aktualisiert."},{"date":"10. Nov. 2026","event":"BoJ Summary of Opinions","time":"–","why":"Nach der Sitzung vom 30.10. Im Erstlauf angekündigt; auf dieser Seite nicht ausgewertet."},{"date":"16. Nov. 2026","event":"BIP Q3, 1. vorläufige Schätzung","time":"08:50 JST","why":"Prüft das Urteil von −0,1 % Q/Q. Zweite Schätzung 8.12."},{"date":"20. Nov. 2026","event":"VPI national, Oktober","time":"08:30 JST","why":"Prüft das Urteil von 2,1 % Kern / 2,2 % Kern-Kern."},{"date":"1. Dez. 2026","event":"Arbeitskräfteerhebung, Oktober","time":"08:30 JST","why":"Arbeitslosenquote und Erwerbstätigkeit."},{"date":"18. Dez. 2026","event":"Monetary Policy Meeting","time":"–","why":"Nächste Zinssitzung, im Erstlauf genannt. Keine Empfehlung."}],"staff_hint":"Staff-Sicht, getrennt von der Marktbewertung. Keine Handelsempfehlung. Keine BoJ-Modelle.","staff_view":{"lead":"Makro (Urteil, 1.11.): (1) Die Kerninflation dürfte im Oktober bei etwa 2 % bleiben und damit klar unter dem Pfad liegen, den die BoJ-Jahresprojektion impliziert. Der Aufwärtsimpuls aus Energie und Subventionsabbau wird durch Lebensmittel (Reis) gedämpft. (2) Die Lohndynamik ist mit etwa 3,5–4 % nominal und positiven Reallöhnen stark genug für eine Inflation um 2 %. (3) Die Realwirtschaft stagniert in Q3 (−0,1 % Q/Q) bei schwachem Konsum und negativem Außenbeitrag. Die Output-Lücke bleibt leicht positiv, der Arbeitsmarkt eng.","bullets":["Unterliegende Inflation (BoJ-Indikatoren, Sep., V): getrimmtes Mittel 2,47 %, gewichteter Median 1,62 %, Modalwert 1,6 %. Die Breite der Preisanstiege ist hoch (Anteil steigender Positionen 77,7 %), die Lagemaße liegen aber unter 2 %; die Nachhaltigkeit ist noch nicht eindeutig belegt.","Kostendruck überwiegend importiert und energiebedingt (Importpreise in Yen +24,5 % J/J, V); der Dienstleistungs- und Lohnkanal trägt mit etwa 3 % (SPPI) ebenfalls.","Shuntō 2026: Basislohnerhöhung 3,50 % kommt verzögert in den tariflichen Löhnen an (MLS August tarifliche Grundvergütung +3,8 %, V). Werte gleicher Betriebe (3,1 %) zeigen, dass die Gesamtrate durch Stichprobenrotation überzeichnet sein kann.","Arbeitsmarktenge überwiegend strukturell (Demografie, Dienstleistungen, Pflege); leichte zyklische Abkühlung bei Neuangeboten und stagnierender Stellenquote.","Leitzins etwa 1,25 %, am 30.10. unverändert (8–1). Die Bank will den Leitzins weiter anheben. Marktpreise aus Sekundärquellen sind hier nicht wiedergegeben. Das ist keine Handelsempfehlung."],"policy":"Beobachtung: Anhebungen auf etwa 1,0 % am 16.6.2026 und auf etwa 1,25 % am 18.9.2026 (7–2); am 30.10.2026 unverändert (8–1). JGB-Renditen (MOF, V, eigene Änderung in Basispunkten, bis 29.10.; 30.10. fehlt): 2 J. 1,939 → 1,901 (−3,8 bp), 5 J. 2,407 → 2,285 (−12,2), 10 J. 3,092 → 2,876 (−21,6), 30 J. 4,122 → 3,956 (−16,6). Der Zweijahressatz liegt 65 bp über dem Leitzins (d). Eine Laufzeitprämienzerlegung wurde nicht gerechnet. Keine Anlageempfehlung."},"charts_hint":"Kein Nowcast-gegen-Ist-Chart. Nur die bereits im Erstlauf festgehaltenen kleinen Kalibrierungsstichproben.","charts":[{"file":"charts/leading_inflation_outlook_imports.png","title":"Inflation outlook and import prices","subtitle":"Core-core and Tankan Outlook 1y (shifted +2 quarters, d); import prices yen-basis official y/y and contract-currency y/y (d), shifted +12 months.","caption":"Sources: Bank of Japan Tankan and CGPI (import price index, yen basis official y/y; contract-currency companion). Staff chart from the 12 Nov 2026 leading-indicators note (data as-of 12 Nov 2026, 18:43 Europe/Zurich). Best-lag shifts are (d). This is a staff view, not Bank of Japan staff work. Shown without endorsement."},{"file":"charts/leading_employment_di_jobs.png","title":"Employment DI and jobs-to-applicants ratio","subtitle":"Tankan employment DI inverted (d) versus the jobs-to-applicants ratio, SA.","caption":"Sources: Bank of Japan Tankan employment-conditions DI (inverted, d, for the chart); MHLW jobs-to-applicants ratio, SA. Staff chart from the 12 Nov 2026 leading-indicators note (data as-of 12 Nov 2026, 18:43 Europe/Zurich). This is a staff view, not Bank of Japan staff work. Shown without endorsement."}],"charts_note":"Ein Nowcast-gegen-Ist-Backtest-Chart liegt nicht vor. Der Erstlauf vom 1. November 2026 hat keine gespeicherte Zeitreihe von Nowcast gegen spätere Ist-Werte hinterlassen. Im Quellenvermerk sind nur kleine Kalibrierungsstichproben festgehalten, die bereits auf dieser Seite genannt werden: für die Tokio-Bridge beim nationalen VPI nur n=11 Monatsfehler, RMSE des Modells R2 0,23 Prozentpunkte (Kerninflation ohne frische Lebensmittel) und 0,20 Prozentpunkte (ohne frische Lebensmittel und Energie), Stand 1. November 2026. Das 68-%-Band ist grob. Eine Inflations-Nowcast-Serie gegen die späteren Ist-Werte wurde nicht erzeugt, und es wurde kein neues Modell geschätzt.","caveats":["Datenstand: 1. November 2026 (Europe/Zurich). Dieser öffentliche Stand ist am 12. November veraltet; ein neuer Desk-Lauf liegt nicht vor. (d) = eigene Hilfsrechnung; Urteil = ökonomische Einschätzung; V = Primärquelle; U = Sekundärquelle.","Kleine Kalibrierungsstichprobe beim VPI: für die Tokio-Bridge nur n=11 Monatsfehler, weil die Zeitreihen von stat.go.jp nicht erreichbar waren. Das 68-%-Band ist grob. Lokale Tokio-Effekte (Ende der Wassergebührenbefreiung im September) verzerren die Bridge.","BIP-Nowcast schwach fundiert: die Bridge ist kaum besser als ein naiver Mittelwert (Out-of-Sample-RMSE 0,79 pp, n=61, gegenüber 0,87). Für den Wohnbau fehlen Indikatoren. Die öffentlichen Lager (Q2 −0,5 pp) sind ein großer, nicht modellierter Unsicherheitsfaktor. Industrieproduktion Q3 +0,3 % stammt aus einer Sekundärquelle (U).","Nicht abgerufen: nationaler VPI ohne Lebensmittel und Energie, MLS-Überstunden, Kassa-Wechselkurs, MOF-Emissionsplan, Nachfrage von Lebensversicherern und Ausländern, OIS-Kurve aus einer Primärquelle, JGB-Renditen vom 30.10. Eine Laufzeitprämienzerlegung wurde nicht gerechnet.","Annahme Reallohn: Deflator September (VPI ohne imputierte Mieten) etwa 2,4 %. Revisionsrisiken: BIP Q2 (2. vorläufig) und saisonbereinigte Reihen werden mit der Q3-Veröffentlichung revidiert. Die BoJ-Output-Lücke ist revisionsanfällig. Der Volltext des Outlook Reports erschien erst am 2.11.2026 — nach dem Datenstand dieses Laufs. Das Veröffentlichungsdatum der LFS September ist uneinheitlich angegeben (29. vs. 30.10.).","Termin der Stellenquote Oktober nicht verifiziert. Der Nominallohn-Nowcast für September bezog sich auf die Veröffentlichung am 6.11. und wurde nicht aktualisiert."],"excluded":[{"item":"Konsensumfragen und private Prognosemittel","reason":"Konsenswerte werden auf dieser öffentlichen Seite nicht gezeigt."},{"item":"PMI-Flash und andere lizenzierte Umfragedaten","reason":"Sekundär und/oder lizenziert; nicht gezeigt."},{"item":"OIS-Wahrscheinlichkeiten und Marktpreise aus Sekundärquellen","reason":"Instabil und nicht aus einer Primärquelle; im Quellenvermerk ausdrücklich nicht seriös bezifferbar ohne Primärkurve."},{"item":"Lizenzierte Bank-, Broker- und Privatdatensätze","reason":"Nur interne oder lizenzierte Inhalte werden nicht veröffentlicht."}],"gaps":["Stand: 1. November 2026 — veraltet. Kein neuer Desk-Stand bis zum 12. November.","MLS September war am 6.11. fällig; der Lohn-Nowcast wurde nicht aktualisiert.","BIP Q3 (16.11.) und nationaler VPI Oktober (20.11.) waren am 1.11. noch unveröffentlicht und sind es in diesem Stand weiterhin als Nowcast.","Kein Nowcast für den nationalen VPI ohne Lebensmittel und Energie.","Erstlauf: keine Zerlegung gegenüber einem vorherigen Nowcast.","Kein Inflations-Nowcast-gegen-Ist-Backtest-Chart: der Erstlauf vom 1. November 2026 hat keine gespeicherte Nowcast-Ist-Zeitreihe hinterlassen, nur eine kleine Kalibrierungsstichprobe (n=11)."],"data_refresh":{"data_as_of":"2026-11-26","commentary_as_of":"1. Nov. 2026","stamp":"Data refreshed 2026-11-26, commentary as of 1. Nov. 2026","latest":"official import y/y Oct 24.8 (date 2026-10-01); charts copied: leading_inflation_outlook_imports.png, leading_employment_di_jobs.png; inflation breadth (d) data 2026-10"},"hawk_dove_barometer":{"title":"BoJ Policy Board · Hawk-Dove-Barometer","quality":"d","window_start":"2026-11-10","window_end":"2026-12-01","window_display":"10.11.–01.12.2026","data_as_of":"2026-12-01","data_as_of_display":"01.12.2026","commentary_as_of":"2026-12-01","commentary_as_of_display":"01.12.2026","value":1.0,"n_scored":4,"n_members":9,"label":"weitere Standardschritte","delta_vs_previous":0.0,"previous_date":"2026-11-30","delta_note":"vs 30.11.: ±0.0","visible_rows":5,"items":[{"label":"Ueda (Gouverneur)","score":1,"source_type":"Rede","date":"2026-11-30"},{"label":"Ueda (Gouverneur)","score":1,"source_type":"Pressekonferenz","date":"2026-11-30"},{"label":"Tamura","score":1,"source_type":"Rede","date":"2026-11-26"},{"label":"Tamura","score":1,"source_type":"Pressekonferenz","date":"2026-11-26"},{"label":"Ueda (Gouverneur)","score":1,"source_type":"Parlament","date":"2026-11-19"},{"label":"Takata","score":2,"source_type":"Rede","date":"2026-11-16"},{"label":"Asada","score":0,"source_type":"Rede","date":"2026-11-12"},{"label":"Asada","score":0,"source_type":"Pressekonferenz","date":"2026-11-12"}],"unscored":[{"label":"Himino (Vize-Gouverneur)","score":null,"source_type":"–","date":null,"note":"keine Evidenz im Fenster"},{"label":"Uchida (Vize-Gouverneur)","score":null,"source_type":"–","date":null,"note":"keine Evidenz im Fenster"},{"label":"Koeda","score":null,"source_type":"–","date":null,"note":"keine Evidenz im Fenster"},{"label":"Masu","score":null,"source_type":"–","date":null,"note":"keine Evidenz im Fenster"},{"label":"Sato","score":null,"source_type":"–","date":null,"note":"keine Evidenz im Fenster"}],"formula":"Methode: Mitglied = gewichtetes Mittel der Aussagen im Fenster (Primärquelle – Rede, Pressekonferenz, Parlament, Interview, Blog – 2/3, Headline 1/3; Rede ersetzt Headline zur selben Aussage). Board = gleichgewichtetes Mittel der bewerteten Mitglieder (d), hier 4 von 9; ohne Evidenz = n/a, nicht 0. Tabelle: eine Zeile je bewertete Aussage, Score der Aussage. Eigene Einschätzung, kein Modell. Skala: −2 Senkung · −1 eher lockerer · 0 abwarten · +1 weitere Standardschritte · +2 grösser/schneller.","source":"Quelle: boj.or.jp (Reden, Pressekonferenz-Protokolle, Parlamentserklärungen)."}} /*__EMBEDDED__*/;
+const EMBEDDED = /*__EMBEDDED__*/ {
+  "schema_version": "1.0",
+  "feed": "staff_desk",
+  "desk": "boj",
+  "lang": "en",
+  "bot": {
+    "name": "BoJ Staff Desk",
+    "id": "625ed69c-7d10-479a-a8c1-ce3ee8025861"
+  },
+  "title": "BoJ Staff Desk — Japan nowcast (refresh of 11 Dec 2026)",
+  "short_title": "BoJ Staff Desk",
+  "subtitle": "Japan · staff-style research in the manner of the Bank of Japan · not official Bank of Japan work and not a substitute for the Outlook Report · public sources only · not investment advice",
+  "as_of": "2026-12-11",
+  "as_of_display": "11 Dec 2026",
+  "timezone": "Europe/Zurich",
+  "source": {
+    "label": "BoJ Staff Desk refresh of 11 Dec 2026 on the first run of 1 Nov 2026 (boj_nowcast_2026-11-01.json); official outturns from Statistics Bureau, Cabinet Office (ESRI), MHLW and Bank of Japan",
+    "file": "staff_refresh/comments/staff-boj_freshness_2026-12-11/ (CHANGES.md and _internal/raw/)",
+    "prepared": "All retrievals on 11 Dec 2026 (Europe/Zurich); only data published up to that day. Nowcasts of 1 Nov are kept for comparison with outturns and were not re-estimated."
+  },
+  "freshness": {
+    "status": "ok",
+    "dot": "green",
+    "label": "Data refreshed 11 Dec 2026, 09:26 Europe/Zurich",
+    "data_refreshed_at": "2026-12-11T09:26:37",
+    "data_refreshed_display": "11 Dec 2026, 09:26 Europe/Zurich",
+    "commentary_older_badge": ""
+  },
+  "summary": {
+    "heading": "Current state (11 Dec 2026)",
+    "text": "Refresh of 11 Dec 2026 on the first run of 1 Nov. Observed (V): national core CPI (ex fresh food) 2.2% y/y and core-core (ex fresh food and energy) 2.2% in October (Statistics Bureau, 20 Nov); Tokyo November flash, a leading signal and not national CPI: core 2.9%, core-core 2.5% (27 Nov); real GDP Q3 −0.2% q/q on the 2nd preliminary estimate (8 Dec; 1st estimate −0.0%); unemployment rate October 2.4%; jobs-to-applicants ratio 1.19; MLS scheduled cash earnings October +3.7% y/y, total cash earnings +3.6% (preliminary, 8 Dec). Against the 1 Nov nowcasts (d): core CPI +0.1 pp above the nowcast, core-core on target, GDP 0.1 pp weaker, unemployment on target. The policy rate is unchanged at about 1.25% since 30 Oct (8–1). Call (own estimate, unchanged): +25 bp to about 1.50% at the 17–18 Dec meeting, 75%; hold 24%; +50 bp 1%. Staff view, not an official BoJ forecast. Observation, own calculation and judgement are kept apart. No BoJ models.",
+    "as_of": "2026-12-11",
+    "source": "BoJ Staff Desk, refresh of 11 Dec 2026"
+  },
+  "nowcast_hint": "Rows show the official outturn (V) wherever the period has been published since 1 Nov, and keep the 1 Nov nowcast for comparison (judgement, not re-estimated). In the 1 Nov run, empirical 68% bands existed only for CPI (n=11) and the GDP bridge (n=61); the other bands were scenario bands (judgement). No new nowcast was issued in this refresh.",
+  "nowcast_note": "Definitions (Statistics Bureau, 2025 base): core CPI = all items less fresh food; core-core CPI = all items less fresh food and energy. Tokyo CPI (ku-area) is a leading signal and is not national CPI. Quality labels: V = primary source opened, (d) = own calculation, judgement = staff view. Previous nowcast: the first run of 1 Nov 2026.",
+  "nowcasts": [
+    {
+      "id": "cpi-core",
+      "category": "inflation",
+      "variable": "Core CPI, national (ex fresh food), y/y",
+      "value": "2.2",
+      "unit": "%",
+      "quality": "V",
+      "status": "Outturn published 20 Nov (nowcast 2.1%)",
+      "period": "Oct 2026 (released 20 Nov 2026, 08:30 JST)",
+      "interval": "Outturn; 1 Nov nowcast band 1.8–2.2% (empirical 68% around model R2, n=11) was met",
+      "prior": "Nowcast of 1 Nov: 2.1% (judgement; model R2 2.0%) → outturn minus nowcast +0.1 pp (d); Sep 2.1% (V)",
+      "source": "Statistics Bureau of Japan, CPI Japan Oct 2026 (2025 base), released 20 Nov 2026, 08:30 JST; vintage 20 Nov 2026 (zenkoku.pdf, read 11 Dec 2026)",
+      "as_of": "11 Dec 2026",
+      "rationale": "All items +2.3%; core m/m s.a. +0.3%. Energy widened the y/y rate by 0.20 pp (electricity, city gas) and food ex fresh narrowed it by 0.16 pp (V). Policy measures (gasoline tax, energy support) still lower the energy contribution (see caveats). Next national print: November CPI on 18 Dec.",
+      "headline": true,
+      "kpi_label": "Core CPI Oct (outturn)",
+      "kpi_note": "2.2% · nowcast 2.1% · released 20 Nov · V"
+    },
+    {
+      "id": "cpi-corecore",
+      "category": "inflation",
+      "variable": "Core-core CPI, national (ex fresh food and energy), y/y",
+      "value": "2.2",
+      "unit": "%",
+      "quality": "V",
+      "status": "Outturn published 20 Nov (nowcast 2.2%)",
+      "period": "Oct 2026 (released 20 Nov 2026, 08:30 JST)",
+      "interval": "Outturn; 1 Nov nowcast band 1.9–2.3% (empirical 68% around model R2, n=11) was met",
+      "prior": "Nowcast of 1 Nov: 2.2% (judgement; model R2 2.1%) → error 0.0 pp (d); Sep 2.4% (V)",
+      "source": "Statistics Bureau of Japan, CPI Japan Oct 2026 (2025 base), released 20 Nov 2026, 08:30 JST; vintage 20 Nov 2026 (zenkoku.pdf, read 11 Dec 2026)",
+      "as_of": "11 Dec 2026",
+      "rationale": "m/m s.a. +0.2%. Slowed from 2.4% in September. All items ex food (excl. alcohol) and energy: 2.1% (V). Tokyo November core-core eased to 2.5% (leading signal only).",
+      "headline": true,
+      "kpi_label": "Core-core CPI Oct (outturn)",
+      "kpi_note": "2.2% · nowcast 2.2% · Sep 2.4% · V"
+    },
+    {
+      "id": "gdp-q3",
+      "category": "GDP",
+      "variable": "Real GDP, q/q (2nd preliminary estimate)",
+      "value": "−0.2",
+      "unit": "%",
+      "quality": "V",
+      "status": "Outturn: 2nd preliminary 8 Dec (1st 16 Nov: −0.0%)",
+      "period": "Q3 2026 (2nd preliminary, released 8 Dec 2026)",
+      "interval": "Annualised (additional only, as published): −0.8% (1st estimate −0.1%)",
+      "prior": "Nowcast of 1 Nov: −0.1% (judgement; bridge +0.25%, own auxiliary calculation, no BoJ model) → outturn minus nowcast −0.1 pp (d)",
+      "source": "Cabinet Office, ESRI, Quarterly Estimates of GDP Jul–Sep 2026 (2nd preliminary), released 8 Dec 2026; vintage 8 Dec 2026 (main_1.pdf and CSV tables, read 11 Dec 2026)",
+      "as_of": "11 Dec 2026",
+      "rationale": "Contributions to q/q growth (pp, V): domestic demand +0.5 (1st estimate +0.6), net exports −0.7 (−0.6), of which exports −0.2 and imports −0.5; private inventories −0.1 (0.0). The revision came from net exports and inventories; domestic demand growth was unchanged at +0.6% q/q.",
+      "headline": true,
+      "kpi_label": "Real GDP Q3 (2nd prelim.)",
+      "kpi_note": "−0.2% q/q · 1st −0.0% · nowcast −0.1% · 8 Dec · V"
+    },
+    {
+      "id": "cons",
+      "category": "GDP",
+      "variable": "Private consumption, q/q",
+      "value": "−0.2",
+      "unit": "%",
+      "quality": "V",
+      "status": "Outturn: 2nd preliminary 8 Dec (1st: −0.3%)",
+      "period": "Q3 2026 (2nd preliminary)",
+      "interval": "–",
+      "prior": "Nowcast of 1 Nov: −0.3% (judgement) → outturn minus nowcast +0.1 pp (d)",
+      "source": "Cabinet Office, ESRI, GDP Jul–Sep 2026, 2nd preliminary, 8 Dec 2026 (main_1.pdf)",
+      "as_of": "11 Dec 2026",
+      "rationale": "Contribution to GDP −0.1 pp (V). Private non-residential investment +1.8% q/q (1st +1.6%), residential investment −1.5%, government consumption +0.1%."
+    },
+    {
+      "id": "nx",
+      "category": "GDP",
+      "variable": "Net exports, contribution to GDP q/q",
+      "value": "−0.7",
+      "unit": "pp",
+      "quality": "V",
+      "status": "Outturn: 2nd preliminary 8 Dec (1st: −0.6 pp)",
+      "period": "Q3 2026 (2nd preliminary)",
+      "interval": "–",
+      "prior": "Nowcast of 1 Nov: −0.4 pp (judgement; auxiliary calculation −0.38) → outturn minus nowcast −0.3 pp (d)",
+      "source": "Cabinet Office, ESRI, GDP Jul–Sep 2026, 2nd preliminary, 8 Dec 2026 (main_1.pdf, contribution table)",
+      "as_of": "11 Dec 2026",
+      "rationale": "Real exports −0.9% q/q (1st −0.2%), real imports +2.5% q/q (V). Import growth was strong, as in the 1 Nov view; the export revision was the main change."
+    },
+    {
+      "id": "ur",
+      "category": "labour",
+      "variable": "Unemployment rate (seasonally adjusted)",
+      "value": "2.4",
+      "unit": "%",
+      "quality": "V",
+      "status": "Outturn published 1 Dec (nowcast 2.4%)",
+      "period": "Oct 2026 (LFS, released 1 Dec 2026, 08:30 JST)",
+      "interval": "Outturn; 1 Nov scenario band 2.3–2.6%",
+      "prior": "Nowcast of 1 Nov: 2.4% → error 0.0 pp (d); Sep 2.4% (V)",
+      "source": "Statistics Bureau of Japan, Labour Force Survey, Oct 2026 (basic tabulation), released 1 Dec 2026; vintage 1 Dec 2026 (gaiyou.pdf, read 11 Dec 2026)",
+      "as_of": "11 Dec 2026",
+      "rationale": "Employed persons 69.00 million, +0.35 million y/y (not seasonally adjusted); employment rate 63.0%, +0.4 pp y/y; unemployed 1.69 million, −0.14 million y/y (V).",
+      "headline": true,
+      "kpi_label": "Unemployment rate Oct (outturn)",
+      "kpi_note": "2.4% · nowcast 2.4% · Sep 2.4% · released 1 Dec · V"
+    },
+    {
+      "id": "jobs",
+      "category": "labour",
+      "variable": "Jobs-to-applicants ratio (seasonally adjusted)",
+      "value": "1.19",
+      "unit": "",
+      "quality": "V",
+      "status": "Outturn published 1 Dec (nowcast 1.19)",
+      "period": "Oct 2026 (MHLW, released 1 Dec 2026)",
+      "interval": "Outturn",
+      "prior": "Nowcast of 1 Nov: 1.19 → error 0.00 (d); Sep 1.19 (V)",
+      "source": "MHLW, General Employment Referral Status Oct 2026, press release 1 Dec 2026 (newpage_77601, read 11 Dec 2026)",
+      "as_of": "11 Dec 2026",
+      "rationale": "New-openings ratio 2.09, −0.10 vs Sep; regular-employee ratio 1.01 (unchanged); active openings −0.4% m/m, active applicants −0.5% m/m (V). New openings (nsa) −0.1% y/y."
+    },
+    {
+      "id": "wages",
+      "category": "labour",
+      "variable": "Nominal wages, total cash earnings, y/y (MLS, 5+ employees)",
+      "value": "+3.6",
+      "unit": "%",
+      "quality": "V",
+      "status": "Latest: October preliminary, released 8 Dec",
+      "period": "Oct 2026 (MLS preliminary, released 8 Dec 2026); Sep final 25 Nov 2026",
+      "interval": "Preliminary; revised with the final",
+      "prior": "Sep final +4.4% (prelim +4.6%, 6 Nov); 1 Nov nowcast for Sep: +3.5% → outturn minus nowcast +0.9 pp (d)",
+      "source": "MHLW, Monthly Labour Survey: Sep 2026 final (25 Nov 2026) and Oct 2026 preliminary (8 Dec 2026); vintage as stated (pdf2609r, pdf2610p, read 11 Dec 2026)",
+      "as_of": "11 Dec 2026",
+      "rationale": "Scheduled (base) cash earnings: Oct +3.7% y/y, Sep +3.6% (1 Nov nowcast for Sep +3.8%). Special (bonus) payments: Oct +1.8%, Sep +23.0% (summer bonus). Real total cash earnings Oct +0.9% (deflator CPI ex imputed rent, +2.8% y/y as given by MHLW), Sep +2.0% (nowcast +1.1%). Same-establishment sample: total +3.0%, scheduled +3.0% in Oct, so the headline may be overstated by sample rotation (V; reading is judgement)."
+    },
+    {
+      "id": "rate",
+      "category": "policy",
+      "variable": "Policy rate (uncollateralised overnight call rate)",
+      "value": "about 1.25",
+      "unit": "%",
+      "quality": "V",
+      "status": "Unchanged since 30 Oct (8–1); no meeting since",
+      "period": "As of 11 Dec 2026",
+      "interval": "–",
+      "prior": "Raised to about 1.0% on 16 Jun and to about 1.25% on 18 Sep (7–2)",
+      "source": "BoJ, Statement on Monetary Policy, 30 Oct 2026 (k261030a.pdf) and MPM schedule, read 11 Dec 2026",
+      "as_of": "11 Dec 2026 (decision 30 Oct 2026)",
+      "rationale": "Unchanged on 30 Oct (8–1; one member proposed 1.5%, defeated). The Bank intends to continue raising the rate. Next meeting 17–18 Dec. Market pricing from secondary aggregators is not reproduced on this public page.",
+      "headline": true,
+      "kpi_label": "Policy rate",
+      "kpi_note": "about 1.25% · unchanged 30 Oct (8–1) · next MPM 17–18 Dec · V"
+    }
+  ],
+  "baseline_hint": "No own desk baseline. Official column: BoJ Outlook Report of 30 Oct 2026, median of the Policy Board members' forecasts (July 2026 in brackets). There has been no newer Outlook Report.",
+  "baseline_note": "The planned consumption-tax cut on food is not in the BoJ projections; according to the BoJ it would lower core CPI in FY2027 by 1.3 pp and core-core CPI by 1.4 pp. Own arithmetic (d), updated for the October outturn: for the FY2026 median of 2.5% the core CPI would have to average about 3.56% from Nov 2026 to Mar 2027 (Apr–Oct average 1.74%); for core-core 2.4% it would have to average about 3.00% (Apr–Oct average 1.97%). The FY rate is approximated by the mean of the monthly y/y rates (published, rounded). Oct core CPI (2.2%) and the Tokyo flash (core 2.9%) are far from the required path.",
+  "baseline": [
+    {
+      "variable": "Real GDP (BoJ Outlook, FY)",
+      "staff": "no desk path; Q3 outturn −0.2% q/q (2nd prelim., V)",
+      "previous": "Q3 nowcast −0.1%",
+      "change": "−0.1 pp (d)",
+      "official": "FY2026: 0.7% (July 0.6); FY2027: 0.7% (July 0.8); FY2028: 0.8% (July 0.8)",
+      "quality": "V",
+      "source": "Outlook Report 30 Oct 2026 (official column); ESRI 8 Dec 2026 (outturn)",
+      "as_of": "11 Dec 2026 (Outlook of 30 Oct 2026)"
+    },
+    {
+      "variable": "Core CPI (ex fresh food) (BoJ Outlook, FY)",
+      "staff": "Apr–Oct average 1.74%; Nov–Mar average of about 3.56% needed for the FY2026 median (d)",
+      "previous": "1 Nov: Oct nowcast 2.1%; Oct–Mar average of about 3.3% needed (Apr–Sep average 1.67%)",
+      "change": "Oct outturn 2.2% vs nowcast 2.1% (+0.1 pp); window now Nov–Mar (5 months)",
+      "official": "FY2026: 2.5% (July 2.5); FY2027: 2.6% (July 2.4); FY2028: 2.0% (July 2.0)",
+      "quality": "V",
+      "source": "Outlook Report 30 Oct 2026 (official column); Statistics Bureau, CPI Oct 2026, released 20 Nov (monthly y/y); arithmetic (d)",
+      "as_of": "11 Dec 2026 (CPI vintage 20 Nov; Outlook of 30 Oct 2026)"
+    },
+    {
+      "variable": "Core-core CPI (ex fresh food and energy) (BoJ Outlook, FY)",
+      "staff": "Apr–Oct average 1.97%; Nov–Mar average of about 3.00% needed for the FY2026 median (d)",
+      "previous": "1 Nov: Oct nowcast 2.2%",
+      "change": "Oct outturn 2.2% = nowcast (0.0 pp)",
+      "official": "FY2026: 2.4% (July 2.5); FY2027: 2.7% (July 2.6); FY2028: 2.3% (July 2.2)",
+      "quality": "V",
+      "source": "Outlook Report 30 Oct 2026 (official column); Statistics Bureau, CPI Oct 2026, released 20 Nov (monthly y/y); arithmetic (d)",
+      "as_of": "11 Dec 2026 (CPI vintage 20 Nov; Outlook of 30 Oct 2026)"
+    }
+  ],
+  "recent_hint": "Observed data with vintage as of 11 Dec 2026. Each row gives source, release date and reference period.",
+  "recent_note": "Shuntō final result (U, secondary sources) is as reported on 3 Jul 2026. Private forecast surveys and PMI values are not shown. Core = ex fresh food; core-core = ex fresh food and energy; Tokyo CPI is a leading signal, not national CPI.",
+  "recent_data": [
+    {
+      "release": "National CPI, October 2026 (2025 base) — Statistics Bureau of Japan",
+      "date": "Released 20 Nov 2026, 08:30 JST · reference period Oct 2026 · vintage 20 Nov 2026",
+      "quality": "V",
+      "actual": "All items +2.3% y/y; core (ex fresh food) +2.2% (m/m s.a. +0.3%); core-core (ex fresh food and energy) +2.2% (m/m s.a. +0.2%); all items ex food (excl. alcohol) and energy +2.1%.",
+      "prior": "Sep 2026: all items 2.1%, core 2.1%, core-core 2.4%.",
+      "why": "Latest national print; next is November CPI on 18 Dec. Core-core slowed while energy added 0.20 pp to the core rate."
+    },
+    {
+      "release": "Tokyo ku-area CPI, November 2026, mid-month flash (2025 base) — Statistics Bureau of Japan",
+      "date": "Released 27 Nov 2026 · reference period Nov 2026 (preliminary, mid-month) · vintage 27 Nov 2026",
+      "quality": "V",
+      "actual": "All items +2.8% y/y; core (ex fresh food) +2.9% (m/m s.a. +0.5%); core-core (ex fresh food and energy) +2.5% (m/m s.a. +0.1%). Food ex fresh +3.1% (Oct 3.0%); energy +9.5% y/y (Oct +2.2%).",
+      "prior": "Oct 2026: all items 2.7%, core 2.6%, core-core 2.6%.",
+      "why": "Leading signal, not a substitute for national CPI. Core rose 0.3 pp on energy; core-core eased 0.1 pp. Judgement: points to a higher national core and a flat-to-lower core-core in November; no new nowcast issued."
+    },
+    {
+      "release": "Quarterly GDP Q3 2026, 2nd preliminary — Cabinet Office (ESRI)",
+      "date": "Released 8 Dec 2026 · reference period Jul–Sep 2026 · vintage 8 Dec 2026",
+      "quality": "V",
+      "actual": "Real GDP −0.2% q/q (annualised −0.8%); private consumption −0.2%; private non-residential investment +1.8%; exports −0.9%, imports +2.5%. Contributions (pp): domestic demand +0.5, net exports −0.7, private inventories −0.1.",
+      "prior": "1st preliminary (16 Nov 2026): GDP −0.0% q/q (annualised −0.1%); consumption −0.3%; net exports −0.6 pp.",
+      "why": "Demand soft; revision came from the external side."
+    },
+    {
+      "release": "Labour Force Survey, October 2026 — Statistics Bureau of Japan",
+      "date": "Released 1 Dec 2026, 08:30 JST · reference period Oct 2026 · vintage 1 Dec 2026",
+      "quality": "V",
+      "actual": "Unemployment rate 2.4% (s.a., Sep 2.4%); employed 69.00 million, +0.35 million y/y; employment rate 63.0% (+0.4 pp y/y).",
+      "prior": "Sep 2026: unemployment rate 2.4%; employed +0.33 million to 68.96 million.",
+      "why": "Tight labour market; no sign of cooling in the headline rate."
+    },
+    {
+      "release": "General employment referral status, October 2026 — MHLW; Tankan September — BoJ",
+      "date": "MHLW: released 1 Dec 2026, reference period Oct 2026 · Tankan: released 1 Oct 2026, reference period Sep 2026 · output gap: BoJ, 5 Oct 2026 (2026Q2)",
+      "quality": "V",
+      "actual": "Jobs-to-applicants ratio 1.19 (unchanged), new-openings ratio 2.09 (−0.10). Tankan employment-conditions DI −38 (September survey, still the latest until 14 Dec). BoJ output gap 2026Q2 +0.55%.",
+      "prior": "Sep 2026: jobs-to-applicants ratio 1.19; new openings −0.4% y/y.",
+      "why": "Shortage is mostly structural (demographics, services, care); cyclical cooling shows in new openings."
+    },
+    {
+      "release": "Monthly Labour Survey, Sep 2026 final and Oct 2026 preliminary — MHLW; Shuntō 2026",
+      "date": "Sep final: 25 Nov 2026 · Oct preliminary: 8 Dec 2026 · Shuntō final result: 3 Jul 2026 (U, secondary sources)",
+      "quality": "V",
+      "actual": "Oct (prelim.): total cash earnings +3.6% y/y, scheduled (base) cash earnings +3.7%, special payments +1.8%, real total +0.9%. Sep (final): total +4.4%, scheduled +3.6%, special payments +23.0%, real +2.0%. Shuntō (U): total 5.01%, base pay 3.50%.",
+      "prior": "Sep preliminary (6 Nov): total +4.6%, scheduled +3.7%.",
+      "why": "Wage dynamics support inflation near 2%; Oct is preliminary and the same-establishment sample (+3.0%) is lower than the headline."
+    },
+    {
+      "release": "Corporate goods price index (CGPI), November 2026 preliminary — Bank of Japan",
+      "date": "Released 10 Dec 2026, 08:50 JST · reference period Nov 2026 · vintage 10 Dec 2026 (Oct revised)",
+      "quality": "V",
+      "actual": "Import prices, yen basis +28.0% y/y (m/m +2.7%); contract-currency basis +23.8% (m/m +2.1%). Producer prices +7.7% y/y (m/m +0.6%).",
+      "prior": "Oct 2026 (revised): import prices, yen basis +26.5% y/y, contract-currency +20.8%; producer prices +7.4%. The 1 Nov note and the 12 Nov monthly report gave Oct yen basis +24.8% (earlier vintage).",
+      "why": "Cost push is imported and energy-driven; see the leading-indicator chart (data as of 12 Nov) for the earlier path."
+    },
+    {
+      "release": "Indicators of underlying inflation, October 2026 — Bank of Japan (research data, 'Indicators for Core CPI')",
+      "date": "Reference period Oct 2026 · file read 11 Dec 2026 (cpirev.xlsx); release 25 Nov 2026 per desk note of 2 Dec, not re-verified",
+      "quality": "V",
+      "actual": "Trimmed mean 2.63% y/y; weighted median 1.70%; mode 1.8%; share of items rising 78.6%. Core CPI ex fresh food and institutional factors 3.5% (Sep 3.2%); ex fresh food, energy and institutional factors 2.5% (Sep 2.7%).",
+      "prior": "Sep 2026: trimmed mean 2.47%, weighted median 1.62%, mode 1.6%.",
+      "why": "Breadth is high but the central measures differ: trimmed mean above and weighted median below 2%."
+    },
+    {
+      "release": "Services producer prices (SPPI) and real exports/imports — Bank of Japan",
+      "date": "NOT REFRESHED: values as of 27 Oct 2026 (SPPI Sep) and Sep (real trade)",
+      "quality": "U",
+      "actual": "SPPI +3.7% y/y (ex international transport +2.9%); real exports +1.0% and real imports +4.0% q/q (1 Nov note).",
+      "prior": "–",
+      "why": "Newer releases exist (SPPI Oct, real trade Oct) but were not retrieved in this refresh; shown only with their as-of date."
+    }
+  ],
+  "calendar_hint": "Dates from the Statistics Bureau release schedule and the BoJ meeting schedule, read 11 Dec 2026. Dates can change at short notice.",
+  "calendar_note": "Tankan date as recorded in the desk calendar of 2 Dec, not re-verified on 11 Dec. Release dates for the November labour data (LFS, jobs-to-applicants) were not verified. Times in Europe/Zurich, JST in brackets.",
+  "calendar": [
+    {
+      "date": "14 Dec 2026",
+      "event": "BoJ Tankan, December survey (U: date not re-verified)",
+      "time": "00:50 (08:50 JST)",
+      "why": "Business conditions, price and inflation outlook, employment DI; one of the flip triggers for the call."
+    },
+    {
+      "date": "17–18 Dec 2026",
+      "event": "Monetary Policy Meeting (no Outlook Report)",
+      "time": "Decision on 18 Dec; time n/a",
+      "why": "The call: +25 bp to about 1.50% (own estimate, 75%)."
+    },
+    {
+      "date": "18 Dec 2026",
+      "event": "National CPI, November (Statistics Bureau)",
+      "time": "00:30 (08:30 JST)",
+      "why": "Tests the Tokyo flash read-across: core up, core-core flat to lower (judgement)."
+    },
+    {
+      "date": "25 Dec 2026",
+      "event": "Tokyo ku-area CPI, December flash (Statistics Bureau)",
+      "time": "00:30 (08:30 JST)",
+      "why": "Leading signal for national December CPI."
+    }
+  ],
+  "staff_hint": "Staff view, kept apart from market valuation. Not a trading recommendation. No BoJ models.",
+  "staff_view": {
+    "lead": "Macro (judgement, 11 Dec): (1) National core CPI and core-core are both 2.2% in October (V), below the path implied by the BoJ's FY2026 median of 2.5% for core CPI; core-core slowed from 2.4%. Tokyo's November flash points higher for core (2.9%, energy +9.5% y/y) but lower for core-core (2.5%); Tokyo is a leading signal, not national CPI. (2) Wage dynamics are strong: total cash earnings +4.4% in September (final) and +3.6% in October (preliminary), scheduled cash earnings +3.6% and +3.7% (V). (3) Activity is soft: Q3 GDP −0.2% q/q (2nd preliminary) with net exports −0.7 pp, while the labour market stays tight (unemployment rate 2.4%, jobs-to-applicants ratio 1.19).",
+    "bullets": [
+      "Underlying inflation (BoJ indicators, Oct, V): trimmed mean 2.63%, weighted median 1.70%, mode 1.8%; 78.6% of items are rising. Breadth is high, but the central measures disagree about whether the 2% target is met sustainably; the Statistics Bureau estimates that gasoline-tax abolition and policy measures lowered the energy contribution to all-items inflation by 0.97 pp in October (V).",
+      "Cost push is mostly imported and energy-driven (import prices, yen basis, +28.0% y/y in November, V); domestic services prices and wages carry part of the pressure (SPPI +3.7% y/y in September, V; wages as above).",
+      "Shuntō 2026: the 3.50% base-pay increase (U) reaches paid wages with a lag (scheduled cash earnings +3.7% in October, V). The same-establishment sample (+3.0%) suggests the headline can be overstated by sample rotation (judgement).",
+      "Labour tightness is mostly structural (demographics, services, care); the cyclical cooling shows only in new openings (new-openings ratio 2.09, −0.10).",
+      "Policy rate about 1.25%, unchanged on 30 Oct (8–1). The Bank intends to keep raising the rate. Market pricing from secondary sources is not reproduced on this public page.",
+      "CALL for the 17–18 Dec meeting (own estimate, unchanged since 2 Dec): +25 bp to about 1.50%: 75% · hold 24% · +50 bp or more 1% · cut 0%. Most likely outcome: +25 bp. Board barometer +1.0 (d), 4 of 9 members scored.",
+      "Divergence check (d): our most likely outcome equals the market's most likely outcome (+25 bp); market pricing for a December hike is higher than our 75% (secondary aggregator, U, stamped 11 Dec 00:00, time zone inferred; figures are internal), and the gap on the +25 bp outcome stays below the 25 pp flag threshold but above the 15 pp trigger for the reasoning block below.",
+      "WHY WE DIFFER FROM THE MARKET (1) Gap: we are below the market on a December hike (hold 24% vs a market that prices the hike as nearly certain). (2) The market implicitly assumes that the December step is settled by communication (Governor Ueda on 30 Nov: continue to raise 'including the next meeting', V) and that the January Outlook meeting offers no reason to wait (judgement).",
+      "(3) Our case, with evidence: (a) realised inflation is well below the Outlook path: Apr–Oct core averaged 1.74% vs 2.5% median, so Nov–Mar would need about 3.56% (d); core-core 1.97% vs 2.4%, needing about 3.00% (d); (b) activity is soft: Q3 GDP −0.2% q/q, consumption −0.2% (V, 8 Dec); (c) central inflation measures are mixed: weighted median 1.70% and mode 1.8% (V, BoJ research data); (d) the January Outlook meeting is a natural alternative date for a hold-then-hike (judgement). The market underweights (a)–(c) because it prices communication and the reaction function rather than lagging data (judgement).",
+      "(4) Strongest counter-argument: the reaction-function condition is met on the BoJ's own wording (underlying inflation generally consistent with 2% and financial conditions accommodative, Outlook Report 30 Oct, V); wages are strong (+3.6–4.4% total, V); Takata already proposed 1.5% in October and Ueda signalled the next meeting (V); import prices are still rising (+28.0% y/y); the Taylor-type diagnostic below sits above the policy rate. We still keep 24% on hold because activity and underlying inflation are soft relative to the Outlook path, five of nine board members are unscored, and Ueda said the phrase 'including the next meeting' carried no special meaning (press conference, 30 Nov, V) (judgement). The Q3 GDP 2nd preliminary (8 Dec) was a trigger in our 2 Dec note; domestic demand growth was unchanged at +0.6% q/q, so we judge it not 'clearly weaker' and the call is unchanged.",
+      "(5) What would move us to the market (+25 bp at 90% or more): the 14 Dec Tankan shows no material deterioration in business conditions and firms' inflation expectations stay elevated, and no board remark points to January; what would move us towards hold: a clear Tankan deterioration, a sharp yen rebound or market turmoil, or a board signal deferring to January. Thresholds are judgement (own estimate), not model-calibrated. (6) Track record: no resolved BoJ calls yet (internal scorecard of 10 Dec)."
+    ],
+    "policy": "Observation: rate hikes to about 1.0% on 16 Jun 2026 and to about 1.25% on 18 Sep 2026 (7–2); unchanged on 30 Oct 2026 (8–1, one member proposed 1.5%). JGB yields are not shown on this refresh: the MOF series was last read to 29 Oct and was not updated. No term-premium decomposition was calculated. No investment advice.",
+    "taylor": {
+      "title": "Taylor-type diagnostic (d) — own calculation, not an optimal-policy estimate; the BoJ uses no Taylor rule",
+      "rows": [
+        {
+          "label": "Taylor-type rule, three r* values (d)",
+          "inputs": "i = r* + π + 0.5(π − 2) + 0.5·gap; π = BoJ core CPI ex fresh food, energy and institutional factors 2.5% (Oct, BoJ research data); output gap +0.55% (BoJ, 2026Q2, vintage 5 Oct); r* = −0.9 / −0.2 / +0.5% (BoJ staff range as quoted by member Takata, speech of 16 Nov, V)",
+          "result": "2.12% / 2.82% / 3.52%"
+        },
+        {
+          "label": "Inertial version (d)",
+          "inputs": "i = ρ·1.25 + (1 − ρ)·2.82 with ρ = 0.85 (own assumption), r* mid-point",
+          "result": "about 1.49%"
+        }
+      ]
+    }
+  },
+  "charts_hint": "No nowcast-versus-outturn chart. Two leading-indicator charts from the 12 Nov 2026 note (data as of 12 Nov 2026).",
+  "charts": [
+    {
+      "file": "charts/leading_inflation_outlook_imports.png",
+      "title": "Inflation outlook and import prices",
+      "subtitle": "Core-core and Tankan Outlook 1y (shifted +2 quarters, d); import prices yen-basis official y/y and contract-currency y/y (d), shifted +12 months.",
+      "caption": "Sources: Bank of Japan Tankan and CGPI (import price index, yen basis official y/y; contract-currency companion). Staff chart from the 12 Nov 2026 leading-indicators note (data as-of 12 Nov 2026, 18:43 Europe/Zurich). Best-lag shifts are (d). This is a staff view, not Bank of Japan staff work. Shown without endorsement."
+    },
+    {
+      "file": "charts/leading_employment_di_jobs.png",
+      "title": "Employment DI and jobs-to-applicants ratio",
+      "subtitle": "Tankan employment DI inverted (d) versus the jobs-to-applicants ratio, SA.",
+      "caption": "Sources: Bank of Japan Tankan employment-conditions DI (inverted, d, for the chart); MHLW jobs-to-applicants ratio, SA. Staff chart from the 12 Nov 2026 leading-indicators note (data as-of 12 Nov 2026, 18:43 Europe/Zurich). This is a staff view, not Bank of Japan staff work. Shown without endorsement."
+    }
+  ],
+  "charts_note": "A nowcast-versus-outturn backtest chart is not available: the first run of 1 Nov 2026 left no stored nowcast-outturn time series, only a small calibration sample already named on this page: for the Tokyo bridge to national CPI only n=11 monthly errors, model R2 RMSE 0.23 pp (core ex fresh food) and 0.20 pp (ex fresh food and energy), as of 1 Nov 2026; the 68% band is rough. The October outturn (core +0.1 pp, core-core 0.0 pp versus the 1 Nov nowcasts) is one additional observation and was not used to recalibrate. No new model was estimated.",
+  "caveats": [
+    "Data as of 11 Dec 2026 (Europe/Zurich), published data only. (d) = own calculation; judgement = staff assessment; V = primary source opened in this refresh; U = secondary or unverified. Every outturn row names source, release date, reference period and vintage.",
+    "Nowcasts of 1 Nov are shown only for comparison with outturns and were not re-estimated. Their bands were small-sample (CPI, n=11) or weak (the GDP bridge was barely better than a naive mean: out-of-sample RMSE 0.79 pp vs 0.87 pp, n=61). No new nowcast for November CPI, Q4 GDP or November labour data was issued in this refresh.",
+    "Tokyo CPI (ku-area, mid-month flash) is a leading signal for national CPI, not national CPI. Core = all items less fresh food; core-core = all items less fresh food and energy (Statistics Bureau, 2025 base). The Statistics Bureau's trial estimate of the effect of the gasoline provisional-tax abolition and policy measures on the energy contribution to all-items y/y is −0.97 pp (national, Oct) and −0.23 pp (Tokyo, Nov) (V).",
+    "MLS October is preliminary. The wage comparison uses the September final (25 Nov) because the 1 Nov nowcast referred to September. 'Scheduled cash earnings' (MHLW) is used as the base-pay measure; it is not identical to the Shuntō base-pay increase.",
+    "Real-wage deflator as stated by MHLW (CPI excluding imputed rent). The BoJ output gap is revision-prone and still the 2026Q2 estimate (vintage 5 Oct 2026). The full text of the Outlook Report of 30 Oct is the official column; there has been no newer Outlook.",
+    "Policy call and barometer: all probabilities and the barometer are judgement (own estimate), not model output. The barometer scores 4 of 9 members (no evidence for Himino, Uchida, Koeda, Masu, Sato), so it likely leans hawkish. Market pricing from a secondary TONA-based aggregator (U) is used only for the divergence check; its figures stay internal under the desk's licence rule.",
+    "Not retrieved: MOF JGB yields after 29 Oct, SPPI and real exports/imports for October, OIS curve from a primary source, exchange-rate series. The Tankan date (14 Dec) and release dates for November labour data were not re-verified."
+  ],
+  "excluded": [
+    {
+      "item": "Private forecast surveys and averages",
+      "reason": "Not shown on this public page."
+    },
+    {
+      "item": "PMI flash and other licensed survey data",
+      "reason": "Secondary and/or licensed; not shown."
+    },
+    {
+      "item": "OIS probabilities and market pricing from secondary sources",
+      "reason": "Kept internal under the desk's licence rule and not from a primary curve; the page shows only our own probabilities and a verbal comparison."
+    },
+    {
+      "item": "Licensed bank, sell-side and private datasets",
+      "reason": "Only public content is published."
+    }
+  ],
+  "gaps": [
+    "Leading-indicator charts (inflation outlook vs import prices; employment DI vs jobs-to-applicants ratio) are as of 12 Nov 2026; no newer chart was built. The Tankan employment DI shown (−38) is the September survey; the December Tankan is due on 14 Dec.",
+    "No new nowcast for national November CPI (18 Dec), Q4 GDP or November labour data: this refresh updates outturns, the baseline arithmetic and the call, not the nowcast models.",
+    "SPPI (October) and BoJ real exports/imports (October) are not refreshed; the row shows values with their as-of dates.",
+    "MOF JGB yields were last read to 29 Oct; the section on yields was removed from this refresh rather than shown stale.",
+    "Barometer: primary-source items run to 1 Dec; the two Ueda headlines of 9 Dec add scored items with weight 1/3. Five of nine members are unscored.",
+    "Release dates for November LFS and jobs-to-applicants data are not verified; no backtest chart exists."
+  ],
+  "data_refresh": {
+    "data_as_of": "2026-12-11",
+    "commentary_as_of": "11 Dec 2026",
+    "stamp": "Data refreshed 2026-12-11, commentary as of 11 Dec 2026",
+    "latest": "national CPI Oct (20 Nov), Tokyo CPI Nov flash (27 Nov), GDP Q3 2nd preliminary (8 Dec), LFS and jobs-to-applicants Oct (1 Dec), MLS Sep final (25 Nov) and Oct preliminary (8 Dec), BoJ CGPI Nov preliminary (10 Dec), BoJ underlying-inflation indicators Oct; charts copied: leading_inflation_outlook_imports.png, leading_employment_di_jobs.png (data as of 12 Nov); inflation breadth (d) data 2026-10"
+  },
+  "hawk_dove_barometer": {
+    "title": "BoJ Policy Board · Hawk-Dove Barometer",
+    "quality": "d",
+    "window_start": "2026-11-10",
+    "window_end": "2026-12-10",
+    "window_display": "10 Nov – 10 Dec 2026",
+    "data_as_of": "2026-12-10",
+    "data_as_of_display": "10 Dec 2026",
+    "commentary_as_of": "2026-12-10",
+    "commentary_as_of_display": "10 Dec 2026",
+    "value": 1.0,
+    "n_scored": 4,
+    "n_members": 9,
+    "label": "further standard steps",
+    "delta_vs_previous": 0.0,
+    "previous_date": "2026-12-01",
+    "delta_note": "vs 1 Dec: ±0.0",
+    "visible_rows": 5,
+    "items": [
+      {
+        "label": "Ueda (Governor)",
+        "score": 1,
+        "source_type": "Headline",
+        "date": "2026-12-09"
+      },
+      {
+        "label": "Ueda (Governor)",
+        "score": 1,
+        "source_type": "Headline",
+        "date": "2026-12-09"
+      },
+      {
+        "label": "Ueda (Governor)",
+        "score": 1,
+        "source_type": "Speech",
+        "date": "2026-11-30"
+      },
+      {
+        "label": "Ueda (Governor)",
+        "score": 1,
+        "source_type": "Press conference",
+        "date": "2026-11-30"
+      },
+      {
+        "label": "Tamura",
+        "score": 1,
+        "source_type": "Speech",
+        "date": "2026-11-26"
+      },
+      {
+        "label": "Tamura",
+        "score": 1,
+        "source_type": "Press conference",
+        "date": "2026-11-26"
+      },
+      {
+        "label": "Ueda (Governor)",
+        "score": 1,
+        "source_type": "Diet",
+        "date": "2026-11-19"
+      },
+      {
+        "label": "Takata",
+        "score": 2,
+        "source_type": "Speech",
+        "date": "2026-11-16"
+      },
+      {
+        "label": "Asada",
+        "score": 0,
+        "source_type": "Speech",
+        "date": "2026-11-12"
+      },
+      {
+        "label": "Asada",
+        "score": 0,
+        "source_type": "Press conference",
+        "date": "2026-11-12"
+      }
+    ],
+    "unscored": [
+      {
+        "label": "Himino (Deputy Governor)",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "no evidence in window"
+      },
+      {
+        "label": "Uchida (Deputy Governor)",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "no evidence in window"
+      },
+      {
+        "label": "Koeda",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "no evidence in window"
+      },
+      {
+        "label": "Masu",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "no evidence in window"
+      },
+      {
+        "label": "Sato",
+        "score": null,
+        "source_type": "–",
+        "date": null,
+        "note": "no evidence in window"
+      }
+    ],
+    "formula": "Method: member = weighted mean of the statements in the window (primary source – speech, press conference, Diet, interview, blog – 2/3; headline 1/3; a speech replaces a headline on the same statement). Board = equal-weighted mean of the scored members (d), here 4 of 9; no evidence = n/a, not 0. Table: one row per scored statement, with that statement's score. Own judgement, not a model. Scale: −2 cut · −1 leaning easier · 0 wait · +1 further standard steps · +2 larger/faster.",
+    "source": "Source: boj.or.jp (speeches, press-conference transcripts, Diet statements); public headlines of 9 Dec (wording not shown)."
+  }
+} /*__EMBEDDED__*/;
 const THEME_KEY = "staff-desk-theme";
 
 const I18N = {
@@ -546,7 +1082,7 @@ const I18N = {
     colN: "n", colRmse: "Model RMSE", colRw: "Random-walk RMSE",
     colMae: "MAE", colSeas: "Seasonal RMSE", colDir: "Directional hit",
     colCov: "80% coverage", colUnit: "Unit",
-    caveat: "⚠ Datenlage und Quellen – Vorbehalte",
+    caveat: "⚠ Data and sources – caveats",
     qualityHint: "Figures keep their V / U / (d) labels. This page does not generate or randomise numbers.",
     legendV: "V — verified from a primary document that was opened",
     legendU: "U — unverified (secondary, undated, or not independently confirmed)",
@@ -571,47 +1107,6 @@ const I18N = {
     emptyCal: "No calendar in the source note.",
     emptyBase: "No approved desk baseline in the source note.",
     category: {GDP:"GDP", inflation:"Inflation", labour:"Labour", policy:"Policy rate"}
-  },
-  de: {
-    asOf: "Stand", dataRefreshed: "Daten aktualisiert", commentaryAsOf: "Kommentar vom", source: "Quelle", freshness: "Datenstand",
-    summary: "1 · Aktueller Stand",
-    staff: "2 · Staff-Einschätzung",
-    nowcast: "3 · Nowcasts",
-    baseline: "4 · Ausgangslage",
-    recent: "5 · Daten seit dem letzten Stand",
-    cal: "6 · Kalender",
-    charts: "7 · Grafiken",
-    leading: "3 · Leitindikatoren",
-    ust10y: "4 · 10J-Treasury: woher die Bewegung kommt",
-    companion: "Begleitreihe",
-    colN: "n", colRmse: "Modell-RMSE", colRw: "Random-Walk-RMSE",
-    colMae: "MAE", colSeas: "Saisonaler RMSE", colDir: "Richtige Richtung",
-    colCov: "80-%-Abdeckung", colUnit: "Einheit",
-    caveat: "⚠ Datenlage und Quellen – Vorbehalte",
-    qualityHint: "Alle Zahlen behalten ihre Kennzeichnung V / U / (d). Diese Seite erzeugt oder verändert keine Werte.",
-    legendV: "V — an einem Primärdokument geprüft",
-    legendU: "U — nicht verifiziert (sekundär, undatiert oder nicht unabhängig bestätigt)",
-    legendD: "(d) — eigene Ableitung / Rechnung aus genannten Werten",
-    legendOwn: "Urteil / eigene Schätzung — Staff-Einschätzung",
-    colVariable: "Zielgröße", colValue: "Nowcast / Wert", colPeriod: "Zeitraum",
-    colStatus: "Status", colQuality: "Q", colInterval: "Intervall",
-    colPrior: "Vorher", colSource: "Quelle / Stand", colRationale: "Begründung",
-    colStaff: "Staff-Baseline", colPrev: "Vorherige Baseline", colChange: "Änderung",
-    colOfficial: "Offizielle Projektion",
-    colRelease: "Veröffentlichung", colActual: "Ist", colWhy: "Relevanz",
-    colDate: "Datum", colEvent: "Veröffentlichung / Termin", colTime: "Europe/Zurich", colFocus: "Relevanz",
-    excluded: "Auf dieser öffentlichen Seite nicht gezeigt",
-    gaps: "Lücken und veraltete Punkte",
-    fine: "Nur eine Staff-Recherchezusammenstellung. Keine offizielle Arbeit der Notenbank und keine Ausschussprojektion. Keine Anlageempfehlung, kein Rating und kein Handelssignal. Zeiten in Europe/Zurich. Diese Seite stellt nur bereits gespeicherte Desk-Angaben dar; sie erzeugt oder aktualisiert keine Zahlen.",
-    foot: "Öffentliche Rechercheseiten · keine Anlageberatung",
-    home: "Inflation Nowcasts",
-    ai: "AI Token",
-    staffHome: "Staff-Desks",
-    dark: "Dunkel", light: "Hell",
-    empty: "Im Quellenvermerk keine Zeilen.",
-    emptyCal: "Im Quellenvermerk kein Kalender.",
-    emptyBase: "Im Quellenvermerk keine freigegebene Desk-Baseline.",
-    category: {GDP:"BIP", inflation:"Inflation", labour:"Arbeitsmarkt", policy:"Leitzins"}
   }
 };
 
@@ -636,26 +1131,22 @@ function statusPill(s){
   const raw = String(s);
   const k = raw.toLowerCase();
   let cls = "";
-  if (/(missing|fehlt|veraltet|stale)/.test(k)) cls = "missing";
+  if (/(missing|stale)/.test(k)) cls = "missing";
   else if (/(pending|ausstehend)/.test(k)) cls = "pending";
   else if (/(retained|beibehalten|updated|aktualisiert)/.test(k)) cls = "retained";
-  else if (/(own|urteil|schätzung|estimate)/.test(k)) cls = "own";
+  else if (/(own|judg|estimate)/.test(k)) cls = "own";
   return ` <span class="pill ${cls}">${esc(raw)}</span>`;
 }
 function fmtWhen(iso, lang){
   if (!iso) return "–";
   if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
     const [y,m,d] = iso.split("-");
-    if (lang === "de") {
-      const months = ["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sep.","Okt.","Nov.","Dez."];
-      return `${Number(d)}. ${months[Number(m)-1]} ${y}`;
-    }
     const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     return `${Number(d)} ${months[Number(m)-1]} ${y}`;
   }
   const d = new Date(iso);
   if (isNaN(d)) return String(iso);
-  const loc = lang === "de" ? "de-CH" : "en-GB";
+  const loc = "en-GB";
   const fmt = new Intl.DateTimeFormat(loc, {
     timeZone: "Europe/Zurich",
     day: "numeric", month: "short", year: "numeric",
@@ -666,7 +1157,7 @@ function fmtWhen(iso, lang){
 function setTheme(t){
   document.documentElement.setAttribute("data-theme", t);
   try { localStorage.setItem(THEME_KEY, t); } catch(e){}
-  const lang = document.documentElement.lang === "de" ? "de" : "en";
+  const lang = "en";
   const L = I18N[lang];
   qs("themeLbl").textContent = t === "dark" ? L.light : L.dark;
 }
@@ -864,18 +1355,18 @@ function renderHawkDove(data){
   const nVis = b.visible_rows || 5;
   const visible = items.slice(0, nVis);
   const older = items.slice(nVis).concat(b.unscored || []);
-  const head = `<thead><tr><th>Mitglied</th><th>Score</th><th>Quellentyp</th><th>Datum</th></tr></thead>`;
+  const head = `<thead><tr><th>Member</th><th>Score</th><th>Source type</th><th>Date</th></tr></thead>`;
   let tables = `<table>${head}<tbody>${hdbRows(visible)}</tbody></table>`;
   if (older.length) {
-    tables += `<details class="hdb-older"><summary>Ältere Einträge (${older.length})</summary><table>${head}<tbody>${hdbRows(older)}</tbody></table></details>`;
+    tables += `<details class="hdb-older"><summary>Older entries (${older.length})</summary><table>${head}<tbody>${hdbRows(older)}</tbody></table></details>`;
   }
   const big = fmtHdbScore(isFinite(val) ? val : null, 1);
   el.innerHTML = `
-    <div class="hdb-title">${esc(b.title || "BoJ Policy Board · Hawk-Dove-Barometer")} ${qBadge(b.quality || "d")}</div>
-    <div class="hdb-meta">Daten per ${esc(b.data_as_of_display || "–")} · Kommentar per ${esc(b.commentary_as_of_display || "–")} · Fenster ${esc(b.window_display || "–")}</div>
+    <div class="hdb-title">${esc(b.title || "BoJ Policy Board · Hawk-Dove Barometer")} ${qBadge(b.quality || "d")}</div>
+    <div class="hdb-meta">Data as of ${esc(b.data_as_of_display || "–")} · Commentary as of ${esc(b.commentary_as_of_display || "–")} · Window ${esc(b.window_display || "–")}</div>
     <div class="hdb-big">${esc(big)} <span>${esc(b.label || "")}</span><span class="hdb-chg">${esc(b.delta_note || "n/a")}</span></div>
     <div class="hdb-bar"><div class="hdb-dot" style="left:${pos}%" title="${esc(big)}"></div></div>
-    <div class="hdb-scale"><span>−2 Senkung</span><span>−1 eher lockerer</span><span>0 abwarten</span><span>+1 Standardschritte</span><span>+2 grösser/schneller</span></div>
+    <div class="hdb-scale"><span>−2 cut</span><span>−1 leaning easier</span><span>0 wait</span><span>+1 standard steps</span><span>+2 larger/faster</span></div>
     ${tables}
     <div class="hdb-foot">${esc(b.formula || "")} ${esc(b.source || "")}</div>`;
 }
@@ -1046,7 +1537,7 @@ function renderCaveats(data, L){
 }
 
 function render(data){
-  const lang = data.lang === "de" ? "de" : "en";
+  const lang = "en";
   document.documentElement.lang = lang;
   const L = I18N[lang];
   document.title = data.title || data.bot?.name || "Staff Desk";
@@ -1103,11 +1594,7 @@ function render(data){
   const hasLeading = !!(data.leading_indicators && (data.leading_indicators.blocks || []).length);
   const hasUst = !!(data.ust10y_decomposition && ((data.ust10y_decomposition.blocks || []).length || data.ust10y_decomposition.read));
   if (hasLeading || hasUst) {
-    const labels = lang === "de"
-      ? { leading:"Leitindikatoren", ust10y:"10J-Treasury: woher die Bewegung kommt",
-          nowcast:"Nowcasts", baseline:"Ausgangslage", recent:"Daten seit dem letzten Stand",
-          cal:"Kalender", charts:"Grafiken" }
-      : { leading:"Leading indicators", ust10y:"10Y Treasury: where the move comes from",
+    const labels = { leading:"Leading indicators", ust10y:"10Y Treasury: where the move comes from",
           nowcast:"Nowcasts", baseline:"Baseline", recent:"Key data since last update",
           cal:"Upcoming calendar", charts:"Charts" };
     const seq = [];
@@ -1129,11 +1616,11 @@ function render(data){
   const sum = data.summary || {};
   qs("stateBox").innerHTML = `
     <div class="ov-head">
-      <div class="ov-title"><b>${esc(sum.heading || (lang==="de" ? "Aktueller Stand" : "Current state"))}</b>
+      <div class="ov-title"><b>${esc(sum.heading || "Current state")}</b>
       <span>${esc(sum.source || "")}</span></div>
     </div>
     <div class="state-text">${esc(sum.text || "")}</div>
-    <div class="state-src">${esc(sum.as_of ? (lang==="de"?"Stand: ":"As of: ") + (data.as_of_display || fmtWhen(sum.as_of, lang)) : "")}</div>`;
+    <div class="state-src">${esc(sum.as_of ? "As of: " + (data.as_of_display || fmtWhen(sum.as_of, lang)) : "")}</div>`;
 
   renderNowcasts(data, L, lang);
   renderBaseline(data, L);
