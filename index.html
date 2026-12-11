@@ -211,33 +211,13 @@ footer{margin:10px 0 48px}
     <div class="sec-head"><h2>1 · Overview</h2><span class="hint" id="ovHint"></span></div>
     <article class="card cpi-nov" id="cpiNov2026" aria-labelledby="cpiNovTitle">
       <div class="ov-head">
-        <h3 id="cpiNovTitle">US CPI November 2026: current-month nowcast (frozen (sealed))</h3>
-        <span class="badge YELLOW">Frozen · sealed</span>
+        <h3 id="cpiNovTitle">US CPI December 2026: no model nowcast yet</h3>
+        <span class="badge YELLOW">Pending</span>
       </div>
-      <div class="cpi-nov-cols">
-        <div class="ov-col">
-          <div class="k">Headline m/m SA</div>
-          <div class="big">+0.09%<small>m/m SA</small></div>
-          <div class="yy">(<b>0.0923</b>)</div>
-          <div class="yy">80% band withheld</div>
-        </div>
-        <div class="ov-col">
-          <div class="k">Core m/m SA</div>
-          <div class="big">+0.30%<small>m/m SA</small></div>
-          <div class="yy">(<b>0.3015</b>)</div>
-          <div class="yy">80% band <b>0.16 to 0.44</b></div>
-        </div>
-      </div>
+      <div class="cpi-nov-caveat" role="note">The November 2026 CPI has been published. No model nowcast for December 2026 is available yet (model output pending).</div>
       <dl class="cpi-nov-meta">
-        <div><dt>Contributions (pp)</dt><dd>core +0.241, food +0.065, energy -0.213 (gasoline -0.228)</dd></div>
-        <div><dt>Derived y/y</dt><dd>3.87 headline / 2.96 core (derived, not official BLS)</dd></div>
-        <div><dt>Data as of</dt><dd>Frozen 8 Dec 2026 09:14 Zurich (sealed, SHA 3575e90a…)</dd></div>
-        <div><dt>EIA gasoline</dt><dd>complete: 5 of 5 weeks, through the week of ? (target-month average 3.820 USD/gal vs 4.309 in the prior month)</dd></div>
-        <div><dt>BLS release</dt><dd>Thu 10 Dec 2026 14:30 Zurich</dd></div>
-        <div><dt>Method</dt><dd>component bridge, same method as the earlier freezes</dd></div>
-        <div><dt>Last realised</dt><dd>October 2026: headline 0.350, core 0.296 m/m SA (d, FRED index levels); nowcast 0.348 / 0.326 (frozen)</dd></div>
+        <div><dt>Last realised</dt><dd>November 2026: headline -0.083, core 0.245 m/m SA (d, FRED index levels)</dd></div>
       </dl>
-      <div class="cpi-nov-caveat" role="note">Frozen nowcast (sealed in the local hash chain; not an official forecast, not audited). No survey forecast shown; headline 80% band withheld.</div>
     </article>
     <div class="cpi-nov-caveat cpi-nov-addendum" role="note">Addendum 9 Dec 2026 (after the freeze): with relative-importance weights updated for price drift (gasoline weight about 4.0% (d) instead of 2.9%), the headline estimate would be −0.01% (d) m/m SA. Core unchanged at +0.30%. The sealed forecast above remains the record. BLS release 10 Dec 2026, 14:30 Zurich.</div>
     <div class="grid3" id="ovCards"></div>
@@ -451,8 +431,8 @@ const NOWCAST_DATA = {
   "isPlaceholder": false,
   "banner": "Model status YELLOW – Auditor recheck pending, not validated for trading",
   "bannerSmall": "US CPI = YELLOW. PCE stage B2: Auditor GREEN. PPI: status not audited. Research output only – no trade authorization. Figures labelled V (verified), U (unverified), (d) (own calculation).",
-  "asOf": "2026-12-08T09:14:33.613280+01:00",
-  "asOfNote": "CPI Nov nowcast frozen 8 Dec 2026 · PCE sealed 23 Nov 2026 · PPI sealed 11 Nov 2026",
+  "asOf": "2026-11-23T08:28:59.430356+01:00",
+  "asOfNote": "CPI Dec nowcast pending · PCE sealed 23 Nov 2026 · PPI sealed 11 Nov 2026",
   "targetMonth": "Oct 2026",
   "freshness": {
    "greenMaxHours": 6,
@@ -464,10 +444,10 @@ const NOWCAST_DATA = {
    "schema": 1,
    "nowcast": {
     "CPI_card": {
-     "month": "2026-11",
-     "h": 0.09232126363262602,
-     "c": 0.3015483967749642,
-     "sealed": true
+     "month": "2026-12",
+     "h": null,
+     "c": null,
+     "sealed": false
     },
     "PCE": {
      "month": "2026-10",
@@ -482,19 +462,13 @@ const NOWCAST_DATA = {
     }
    },
    "actuals": {
-    "CPI": "2026-10",
+    "CPI": "2026-11",
     "UK": "2026-10",
     "CH": "2026-11",
     "PCE": "2026-10",
     "PPI": "2026-10"
    },
    "model_sources": {
-    "model_cpi": {
-     "file": "000005-3575e90a707a4d29f3107c09c0f874c5203b2051ed3af36b8b1fa0ece60de11a.json",
-     "sha256": "3575e90a707a4d29",
-     "sealed": true,
-     "month": "2026-11"
-    },
     "model_pce": {
      "file": "000004-a4a0693f183b075351a29e8aff6d65ccda81b45db200849f37bc63053f52076d.json",
      "sha256": "a4a0693f183b0753",
@@ -1835,7 +1809,7 @@ function renderHeader(){
   const m=data.meta;
   $('hdrTitle').textContent=m.title||'Inflation Nowcasts';
   $('hdrSub').textContent='US CPI · PCE · PPI · reference month '+m.targetMonth;
-  $('lastUpdate').textContent='CPI Nov nowcast frozen 8 Dec 2026 · PCE sealed 23 Nov 2026 · PPI sealed 11 Nov 2026, Europe/Zurich';
+  $('lastUpdate').textContent='CPI Dec nowcast pending · PCE sealed 23 Nov 2026 · PPI sealed 11 Nov 2026, Europe/Zurich';
   const b=$('banner');
   if(m.banner){b.style.display='';b.innerHTML=esc(m.banner)+(m.bannerSmall?'<small>'+esc(m.bannerSmall)+'</small>':'')}else b.style.display='none';
   $('srcLine').textContent='Data source: '+dataSource+(m.source?' · '+m.source:'')+' · Charts: Chart.js 4 via CDN.';
