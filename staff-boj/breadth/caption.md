@@ -14,4 +14,4 @@
 Shares, diffusion and the z-score are authors' calculations (d) from official linked NSA indexes and official basket weights (V), renormalised each period over items with a published rate and a strictly positive weight. Thresholds are strict (`>` / `<`). This is a research prototype, not a sealed nowcast and not a trade input.
 Credit and licence: see `credit.md`.
 
-«Datenlage und Quellen – Vorbehalte»: see `vorbehalte.md`.
+"Data and sources – caveats": see `vorbehalte.md` (file name kept for the breadth pipeline).

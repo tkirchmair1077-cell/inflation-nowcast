@@ -6,12 +6,12 @@ Publish set for GitHub Pages (`inflation-nowcast/`).
 - `data/desk.json` — figures and text from the desk’s saved note. Do not invent numbers.
 - `README.md` — this file.
 
-**As of:** 8 Nov 2026, 09:00 Europe/Zurich — several days old
+**As of:** commentary 8 Nov 2026, 09:00 Europe/Zurich; ONS observed data refreshed 11 Dec 2026, 09:12 Europe/Zurich
 **Source:** BoE Staff Desk report, 8 Nov 2026; charts generated the same day from ONS and Bank of England Decision Maker Panel data
 
-Also publish `charts/uk_leading_indicators_2026-11-08.png` and `charts/uk_nowcast_vs_mpr_2026-11-08.png`.
+Also publish `charts/uk_leading_indicators_2026-12-11.png` and `charts/uk_nowcast_vs_mpr_2026-12-11.png` (regenerated 11 Dec 2026; the 8 Nov chart files are removed).
 
-Omitted: private business-survey (PMI) figures; survey-consensus figures; licensed datasets. There is no approved desk baseline. Q3 and September GDP were due 12 Nov and are not incorporated on this page. October CPI is due 18 Nov and labour-market data 17 Nov.
+Omitted: private business-survey (PMI) figures; survey-consensus figures; licensed datasets. There is no approved desk baseline. ONS releases of 12 Nov (GDP), 17 Nov (labour market), 18 Nov (CPI) and 11 Dec (October GDP) are shown as observed data; commentary, own estimates and official projections are not re-based.
 
 Quality labels: **V** verified, **U** unverified, **(d)** derived, **own estimate** = staff judgment.
 

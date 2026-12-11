@@ -1,0 +1,19 @@
+row_type,block,component_id,name,info_date_latest,contribution_latest,info_date_previous,contribution_previous,change_1m
+block,Price expectations (EC surveys),,Price expectations (EC surveys),2026-11-30,0.750000,2026-10-30,0.748312,0.001688
+component,Price expectations (EC surveys),K1,Industry selling-price expectations,2026-11-30,0.250000,2026-10-30,0.250000,0.000000
+component,Price expectations (EC surveys),K2,Services price expectations,2026-11-30,0.250000,2026-10-30,0.248312,0.001688
+component,Price expectations (EC surveys),K3,Retail price expectations,2026-11-30,0.250000,2026-10-30,0.250000,0.000000
+block,Producer and import prices,,Producer and import prices,2026-11-30,0.633879,2026-10-30,0.695869,-0.061990
+component,Producer and import prices,R1_PPI,"Producer prices, intermediate goods",2026-11-30,0.375000,2026-10-30,0.375000,0.000000
+component,Producer and import prices,R2_IMP,"Import prices, extra-euro-area",2026-11-30,0.258879,2026-10-30,0.320869,-0.061990
+block,Labour and wages,,Labour and wages,2026-11-30,0.520572,2026-10-30,0.520572,0.000000
+component,Labour and wages,K7,Services: labour as limiting factor,2026-11-30,0.105266,2026-10-30,0.105266,0.000000
+component,Labour and wages,K8,Job vacancy / unemployment rate,2026-11-30,0.165306,2026-10-30,0.165306,0.000000
+component,Labour and wages,K9,ECB wage tracker (ex one-offs),2026-11-30,0.250000,2026-10-30,0.250000,0.000000
+block,Energy (gas + Brent),,Energy (gas + Brent),2026-11-30,0.176832,2026-10-30,,
+component,Energy (gas + Brent),K10,Energy (gas + Brent),2026-11-30,0.176832,2026-10-30,,
+block,Supply chain and exchange rate,,Supply chain and exchange rate,2026-11-30,0.327168,2026-10-30,0.327168,0.000000
+component,Supply chain and exchange rate,K11,NY Fed supply chain (GSCPI),2026-11-30,0.250000,2026-10-30,0.250000,0.000000
+component,Supply chain and exchange rate,K12,"Euro NEER-40, inverted 6m change",2026-11-30,0.077168,2026-10-30,0.077168,0.000000
+total,,,FIPI-EA excluding energy,2026-11-30,2.231619,2026-10-30,2.291922,-0.060303
+total,,,FIPI-EA composite (published),2026-11-30,2.408451,2026-10-30,,

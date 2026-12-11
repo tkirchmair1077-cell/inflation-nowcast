@@ -14,7 +14,7 @@ Page section order: 1 Current state; 2 Staff view; 3 Leading indicators (three b
 
 The leading-indicator charts carry “Staff view, not ECB staff projections.” The AAA 10y–3m spread is labelled a recession-risk indicator, not a growth lead, and the linear-GDP null is stated (staff decision, 12 Nov 2026, 19:31 Europe/Zurich). The wage tracker, ESI and Indeed Hiring Lab posted-wage tracker are labelled coincident/diagnostic. Computed figures are (d) and pseudo-real-time on final vintages. October 2026 HICP is the flash; the final is due on 18 November. A recession probit versus CEPR dates is not yet tested (n/a).
 
-Omitted: a third-party euro-area GDP nowcast tracker marked internal-only; survey-consensus figures; licensed bank, broker and private-survey datasets; EURIBOR (Refinitiv); GSCPI (internal pending clearance). The Q4 HICP own estimate (~3.8–3.9) is pending and has not replaced the ~4.0 baseline. National activity and survey releases from 5–11 Nov are not in the source note.
+Omitted: a third-party euro-area GDP nowcast tracker marked internal-only; survey-consensus figures; licensed bank, broker and private-survey datasets; licensed money-market benchmark rates. The Q4 HICP own estimate (~3.8–3.9) is pending and has not replaced the ~4.0 baseline. National activity and survey releases from 5–11 Nov are not in the source note.
 
 Quality labels: **V** verified, **U** unverified, **(d)** derived, **own estimate** = staff judgment.
 
