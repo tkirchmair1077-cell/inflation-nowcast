@@ -33,7 +33,7 @@
   "source": "Fed Staff Desk daily comment, public version, 9 Dec 2026",
   "text": "Bottom line. Material tracker move: the Atlanta Fed GDPNow estimate for Q4 2026 fell to 1.51% SAAR on 9 Dec (1.61% on 8 Dec; 3.10% on the 1 Dec run) (Atlanta Fed GDPNow page, updated 9 Dec; FRED GDPNOW obs 2026-10-01 = 1.508). That puts GDPNow 1.5 pp below the staff Q4 baseline of 3.0 (d). Rates barely moved: 10y 5.01% (DGS10, 7 Dec; Treasury CMT 5.01, 8 Dec). The ACM term premium rose 4 bp to 0.67 and real yields were flat. Staff baseline unchanged pending review. FOMC 9 Dec: +25 bp to 4.00–4.25%, 12-0, as in the pre-meeting call (+25 bp ~85%, d); January 2027 call (re-derived 10 Dec after the November CPI): hold ~60% / +25 bp ~37% / cut ~3% (d). This is the staff view, not the committee’s SEP (9 Dec)."
  },
- "nowcast_hint": "Model nowcasts are not official Reserve Bank or FOMC forecasts. Third-party inflation-nowcast model readings are omitted from this public page. The CPI, PCE and PPI research cards are the sealed figures (CPI frozen Nov 2026, PPI sealed Oct 2026, PCE stage B2 sealed Oct 2026) with the published actuals where available; the provisional unsealed CPI nowcast is on the Nowcasts page.",
+ "nowcast_hint": "Model nowcasts are not official Reserve Bank or FOMC forecasts. Third-party inflation-nowcast model readings are omitted from this public page. The CPI, PCE and PPI research cards are the sealed figures (CPI frozen Nov 2026, PPI sealed Nov 2026, PCE stage B1 sealed Nov 2026) with the published actuals where available; the provisional unsealed CPI nowcast is on the Nowcasts page.",
  "nowcast_note": "GDPNow is the 9 Dec 2026 run (Atlanta Fed page; next update 16 Dec); the NY Fed Staff Nowcast is carried from 27 Nov (not refreshed). Early-quarter GDPNow has high revision risk.",
  "nowcasts": [
   {
@@ -93,16 +93,16 @@
    "id": "pce-nowcast",
    "category": "inflation",
    "variable": "US PCE / core PCE, m/m SA (research nowcast)",
-   "value": "0.346 / 0.330",
+   "value": "0.093 / 0.280",
    "unit": "%",
    "quality": "d",
-   "status": "Auditor GREEN — Sealed research nowcast, stage B2",
-   "period": "Oct 2026",
+   "status": "status not audited (Auditor review pending) — Sealed research nowcast, stage B1",
+   "period": "Nov 2026",
    "interval": "–",
    "prior": "–",
-   "source": "Own PCE bridge nowcast, sealed stage B2 (local hash chain record #4)",
-   "as_of": "SEALED 23 Nov 2026 08:28 Zurich, stage B2",
-   "rationale": "SEALED 23 Nov 2026 08:28 Zurich, stage B2; local hash chain, SHA a4a0693f… (d). Auditor sign-off GREEN. Not certified, not an official forecast. BEA released 25 Nov 2026 (actual: see card).",
+   "source": "Own PCE bridge nowcast, sealed pce:2026-11:B1, chain seq 000007, SHA ff2e0352… (local hash chain)",
+   "as_of": "SEALED 13 Dec 2026 14:48 Zurich, stage B1",
+   "rationale": "SEALED 13 Dec 2026 14:48 Zurich, stage B1; local hash chain pce:2026-11:B1, chain seq 000007, SHA ff2e0352… (d). status not audited (Auditor review pending) (no Auditor sign-off recorded in the seal). Not certified, not an official forecast.",
    "headline": false,
    "kpi_group": "inflation_nowcast",
    "kpi_label": "PCE",
@@ -110,50 +110,44 @@
    "core_label": "Core PCE (ex food & energy)",
    "nowcast": {
     "headline": {
-     "mm": 0.346,
-     "yy": 3.8537
+     "mm": 0.093,
+     "yy": 3.7337
     },
     "core": {
-     "mm": 0.33,
-     "yy": 3.2786
+     "mm": 0.28,
+     "yy": 3.3888
     }
    },
-   "status_flag": "GREEN",
-   "status_label": "Auditor GREEN, stage B2",
-   "status_note": "Sealed research nowcast, stage B2, Auditor sign-off GREEN (23 Nov). Research estimate, not validated for trading.",
+   "status_flag": "YELLOW",
+   "status_label": "status not audited (Auditor review pending), stage B1",
+   "status_note": "Sealed research nowcast, stage B1 (pce:2026-11:B1, chain seq 000007, SHA ff2e0352…), status not audited (Auditor review pending). Research estimate, not validated for trading.",
    "release": {
-    "reference": "Oct 2026",
-    "dateLabel": "BEA release 25 Nov 2026"
+    "reference": "Nov 2026",
+    "dateLabel": "BEA release 23 Dec 2026"
    },
-   "actual": {
-    "headline_mm": 0.32,
-    "core_mm": 0.29,
-    "quality": "V",
-    "note": "BEA release: derived (d) from FRED PCEPI / PCEPILFE index levels: headline 0.32, core 0.29 m/m SA. Error vs B2 nowcast: +0.03 / +0.04 pp (d)."
-   },
+   "actual": null,
    "card_notes": [
-    "SEALED 23 Nov 2026 08:28 Zurich, stage B2: 0.346 / 0.330 % m/m, local hash chain, SHA a4a0693f… (d).",
-    "Unrounded: headline 0.3461, core 0.3302. y/y derived (d): headline 3.85, core 3.28.",
-    "Actual (BEA; d from FRED index levels): headline 0.32, core 0.29. Error vs B2: +0.03 / +0.04 pp (d)."
+    "SEALED 13 Dec 2026 14:48 Zurich, stage B1: 0.093 / 0.280 % m/m, local hash chain pce:2026-11:B1, chain seq 000007, SHA ff2e0352… (d). y/y not robust (ALFRED ends Sep 2026).",
+    "Unrounded: headline 0.0925, core 0.2795. y/y derived (d): headline 3.73, core 3.39; NOT robust (seal robust flag False: ALFRED cross-check incomplete)."
    ],
    "page_url": "../",
    "page_label": "Main nowcast page",
-   "cardCaption": "Stage B2 (post-CPI, post-PPI) · SEALED"
+   "cardCaption": "Stage B1 · SEALED · y/y not robust (ALFRED ends Sep 2026)"
   },
   {
    "id": "ppi-nowcast",
    "category": "inflation",
    "variable": "US PPI final demand / FD less foods & energy, m/m SA (research nowcast)",
-   "value": "0.45 / 0.30",
+   "value": "-0.12 / 0.27",
    "unit": "%",
    "quality": "d",
-   "status": "Auditor YELLOW (12 Nov) — Sealed research nowcast, stage B1, not signed off / no B2",
-   "period": "Oct 2026",
+   "status": "status not audited — Sealed research nowcast, stage B1",
+   "period": "Nov 2026",
    "interval": "–",
    "prior": "–",
-   "source": "Inflation Nowcasts page, NOWCAST_DATA (inline on the live page)",
-   "as_of": "SEALED 11 Nov 2026 09:44 Zurich, stage B1",
-   "rationale": "SEALED 11 Nov 2026 09:44 Zurich, stage B1; local hash chain, SHA daddf981… (d). Research nowcast, not an official forecast. BLS release: 13 Nov 2026 14:30 Zurich (V). y/y not modelled.",
+   "source": "Own PPI nowcast, sealed ppi_us:2026-11, chain seq 000003, SHA 9828aeb5… (local hash chain)",
+   "as_of": "SEALED 13 Dec 2026 14:51 Zurich, stage B1",
+   "rationale": "SEALED 13 Dec 2026 14:51 Zurich, stage B1; local hash chain ppi_us:2026-11, chain seq 000003, SHA 9828aeb5… (d). Status not audited. Research nowcast, not an official forecast. BLS release: 15 Dec 2026 (V). y/y not modelled.",
    "headline": false,
    "kpi_group": "inflation_nowcast",
    "kpi_label": "PPI",
@@ -161,32 +155,24 @@
    "core_label": "FD less foods & energy",
    "nowcast": {
     "headline": {
-     "mm": 0.45,
+     "mm": -0.116,
      "yy": null
     },
     "core": {
-     "mm": 0.3,
+     "mm": 0.273,
      "yy": null
     }
    },
    "status_flag": "YELLOW",
-   "status_label": "Auditor YELLOW, not signed off",
-   "status_note": "Sealed research nowcast, stage B1, Auditor rating YELLOW (12 Nov), not signed off / no B2",
+   "status_label": "status not audited, stage B1",
+   "status_note": "Sealed research nowcast, stage B1 (ppi_us:2026-11, chain seq 000003, SHA 9828aeb5…), status not audited",
    "release": {
-    "reference": "Oct 2026",
-    "dateLabel": "BLS release 13 Nov 2026"
+    "reference": "Nov 2026",
+    "dateLabel": "BLS release 15 Dec 2026"
    },
-   "actual": {
-    "headline_mm": 0.3,
-    "core_mm": 0.33,
-    "quality": "V",
-    "note": "BLS first release (13 Nov 2026): final demand +0.3% m/m SA (V); FD less foods & energy +0.33% (d, from index levels); FD less foods, energy & trade +0.5% (V). 12-month final demand 6.5% NSA (V)."
-   },
+   "actual": null,
    "card_notes": [
-    "SEALED 11 Nov 2026 09:44 Zurich, stage B1; local hash chain, SHA daddf981… (d). Research nowcast, not an official forecast.",
-    "Unrounded: final demand 0.446 (80% band 0.02 … 1.00), core FD 0.305 (band 0.00 … 0.80), FD ex food, energy & trade 0.305 (band 0.11 … 0.68) (d). Stage A (pre-CPI): FD 0.48, core 0.33.",
-    "BLS release: 13 Nov 2026 14:30 Zurich (V). y/y not modelled.",
-    "Actual (BLS 13 Nov, carried from the 13 Nov staff note): FD +0.3, FD less foods & energy +0.33 (d), less foods, energy & trade +0.5. Error vs nowcast: FD about −0.15 pp, core about +0.03 pp (d, rounded actual for FD)."
+    "SEALED 13 Dec 2026 14:51 Zurich, stage B1; local hash chain ppi_us:2026-11, chain seq 000003, SHA 9828aeb5… (d). Research nowcast, not an official forecast."
    ],
    "page_url": "../",
    "page_label": "Main nowcast page",
@@ -1241,36 +1227,34 @@
     "sealed": false
    },
    "PCE": {
-    "month": "2026-10",
-    "h": 0.346061023741248,
-    "c": 0.3302409052171201,
-    "stage": "B2"
+    "month": "2026-11",
+    "h": 0.09251392315988853,
+    "c": 0.27952453381937875,
+    "stage": "B1"
    },
    "PPI": {
-    "month": "2026-10",
-    "h": 0.44555892930915836,
-    "c": 0.3049669678734535
+    "month": "2026-11",
+    "h": -0.11647973023837806,
+    "c": 0.272624088514894
    }
   },
   "actuals": {
    "CPI": "2026-11",
    "UK": "2026-10",
-   "CH": "2026-11",
-   "PCE": "2026-10",
-   "PPI": "2026-10"
+   "CH": "2026-11"
   },
   "model_sources": {
    "model_pce": {
-    "file": "000004-a4a0693f183b075351a29e8aff6d65ccda81b45db200849f37bc63053f52076d.json",
-    "sha256": "a4a0693f183b0753",
+    "file": "000007-ff2e0352589c407f7406e3d2b9a7339a1f1cd213aa154d0ded913cef1fcf87b0.json",
+    "sha256": "ff2e0352589c407f",
     "sealed": true,
-    "month": "2026-10"
+    "month": "2026-11"
    },
    "model_ppi": {
-    "file": "000001-daddf981e3ee25bcc7dce20dda4361040dde11371e0f97b97375e96664245c51.json",
-    "sha256": "daddf981e3ee25bc",
+    "file": "000003-9828aeb57901e1c665109275bdaa467157d81688b35e82b8063599db82932fa7.json",
+    "sha256": "9828aeb57901e1c6",
     "sealed": true,
-    "month": "2026-10"
+    "month": "2026-11"
    }
   }
  },

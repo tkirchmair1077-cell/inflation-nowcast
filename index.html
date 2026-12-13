@@ -378,13 +378,13 @@ footer{margin:10px 0 48px}
     <div class="caveat" id="caveat">
       <h2>Datenlage und Quellen – Vorbehalte</h2>
       <ul>
-        <li><b>Model status.</b> US CPI nowcast: <b>YELLOW</b> – Auditor recheck pending, not validated for trading. PPI: <b>status not audited</b>. PCE stage B2: <b>Auditor GREEN</b>. Research output, no trade authorization.</li>
+        <li><b>Model status.</b> US CPI nowcast: <b>YELLOW</b> – Auditor recheck pending, not validated for trading. PPI: <b>status not audited</b>. PCE stage B1: <b>status not audited (Auditor review pending)</b>. Research output, no trade authorization.</li>
         <li><b>Seals.</b> The CPI, PPI and PCE seals are entries in a local append-only hash chain. They detect accidental edits but are not an external timestamp and do not protect against the owner rewriting the whole chain.</li>
         <li><b>CPI (Oct 2026).</b> Own model in mode «research provisional workaround», not certified: weights (Dec-2025 relative importance), seasonal factors and as-of cut-off stamps are workarounds (d). Auditor cross-check on 10 Nov (d): with Sep-2026 relative importance the same chain gives headline 0.307 instead of 0.348. Nowcast frozen 10 Nov 10:11 Zurich, before the BLS release (V as ledger record); BLS first release headline +0.4, core +0.3 (V).</li>
         <li><b>CPI y/y: n/a.</b> BLS could not publish a 12-month change for Oct 2026 (no Oct-2025 index) (V). Our analytical y/y (d: headline 4.06, core 2.87, interpolated base) is not official and not comparable, so it is not shown. Headline band withheld (sequential 80% coverage 4/6, d); core 80% band 0.17–0.48, actual inside (d).</li>
         <li><b>Consensus (U).</b> CPI only: Trading Economics consensus column, a substitute – not Bloomberg/Reuters (m/m 0.3 headline, 0.2 core, fetched 9 Nov). CPI y/y consensus and all consensus history: no data. PPI and PCE: no consensus shown.</li>
-        <li><b>PPI (Oct 2026), sealed 11 Nov 09:44 Zurich, stage B1 (post-CPI).</b> Final demand +0.446 (80% band 0.02…1.00), core FD +0.305 (−0.00…0.80), FD ex food, energy &amp; trade +0.305 (0.11…0.68) (d). BLS release 13 Nov (V). Only the CPI predictors are point-in-time tested; EIA, Brent, jet fuel, Henry Hub and equity inputs are latest-vintage, so it is not a full real-time test. Trade services is baseline-only and the largest error source. Backtest (26 CPI-first months 2024–26, d): RMSE final demand 0.367 / core 0.309 vs random walk 0.513 / 0.416. The 80% band covered only 73% of outcomes (nominal 80%): bands under-cover. Energy blocks are a statistical bridge that extrapolates beyond the training range. No y/y model. A refresh before release would be a separate, later record.</li>
-        <li><b>PCE (Oct 2026), sealed 23 Nov 2026 08:28 Zurich, stage B2; Auditor GREEN.</b> Headline +0.346 (80% band 0.213…0.479), derived y/y 3.85; core +0.330 (0.195…0.466), derived y/y 3.28 (d). Earlier stage records of the same month are kept as track record. BEA released Oct 2026 PCE on 25 Nov 2026; actual headline 0.32, core 0.29 m/m SA (d, derived from FRED index levels). The backtest uses latest-vintage CPI items and weights and BEA first releases as targets, not fully real-time; Oct/Nov 2025 are excluded. Backtest RMSE (d): B1 0.077 headline / 0.068 core (n=185); real-time BEA vintages 0.071 / 0.068 (n=154). Bands are exploratory with no coverage guarantee (B2 backtest coverage 0.78 / 0.79). y/y is derived (d) and the BEA Oct/Nov 2025 values may rest on estimates.</li>
+        <li><b>PPI (Nov 2026), sealed 13 Dec 2026 14:51 Zurich, stage B1.</b> Final demand -0.116 (80% band -0.54…0.43), core FD +0.273 (d). Status not audited; seal ppi_us:2026-11, chain seq 000003, SHA 9828aeb5…; BLS release 15 Dec 2026. Backtest and coverage notes: see the previous PPI record; text reset on month roll-over, to be reviewed by the specialist.</li>
+        <li><b>PCE (Nov 2026), sealed 13 Dec 2026 14:48 Zurich, stage B1; status not audited (Auditor review pending).</b> Headline +0.093 (80% band 0.007…0.178), derived y/y 3.73; core +0.280 (0.190…0.369), derived y/y 3.39 (d); NOT robust (seal robust flag False: ALFRED cross-check incomplete). Earlier stage records of the same month are kept as track record. The backtest uses latest-vintage CPI items and weights and BEA first releases as targets, not fully real-time; Oct/Nov 2025 are excluded. Backtest RMSE (d): B1 0.077 headline / 0.068 core (n=185); real-time BEA vintages 0.071 / 0.068 (n=154). Bands are exploratory with no coverage guarantee (B2 backtest coverage 0.78 / 0.79). y/y is derived (d) and the BEA Oct/Nov 2025 values may rest on estimates.</li>
         <li><b>Backtests.</b> CPI: 30 quasi-real-time targets Jan 2024–Sep 2026 (d, not certified), release timing of weights unknown (U), Oct–Dec 2025 missing; last point is the sealed Oct 2026 nowcast. PPI chart: 34 post-CPI targets Apr 2023–Sep 2026, pseudo-real-time, actuals = BLS first prints (V). PCE: per-month backtest series not available in the public files; RMSE stated only.</li>
         <li><b>No data:</b> nowcast evolution/path (history not archived), CPI and PPI y/y nowcasts, PCE per-month backtest series, consensus history. The former simulated «Refresh» button was removed because it would have altered real figures.</li>
         <li><b>Not shown on purpose:</b> licensed third-party shadow indicators (used-car and rent data; internal research use only), internal or licensed benchmark and consensus comparisons, any broker-sourced content, and EA HICP (model status RED, not validated – this page covers the US only).</li>
@@ -430,16 +430,16 @@ const NOWCAST_DATA = {
   "title": "Inflation Nowcasts",
   "isPlaceholder": false,
   "banner": "Model status YELLOW – Auditor recheck pending, not validated for trading",
-  "bannerSmall": "US CPI = YELLOW. PCE stage B2: Auditor GREEN. PPI: status not audited. Research output only – no trade authorization. Figures labelled V (verified), U (unverified), (d) (own calculation).",
-  "asOf": "2026-11-23T08:28:59.430356+01:00",
-  "asOfNote": "CPI Dec nowcast pending · PCE sealed 23 Nov 2026 · PPI sealed 11 Nov 2026",
-  "targetMonth": "Oct 2026",
+  "bannerSmall": "US CPI = YELLOW. PCE stage B1: status not audited (Auditor review pending). PPI: status not audited. Research output only – no trade authorization. Figures labelled V (verified), U (unverified), (d) (own calculation).",
+  "asOf": "2026-12-13T14:51:39.855670+01:00",
+  "asOfNote": "CPI Dec nowcast pending · PCE sealed 13 Dec 2026 · PPI sealed 13 Dec 2026",
+  "targetMonth": "PCE/PPI Nov 2026; CPI card Dec 2026 (nowcast pending)",
   "freshness": {
    "greenMaxHours": 6,
    "amberMaxHours": 24
   },
   "hitTolerancePP": 0.1,
-  "source": "Inflation Nowcast Specialist research outputs (CPI: sealed freeze us:2026-10 + score; PPI: sealed 11 Nov, SHA daddf981…; PCE: B2 sealed 23 Nov, SHA a4a0693f… (B1 11 Nov, SHA de1e6c24…); local hash chains) · BLS CPI first release USDL-26-1685",
+  "source": "Inflation Nowcast Specialist research outputs (CPI: sealed freeze us:2026-11, chain seq 000005, SHA 3575e90a… + score seq 000006; root CPI card target Dec 2026 (no model nowcast yet); PPI: sealed ppi_us:2026-11, chain seq 000003, SHA 9828aeb5…; PCE: sealed pce:2026-11:B1, chain seq 000007, SHA ff2e0352…; local hash chains) · BLS CPI Nov 2026 first release USDL-26-1764",
   "refresh": {
    "schema": 1,
    "nowcast": {
@@ -450,36 +450,34 @@ const NOWCAST_DATA = {
      "sealed": false
     },
     "PCE": {
-     "month": "2026-10",
-     "h": 0.346061023741248,
-     "c": 0.3302409052171201,
-     "stage": "B2"
+     "month": "2026-11",
+     "h": 0.09251392315988853,
+     "c": 0.27952453381937875,
+     "stage": "B1"
     },
     "PPI": {
-     "month": "2026-10",
-     "h": 0.44555892930915836,
-     "c": 0.3049669678734535
+     "month": "2026-11",
+     "h": -0.11647973023837806,
+     "c": 0.272624088514894
     }
    },
    "actuals": {
     "CPI": "2026-11",
     "UK": "2026-10",
-    "CH": "2026-11",
-    "PCE": "2026-10",
-    "PPI": "2026-10"
+    "CH": "2026-11"
    },
    "model_sources": {
     "model_pce": {
-     "file": "000004-a4a0693f183b075351a29e8aff6d65ccda81b45db200849f37bc63053f52076d.json",
-     "sha256": "a4a0693f183b0753",
+     "file": "000007-ff2e0352589c407f7406e3d2b9a7339a1f1cd213aa154d0ded913cef1fcf87b0.json",
+     "sha256": "ff2e0352589c407f",
      "sealed": true,
-     "month": "2026-10"
+     "month": "2026-11"
     },
     "model_ppi": {
-     "file": "000001-daddf981e3ee25bcc7dce20dda4361040dde11371e0f97b97375e96664245c51.json",
-     "sha256": "daddf981e3ee25bc",
+     "file": "000003-9828aeb57901e1c665109275bdaa467157d81688b35e82b8063599db82932fa7.json",
+     "sha256": "9828aeb57901e1c6",
      "sealed": true,
-     "month": "2026-10"
+     "month": "2026-11"
     }
    }
   }
@@ -487,7 +485,7 @@ const NOWCAST_DATA = {
  "explanations": {
   "measures": "Each nowcast is a model estimate of the next official monthly price-index change (m/m, seasonally adjusted) built from component inputs before the agency publishes. CPI and PPI are our own research models, labelled (d). All model figures are own calculations (d).",
   "headlineVsCore": "Headline covers all items including food and energy; core excludes them and is the cleaner read on trend. For PPI, core here is final demand less foods and energy.",
-  "narrative": "CPI Oct 2026: BLS published headline +0.4% and core +0.3% m/m on 10 Nov (V). Our nowcast, frozen before the release, was +0.35 / +0.33 (d); the energy leg added 0.08pp. PPI Oct 2026 (BLS release 13 Nov): our sealed final-demand nowcast is +0.45% (core +0.30%), with the energy block the largest contributor (0.17pp, d). PCE Oct 2026 (BEA release 25 Nov): sealed stage-B1 nowcast +0.41% headline and +0.40% core, services contributing 0.27pp (d). CPI, PPI and PCE seals are local hash-chain records."
+  "narrative": "CPI Nov 2026 (BLS release 10 Dec 2026): first release headline -0.083% and core +0.245% m/m SA (d, derived from index levels; BLS published -0.1% / +0.2%). Our nowcast, frozen before the release (us:2026-11, seq 000005), was +0.092 / +0.302 (d). Root CPI card target Dec 2026: no model nowcast yet (pending). PPI Nov 2026 (BLS release 15 Dec 2026): sealed final-demand nowcast -0.116% (core +0.273%), energy the largest block contribution (-0.37 pp, d); seal ppi_us:2026-11, chain seq 000003, SHA 9828aeb5…. PCE Nov 2026 (BEA release 23 Dec 2026): sealed stage-B1 nowcast +0.093% headline and +0.280% core, services the largest group contribution (+0.22 pp, d); seal pce:2026-11:B1, chain seq 000007, SHA ff2e0352…. CPI, PPI and PCE seals are local hash-chain records."
  },
  "evolution": {
   "dates": [],
@@ -504,26 +502,26 @@ const NOWCAST_DATA = {
     "note": "Auditor recheck pending, not validated for trading"
    },
    "release": {
-    "reference": "Oct 2026",
-    "dateLabel": "BLS first release 10 Nov 2026"
+    "reference": "Nov 2026 (scored)",
+    "dateLabel": "BLS first release 10 Dec 2026"
    },
    "nowcast": {
     "headline": {
-     "mm": 0.35,
+     "mm": 0.092,
      "yy": null
     },
     "core": {
-     "mm": 0.33,
+     "mm": 0.302,
      "yy": null
     }
    },
    "consensus": {
     "headline": {
-     "mm": 0.3,
+     "mm": null,
      "yy": null
     },
     "core": {
-     "mm": 0.2,
+     "mm": null,
      "yy": null
     }
    },
@@ -982,27 +980,27 @@ const NOWCAST_DATA = {
     {
      "name": "Core (ex food & energy)",
      "weight": 79.919,
-     "mm": 0.3262,
-     "contrib": 0.2607
+     "mm": 0.3015,
+     "contrib": 0.241
     },
     {
      "name": "Food",
      "weight": 13.698,
-     "mm": 0.048,
-     "contrib": 0.0066
+     "mm": 0.4728,
+     "contrib": 0.0648
     },
     {
      "name": "Energy",
      "weight": 6.383,
-     "mm": 1.2605,
-     "contrib": 0.0805
+     "mm": -3.3438,
+     "contrib": -0.2134
     }
    ],
-   "cardCaption": "Realised vs nowcast · y/y n/a",
+   "cardCaption": "Nov 2026 scored: frozen nowcast vs actual · Dec 2026 nowcast pending (card above) · y/y n/a",
    "cardNotes": [
-    "Nowcast = own model, frozen 10 Nov 2026 10:11 Zurich before the release (d). Not certified.",
-    "BLS first release (10 Nov 2026): headline +0.4, core +0.3 m/m SA (V). y/y n/a: BLS could not publish 12-month change (no Oct-2025 index) (V).",
-    "Error vs unrounded actual (0.350 / 0.296): headline -0.003pp, core +0.030pp (d). Consensus 0.3 / 0.2 = Trading Economics substitute (U)."
+    "Nowcast = own model, frozen 8 Dec 2026 09:14 Zurich before the release (d); freeze us:2026-11, chain seq 000005, SHA 3575e90a…. Not certified.",
+    "BLS first release (10 Dec 2026): headline -0.083, core +0.245 m/m SA (d, derived from index levels; BLS published -0.1 / +0.2); score chain seq 000006.",
+    "Error vs actual (nowcast − actual): headline +0.175 pp, core +0.057 pp (d). Unrounded frozen nowcast 0.0923 / 0.3015. Consensus: n/a."
    ],
    "contribNote": "Core, food and energy legs of the frozen nowcast; weights = Dec-2025 relative importance, held fixed (d). Contributions sum to the headline nowcast.",
    "backtestNote": "30 quasi-real-time targets Jan 2024–Sep 2026 (d, not certified) plus the sealed Oct 2026 nowcast. Months Oct–Dec 2025 are absent (no Oct-2025 CPI index). Actuals = first release (ALFRED-derived, d; Oct 2026 from BLS). y/y and consensus history: no data."
@@ -1012,22 +1010,22 @@ const NOWCAST_DATA = {
    "fullName": "US PCE price index",
    "coreLabel": "Core PCE (ex food & energy)",
    "status": {
-    "flag": "GREEN",
-    "label": "Auditor GREEN, stage B2",
-    "note": "Sealed research nowcast, stage B2, Auditor sign-off GREEN. Research estimate, not validated for trading."
+    "flag": "YELLOW",
+    "label": "status not audited (Auditor review pending), stage B1",
+    "note": "Sealed research nowcast, stage B1 (pce:2026-11:B1, chain seq 000007, SHA ff2e0352…), status not audited (Auditor review pending). Research estimate, not validated for trading."
    },
    "release": {
-    "reference": "Oct 2026",
-    "dateLabel": "BEA release 25 Nov 2026"
+    "reference": "Nov 2026",
+    "dateLabel": "BEA release 23 Dec 2026"
    },
    "nowcast": {
     "headline": {
-     "mm": 0.346,
-     "yy": 3.8537
+     "mm": 0.093,
+     "yy": 3.7337
     },
     "core": {
-     "mm": 0.33,
-     "yy": 3.2786
+     "mm": 0.28,
+     "yy": 3.3888
     }
    },
    "consensus": {
@@ -1078,21 +1076,21 @@ const NOWCAST_DATA = {
    "contributors": [
     {
      "name": "Services",
-     "weight": 69.0,
+     "weight": 68.8,
      "mm": null,
-     "contrib": 0.206
-    },
-    {
-     "name": "Nondurable goods",
-     "weight": 20.2,
-     "mm": null,
-     "contrib": 0.107
+     "contrib": 0.219
     },
     {
      "name": "Durable goods",
      "weight": 10.8,
      "mm": null,
-     "contrib": 0.036
+     "contrib": -0.004
+    },
+    {
+     "name": "Nondurable goods",
+     "weight": 20.4,
+     "mm": null,
+     "contrib": -0.119
     },
     {
      "name": "Fisher gap (formula term)",
@@ -1101,14 +1099,14 @@ const NOWCAST_DATA = {
      "contrib": -0.003
     }
    ],
-   "cardCaption": "Stage B2 (post-CPI, post-PPI) · SEALED",
+   "cardCaption": "Stage B1 · SEALED · y/y not robust (ALFRED ends Sep 2026)",
    "cardNotes": [
-    "SEALED 23 Nov 2026 08:28 Zurich, stage B2; local hash chain, SHA a4a0693f… (d). Not certified, not an official forecast.",
-    "Unrounded: headline 0.3461 (80% band 0.213 … 0.479), core 0.3302 (band 0.195 … 0.466). y/y derived (d): headline 3.85, core 3.28.",
-    "Actual (BEA, released 25 Nov 2026; derived (d) from FRED PCEPI/PCEPILFE index levels): headline 0.32, core 0.29 % m/m SA. Error vs B2: headline +0.03 pp, core +0.04 pp (d)."
+    "SEALED 13 Dec 2026 14:48 Zurich, stage B1; local hash chain pce:2026-11:B1, chain seq 000007, SHA ff2e0352… (d). Not certified, not an official forecast.",
+    "Unrounded: headline 0.0925 (80% band 0.007 … 0.178), core 0.2795 (band 0.190 … 0.369). y/y derived (d): headline 3.73, core 3.39; NOT robust (seal robust flag False: ALFRED cross-check incomplete).",
+    "BEA release: 23 Dec 2026 (V)."
    ],
    "perfNote": "Backtest RMSE vs BEA first release (d): B1 headline 0.077 / core 0.068 (latest-vintage, n=185); real-time BEA vintages 0.071 / 0.068 (n=154). B2 80% band coverage in backtest: headline 0.78 / core 0.79 (target 0.80).",
-   "contribNote": "Services, nondurable and durable goods groups of the sealed stage-B2 nowcast (weights % of PCE, contributions pp, d); the small Fisher-formula term closes the sum. Component m/m is not published in the public report.",
+   "contribNote": "Services, nondurable and durable goods groups of the sealed stage-B1 nowcast (weights % of PCE, contributions pp, d); the small Fisher-formula term closes the sum. Component m/m is not published in the public report.",
    "backtestNoData": "backtest series not available (RMSE only: headline 0.077 / core 0.068, d)",
    "backtestNote": "per-month backtest series not in the public files; RMSE ~0.07pp, coverage ~0.82 (d)"
   },
@@ -1119,19 +1117,19 @@ const NOWCAST_DATA = {
    "status": {
     "flag": "UNAUDITED",
     "label": "Status not audited",
-    "note": "Sealed research nowcast, not audited"
+    "note": "Sealed research nowcast (ppi_us:2026-11, chain seq 000003, SHA 9828aeb5…), status not audited; BLS release 15 Dec 2026"
    },
    "release": {
-    "reference": "Oct 2026",
-    "dateLabel": "BLS release 13 Nov 2026"
+    "reference": "Nov 2026",
+    "dateLabel": "BLS release 15 Dec 2026"
    },
    "nowcast": {
     "headline": {
-     "mm": 0.446,
+     "mm": -0.116,
      "yy": null
     },
     "core": {
-     "mm": 0.305,
+     "mm": 0.273,
      "yy": null
     }
    },
@@ -1638,53 +1636,52 @@ const NOWCAST_DATA = {
    "contributors": [
     {
      "name": "Foods",
-     "weight": 5.201,
-     "mm": 0.1449,
-     "contrib": 0.0075
+     "weight": 5.258,
+     "mm": 0.2019,
+     "contrib": 0.0106
     },
     {
      "name": "Energy",
-     "weight": 6.54,
-     "mm": 2.5821,
-     "contrib": 0.1689
+     "weight": 6.433,
+     "mm": -5.7177,
+     "contrib": -0.3678
     },
     {
      "name": "Goods ex food & energy",
-     "weight": 18.282,
-     "mm": 0.318,
-     "contrib": 0.0581
+     "weight": 18.318,
+     "mm": 0.3659,
+     "contrib": 0.067
     },
     {
      "name": "Trade services",
-     "weight": 19.433,
-     "mm": 0.3051,
-     "contrib": 0.0593
+     "weight": 19.391,
+     "mm": 0.3818,
+     "contrib": 0.074
     },
     {
      "name": "Transportation & warehousing",
-     "weight": 5.29,
-     "mm": 0.9498,
-     "contrib": 0.0502
+     "weight": 5.39,
+     "mm": -0.2849,
+     "contrib": -0.0154
     },
     {
      "name": "Other services (ex trade, transport)",
-     "weight": 42.661,
-     "mm": 0.2132,
-     "contrib": 0.091
+     "weight": 42.575,
+     "mm": 0.2449,
+     "contrib": 0.1043
     },
     {
      "name": "Construction",
-     "weight": 2.593,
-     "mm": 0.4067,
-     "contrib": 0.0105
+     "weight": 2.634,
+     "mm": 0.4084,
+     "contrib": 0.0108
     }
    ],
    "cardCaption": "Stage B1 (post-CPI) · SEALED · y/y n/a",
    "cardNotes": [
-    "SEALED 11 Nov 2026 09:44 Zurich, stage B1; local hash chain, SHA daddf981… (d). Research nowcast, not an official forecast.",
-    "Unrounded: final demand 0.446 (80% band 0.02 … 1.00), core FD 0.305 (band -0.00 … 0.80), FD ex food, energy & trade 0.305 (band 0.11 … 0.68) (d).",
-    "BLS release: 13 Nov 2026 (V). y/y not modelled.",
-    "Actual: BLS (derived (d) from FRED PPIFIS/PPIFES): final demand +0.35, core +0.33 % m/m SA."
+    "SEALED 13 Dec 2026 14:51 Zurich, stage B1; local hash chain ppi_us:2026-11, chain seq 000003, SHA 9828aeb5… (d). Research nowcast, not an official forecast.",
+    "Unrounded: final demand -0.116 (80% band -0.54 … 0.43), core FD 0.273 (band -0.04 … 0.77), FD ex food, energy & trade 0.242 (band 0.05 … 0.61) (d).",
+    "BLS release: 15 Dec 2026 (V). y/y not modelled."
    ],
    "perfNote": "Backtest RMSE 2024-01…2026-09, 26 CPI-first months, vs BLS first prints (d): final demand 0.367 (random walk 0.513), core 0.309 (0.416). 80% band coverage 0.73 (nominal 0.80: bands under-cover).",
    "contribNote": "Seven final-demand blocks, stage B1; weights = relative importance price-updated with the as-seen path (d). Contributions sum to the headline nowcast.",
@@ -1809,7 +1806,7 @@ function renderHeader(){
   const m=data.meta;
   $('hdrTitle').textContent=m.title||'Inflation Nowcasts';
   $('hdrSub').textContent='US CPI · PCE · PPI · reference month '+m.targetMonth;
-  $('lastUpdate').textContent='CPI Dec nowcast pending · PCE sealed 23 Nov 2026 · PPI sealed 11 Nov 2026, Europe/Zurich';
+  $('lastUpdate').textContent='CPI Dec nowcast pending · PCE sealed 13 Dec 2026 · PPI sealed 13 Dec 2026, Europe/Zurich';
   const b=$('banner');
   if(m.banner){b.style.display='';b.innerHTML=esc(m.banner)+(m.bannerSmall?'<small>'+esc(m.bannerSmall)+'</small>':'')}else b.style.display='none';
   $('srcLine').textContent='Data source: '+dataSource+(m.source?' · '+m.source:'')+' · Charts: Chart.js 4 via CDN.';
@@ -1984,7 +1981,7 @@ function renderConsTable(){
     html+='<tr class="group"><td colspan="10">'+esc(s.label)+' · '+esc(s.release.reference)+' <span class="badge '+esc(s.status.flag)+'" style="margin-left:8px;text-transform:none;letter-spacing:0">'+esc(s.status.label)+'</span></td></tr>';
     ['headline','core'].forEach(m=>{
       const n=s.nowcast[m],c=s.consensus[m],dm=diff(n.mm,c.mm),dy=diff(n.yy,c.yy),st=btStats(k,m,'mm');
-      html+='<tr><td class="l">'+(m==='core'?'Core':'Headline')+'</td><td><b>'+(n.mm==null?'no nowcast':fmt(n.mm))+'</b></td><td>'+fmt(c.mm)+'</td><td class="'+dcls(dm)+'"><b>'+sgn(dm)+'</b></td><td>'+fmt(n.yy,1)+'</td><td>'+fmt(c.yy,1)+'</td><td class="'+dcls(dy)+'">'+sgn(dy,1)+'</td><td>'+sgn(st.nowcast.bias)+'</td><td>'+pct(st.nowcast.hit)+'</td><td>'+pct(st.consensus.hit)+'</td></tr>'});
+      html+='<tr><td class="l">'+(m==='core'?'Core':'Headline')+'</td><td><b>'+(n.mm==null?'no nowcast':fmt(n.mm))+'</b></td><td>'+fmt(c.mm)+'</td><td class="'+dcls(dm)+'"><b>'+sgn(dm)+'</b></td><td>'+fmt(n.yy,1)+(k==='PCE'&&n.yy!=null&&String(s.cardCaption||'').indexOf("y/y not robust (ALFRED ends Sep 2026)")>=0?' <span class=tag>'+esc("y/y not robust (ALFRED ends Sep 2026)")+'</span>':'')+'</td><td>'+fmt(c.yy,1)+'</td><td class="'+dcls(dy)+'">'+sgn(dy,1)+'</td><td>'+sgn(st.nowcast.bias)+'</td><td>'+pct(st.nowcast.hit)+'</td><td>'+pct(st.consensus.hit)+'</td></tr>'});
   });
   html+='</tbody></table><div class="cap-line" style="padding:0 12px 4px">Diff = nowcast − consensus; green = below, red = above; – = no data. Consensus = Trading Economics substitute (U), CPI m/m only. Bias (d) = mean nowcast − actual over the backtest targets above; hit rates need consensus history (no data). y/y: n/a.</div>';
   $('consTbl').innerHTML=html;
