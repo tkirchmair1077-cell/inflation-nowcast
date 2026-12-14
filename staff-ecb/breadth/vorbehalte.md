@@ -1,4 +1,4 @@
-# Datenlage und Quellen – Vorbehalte
+# Data and sources – caveats
 
 This is a research prototype. It is not sealed and is not a trade input. Official indexes and weights are **V**. Shares, diffusion and z-scores are authors' calculations **(d)**. Judgement is marked **(j)**. Unverified items are **U**. Missing official values are **n/a**. Nothing here is a recommendation.
 
