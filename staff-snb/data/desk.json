@@ -108,16 +108,16 @@
       "id": "conf-10y",
       "category": "policy",
       "variable": "Ten-year Confederation spot yield",
-      "value": "0.565",
+      "value": "0.492",
       "unit": "%",
       "quality": "V",
       "status": "official SNB print",
-      "period": "10 Dec 2026",
+      "period": "11 Dec 2026",
       "interval": "–",
-      "prior": "0.569% on 9 Dec 2026",
-      "source": "SNB current-rates Excel, 10 Dec 2026 (interestRates.xlsx, column R10)",
-      "as_of": "10 Dec 2026",
-      "rationale": "Down 0.4 bp (d) from 0.569% on 9 Dec 2026; up from 0.524% on 12 Nov 2026 and 0.589% on 27 Nov 2026 (V: same file). Market pricing was checked internally from a licensed source; levels are not shown."
+      "prior": "0.565% on 10 Dec 2026",
+      "source": "SNB current-rates Excel, 11 Dec 2026 (interestRates.xlsx, column R10)",
+      "as_of": "11 Dec 2026",
+      "rationale": "Down 7.3 bp (d) from 0.565% on 10 Dec 2026; also below 0.524% on 12 Nov 2026 (−3.2 bp, d) and 0.589% on 27 Nov 2026 (−9.7 bp, d) (V: same file). Market pricing was checked internally from a licensed source; levels are not shown."
     },
     {
       "id": "cpi-oct",
@@ -648,7 +648,7 @@
     "data_as_of": "2026-12-10",
     "commentary_as_of": "10 Dec 2026 ~11:45",
     "stamp": "Data as of 10 Dec 2026 (release 09:30, V); commentary 10 Dec 2026 ~11:45",
-    "latest": "R10 0.565 on 2026-12-10 (V); SARON -0.04 on 2026-11-30 (V); sight deposits CHF 460,012 mn (460.0 bn) on 2026-12-04 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
+    "latest": "R10 0.492 on 2026-12-11 (V); SARON -0.04 on 2026-11-30 (V); sight deposits CHF 460,012 mn (460.0 bn) on 2026-12-04 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
     "obs_as_of": "2026-12-10"
   }
 }
