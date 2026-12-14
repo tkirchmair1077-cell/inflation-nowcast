@@ -16,4 +16,4 @@ A separate comparison panel of Australia, New Zealand and Canada is in `comparis
 
 Credit and licence: see `credit.md`.
 
-«Datenlage und Quellen – Vorbehalte»: see `vorbehalte.md`.
+«Data and sources – caveats»: see `vorbehalte.md`.

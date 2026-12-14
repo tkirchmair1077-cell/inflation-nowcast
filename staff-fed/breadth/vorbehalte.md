@@ -1,4 +1,4 @@
-# Datenlage und Quellen – Vorbehalte
+# Data and sources – caveats
 
 This is a research prototype. It is not sealed and is not a trade input. Official indexes and weights are **V**. Shares, diffusion and z-scores are authors' calculations **(d)**. Judgement is marked **(j)**. Unverified items are **U**. Missing official values are **n/a**. Nothing here is a recommendation.
 
@@ -10,7 +10,7 @@ The comparison panel on this desk (Australia, New Zealand, Canada) uses official
 
 Licence: BLS public-domain status was not verified from a licence file in the Research Manager snapshots (U). Credits for Australia, New Zealand and Canada were verified against the licence files in those snapshots.
 
-# Datenlage und Quellen – Vorbehalte
+# Data and sources – caveats
 
 This is a research prototype. It is not sealed and is not a trade input. Official indexes and weights are **V**. Shares, diffusion and z-scores are authors' calculations **(d)**. Judgement is marked **(j)**. Unverified items are **U**. Missing official values are **n/a**. Nothing here is a recommendation.
 
