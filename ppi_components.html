@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US PPI components – Nov 2026 nowcast (research, status not audited)</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --surface-2:#f9fafc; --border:#e2e7ee; --border-strong:#cfd7e2;
+  --text:#0f1c30; --text-2:#56657c; --text-3:#8391a6; --grid:#e8ecf2;
+  --navy:#14305a; --navy-ink:#ffffff; --accent:#2f5d9e;
+  --green:#2e8b5a; --green-bg:#e7f4ec; --red:#c4514c; --red-bg:#fbebea; --amber:#a9741a; --amber-bg:#fdf2d9; --neutral-bg:#eef1f5;
+  --c-actual:#14305a; --c-nowcast:#3d85c6; --c-cons:#94a3b8;
+  --s-cpi:#1f4e8c; --s-pce:#2a9d8f; --s-ppi:#c08a2e;
+  --shadow:0 1px 2px rgba(15,28,48,.04);
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0a111e; --surface:#111a2b; --surface-2:#0e1626; --border:#223149; --border-strong:#2f4262;
+  --text:#e5ebf4; --text-2:#9aabc3; --text-3:#6f819b; --grid:#1d2a40;
+  --navy:#3d6cb3; --navy-ink:#ffffff; --accent:#7ba5e6;
+  --green:#4cc08a; --green-bg:#12301f; --red:#ec7b76; --red-bg:#3a1a1a; --amber:#e3b25a; --amber-bg:#33280f; --neutral-bg:#18233a;
+  --c-actual:#dbe6f6; --c-nowcast:#5fb0f2; --c-cons:#7d8da6;
+  --s-cpi:#6f9fe6; --s-pce:#4fc4b4; --s-ppi:#e0aa52;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+/* Header */
+header.top{position:sticky;top:44px;z-index:20;background:var(--surface);border-bottom:1px solid var(--border)}
+.top-inner{display:flex;align-items:center;gap:20px;padding:14px 28px;max-width:1360px;margin:0 auto;flex-wrap:wrap}
+.brand{flex:1 1 260px;min-width:220px}
+.brand h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em;color:var(--text)}
+.brand .sub{color:var(--text-2);font-size:12.5px;margin-top:2px}
+.meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--text-2);font-size:12.5px}
+.meta .lbl{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.meta .val{color:var(--text);font-weight:550}
+.fresh{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--text-3);flex:none;box-shadow:0 0 0 3px rgba(128,140,160,.18)}
+.dot.green{background:var(--green);box-shadow:0 0 0 3px rgba(46,139,90,.18)}
+.dot.amber{background:#d9a21b;box-shadow:0 0 0 3px rgba(217,162,27,.2)}
+.dot.red{background:var(--red);box-shadow:0 0 0 3px rgba(196,81,76,.2)}
+.actions{display:flex;align-items:center;gap:10px}
+button{font:inherit;cursor:pointer}
+.btn-primary{background:var(--navy);color:var(--navy-ink);border:1px solid transparent;border-radius:8px;padding:10px 18px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:9px;transition:filter .15s}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-primary:disabled{opacity:.75;cursor:progress}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border-strong);border-radius:8px;padding:9px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn-ghost:hover{background:var(--neutral-bg)}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
+.loading .spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Banner */
+.banner{background:var(--amber-bg);border-bottom:1px solid var(--amber);color:var(--amber);font-weight:700;letter-spacing:.04em;text-align:center;padding:9px 16px;font-size:13px}
+.banner small{font-weight:500;letter-spacing:0;margin-left:8px;opacity:.9}
+/* Layout */
+main{padding:32px 0 20px}
+section{margin-bottom:44px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-2);font-weight:650}
+.sec-head .hint{color:var(--text-3);font-size:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:20px}
+.card h3{margin:0;font-size:15px;font-weight:620}
+.card .sub{color:var(--text-2);font-size:12px}
+/* Overview cards */
+.ov-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.ov-title{display:flex;flex-direction:column}
+.ov-title b{font-size:18px;letter-spacing:-.01em}
+.ov-title span{font-size:12px;color:var(--text-2)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:650;padding:3px 9px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text-2);background:var(--neutral-bg);white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--text-3)}
+.badge.YELLOW{color:var(--amber);background:var(--amber-bg);border-color:transparent}.badge.YELLOW::before{background:#d9a21b}
+.badge.GREEN{color:var(--green);background:var(--green-bg);border-color:transparent}.badge.GREEN::before{background:var(--green)}
+.badge.RED{color:var(--red);background:var(--red-bg);border-color:transparent}.badge.RED::before{background:var(--red)}
+.ov-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;border-top:1px solid var(--border);padding-top:14px}
+.ov-col .k{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.ov-col .big{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.ov-col .big small{font-size:13px;font-weight:500;color:var(--text-2);margin-left:3px;letter-spacing:0}
+.ov-col .yy{color:var(--text-2);font-size:13px;margin-top:2px}
+.ov-col .yy b{color:var(--text);font-weight:600}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--neutral-bg);color:var(--text-2)}
+.chip.below{background:var(--green-bg);color:var(--green)}
+.chip.above{background:var(--red-bg);color:var(--red)}
+.spark-wrap{border-top:1px solid var(--border);margin-top:16px;padding-top:10px}
+.spark-wrap .cap{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:2px}
+.spark{position:relative;height:52px}
+.pulse{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:8px;padding:11px 16px;font-size:13px;color:var(--text)}
+.pulse b{font-weight:650}
+.legend-note{font-size:11.5px;color:var(--text-3);margin-top:8px}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+.sw.g{background:var(--green)}.sw.r{background:var(--red)}
+/* Controls */
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{background:transparent;border:0;padding:6px 13px;font-size:12.5px;color:var(--text-2);font-weight:550;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--neutral-bg)}
+.seg button.active{background:var(--navy);color:var(--navy-ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.chart-box{position:relative;height:360px}
+.chart-box.sm{height:300px}
+.chart-box.xs{height:360px}
+.bt-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px}
+.perf{border-left:1px solid var(--border);padding-left:22px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.perf .t{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.perf .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--border);padding-bottom:8px}
+.perf .row span{color:var(--text-2);font-size:12.5px}
+.perf .row b{font-size:19px;font-weight:650}
+.perf .row em{font-style:normal;font-size:11px;color:var(--text-3);margin-left:4px;font-weight:500}
+.perf .ref{font-size:11.5px;color:var(--text-3);line-height:1.5}
+.tag{font-size:10px;font-weight:700;color:var(--text-3);border:1px solid var(--border-strong);border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.cap-line{font-size:11.5px;color:var(--text-3);margin-top:8px}
+/* Explanations */
+.expl h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-2);margin-bottom:8px}
+.expl p{margin:0;color:var(--text);font-size:13.5px;line-height:1.6}
+/* Tables */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);font-weight:650;text-align:right;padding:8px 12px;border-bottom:1px solid var(--border-strong);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.top-move td{font-weight:650;background:var(--surface-2)}
+tr.group td{background:var(--surface-2);font-weight:650;color:var(--text-2);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:7px 12px}
+tfoot td{border-top:1px solid var(--border-strong);font-weight:650}
+.pos{color:var(--red)}.neg{color:var(--green)}.flat{color:var(--text-2)}
+.dir{font-size:12px;font-weight:600}
+.divbar{position:relative;width:150px;height:14px;margin-left:auto;background:linear-gradient(var(--border),var(--border)) center/1px 100% no-repeat}
+.divbar i{position:absolute;top:2px;height:10px;border-radius:2px}
+.divbar i.p{left:50%;background:var(--red)}
+.divbar i.n{right:50%;background:var(--green)}
+.cons-sum{margin-top:14px}
+/* Footer */
+footer{margin:10px 0 48px}
+.caveat{border:1px solid var(--amber);background:var(--amber-bg);border-radius:12px;padding:18px 22px;color:var(--text)}
+.caveat h2{margin:0 0 8px;font-size:15px;color:var(--amber);letter-spacing:.01em}
+.caveat ul{margin:0;padding-left:18px;font-size:13px;line-height:1.65}
+.caveat .fine{margin-top:10px;font-size:11.5px;color:var(--text-2)}
+.notice{color:var(--text-2);font-size:13px;display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:10px}
+/* Responsive */
+@media (max-width:1100px){
+  .grid3{grid-template-columns:minmax(0,1fr)}
+  .bt-grid{grid-template-columns:1fr}
+  .perf{border-left:0;border-top:1px solid var(--border);padding:16px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .perf .t,.perf .ref{grid-column:1/-1}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .top-inner{padding:12px 14px;gap:12px}
+  .brand h1{font-size:19px}
+  .meta{gap:14px;width:100%}
+  .actions{width:100%}.actions .btn-primary{flex:1;justify-content:center}
+  main{padding-top:22px}
+  .card{padding:16px}
+  .chart-box{height:280px}.chart-box.sm{height:280px}.chart-box.xs{height:370px}
+  .chip{white-space:normal;line-height:1.3}
+  .bt-grid{grid-template-columns:minmax(0,1fr)}
+  .ov-col .big{font-size:26px}
+  .perf{grid-template-columns:1fr}
+  .seg button{padding:6px 10px}
+  .controls{width:100%}
+  .banner small{display:block;margin:2px 0 0}
+}
+/* November 2026 US CPI current-month card */
+.cpi-nov{margin:0 0 18px;border-color:var(--amber);border-left:4px solid var(--amber)}
+.cpi-nov h3{flex:1 1 280px;min-width:0;font-size:18px;font-weight:650;letter-spacing:-.01em;line-height:1.35;color:var(--text)}
+.cpi-nov .ov-head{align-items:flex-start;flex-wrap:wrap}
+.cpi-nov-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border-top:1px solid var(--border);padding-top:14px}
+.cpi-nov .big{font-size:34px}
+.cpi-nov-meta{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--border);display:grid;gap:6px}
+.cpi-nov-meta div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:10px;align-items:baseline}
+.cpi-nov-meta dt{margin:0;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);font-weight:650}
+.cpi-nov-meta dd{margin:0;font-size:13.5px;color:var(--text);line-height:1.45}
+.cpi-nov-caveat{margin-top:14px;border:1px solid var(--amber);background:var(--amber-bg);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:var(--text);font-weight:600}
+@media (max-width:640px){
+  .cpi-nov-cols,.cpi-nov-meta div{grid-template-columns:minmax(0,1fr)}
+  .cpi-nov .big{font-size:28px}
+}
+</style>
+<style>#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}#sitenav a:hover{background:#1e293b}#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}</style>
+<style>
+.pc-wrap{padding:28px 0 20px}
+.pc-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pc-title h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+.pc-back{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--border-strong);border-radius:8px;padding:6px 12px}
+.pc-lead{color:var(--text-2);font-size:13px;margin:0 0 22px;max-width:1100px}
+.pc-card{margin-bottom:22px}
+.pc-card h2{margin:0 0 4px;font-size:15px;font-weight:620}
+.pc-card .sub{color:var(--text-2);font-size:12px;margin-bottom:12px}
+.pc-t{width:100%;border-collapse:collapse;font-size:13px}
+.pc-t th,.pc-t td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+.pc-t th:first-child,.pc-t td:first-child,.pc-t th.l,.pc-t td.l{text-align:left}
+.pc-t th{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;border-bottom:1px solid var(--border-strong);white-space:normal}
+.pc-t tr.sub td{background:var(--surface-2);font-weight:650}
+.pc-t tr.tot td{border-top:2px solid var(--border-strong);font-weight:700}
+.pc-t td.na{color:var(--red);font-weight:650}
+.pc-scroll{overflow-x:auto}
+.pc-recon{margin:12px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);font-size:13px;line-height:1.6}
+.pc-svg{width:100%;height:auto;display:block}
+.pc-svg text{fill:var(--text);font-size:12px;font-family:var(--font)}
+.pc-svg .ax{stroke:var(--border-strong)}
+.pc-svg .gr{stroke:var(--grid)}
+.pc-svg .b-goods{fill:var(--s-cpi)}.pc-svg .b-serv{fill:var(--s-pce)}.pc-svg .b-con{fill:var(--c-cons)}.pc-svg .b-sub{fill:var(--s-ppi)}.pc-svg .b-tot{fill:var(--navy)}
+.pc-svg text.mut{fill:var(--text-2);font-size:11px}
+.pc-note{font-size:12px;color:var(--text-2);margin-top:8px}
+</style>
+</head>
+<body>
+<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/" class="active" aria-current="page">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a></nav>
+<div class="banner" role="alert">RESEARCH · STATUS NOT AUDITED<small>Sealed model output, not validated for trading · internal staff page</small></div>
+<main class="wrap pc-wrap">
+  <div class="pc-title"><h1>US PPI final demand by component <span style="font-weight:500;color:var(--text-2);font-size:15px">· Nov 2026 nowcast (m/m, SA)</span></h1><a class="pc-back" href="index.html">← Nowcasts</a></div>
+  <p class="pc-lead">Seven final-demand blocks of seal <b>ppi_us:2026-11</b> (chain seq 000003, sealed 2026-12-13 14:51 CET (Europe/Zurich), stage B1, SHA 9828aeb5…). BLS release 2026-12-15 14:30 CET (Europe/Zurich). Block values are copied from the seal; goods and services subtotals are derived (d). y/y (d) uses the BLS index level of Oct 2026 (preliminary) and Nov 2025. Block bands for Nov are FEHLT (seal frozen); the first block bands come with the Dec run.</p>
+
+  <section class="card pc-card" id="blocks">
+    <h2>Block table</h2><div class="sub">Weights in % of final demand. “Price-updated weight” is the model weight for Nov 2026 (d); “static RI” is the BLS relative importance, Dec 2025 vintage, as carried in the seal. Contribution = weight × m/m nowcast.</div>
+    <div class="pc-scroll"><table class="pc-t" aria-label="PPI final demand block table">
+      <thead><tr><th class="l">Block</th><th class="l">BLS id (SA)</th><th>Price-updated weight, % (d)</th><th>Static RI, % (Dec 2025 vintage)</th><th class="l">Model</th><th>m/m nowcast, % (d)</th><th>y/y nowcast, % (d)</th><th>50% band, m/m</th><th>80% band, m/m</th><th>Contribution, pp (d)</th></tr></thead>
+      <tbody>
+<tr><td class="l">Foods</td><td class="l">WPSFD411</td><td>5.258</td><td>5.452</td><td class="l">SPEC3</td><td>0.202</td><td>1.81</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>0.0106</td></tr>
+<tr><td class="l">Energy</td><td class="l">WPSFD412</td><td>6.433</td><td>5.061</td><td class="l">ECc|OLS</td><td>−5.718</td><td>24.75</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>−0.3678</td></tr>
+<tr><td class="l">Goods less foods &amp; energy</td><td class="l">WPSFD413</td><td>18.318</td><td>18.515</td><td class="l">SPEC3</td><td>0.366</td><td>5.36</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>0.0670</td></tr>
+<tr class="sub"><td class="l">Final demand goods (subtotal)</td><td class="l">WPSFD41</td><td>30.010</td><td>n/a</td><td class="l">derived (d)</td><td>−0.967</td><td>8.35</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>−0.2902</td></tr>
+<tr><td class="l">Trade services (margins)</td><td class="l">WPSFD423</td><td>19.391</td><td>19.755</td><td class="l">SPEC3</td><td>0.382</td><td>5.93</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>0.0740</td></tr>
+<tr><td class="l">Transportation &amp; warehousing</td><td class="l">WPSFD422</td><td>5.390</td><td>4.857</td><td class="l">W2|RIDGE</td><td>−0.285</td><td>17.23</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>−0.0154</td></tr>
+<tr><td class="l">Services less trade, transp. &amp; warehousing</td><td class="l">WPSFD421</td><td>42.575</td><td>43.725</td><td class="l">S1|BLEND</td><td>0.245</td><td>3.16</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>0.1043</td></tr>
+<tr class="sub"><td class="l">Final demand services (subtotal)</td><td class="l">WPSFD42</td><td>67.356</td><td>n/a</td><td class="l">derived (d)</td><td>0.242</td><td>4.95</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>0.1630</td></tr>
+<tr><td class="l">Construction</td><td class="l">WPSFD43</td><td>2.634</td><td>2.634</td><td class="l">SPEC3</td><td>0.408</td><td>5.95</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>0.0108</td></tr>
+<tr class="tot"><td class="l">Final demand (headline)</td><td class="l">WPSFD4</td><td>100.000</td><td>100.000</td><td class="l">sum of blocks</td><td>−0.1165</td><td>5.97</td><td>−0.247 … 0.152</td><td>−0.540 … 0.433</td><td>−0.1165</td></tr>
+      </tbody></table></div>
+    <div class="pc-recon" id="recon"><b>Reconciliation.</b> Sum of the seven block contributions = <b>−0.1165 pp</b> = sealed headline final demand −0.1165 % m/m (difference 5.6e-17, d). Goods −0.2902 + services 0.1630 + construction 0.0108 = −0.1165 pp.<br>
+    Core: blocks excl. foods and energy, weight-normalised = <b>0.2726 %</b> = sealed FD less foods &amp; energy 0.2726 % m/m. Excl. trade services as well = <b>0.2419 %</b> = sealed FD less foods, energy &amp; trade 0.2419 % m/m (d).</div>
+  </section>
+
+  <section class="card pc-card" id="chart">
+    <h2>Contribution to the headline nowcast (pp)</h2><div class="sub">Energy is the dominant negative block; goods and services subtotals derived (d) from the seal.</div>
+    <svg class="pc-svg" viewBox="0 0 900 370" role="img" aria-label="Contribution of each final-demand block to the sealed Nov 2026 PPI headline nowcast, in percentage points">
+<line class="gr" x1="270.0" y1="22" x2="270.0" y2="340"/><text class="mut" x="270.0" y="358" text-anchor="middle">−0.45</text>
+<line class="gr" x1="354.3" y1="22" x2="354.3" y2="340"/><text class="mut" x="354.3" y="358" text-anchor="middle">−0.35</text>
+<line class="gr" x1="438.6" y1="22" x2="438.6" y2="340"/><text class="mut" x="438.6" y="358" text-anchor="middle">−0.25</text>
+<line class="gr" x1="522.9" y1="22" x2="522.9" y2="340"/><text class="mut" x="522.9" y="358" text-anchor="middle">−0.15</text>
+<line class="gr" x1="607.1" y1="22" x2="607.1" y2="340"/><text class="mut" x="607.1" y="358" text-anchor="middle">−0.05</text>
+<line class="gr" x1="691.4" y1="22" x2="691.4" y2="340"/><text class="mut" x="691.4" y="358" text-anchor="middle">0.05</text>
+<line class="gr" x1="775.7" y1="22" x2="775.7" y2="340"/><text class="mut" x="775.7" y="358" text-anchor="middle">0.15</text>
+<line class="gr" x1="860.0" y1="22" x2="860.0" y2="340"/><text class="mut" x="860.0" y="358" text-anchor="middle">0.25</text>
+<line class="ax" x1="649.3" y1="22" x2="649.3" y2="340"/>
+<text x="260" y="45" text-anchor="end" >Foods</text>
+<rect class="b-goods" x="649.3" y="33" width="8.9" height="18" rx="2"/>
+<text x="664.2" y="46" text-anchor="start" font-weight="600">0.0106</text>
+<text x="260" y="75" text-anchor="end" >Energy</text>
+<rect class="b-goods" x="339.2" y="63" width="310.0" height="18" rx="2"/>
+<text x="333.2" y="76" text-anchor="end" font-weight="600">−0.3678</text>
+<text x="260" y="105" text-anchor="end" >Goods less foods &amp; energy</text>
+<rect class="b-goods" x="649.3" y="93" width="56.5" height="18" rx="2"/>
+<text x="711.8" y="106" text-anchor="start" font-weight="600">0.0670</text>
+<text x="260" y="135" text-anchor="end" font-weight="700">Goods subtotal</text>
+<rect class="b-sub" x="404.7" y="123" width="244.6" height="18" rx="2"/>
+<text x="398.7" y="136" text-anchor="end" font-weight="600">−0.2902</text>
+<text x="260" y="165" text-anchor="end" >Trade services (margins)</text>
+<rect class="b-serv" x="649.3" y="153" width="62.4" height="18" rx="2"/>
+<text x="717.7" y="166" text-anchor="start" font-weight="600">0.0740</text>
+<text x="260" y="195" text-anchor="end" >Transportation &amp; warehousing</text>
+<rect class="b-serv" x="636.3" y="183" width="12.9" height="18" rx="2"/>
+<text x="630.3" y="196" text-anchor="end" font-weight="600">−0.0154</text>
+<text x="260" y="225" text-anchor="end" >Services less trade, transp. &amp; warehousing</text>
+<rect class="b-serv" x="649.3" y="213" width="87.9" height="18" rx="2"/>
+<text x="743.2" y="226" text-anchor="start" font-weight="600">0.1043</text>
+<text x="260" y="255" text-anchor="end" font-weight="700">Services subtotal</text>
+<rect class="b-sub" x="649.3" y="243" width="137.4" height="18" rx="2"/>
+<text x="792.6" y="256" text-anchor="start" font-weight="600">0.1630</text>
+<text x="260" y="285" text-anchor="end" >Construction</text>
+<rect class="b-con" x="649.3" y="273" width="9.1" height="18" rx="2"/>
+<text x="664.4" y="286" text-anchor="start" font-weight="600">0.0108</text>
+<text x="260" y="315" text-anchor="end" font-weight="700">Final demand (sum)</text>
+<rect class="b-tot" x="551.1" y="303" width="98.2" height="18" rx="2"/>
+<text x="545.1" y="316" text-anchor="end" font-weight="600">−0.1165</text>
+<text class="mut" x="565" y="369" text-anchor="middle">pp contribution to final demand m/m (SA)</text></svg>
+  </section>
+
+  <section class="card pc-card" id="backtest">
+    <h2>Block back-test (frozen v1, pseudo-real-time)</h2>
+    <div class="sub">RMSE in pp of block m/m vs BLS first prints, stage B1 (months where CPI was released before PPI). Confirmation 2024-01…2026-09 and selection 2019-02…2023-12, as in the frozen pre-registration v1 (excl. 2025-10/11). Coverage columns: share of block first prints inside the expanding out-of-sample 50% / 80% band over the confirmation months (n = 26); nominal 0.50 / 0.80 (d, rebuilt read-only from the frozen v1 raw tables). FEHLT = not in the frozen evaluation files; not computed.</div>
+    <div class="pc-scroll"><table class="pc-t" aria-label="Block back-test RMSE">
+      <thead><tr><th class="l">Block</th><th class="l">Chosen model</th><th>n conf.</th><th>RMSE conf. chosen</th><th>RMSE conf. SPEC3</th><th>RMSE conf. AR(1)</th><th>RMSE conf. random walk</th><th>n sel.</th><th>RMSE sel. chosen</th><th>RMSE sel. SPEC3</th><th>Share inside 50% band, conf.</th><th>Share inside 80% band, conf.</th></tr></thead>
+      <tbody>
+<tr><td class="l">Foods</td><td class="l">SPEC3</td><td>26</td><td>1.154</td><td>1.154</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>44</td><td>1.484</td><td>1.484</td><td>0.58</td><td>0.85</td></tr>
+<tr><td class="l">Energy</td><td class="l">ECc|OLS</td><td>26</td><td>2.804</td><td>4.357</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>44</td><td>2.683</td><td>5.416</td><td>0.46</td><td>0.85</td></tr>
+<tr><td class="l">Goods less foods &amp; energy</td><td class="l">SPEC3</td><td>26</td><td>0.185</td><td>0.185</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>44</td><td>0.305</td><td>0.305</td><td>0.69</td><td>0.85</td></tr>
+<tr><td class="l">Trade services (margins)</td><td class="l">SPEC3</td><td>26</td><td>1.080</td><td>1.080</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>44</td><td>0.771</td><td>0.771</td><td>0.54</td><td>0.69</td></tr>
+<tr><td class="l">Transportation &amp; warehousing</td><td class="l">W2|RIDGE</td><td>26</td><td>1.093</td><td>1.319</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>44</td><td>1.475</td><td>1.676</td><td>0.73</td><td>0.88</td></tr>
+<tr><td class="l">Services less trade, transp. &amp; warehousing</td><td class="l">S1|BLEND</td><td>26</td><td>0.252</td><td>0.268</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>44</td><td>0.328</td><td>0.342</td><td>0.42</td><td>0.81</td></tr>
+<tr><td class="l">Construction</td><td class="l">SPEC3</td><td>26</td><td>0.492</td><td>0.492</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>44</td><td>1.128</td><td>1.128</td><td>0.62</td><td>0.88</td></tr>
+<tr class="sub"><td class="l">Final demand (headline), aggregated</td><td class="l">pipeline B1</td><td>26</td><td>0.367</td><td>0.461</td><td class="na">FEHLT</td><td>0.513</td><td>44</td><td>0.343</td><td>0.523</td><td>0.46</td><td>0.73</td></tr>
+<tr class="sub"><td class="l">FD less foods & energy (core), aggregated</td><td class="l">pipeline B1</td><td>26</td><td>0.309</td><td>0.323</td><td class="na">FEHLT</td><td>0.416</td><td>44</td><td>0.319</td><td>0.327</td><td>0.50</td><td>0.73</td></tr>
+<tr class="sub"><td class="l">Final demand goods (derived)</td><td class="l">derived</td><td>FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td></tr>
+<tr class="sub"><td class="l">Final demand services (derived)</td><td class="l">derived</td><td>FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td>FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td><td class="na">FEHLT</td></tr>
+      </tbody></table></div>
+    <div class="pc-note">SPEC3 = mean of expanding mean, trailing 12-month mean and AR(1). For the aggregate rows, “SPEC3” is the SPEC3-per-block aggregate and the random walk is the aggregate H2 benchmark (CPI-first months). Block-level AR(1) and random-walk RMSE are not in the frozen evaluation output (FEHLT). Trade services is baseline-only; no tested candidate beat SPEC3.</div>
+  </section>
+
+  <footer>
+    <div class="caveat" id="caveat">
+      <h2>Data and sources – caveats</h2>
+      <ul>
+        <li><b>Status.</b> Model status not audited; research output, internal only, no trade signal. The seal is an entry in a local append-only hash chain (detects accidental edits; not an external timestamp).</li>
+        <li><b>Source of values.</b> Block m/m, weights and contributions are copied from seal ppi_us:2026-11 (seq 000003, sealed 2026-12-13 14:51 CET (Europe/Zurich)) (d). Goods and services subtotals and the core cross-check are derived from those block values (d). Relative-importance vintage Dec 2025 (BLS Detailed Report, Oct 2026 issue, via Research Manager snapshot) (V).</li>
+        <li><b>Back-test.</b> Frozen v1 evaluation (coverage columns rebuilt from its raw tables), pseudo-real-time: CPI items, EIA, Brent, jet fuel, Henry Hub and equity inputs are latest vintage; targets are BLS first prints (V). Confirmation sample n = 26 months. Block RMSEs are noisy; energy and trade services carry by far the largest errors. Aggregate 80% bands under-cover (0.73 in confirmation).</li>
+        <li><b>Rounding.</b> BLS publishes block m/m to one decimal, so scoring carries about ±0.05 pp of rounding noise per block.</li>
+        <li><b>y/y.</b> (d): level of Oct 2026 (preliminary, revised after four months) from BLS wp.data.22.FD-ID SA, RM snapshot 20261113T135318Z_ppi_first_release, times (1 + nowcast m/m), divided by the Nov 2025 level. Goods and services subtotals use the derived m/m. Not a sealed value; the main PPI card keeps y/y n/a.</li>
+        <li><b>Block bands.</b> Nov 2026: FEHLT, the seal is frozen and is not re-sealed. Method from the Dec run on: empirical 10/25/75/90% quantiles of the block's own out-of-sample first-print errors (70 errors at stage B1), as for the headline and core bands; targets are published to one decimal. The headline bands in the total row are the sealed ones. Back-test coverage per block is shown below (small samples).</li>
+        <li><b>Not shown (FEHLT).</b> Block-level AR(1) and random-walk RMSE; RMSE and coverage for derived goods and services. No external-forecast, forecast-log or licensed figures are shown.</li>
+        <li><b>Data handling.</b> Inputs were acquired and stored by the Research Manager; this page only reads the sealed output and frozen back-test files.</li>
+      </ul>
+    </div>
+  </footer>
+</main>
+<script>
+(function(){var t='light';try{t=localStorage.getItem('nowcast-theme')||'light'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();
+</script>
+</body>
+</html>

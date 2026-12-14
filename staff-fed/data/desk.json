@@ -22,7 +22,7 @@
   "status": "current",
   "dot": "amber",
   "label": "Last automatic run 10 Dec 2026, 06:12 Europe/Zurich · tiles carry their own as-of dates",
-  "banner": "<b>Last automatic data run: 10 Dec 2026, 06:12 Europe/Zurich</b> (the time of the run, not the date of each data point). <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026, ~15:00 Europe/Zurich (January call in the FOMC section re-derived after the November CPI; 2.1 Summary; the rest of the FOMC section is of 9 Dec).</span> Tiles refreshed by hand on 10 Dec 2026, ~12:00 Europe/Zurich, with their own dates: GDPNow (9 Dec run), cyclical payrolls (to Nov), labour claims chart (week ended 5 Dec, redrawn 11 Dec), 10-year decomposition text (8–9 Dec), key data and calendar. Run manifest 20261210T050936Z_daily (status \"ok_with_warnings\"; only warning: FIPI-EA, ECB page, non-blocking). Not refreshed, update pending: the inflation-pressure gauge (As of 12 Nov, update pending), other leading-indicator charts (as of 23 Nov, update pending), NY Fed Staff Nowcast (carried from 27 Nov, update pending). Each section and chart caption states its own as-of date.",
+  "banner": "<b>Last automatic data run: 10 Dec 2026, 06:12 Europe/Zurich</b> (the time of the run, not the date of each data point). <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026, ~15:00 Europe/Zurich (January call in the FOMC section re-derived after the November CPI; 2.1 Summary; the rest of the FOMC section is of 9 Dec).</span> Tiles refreshed by hand on 10 Dec 2026, ~12:00 Europe/Zurich, with their own dates: GDPNow (9 Dec run), cyclical payrolls (to Nov), labour claims chart (week ended 5 Dec, redrawn 11 Dec), 10-year decomposition text (8–9 Dec), key data and calendar. Run manifest 20261210T050936Z_daily (status \"ok_with_warnings\"; only warning: FIPI-EA, ECB page, non-blocking). Not refreshed, update pending: NY Fed Staff Nowcast (carried from 27 Nov, update pending). Each section and chart caption states its own as-of date. <span class=\"commentary-as-of\">Tiles refreshed by hand on 14 Dec 2026, ~09:00 Europe/Zurich, with their own dates: November payrolls (re-verified), 2026 unemployment Q4 average, CPI real-time check (November CPI), real policy rate (November row), 10-year decomposition (H.15 and ACM 10 Dec, Treasury 11 Dec), Indeed job postings (to 4 Dec); posted wages still end October (update pending). Also refreshed: Fedspeak barometer (as of 14 Dec 2026), the US CPI backtest chart (to Nov 2026) and the inflation-pressure gauge (as of 11 Dec 2026, recomputed 14 Dec 2026, 09:45 Europe/Zurich with the refreshed official core y/y inputs); leading-indicator charts (out_v4 set) as of 14 Dec 2026, 06:45 Europe/Zurich, inputs to the latest available observation; correlations recomputed from current data for 12 charts; the T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed); the NFCI vintage is 9 Dec 2026.</span>",
   "data_refreshed_at": "2026-12-10T06:12:31",
   "data_refreshed_display": "10 Dec 2026, 06:12 Europe/Zurich (run time, not the data date)",
   "commentary_older_badge": ""
@@ -33,22 +33,22 @@
   "source": "Fed Staff Desk daily comment, public version, 9 Dec 2026",
   "text": "Bottom line. Material tracker move: the Atlanta Fed GDPNow estimate for Q4 2026 fell to 1.51% SAAR on 9 Dec (1.61% on 8 Dec; 3.10% on the 1 Dec run) (Atlanta Fed GDPNow page, updated 9 Dec; FRED GDPNOW obs 2026-10-01 = 1.508). That puts GDPNow 1.5 pp below the staff Q4 baseline of 3.0 (d). Rates barely moved: 10y 5.01% (DGS10, 7 Dec; Treasury CMT 5.01, 8 Dec). The ACM term premium rose 4 bp to 0.67 and real yields were flat. Staff baseline unchanged pending review. FOMC 9 Dec: +25 bp to 4.00–4.25%, 12-0, as in the pre-meeting call (+25 bp ~85%, d); January 2027 call (re-derived 10 Dec after the November CPI): hold ~60% / +25 bp ~37% / cut ~3% (d). This is the staff view, not the committee’s SEP (9 Dec)."
  },
- "nowcast_hint": "Model nowcasts are not official Reserve Bank or FOMC forecasts. Third-party inflation-nowcast model readings are omitted from this public page. The CPI, PCE and PPI research cards are the sealed figures (CPI frozen Nov 2026, PPI sealed Nov 2026, PCE stage B1 sealed Nov 2026) with the published actuals where available; the provisional unsealed CPI nowcast is on the Nowcasts page.",
+ "nowcast_hint": "Model nowcasts are not official Reserve Bank or FOMC forecasts. Third-party inflation-nowcast model readings are omitted from this public page. The CPI, PCE and PPI research cards are the sealed figures (CPI frozen Dec 2026, PPI sealed Nov 2026, PCE stage B1 sealed Nov 2026) with the published actuals where available; the provisional unsealed CPI nowcast is on the Nowcasts page.",
  "nowcast_note": "GDPNow is the 9 Dec 2026 run (Atlanta Fed page; next update 16 Dec); the NY Fed Staff Nowcast is carried from 27 Nov (not refreshed). Early-quarter GDPNow has high revision risk.",
  "nowcasts": [
   {
    "id": "cpi-nowcast",
    "category": "inflation",
    "variable": "US CPI-U / core CPI, m/m SA (research nowcast)",
-   "value": "0.09 / 0.30",
+   "value": "0.09 / 0.27",
    "unit": "%",
    "quality": "d",
    "status": "YELLOW — Auditor recheck pending, not validated for trading",
-   "period": "Nov 2026",
+   "period": "Dec 2026",
    "interval": "–",
    "prior": "–",
    "source": "Inflation Nowcasts page, NOWCAST_DATA (inline on the live page)",
-   "as_of": "Frozen 8 Dec 2026 09:14 Zurich, before the BLS release; actual: BLS 10 Dec 2026",
+   "as_of": "Frozen 14 Dec 2026 07:59 Zurich, before the BLS release",
    "rationale": "Own model (d), not certified. BLS first release (10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core +0.2% m/m SA, +2.9% y/y (V). Frozen nowcast 0.09 / 0.30 m/m; y/y is not modelled.",
    "headline": false,
    "kpi_group": "inflation_nowcast",
@@ -61,7 +61,7 @@
      "yy": null
     },
     "core": {
-     "mm": 0.3,
+     "mm": 0.27,
      "yy": null
     }
    },
@@ -69,21 +69,12 @@
    "status_label": "Status YELLOW",
    "status_note": "Auditor recheck pending, not validated for trading",
    "release": {
-    "reference": "Nov 2026",
-    "dateLabel": "BLS release 10 Dec 2026, 14:30 Zurich (USDL-26-1764)"
+    "reference": "Dec 2026",
+    "dateLabel": "BLS release for Dec 2026 pending"
    },
-   "actual": {
-    "headline_mm": -0.1,
-    "core_mm": 0.2,
-    "headline_yy": 3.7,
-    "core_yy": 2.9,
-    "quality": "V",
-    "yy_note": "BLS 10 Dec 2026 (USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core +0.2% m/m SA, +2.9% y/y (V). Error of the frozen nowcast 0.09 / 0.30 (nowcast − actual): headline +0.19 pp, core +0.10 pp (d).",
-    "note": "BLS first release (10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core (all items less food and energy) +0.2% m/m SA, +2.9% y/y (V). Error of the frozen nowcast (nowcast − actual): headline +0.19 pp, core +0.10 pp (d); y/y not modelled."
-   },
+   "actual": null,
    "card_notes": [
-    "Nowcast = own model, frozen 8 Dec 2026 09:14 Zurich before the release (d), SHA 3575e90a…. Not certified.",
-    "Actual (BLS 10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA (+3.7% y/y), core +0.2% m/m SA (+2.9% y/y) (V). Error vs frozen nowcast (nowcast − actual): headline +0.19 pp, core +0.10 pp (d)."
+    "Nowcast = own model, frozen 14 Dec 2026 07:59 Zurich before the release (d), SHA f8cd7bc3…. Not certified."
    ],
    "page_url": "../",
    "page_label": "Main nowcast page",
@@ -269,13 +260,13 @@
    "value": "4.0",
    "unit": "%",
    "quality": "V",
-   "status": "BLS November; staff Q4 average 4.1 (baseline unchanged)",
+   "status": "BLS November; Q4 avg staff baseline 4.1 (d; Page of 13 Nov, kept); Nov print 4.0 (V)",
    "period": "Nov 2026 / 2026 Q4 average",
    "interval": "–",
    "prior": "4.1 (Oct)",
    "source": "BLS Employment Situation (Nov, 4 Dec 2026); staff baseline",
-   "as_of": "BLS 4 Dec; baseline unchanged",
-   "rationale": "November UR 4.0% (V; October 4.1%, BLS 4 Dec 2026); staff 2026 Q4 average 4.1 (own estimate; baseline not revised here).",
+   "as_of": "BLS 4 Dec (re-verified 14 Dec); Q4 average re-derived 14 Dec",
+   "rationale": "November UR 4.0% (V; October 4.1%, BLS 4 Dec 2026). Q4 avg staff baseline 4.1 (d; Page of 13 Nov, kept: the staff baseline is not revised outside a forecast round); the Nov print 4.0 is noted against it and the next baseline round incorporates it. Cross-check (d): mean of October 4.1, November 4.0 and a December assumption of 4.1 (d) = 4.07; with December at 4.0 the average would be 4.03 (d). The December assumption keeps the rate at the October level, in line with the staff path that rises in 2027.",
    "headline": true,
    "kpi_label": "Unemployment",
    "kpi_note": "BLS November · V"
@@ -299,7 +290,7 @@
    "kpi_note": "4.00–4.25% · 9 Dec: +25 bp, 12-0 · Jan call hold ~60% (d)"
   }
  ],
- "baseline_hint": "Unchanged vs the Page of 13 Nov (3 Dec comment). The official column is the FOMC SEP of 16 Sep (medians). Rows the 3 Dec comment does not restate are not shown.",
+ "baseline_hint": "Unchanged vs the Page of 13 Nov (3 Dec comment). The official column is the FOMC SEP of 16 Sep (medians). Rows the 3 Dec comment does not restate are not shown. The 2026 unemployment Q4 average was re-derived on 14 Dec with the October and November actuals (unchanged at 4.1). The 4.1 is the Q4 average staff baseline of the Page of 13 Nov, kept; the November print is 4.0 (V) and is noted against it.",
  "baseline_note": "Core PCE about 3.3% and the other baseline values are own estimates (d); the oil move is not re-run in the baseline today.",
  "baseline": [
   {
@@ -324,13 +315,13 @@
   },
   {
    "variable": "2026 UR, Q4 average",
-   "staff": "4.1 — own estimate",
-   "previous": "—",
-   "change": "unchanged on 3 Dec",
+   "staff": "4.1 (d), Q4 avg staff baseline; Nov print 4.0 (V)",
+   "previous": "4.1 (13 Nov)",
+   "change": "re-derived 14 Dec with Oct and Nov actuals: unchanged",
    "official": "4.1",
    "quality": "d",
-   "source": "Staff baseline, Page of 13 Nov; confirmed unchanged in the 3 Dec comment",
-   "as_of": "Page 13 Nov; unchanged 3 Dec; the latest BLS unemployment rate (4.0%, V) is not yet in the baseline, update pending"
+   "source": "BLS Employment Situation via FRED UNRATE (Oct 4.1, Nov 4.0; V); December assumption is an own estimate (d)",
+   "as_of": "Re-derived 14 Dec 2026: average of Oct 4.1 and Nov 4.0 (V, BLS 4 Dec) and a December assumption of 4.1 (d) = 4.07 (d), rounds to 4.1. With December at 4.0 the average would be 4.03 (4.0). The Nov 4.0 print is noted against the baseline; the staff baseline is not revised outside a forecast round, and the next baseline round incorporates it."
   },
   {
    "variable": "2026 PCE / core PCE, Q4/Q4",
@@ -343,8 +334,8 @@
    "as_of": "Page 13 Nov; unchanged 3 Dec"
   }
  ],
- "recent_hint": "US market data to 9 Dec 2026 (Treasury, FRED) and 8 Dec 2026 (ACM, Brent); labour data BLS 4 Dec. Refreshed 10 Dec 2026, ~12:00 Europe/Zurich.",
- "recent_note": "Treasury par and real yields and FRED spreads are as of 10 Dec, NY Fed ACM as of 9 Dec, Brent as of 8 Dec (latest EIA/FRED observation); they come from different publishers and dates, and changes are only shown within one publisher. Kim-Wright ends 4 Dec (weekly Board file), update pending. November CPI (BLS, released 10 Dec; see 2.1 and the CPI card in 2.2) and the 10 Dec jobless claims (3.1) are not rows in this table.",
+ "recent_hint": "US market data to 11 Dec 2026 (Treasury par and real yields, FRED spreads), 10 Dec 2026 (H.15 via FRED, NY Fed ACM) and 8 Dec 2026 (Brent); labour data BLS 4 Dec (re-verified 14 Dec). Rows refreshed 14 Dec 2026, ~09:00 Europe/Zurich.",
+ "recent_note": "Treasury par and real yields and FRED spreads are as of 11 Dec, H.15 (FRED DGS10, DFII10) and NY Fed ACM as of 10 Dec (the H.15 value for 11 Dec was not yet posted at this refresh), Brent as of 8 Dec (carried from the 10 Dec refresh, not re-checked today); they come from different publishers and dates, and changes are only shown within one publisher. Kim-Wright ends 4 Dec (weekly Board file), update pending. November CPI (BLS, released 10 Dec; see 2.1 and the CPI card in 2.2) and the 10 Dec jobless claims (3.1) are not rows in this table.",
  "recent_data": [
   {
    "release": "FOMC target range, upper bound",
@@ -356,71 +347,71 @@
   },
   {
    "release": "10y UST par yield (Treasury CMT)",
-   "date": "US Treasury, 10 Dec (prior 9 Dec)",
+   "date": "US Treasury, 11 Dec (prior 10 Dec)",
    "quality": "V",
-   "actual": "4.93",
-   "prior": "4.92",
-   "why": "+1 bp (d)"
+   "actual": "4.88",
+   "prior": "4.93",
+   "why": "−5 bp (d)"
   },
   {
    "release": "10y real (Treasury real CMT)",
-   "date": "US Treasury, 10 Dec (prior 9 Dec)",
+   "date": "US Treasury, 11 Dec (prior 10 Dec)",
    "quality": "V",
-   "actual": "2.80",
-   "prior": "2.81",
+   "actual": "2.79",
+   "prior": "2.80",
    "why": "−1 bp (d)"
   },
   {
    "release": "10y breakeven (CMT − real)",
-   "date": "Staff calculation (d), 10 Dec (prior 9 Dec)",
+   "date": "Staff calculation (d), 11 Dec (prior 10 Dec)",
    "quality": "d",
-   "actual": "2.13",
-   "prior": "2.11",
-   "why": "+2 bp (d); contained"
+   "actual": "2.09",
+   "prior": "2.13",
+   "why": "−4 bp (d); FRED T10YIE 2.09 on 11 Dec (V)"
   },
   {
    "release": "5y breakeven (T5YIE)",
-   "date": "FRED, 10 Dec (prior 9 Dec)",
+   "date": "FRED, 11 Dec (prior 10 Dec)",
    "quality": "V",
-   "actual": "2.14",
+   "actual": "2.09",
    "prior": "2.14",
-   "why": "unchanged (d)"
+   "why": "−5 bp (d)"
   },
   {
    "release": "10y−3m (T10Y3M)",
-   "date": "FRED, 10 Dec (prior 9 Dec)",
+   "date": "FRED, 11 Dec (prior 10 Dec)",
    "quality": "V",
-   "actual": "0.57",
-   "prior": "0.54",
-   "why": "+3 bp (d); not inverted"
+   "actual": "0.51",
+   "prior": "0.57",
+   "why": "−6 bp (d); not inverted"
   },
   {
    "release": "10y−2y (T10Y2Y)",
-   "date": "FRED, 10 Dec (prior 9 Dec)",
+   "date": "FRED, 11 Dec (prior 10 Dec)",
    "quality": "V",
-   "actual": "0.15",
-   "prior": "0.14",
-   "why": "+1 bp (d)"
+   "actual": "0.14",
+   "prior": "0.15",
+   "why": "−1 bp (d)"
   },
   {
    "release": "ACM 10y term premium (daily)",
-   "date": "NY Fed ACM, 9 Dec (prior 8 Dec)",
+   "date": "NY Fed ACM, 10 Dec (prior 9 Dec)",
    "quality": "V",
-   "actual": "0.59",
-   "prior": "0.61",
-   "why": "−2.0 bp (d)"
+   "actual": "0.60",
+   "prior": "0.59",
+   "why": "+0.1 bp (d)"
   },
   {
    "release": "ACM 10y risk-neutral yield",
-   "date": "NY Fed ACM, 9 Dec (prior 8 Dec)",
+   "date": "NY Fed ACM, 10 Dec (prior 9 Dec)",
    "quality": "V",
    "actual": "4.36",
    "prior": "4.36",
-   "why": "−0.3 bp (d)"
+   "why": "+0.4 bp (d)"
   },
   {
    "release": "Kim-Wright 10y term premium",
-   "date": "Board, 4 Dec (prior 3 Dec)",
+   "date": "Board, 4 Dec (prior 3 Dec); Board file and FRED THREEFYTP10 still end 4 Dec (checked 14 Dec), update pending",
    "quality": "V",
    "actual": "0.90",
    "prior": "0.93",
@@ -444,11 +435,11 @@
   },
   {
    "release": "Nonfarm payrolls, Nov (BLS)",
-   "date": "BLS Employment Situation, 4 Dec",
+   "date": "BLS Employment Situation, 4 Dec (re-verified 14 Dec against the BLS release and the ALFRED vintage of 4 Dec)",
    "quality": "V",
    "actual": "−6k",
-   "prior": "+144k (Oct, current vintage)",
-   "why": "Slightly negative print; U-3 4.0% (Oct 4.1%)"
+   "prior": "+144k (Oct, revised from +165k)",
+   "why": "Sep revised to +3k (from +60k); Sep and Oct combined −78k (BLS). U-3 4.0% (Oct 4.1%); average hourly earnings +0.2% m/m, +3.0% y/y"
   }
  ],
  "calendar_hint": "Next releases from 11 Dec 2026 (times Europe/Zurich; BLS schedule of 7 Dec 2026, V).",
@@ -491,9 +482,9 @@
    "Pre-meeting call-fit check (9 Dec morning; outcome +25 bp realised): desk +25 bp (~85%, d); market top outcome also +25 bp; same, no flag. Gap below 25 pp (d).",
    "Taylor-type check (10 Dec, d): inertial rule 4.34% against the 4.125% midpoint (about 21 bp above), non-inertial 5.55%; inputs core PCE 3.3% (Chair, V), unemployment 4.0% (BLS, V), SEP longer-run rates (V). Diagnostic only.",
    "Nowcast vs projection: GDPNow 1.51 (9 Dec run) vs staff 3.0; tightening condition weakened: activity no longer runs above the staff projection.",
-   "Decision-makers: blackout 28 Nov–10 Dec, ends 11 Dec 05:59 CET; no new remarks. Speaker scoring recomputed on 10 Dec on the latest official remarks (Desk scale, d): hawkish lean; several remarks pre-date the December hike and the 2027 voter roster is less hawkish than the 2026 one.",
+   "Decision-makers: as of 14 Dec 2026, post-meeting Fedspeak barometer voters +1.25 / all speakers +1.12 (window 10–14 Dec, d). Speaker scoring recomputed on 10 Dec, before the post-meeting remarks, on the latest official remarks (Desk scale, d): hawkish lean; several remarks pre-dated the December hike and the 2027 voter roster was less hawkish than the 2026 one.",
    "Pre-meeting (9 Dec morning; +25 bp realised): The call is kept at +25 bp because the inflation overshoot (PCE 3.7, core ~3.3) still dominates. Hold rises to ~12% (d) on weaker growth (GDPNow) and payrolls.",
-   "Baseline: Unchanged vs the Page of 13 Nov: Q4 GDP 3.0 SAAR; 2026 GDP Q4/Q4 2.7 (d); UR Q4 4.1; PCE 3.7; core PCE ~3.3 (d). Review flag: with GDPNow at 1.51 (9 Dec run, read on the Atlanta Fed page), Q4 GDP 3.0 is at risk of a downward revision. The staff do not revise inside the FOMC day comment; this goes to the post-FOMC baseline update.",
+   "Baseline: Unchanged vs the Page of 13 Nov: Q4 GDP 3.0 SAAR; 2026 GDP Q4/Q4 2.7 (d); UR Q4 4.1 (Q4 avg staff baseline; Nov print 4.0); PCE 3.7; core PCE ~3.3 (d). Review flag: with GDPNow at 1.51 (9 Dec run, read on the Atlanta Fed page), Q4 GDP 3.0 is at risk of a downward revision. The staff do not revise inside the FOMC day comment; this goes to the post-FOMC baseline update.",
    "Change log: Baseline unchanged; Page not edited. Nowcast: GDPNow Q4 3.10 → 1.61 (8 Dec) → 1.51 (9 Dec run). Call probabilities 90/6/4 → 85/12/3 (d). Growth risk balanced → downside. Barometer: no new FOMC evidence."
   ],
   "policy": "",
@@ -515,8 +506,8 @@
    "file": "charts/us_cpi_nowcast_vs_actual_2026-11-06.png",
    "wide": true,
    "title": "US CPI nowcast vs actual — pseudo out-of-sample backtest",
-   "subtitle": "Staff inflation-nowcast model, current vintage (not real-time). The chart shows 2018–September 2026; the error statistics are the full-sample figures from the already-produced 6 Nov 2026 backtest report (February 2005–September 2026, n=257). This is the model’s historical error, not a track record of the staff-judgment nowcasts in the table above.",
-   "caption": "As of the 6 Nov 2026 backtest (actuals to Sep 2026), update pending: newer CPI actuals are released but not yet in this chart. Source: staff inflation-nowcast model, already-produced pseudo out-of-sample backtest (report label: current vintage, not real-time). As of 6 Nov 2026, 10:46 Europe/Zurich (report timestamp 2026-11-06T09:46:12Z). Actuals: BLS CPI, current vintage, seasonally adjusted, percent month-on-month. The chart is drawn from the already-produced step file; RMSE, MAE and related figures are taken from the already-produced backtest report (same rounding) and its summary JSON. No new model was estimated. This backtest uses revised history, not a real-time vintage. The model in this backtest is a univariate AR(1) on each component’s month-on-month SA series; in production the food component uses persistence and the energy component a gasoline bridge. The October 2025 CPI publication gap, and the non-adjacent November 2025 month, are skipped (shaded band, September 2025–January 2026). US headline model RMSE in the 2023+ sub-period was 0.209 (n=42), as in the same report. A quasi-real-time evaluation against first-release actuals was also produced on 6 Nov 2026, 10:00 Europe/Zurich: US headline RMSE 0.275, n=138. The backtest ends at September 2026 and does not include the October CPI released on 10 Nov. Quality of error statistics: (d).",
+   "subtitle": "Staff inflation-nowcast model, current vintage (not real-time). The chart shows 2018–November 2026; Oct and Nov 2026 are the sealed production nowcasts against the BLS first prints (d); the error statistics are the full-sample figures from the already-produced 6 Nov 2026 backtest report (February 2005–September 2026, n=257). This is the model’s historical error, not a track record of the staff-judgment nowcasts in the table above.",
+   "caption": "Model backtest 2018–Sep 2026 (as of 6 Nov 2026); Oct and Nov 2026 sealed nowcasts vs first prints added 14 Dec 2026 as the sealed production nowcasts (frozen 10 Nov 2026, 10:11 and 8 Dec 2026, 09:14 Europe/Zurich) against the BLS first prints, sealed nowcast vs actual, % m/m SA (d): headline Oct 0.348 vs 0.350 and Nov 0.092 vs −0.083; core Oct 0.326 vs 0.296 and Nov 0.302 vs 0.245. Extended RMSE including Oct/Nov (d): headline 0.290, core 0.112 (Feb 2005–Nov 2026, n=259); the two sealed months alone: headline 0.124, core 0.045 (n=2). The next card scores the same two months as a real-time check. Source: staff inflation-nowcast model, already-produced pseudo out-of-sample backtest (report label: current vintage, not real-time). As of 6 Nov 2026, 10:46 Europe/Zurich (report timestamp 2026-11-06T09:46:12Z). Actuals: BLS CPI, current vintage, seasonally adjusted, percent month-on-month. The chart is drawn from the already-produced step file; RMSE, MAE and related figures are taken from the already-produced backtest report (same rounding) and its summary JSON. No new model was estimated. This backtest uses revised history, not a real-time vintage. The model in this backtest is a univariate AR(1) on each component’s month-on-month SA series; in production the food component uses persistence and the energy component a gasoline bridge. The October 2025 CPI publication gap, and the non-adjacent November 2025 month, are skipped (shaded band, September 2025–January 2026). US headline model RMSE in the 2023+ sub-period was 0.209 (n=42), as in the same report. A quasi-real-time evaluation against first-release actuals was also produced on 6 Nov 2026, 10:00 Europe/Zurich: US headline RMSE 0.275, n=138. The backtest history ends at September 2026; October and November 2026 are shown as the sealed production nowcasts against the BLS first prints (d). Quality of error statistics: (d).",
    "stats": [
     {
      "series": "Headline, SA",
@@ -568,6 +559,31 @@
     }
    ],
    "note": "Units are percentage points, month-on-month, seasonally adjusted. Coverage of 80% uses full-sample error quantiles (informative, not expanding sequential bands), as stated in the backtest report."
+  },
+  {
+   "title": "US CPI: sealed staff nowcast vs BLS first release (real-time check)",
+   "wide": true,
+   "subtitle": "Forecast of record = the sealed freeze made before each release (November 2026: frozen 8 Dec 2026, 09:14 Europe/Zurich). Actual = BLS first release, percent month-on-month, seasonally adjusted, to 4 decimals from the SA index levels (d). Two months only: far too short to be a track record.",
+   "stats": [
+    {
+     "series": "Headline, SA (Oct–Nov 2026)",
+     "n": "2",
+     "rmse": "0.124",
+     "mae": "0.089",
+     "unit": "pp m/m",
+     "quality": "(d)"
+    },
+    {
+     "series": "Core, SA (Oct–Nov 2026)",
+     "n": "2",
+     "rmse": "0.045",
+     "mae": "0.043",
+     "unit": "pp m/m",
+     "quality": "(d)"
+    }
+   ],
+   "note": "Oct 2026: headline nowcast 0.35 vs actual 0.35 (error −0.003); core 0.33 vs 0.30 (error +0.030); Nov 2026: headline nowcast 0.09 vs actual −0.08 (error +0.175); core 0.30 vs 0.24 (error +0.057). Errors are nowcast minus actual, pp m/m (d). Published BLS figures for November: headline −0.1% m/m and +3.7% y/y; core +0.2% m/m and +2.9% y/y (V). Core y/y is 2.89 on the unadjusted indexes and 2.93 on the seasonally adjusted indexes (d); 3.56 is the 3-month annualised SA rate (d), not a y/y figure.",
+   "caption": "As of 14 Dec 2026. Source: staff sealed nowcast files (local hash chain, freezes us:2026-10 and us:2026-11) and the BLS CPI first releases; FRED CPIAUCSL and CPILFESL (current vintage, read 14 Dec 2026) match the first-release changes for both months. Third-party nowcasts are not shown. This is not the model backtest above, and the staff-judgment rows in the nowcast table are not scored here. Quality: (d)."
   }
  ],
  "charts_note": "",
@@ -588,17 +604,17 @@
   "Call probabilities, the barometer, the Taylor range, and the differences and percentages are own derivations or carried estimates (d). The hawk–dove barometer was not recomputed on 3 Dec (Fed in blackout since 28 Nov).",
   "BLS published no October CPI year-on-year change (October 2025 gap). Unrounded CPI 0.350 / 0.296 (d) is carried from the 10 Nov staff draft’s API derivation, not re-fetched on 12 Nov.",
   "Atlanta GDPNow and the New York Fed Staff Nowcast are model outputs, not official FOMC forecasts. Taylor figures are carried, not recalculated, and are not optimal-policy estimates.",
-  "The US CPI nowcast-versus-actual chart and its error statistics come from the staff inflation-nowcast model’s already-produced pseudo out-of-sample backtest of 6 Nov 2026, 10:46 Europe/Zurich. That backtest uses revised (current-vintage) history, not a real-time vintage, and is not a track record of the staff-judgment nowcasts in the table. It ends at September 2026 and does not include the October CPI released on 10 Nov.",
-  "Leading-indicator charts on this page (except the initial-claims chart, redrawn 11 Dec 2026) are as of 23 Nov 2026, 07:26 Europe/Zurich, redrawn from the leading_indicators tidy pull of the same date (public sources only). They were originally added from the Fed Staff Desk note leading_indicators_2026-11-12.md, after the 07:40 cutoff on 12 Nov. Every chart carries a source credit and a “Shown without endorsement by …” line. The best-lag correlation boxes inside the charts are carried from the 12 Nov analysis and were not recomputed on the 23 Nov data.",
+  "The US CPI nowcast-versus-actual chart and its error statistics come from the staff inflation-nowcast model’s already-produced pseudo out-of-sample backtest of 6 Nov 2026, 10:46 Europe/Zurich. That backtest uses revised (current-vintage) history, not a real-time vintage, and is not a track record of the staff-judgment nowcasts in the table. Its history ends at September 2026; October and November 2026 were added on 14 Dec 2026 as the sealed production nowcasts against the BLS first prints (d).",
+  "Leading-indicator charts (out_v4 set) on this page are as of 14 Dec 2026, 06:45 Europe/Zurich, drawn from the leading_indicators tidy inputs to the latest available observation (public sources only). They were originally added from the Fed Staff Desk note leading_indicators_2026-11-12.md, after the 07:40 cutoff on 12 Nov. Every chart carries a source credit and a “Shown without endorsement by …” line. Correlations are recomputed from current data for 12 charts. The T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed). The NFCI vintage is 9 Dec 2026.",
   "Several full-sample leads on the leading-indicator charts are driven by 2020–23. Where the pre-pandemic lead is the economically meaningful one and the full-sample best lag is contemporaneous under the 2020 spike, the chart is shifted by the pre-pandemic lead and says so. The 10-year minus 3-month Treasury spread is not shifted, because its linear correlation with quarterly real GDP growth is near zero (d).",
-  "The Chicago Fed National Financial Conditions Index (NFCI) and its nonfinancial-leverage subindex are shown as the latest vintage only (FRED vintage 12 Nov 2026). There is no real-time vintage test.",
-  "There is no October 2026 year-on-year figure for CPI (headline or core) or for import prices excluding fuels, because October 2025 is missing at source. Those gaps are not imputed and are hatched on the charts. The October 2026 import-price level was not in the 17:24 delivery.",
+  "The Chicago Fed National Financial Conditions Index (NFCI) and its nonfinancial-leverage subindex are shown as the latest vintage only (FRED vintage 9 Dec 2026). There is no real-time vintage test.",
+  "There is no October 2026 year-on-year figure for CPI (headline or core) or for import prices excluding fuels, because October 2025 is missing at source. Those gaps are not imputed and are hatched on the charts. The October 2026 import-price level (138.5) is in the current leading_indicators tidy delivery (14 Dec 2026, 06:45 Europe/Zurich); the October 2026 y/y remains n/a.",
   "The Richmond survey chart is a staff chart of the published manufacturing and non-manufacturing price series, plus an equal-weight staff construction (d) of prices received in months where both sectors exist. It is not an official index and is not given an official index name.",
   "The 1-year expected inflation series is a Federal Reserve Bank of Cleveland model product (DOI: https://doi.org/10.26509/frbc-infexp), shown without endorsement by the Bank, for noncommercial use. This page charts only the published output.",
   "The Atlanta Business Inflation Expectations (BIE) year-ahead unit-cost series is shown without endorsement by the Federal Reserve Bank of Atlanta, for noncommercial use.",
-  "The last initial-claims week on the labour leading-indicator chart, ended 5 Dec 2026 (weekly 193,000 and 4-week average 191,750), is an advance figure (DOL release of 10 Dec 2026, USDL 26-1767-NAT) and is subject to revision; the claims chart was redrawn on 11 Dec 2026 (continuing claims are not charted). The best-lag boxes in it were not recomputed.",
-  "November 2026 monthly averages for the 5-year breakeven and the 10-year minus 3-month spread use n=10 trading days through 16 Nov (incomplete, d). The November NFCI and leverage averages use n=1 week (6 Nov).",
-  "Data and sources – caveats (leading indicators, 23 Nov 2026 pull): new observations versus the 17 Nov charts are T5YIE (last 20 Nov 2026, 2.18), T10Y3M (last 20 Nov 2026, 0.60), initial claims and the 4-week average (week ended 14 Nov 2026, advance), NFCI and nonfinancial leverage (week ended 13 Nov 2026), the Atlanta Fed BIE (14 Nov 2026 survey, 2.51%), and building permits and housing starts (Oct 2026: 1,295k and 1,309k). Revised: claims for the week ended 7 Nov (ICSA 200,000 to 202,000; IC4WSA 195,250 to 195,750), NFCI for the week of 6 Nov (-0.462 to -0.473) and housing starts for Sep 2026 (1,221k to 1,191k). The staff (d) November monthly averages of T5YIE (2.28%) and T10Y3M (0.71%) now use n=14 trading days through 20 Nov, and the NFCI and leverage averages use n=2 weeks; all are incomplete months. No new observation for GSCPI (Oct 2026), Richmond survey prices (Oct 2026), the Federal Reserve Bank of Cleveland 1-year expected inflation series (Nov 2026; 3.04), ECI wages (Q3 2026 / July), temporary-help employment and manufacturing hours (Oct 2026), JOLTS openings (Sep 2026) or SLOOS (Oct 2026). Import prices excluding fuels now have an Oct 2026 level of 138.5, but y/y stays n/a because Oct 2025 is a source gap; the chart still ends at Sep 2026 y/y. October core PCE is not yet out (due 25 Nov). No series in this pack is missing after the pull.",
+  "The last initial-claims week on the labour leading-indicator chart, ended 5 Dec 2026 (weekly 193,000 and 4-week average 191,750), is an advance figure (DOL release of 10 Dec 2026, USDL 26-1767-NAT) and is subject to revision; the claims chart was redrawn on 14 Dec 2026, 06:45 Europe/Zurich (out_v4 set) (continuing claims are not charted). The best-lag box in it is recomputed from current data (out_v4 chart text: \"Best-lag Pearson (d), monthly avg vs UNRATE; recomputed\").",
+  "November 2026 monthly averages are now complete: the 5-year breakeven (2.24%) and the 10-year minus 3-month spread (0.67) use n=19 trading days, and the NFCI (-0.431) and leverage (-0.453) averages use n=4 weeks (d). The incomplete December 2026 monthly averages are described in the out_v4 caveat below.",
+  "Data and sources – caveats (leading indicators, out_v4 set, 14 Dec 2026, 06:45 Europe/Zurich): latest observations on the redrawn leading-indicator charts are T5YIE (11 Dec 2026, 2.09), T10Y3M (11 Dec 2026, 0.51), initial claims and the 4-week average (week ended 5 Dec 2026, 193,000 and 191,750, advance), NFCI and nonfinancial leverage (week of 4 Dec 2026, -0.422 and -0.444; latest vintage, FRED 9 Dec 2026), the Atlanta Fed BIE (14 Nov 2026 survey, 2.51%), building permits and housing starts (Oct 2026: 1,297k and 1,309k), GSCPI (Nov 2026, 1.08), Richmond survey prices received (Nov 2026: manufacturing 5.27%, non-manufacturing 4.04%), Cleveland 1-year expected inflation (Dec 2026, 3.31), ECI wages (2026 Q3), temporary-help employment and manufacturing hours (Nov 2026), the JOLTS openings rate (Oct 2026, 4.6%) and SLOOS C&I lending standards (October 2026 survey, 1.7). The staff (d) December monthly averages of T5YIE (2.14%) and T10Y3M (0.64%) use n=9 trading days through 11 Dec, and the December NFCI and leverage averages use n=1 week (4 Dec); all are incomplete months. Import prices excluding fuels have an Oct 2026 level of 138.5, but y/y stays n/a because Oct 2025 is a source gap; the chart still ends at Sep 2026 y/y (5.86%). October core PCE is published (Oct 2026 core PCE y/y 3.26% (d) on the charts). The four official core-inflation charts (Cleveland Fed median CPI, Cleveland Fed 16% trimmed-mean CPI, Dallas Fed trimmed-mean PCE and Atlanta Fed sticky-price core CPI) are not part of the out_v4 set; the Dallas Fed trimmed-mean PCE chart was redrawn on 14 Dec 2026 to Oct 2026, the other three are unchanged from the live page.",
   "Correlations on the leading-indicator charts are pairwise-complete Pearson (d) and are not a forecast evaluation. Correlation is not causation. Lead stability is not assumed.",
   "10-year Treasury composition charts are from the Fed Staff Desk note ust10y_decomposition_charts_2026-11-12.md, redrawn from the 17 Nov 2026, 07:17:21 Europe/Zurich tidy pull. H.15 and NY Fed ACM run through 13 November 2026; Board Kim-Wright through 6 November 2026. 11 November was Veterans Day (Board closed; no H.15). Treasury’s own daily CSVs already show 16 November (nominal 5.12, real 2.92, difference 2.20) — a verified figure from this pull, used here only as a caveat and not shown on the public charts.",
   "The 10-year breakeven on every public composition chart is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage. FRED T10YIE is not used. On all 5,971 common H.15 days, 2 January 2003–13 November 2026, the staff breakeven equals DGS10 minus DFII10 (max absolute residual 0 within floating-point rounding). The identity does not hold across mixed close dates.",
@@ -647,52 +663,52 @@
   "Hawk–dove barometer not recomputed on 3 Dec (blackout)."
  ],
  "leading_indicators": {
-  "hint": "Staff charts and staff reads versus the 6 Nov baseline. Labour charts redrawn 11 Dec 2026 (claims to the week ended 5 Dec; temporary help, manufacturing hours and payrolls to November; job openings to October); inflation and growth charts as of 23 Nov 2026, update pending. Source: leading_indicators tidy (Research Manager). Public sources only.",
-  "as_of": "2026-12-11",
-  "as_of_display": "labour charts 11 Dec 2026; inflation and growth charts 23 Nov 2026",
+  "hint": "Staff charts and staff reads versus the current staff baseline (baseline table). Leading-indicator charts (out_v4 set) as of 14 Dec 2026, 06:45 Europe/Zurich, inputs to the latest available observation; correlations recomputed from current data for 12 charts; the T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed); the NFCI vintage is 9 Dec 2026. Source: leading_indicators tidy (Research Manager). Public sources only.",
+  "as_of": "2026-12-14",
+  "as_of_display": "leading-indicator charts (out_v4 set) 14 Dec 2026, 06:45 Europe/Zurich",
   "source": "leading_indicators_2026-11-12.md",
   "blocks": [
    {
     "id": "inflation",
     "title": "Inflation",
-    "read": "As of 23 Nov 2026 (charts and text not refreshed on 10 Dec; see 2.1 and 2.5 for current data). Mixed, not a clean easing versus the 6 Nov 3.2% core baseline. The 5-year breakeven is softer (T5YIE 2.18 on 20 Nov, from 2.25 on 10 Nov); the Atlanta Fed BIE year-ahead unit-cost mean rose to 2.51% in the November survey (from 2.30% in October); Richmond survey prices and import prices are firmer; GSCPI is still tight but off its September high; Cleveland is near the baseline.",
+    "read": "Staff read as of 14 Dec 2026; leading-indicator charts (out_v4 set) as of 14 Dec 2026. Mixed: core inflation is still above the 2% goal and the staff baseline puts 2026 core PCE at about 3.3% Q4/Q4 (d). October core PCE y/y is 3.26% and headline PCE y/y 3.84% (d); November core CPI y/y is 2.93% and headline CPI y/y 3.73% (d). The 5-year breakeven eased to 2.09% on 11 Dec (V), from 2.18% on 20 Nov (V); the Atlanta Fed BIE year-ahead unit-cost mean rose to 2.51% in the November survey (from 2.30% in October) (d). Richmond survey prices received were mixed to firmer in November (manufacturing unchanged at 5.27%, non-manufacturing 4.04% from 3.86% in October) (V); import prices excluding fuels were up 5.86% y/y in September, from 5.32% in August (d), with October y/y n/a because the October 2025 level is missing. GSCPI is still tight but off its September high (1.08 in November, from 1.34 in September) (V); Cleveland 1-year expected inflation rose to 3.31 in December (V), from 3.04 in November (V).",
     "charts": [
      {
       "file": "charts/leading_gscpi.png",
       "title": "NY Fed GSCPI (advanced 12 months, d) vs core PCE inflation",
-      "caption": "© 2026 Federal Reserve Bank of New York, Global Supply Chain Pressure Index (GSCPI), https://www.newyorkfed.org/research/policy/gscpi (accessed 23 November 2026; official xls 1998-01 to 2026-11). Shown without endorsement by the Federal Reserve Bank of New York. Content from the New York Fed is subject to the Terms of Use at newyorkfed.org. The New York Fed does not endorse this page or its conclusions. Core / headline PCE: BEA via FRED (PCEPILFE, PCEPI), y/y is a staff construction (d)."
+      "caption": "© 2026 Federal Reserve Bank of New York, Global Supply Chain Pressure Index (GSCPI), https://www.newyorkfed.org/research/policy/gscpi (accessed 14 December 2026; official xls 1998-01 to 2026-11). Shown without endorsement by the Federal Reserve Bank of New York. Content from the New York Fed is subject to the Terms of Use at newyorkfed.org. The New York Fed does not endorse this page or its conclusions. Core / headline PCE: BEA via FRED (PCEPILFE, PCEPI), y/y is a staff construction (d)."
      },
      {
       "file": "charts/leading_atlbie.png",
       "title": "Atlanta Fed BIE year-ahead unit-cost mean (advanced 2 months, d) vs core inflation",
-      "caption": "Source: Federal Reserve Bank of Atlanta, Business Inflation Expectations (BIE) Survey, https://www.atlantafed.org/research-and-data/surveys/business-inflation-expectations (accessed 23 November 2026). Shown without endorsement by the Federal Reserve Bank of Atlanta. The Federal Reserve Bank of Atlanta does not endorse this page or its conclusions. Views expressed here are the author's own and are not necessarily those of the Bank or the Federal Reserve System. Noncommercial use (Atlanta Fed terms). Core PCE / core CPI: BEA / BLS via FRED; y/y is a staff construction (d)."
+      "caption": "Source: Federal Reserve Bank of Atlanta, Business Inflation Expectations (BIE) Survey, https://www.atlantafed.org/research-and-data/surveys/business-inflation-expectations (accessed 14 December 2026). Shown without endorsement by the Federal Reserve Bank of Atlanta. The Federal Reserve Bank of Atlanta does not endorse this page or its conclusions. Views expressed here are the author's own and are not necessarily those of the Bank or the Federal Reserve System. Noncommercial use (Atlanta Fed terms). Core PCE / core CPI: BEA / BLS via FRED; y/y is a staff construction (d)."
      },
      {
       "file": "charts/leading_richmond.png",
       "title": "Staff chart of Richmond Fed survey price series vs core PCE inflation",
-      "caption": "Source: Federal Reserve Bank of Richmond, Manufacturing Survey, https://www.richmondfed.org/region_communities/regional_data_analysis/business_surveys/manufacturing; Non-Manufacturing Survey, https://www.richmondfed.org/region_communities/regional_data_analysis/business_surveys/non-manufacturing (accessed 23 November 2026; official historical xlsx). Shown without endorsement by the Federal Reserve Bank of Richmond. The Federal Reserve Bank of Richmond does not endorse this page or its conclusions. Any conclusions drawn here are the author's own and are not to be attributed to the Bank or the Federal Reserve System."
+      "caption": "Source: Federal Reserve Bank of Richmond, Manufacturing Survey, https://www.richmondfed.org/region_communities/regional_data_analysis/business_surveys/manufacturing; Non-Manufacturing Survey, https://www.richmondfed.org/region_communities/regional_data_analysis/business_surveys/non-manufacturing (accessed 14 December 2026; official historical xlsx). Shown without endorsement by the Federal Reserve Bank of Richmond. The Federal Reserve Bank of Richmond does not endorse this page or its conclusions. Any conclusions drawn here are the author's own and are not to be attributed to the Bank or the Federal Reserve System."
      },
      {
       "file": "charts/leading_expinf1yr.png",
       "title": "Federal Reserve Bank of Cleveland 1-year expected inflation vs core CPI and core PCE",
-      "caption": "Source: Federal Reserve Bank of Cleveland, Inflation Expectations, https://doi.org/10.26509/frbc-infexp (accessed 23 November 2026). Series EXPINF1YR retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/EXPINF1YR, 23 November 2026 (FRED vintage 2026-11-10 3:01 PM CST, as delivered by Research). Shown without endorsement by the Federal Reserve Bank of Cleveland. The Federal Reserve Bank of Cleveland does not endorse this page or its conclusions. Any conclusions drawn here are the author's own and are not to be attributed to the Bank or the Federal Reserve System. Noncommercial use."
+      "caption": "Source: Federal Reserve Bank of Cleveland, Inflation Expectations, https://doi.org/10.26509/frbc-infexp (accessed 14 December 2026). Series EXPINF1YR retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/EXPINF1YR, 14 December 2026 (FRED vintage 2026-11-10 3:01 PM CST, as delivered by Research). Shown without endorsement by the Federal Reserve Bank of Cleveland. The Federal Reserve Bank of Cleveland does not endorse this page or its conclusions. Any conclusions drawn here are the author's own and are not to be attributed to the Bank or the Federal Reserve System. Noncommercial use."
      },
      {
       "file": "charts/leading_irexfuels.png",
       "title": "Import prices ex-fuels y/y (advanced 3 months, d) vs core and headline PCE",
-      "caption": "Source: U.S. Bureau of Labor Statistics, Import Price Index (End Use): All Imports Excluding Fuels [IREXFUELS], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/IREXFUELS, 23 November 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source. PCE: BEA via FRED; y/y is a staff construction (d).",
+      "caption": "Source: U.S. Bureau of Labor Statistics, Import Price Index (End Use): All Imports Excluding Fuels [IREXFUELS], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/IREXFUELS, 14 December 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source. PCE: BEA via FRED; y/y is a staff construction (d).",
       "companion": true
      },
      {
       "file": "charts/leading_t5yie.png",
       "title": "5-year breakeven inflation (advanced 3 months, d) vs core PCE",
-      "caption": "Source: Federal Reserve Bank of St. Louis, 5-Year Breakeven Inflation Rate [T5YIE], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/T5YIE, 23 November 2026. Shown without endorsement by the Federal Reserve Bank of St. Louis. T5YIE is derived from Treasury nominal and TIPS yields (Fed H.15 / U.S. Treasury). Core PCE: BEA via FRED; y/y is a staff construction (d). Monthly average is a staff construction (d): mean of non-missing daily observations in the calendar month.",
+      "caption": "Source: Federal Reserve Bank of St. Louis, 5-Year Breakeven Inflation Rate [T5YIE], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/T5YIE, 14 December 2026. Shown without endorsement by the Federal Reserve Bank of St. Louis. T5YIE is derived from Treasury nominal and TIPS yields (Fed H.15 / U.S. Treasury). Core PCE: BEA via FRED; y/y is a staff construction (d). Monthly average is a staff construction (d): mean of non-missing daily observations in the calendar month.",
       "companion": true
      },
      {
       "file": "charts/leading_eciwag.png",
       "title": "ECI private-industry wages and salaries y/y vs core PCE (quarterly)",
-      "caption": "Source: U.S. Bureau of Labor Statistics, Employment Cost Index: Wages and Salaries: Private Industry Workers [ECIWAG], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/ECIWAG, 23 November 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source. Core PCE / core CPI: BEA / BLS via FRED. ECI y/y and the quarterly mean of monthly PCE/CPI y/y are staff constructions (d).",
+      "caption": "Source: U.S. Bureau of Labor Statistics, Employment Cost Index: Wages and Salaries: Private Industry Workers [ECIWAG], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/ECIWAG, 14 December 2026. Shown without endorsement by the U.S. Bureau of Labor Statistics or the Federal Reserve Bank of St. Louis. BLS publications are in the public domain; please cite BLS as the source. Core PCE / core CPI: BEA / BLS via FRED. ECI y/y and the quarterly mean of monthly PCE/CPI y/y are staff constructions (d).",
       "companion": true
      },
      {
@@ -708,7 +724,7 @@
      {
       "file": "charts/leading_dallas_trimmed_pce.png",
       "title": "Dallas Fed trimmed-mean PCE, 12-month (one month behind)",
-      "caption": "Source: Federal Reserve Bank of Dallas. Shown without endorsement by the Federal Reserve Bank of Dallas. The Federal Reserve Bank of Dallas does not endorse this page or its conclusions. Any conclusions drawn here are the author's own and are not to be attributed to the Bank or the Federal Reserve System. Official page: https://www.dallasfed.org/research/pce. One month behind (latest is Sep 2026; next update 25 Nov 2026). This chart shows the 12-month series only; monthly annualized figures are not shown. Core PCE y/y is a staff construction (d)."
+      "caption": "Source: Federal Reserve Bank of Dallas. Shown without endorsement by the Federal Reserve Bank of Dallas. The Federal Reserve Bank of Dallas does not endorse this page or its conclusions. Any conclusions drawn here are the author's own and are not to be attributed to the Bank or the Federal Reserve System. Official page: https://www.dallasfed.org/research/pce. One month behind (latest Oct 2026; next update 23 Dec 2026). This chart shows the 12-month series only; monthly annualized figures are not shown. Core PCE y/y is a staff construction (d)."
      },
      {
       "file": "charts/leading_sticky_cpi.png",
@@ -720,7 +736,7 @@
    {
     "id": "labour",
     "title": "Labour",
-    "read": "Initial claims remain low: the 4-week average was 191,750 in the week ended 5 Dec (advance; DOL release of 10 Dec, USDL 26-1767-NAT), down from 194,000 in the week ended 28 Nov; weekly initial claims were 193,000 (advance) after 181,000. Continuing claims were 1,661,000 in the week ended 28 Nov (advance), down from 1,712,000 in the week ended 21 Nov (revised from 1,730,000). This claims chart does not capture the weak November payrolls (−6k, BLS 4 Dec) or U-3 at 4.0%; read it with the labour sections above. Temporary-help employment was 2,510.1k in November, +1.8% y/y (d), against payrolls +0.5% y/y (d); the job-openings rate was 4.6% in October; manufacturing weekly hours were 41.9 in November (3-month average 41.9, d). These three charts were redrawn on 11 Dec 2026 from BLS data via FRED (Employment Situation of 4 Dec, JOLTS of 1 Dec).",
+    "read": "Initial claims remain low: the 4-week average was 191,750 in the week ended 5 Dec (advance; DOL release of 10 Dec, USDL 26-1767-NAT), down from 194,000 in the week ended 28 Nov; weekly initial claims were 193,000 (advance) after 181,000. Continuing claims were 1,661,000 in the week ended 28 Nov (advance), down from 1,712,000 in the week ended 21 Nov (revised from 1,730,000). This claims chart does not capture the weak November payrolls (−6k, BLS 4 Dec) or U-3 at 4.0%; read it with the labour sections above. Temporary-help employment was 2,510.1k in November, +1.8% y/y (d), against payrolls +0.5% y/y (d); the job-openings rate was 4.6% in October; manufacturing weekly hours were 41.9 in November (3-month average 41.9, d). These three charts were redrawn on 14 Dec 2026, 06:45 Europe/Zurich (out_v4 set) from BLS data via FRED (Employment Situation of 4 Dec, JOLTS of 1 Dec).",
     "charts": [
      {
       "file": "charts/leading_claims.png",
@@ -747,38 +763,38 @@
    {
     "id": "growth",
     "title": "Growth",
-    "read": "As of 23 Nov 2026 (charts and text not refreshed on 10 Dec; see 3.x and 4.1 for current data). Financial conditions and the curve are consistent with continued expansion around the 3.0% Q4 baseline; the 10-year minus 3-month spread narrowed to 0.60 on 20 Nov (0.78 on 16 Nov) but is not inverted; NFCI was -0.478 for the week of 13 Nov (looser than average); housing is mixed in October (permits 1,295k, -8.7% y/y; starts 1,309k, +2.8% y/y); there is no inversion and no credit crunch.",
+    "read": "Staff read as of 14 Dec 2026; leading-indicator charts (out_v4 set) as of 14 Dec 2026. Financial conditions and the curve are consistent with continued expansion around the 3.0% Q4 GDP baseline (d); real GDP grew 4.3% SAAR in 2026 Q3 (V). The 10-year minus 3-month spread is 0.51 on 11 Dec (V), down from 0.60 on 20 Nov (V), and is not inverted; NFCI was -0.422 for the week of 4 Dec (V), looser than average, and SLOOS C&I lending standards tightened by a net 1.7% of banks in the October survey (V). Housing is mixed in October (permits 1,297k, -8.5% y/y (d); starts 1,309k, +2.8% y/y (d)); there is no inversion and no credit crunch.",
     "charts": [
      {
       "file": "charts/leading_t10y3m.png",
       "title": "Treasury 10-year minus 3-month yield spread vs real GDP growth",
-      "caption": "Source: Federal Reserve Board / U.S. Treasury, 10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity [T10Y3M], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/T10Y3M, 23 November 2026. Shown without endorsement by the Federal Reserve Board, the U.S. Treasury, or the Federal Reserve Bank of St. Louis. Real GDP: BEA, Real Gross Domestic Product, Percent Change from Preceding Period [A191RL1Q225SBEA], published SAAR (FRED notes confirmed). Monthly average is a staff construction (d)."
+      "caption": "Source: Federal Reserve Board / U.S. Treasury, 10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity [T10Y3M], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/T10Y3M, 14 December 2026. Shown without endorsement by the Federal Reserve Board, the U.S. Treasury, or the Federal Reserve Bank of St. Louis. Real GDP: BEA, Real Gross Domestic Product, Percent Change from Preceding Period [A191RL1Q225SBEA], published SAAR (FRED notes confirmed). Monthly average is a staff construction (d)."
      },
      {
       "file": "charts/leading_drtscilm.png",
       "title": "SLOOS C&I lending standards (large and middle-market firms) vs real GDP growth",
-      "caption": "Source: Board of Governors of the Federal Reserve System, Senior Loan Officer Opinion Survey on Bank Lending Practices, Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms [DRTSCILM], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/DRTSCILM, 23 November 2026. Board original: https://www.federalreserve.gov/data/sloos.htm (October 2026 release, last update 2 November 2026). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. Real GDP: BEA [A191RL1Q225SBEA], published SAAR."
+      "caption": "Source: Board of Governors of the Federal Reserve System, Senior Loan Officer Opinion Survey on Bank Lending Practices, Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms [DRTSCILM], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/DRTSCILM, 14 December 2026. Board original: https://www.federalreserve.gov/data/sloos.htm (October 2026 release, last update 2 November 2026). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. Real GDP: BEA [A191RL1Q225SBEA], published SAAR."
      },
      {
       "file": "charts/leading_nfci.png",
       "title": "Chicago Fed NFCI and nonfinancial-leverage subindex vs real GDP growth",
-      "caption": "Source: Federal Reserve Bank of Chicago, Chicago Fed National Financial Conditions Index [NFCI] and Chicago Fed National Financial Conditions Index Nonfinancial Leverage Subindex [NFCINONFINLEVERAGE], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/NFCI and https://fred.stlouisfed.org/series/NFCINONFINLEVERAGE, 23 November 2026. Shown without endorsement by the Federal Reserve Bank of Chicago or the Federal Reserve Bank of St. Louis. FRED's title misspells Leveral; the ID is NFCINONFINLEVERAGE. Real GDP: BEA [A191RL1Q225SBEA], published SAAR. Monthly averages are staff constructions (d): mean of Friday observations in the calendar month."
+      "caption": "Source: Federal Reserve Bank of Chicago, Chicago Fed National Financial Conditions Index [NFCI] and Chicago Fed National Financial Conditions Index Nonfinancial Leverage Subindex [NFCINONFINLEVERAGE], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/NFCI and https://fred.stlouisfed.org/series/NFCINONFINLEVERAGE, 14 December 2026. Shown without endorsement by the Federal Reserve Bank of Chicago or the Federal Reserve Bank of St. Louis. FRED's title misspells Leveral; the ID is NFCINONFINLEVERAGE. Real GDP: BEA [A191RL1Q225SBEA], published SAAR. Monthly averages are staff constructions (d): mean of Friday observations in the calendar month."
      },
      {
       "file": "charts/leading_permit_houst.png",
       "title": "Building permits and housing starts vs real GDP growth",
-      "caption": "Source: U.S. Census Bureau, New Privately-Owned Housing Units Authorized in Permit-Issuing Places [PERMIT] and New Privately-Owned Housing Units Started [HOUST], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/PERMIT and https://fred.stlouisfed.org/series/HOUST, 23 November 2026. Shown without endorsement by the U.S. Census Bureau or the Federal Reserve Bank of St. Louis. Real GDP: BEA [A191RL1Q225SBEA], published SAAR. 3-month averages and y/y are staff constructions (d)."
+      "caption": "Source: U.S. Census Bureau, New Privately-Owned Housing Units Authorized in Permit-Issuing Places [PERMIT] and New Privately-Owned Housing Units Started [HOUST], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/PERMIT and https://fred.stlouisfed.org/series/HOUST, 14 December 2026. Shown without endorsement by the U.S. Census Bureau or the Federal Reserve Bank of St. Louis. Real GDP: BEA [A191RL1Q225SBEA], published SAAR. 3-month averages and y/y are staff constructions (d)."
      }
     ]
    }
   ]
  },
  "ust10y_decomposition": {
-  "hint": "H.15 and NY Fed ACM through 8 Dec 2026; Board Kim-Wright through 4 Dec 2026; Treasury par yield 9 Dec 2026 in the text only. Source: Research Manager ust10y tidy, charts redrawn 10 Dec 2026 06:12 Europe/Zurich (chart footers still print the earlier fetch date).",
-  "as_of": "2026-12-08",
-  "as_of_display": "H.15 and ACM 8 Dec 2026; Kim-Wright 4 Dec 2026; Treasury par 9 Dec 2026 (text); decomposition charts as of 8 Dec, update pending (newer daily Treasury and ACM values are in the key-data table)",
+  "hint": "H.15 and NY Fed ACM through 10 Dec 2026; Board Kim-Wright through 4 Dec 2026; Treasury par yield 11 Dec 2026 in the text only. Source: Research Manager ust10y tidy (fetched 14 Dec 2026, 06:13 Europe/Zurich), re-checked against FRED and the official NY Fed ACM file on 14 Dec 2026; charts redrawn 14 Dec 2026 (chart footers print the 14 Dec fetch).",
+  "as_of": "2026-12-10",
+  "as_of_display": "H.15 and ACM 10 Dec 2026; Kim-Wright 4 Dec 2026 (update pending); Treasury par 11 Dec 2026 (text); charts redrawn 14 Dec 2026",
   "source": "ust10y_decomposition_charts_2026-11-12.md",
-  "read": "Read as of H.15 and NY Fed ACM 8 December 2026 and Kim-Wright 4 December 2026 (the Board file ends 4 December); the charts below were redrawn in the 10 December 06:12 run. Over the latest H.15 session (7–8 December) the 10-year was unchanged at 5.01%: the real yield fell 1 bp (2.89% to 2.88%) and the staff breakeven (d) rose 1 bp (2.12% to 2.13%). In ACM terms the expected-rate component was unchanged (4.36% to 4.36%) and the term premium fell 6 bp (0.67% to 0.61%), with the fitting residual +6 bp (d). Over the week (1–8 December) the 10-year fell 5 bp (5.06% to 5.01%): real unchanged, staff breakeven −5 bp; ACM expected rate 0 bp, term premium −5 bp. Over the month (5 November–8 December) the 10-year rose 17 bp (4.84% to 5.01%): real +28 bp, staff breakeven −11 bp; ACM expected rate +21 bp, term premium −10 bp, residual +7 bp (d). Kim-Wright (Board, 4 December): term premium 0.90% (0.93% on 3 December); over its week (27 November–4 December) term premium +3 bp and expected rate +2 bp, 10-year +7 bp. After the chart end: the Treasury par yield for 10 years was 4.92% on 9 December (FOMC day), −9 bp versus 5.01% on 8 December (U.S. Treasury; not in the charts and not decomposed). Term-premium levels differ by model (ACM 0.61% on 8 December, Kim-Wright 0.90% on 4 December), so Split B depends on the model. The chart footers still print the earlier fetch date (24 November); the data end dates are the ones stated here.",
+  "read": "Read as of H.15 and NY Fed ACM 10 December 2026 and Kim-Wright 4 December 2026 (the Board file and FRED THREEFYTP10 end 4 December; update pending); the charts below were redrawn on 14 December from the Research Manager tidy of 14 December, 06:13, re-checked against FRED and the official NY Fed ACM file. Over the latest H.15 session (9–10 December) the 10-year rose 1 bp (4.92% to 4.93%): the real yield fell 1 bp (2.81% to 2.80%) and the staff breakeven (d) rose 2 bp (2.11% to 2.13%). In ACM terms the expected-rate component moved +0.4 bp (4.36% to 4.36%) and the term premium +0.1 bp (0.59% to 0.60%), with the fitting residual +0.5 bp (d). Over the week (3–10 December) the 10-year fell 15 bp (5.08% to 4.93%): real −15 bp, staff breakeven ±0 bp; ACM expected rate −3 bp, term premium −5 bp, residual −7 bp (d). Over the month (9 November–10 December) the 10-year rose 5 bp (4.88% to 4.93%): real +14 bp, staff breakeven −9 bp; ACM expected rate +15 bp, term premium −11 bp, residual +1 bp (d). Kim-Wright (Board, 4 December): term premium 0.90% (0.93% on 3 December); over its week (27 November–4 December) term premium +3 bp and expected rate +2 bp, 10-year +7 bp. After the chart end: the Treasury par yield for 10 years was 4.88% on 11 December, −5 bp versus 4.93% on 10 December, with the real par yield at 2.79% and a staff breakeven of 2.09% (d) (U.S. Treasury; not in the charts and not decomposed). FRED T10YIE was 2.09% on 11 December (not used in the charts). Term-premium levels differ by model (ACM 0.60% on 10 December, Kim-Wright 0.90% on 4 December), so Split B depends on the model.",
   "blocks": [
    {
     "id": "split_a",
@@ -788,7 +804,7 @@
      {
       "file": "charts/ust10y_splitA_waterfalls_1d_1w_1m.png",
       "title": "Composition of the 10-year Treasury — market split (real + breakeven)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10, DFII10). 10-year breakeven is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage; FRED T10YIE is not used on this chart. Accessed 23 November 2026 (Research Manager tidy delivery, fetched 23 Nov 2026, 06:40:53 Europe/Zurich). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. The breakeven is inflation compensation, not pure expected inflation: it embeds an inflation risk premium and is affected by TIPS liquidity (Board TIPS-curve note, feds200805). Changes and the staff breakeven are the author's modifications and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10, DFII10). 10-year breakeven is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage; FRED T10YIE is not used on this chart. Accessed 14 December 2026 (Research Manager tidy delivery, fetched 14 Dec 2026, 06:13:13 Europe/Zurich). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. The breakeven is inflation compensation, not pure expected inflation: it embeds an inflation risk premium and is affected by TIPS liquidity (Board TIPS-curve note, feds200805). Changes and the staff breakeven are the author's modifications and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1720
@@ -796,7 +812,7 @@
      {
       "file": "charts/ust10y_splitA_history_5y_2y.png",
       "title": "Composition of the 10-year Treasury — market split, levels",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10, DFII10). 10-year breakeven is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage; FRED T10YIE is not used on this chart. Accessed 23 November 2026 (Research Manager tidy delivery, fetched 23 Nov 2026, 06:40:53 Europe/Zurich). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. The breakeven is inflation compensation, not pure expected inflation: it embeds an inflation risk premium and is affected by TIPS liquidity (Board TIPS-curve note, feds200805). Changes and the staff breakeven are the author's modifications and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10, DFII10). 10-year breakeven is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage; FRED T10YIE is not used on this chart. Accessed 14 December 2026 (Research Manager tidy delivery, fetched 14 Dec 2026, 06:13:13 Europe/Zurich). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. The breakeven is inflation compensation, not pure expected inflation: it embeds an inflation risk premium and is affected by TIPS liquidity (Board TIPS-curve note, feds200805). Changes and the staff breakeven are the author's modifications and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1800
@@ -811,7 +827,7 @@
      {
       "file": "charts/ust10y_splitB_acm_waterfalls_1d_1w_1m.png",
       "title": "Composition of the 10-year Treasury — ACM split (expected short + term premium)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. The New York Fed does not endorse this page or its conclusions. Accessed 23 November 2026 (ACM official Excel and H.15 in the 23 Nov 2026, 06:40:53 Europe/Zurich tidy delivery). Residual = DGS10 minus ACMY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs model-fitted yield; ACM is built on the GSW curve). The ACM model is re-estimated once a month (history can revise). Daily posting time is undocumented. Modifications (changes, residual) are the author's and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. The New York Fed does not endorse this page or its conclusions. Accessed 14 December 2026 (ACM official Excel and H.15 in the 14 Dec 2026, 06:13:13 Europe/Zurich tidy delivery). Residual = DGS10 minus ACMY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs model-fitted yield; ACM is built on the GSW curve). The ACM model is re-estimated once a month (history can revise). Daily posting time is undocumented. Modifications (changes, residual) are the author's and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1830
@@ -819,7 +835,7 @@
      {
       "file": "charts/ust10y_splitB_acm_history_5y_2y.png",
       "title": "Composition of the 10-year Treasury — ACM levels (expected short + term premium)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. The New York Fed does not endorse this page or its conclusions. Accessed 23 November 2026 (ACM official Excel and H.15 in the 23 Nov 2026, 06:40:53 Europe/Zurich tidy delivery). Residual = DGS10 minus ACMY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs model-fitted yield; ACM is built on the GSW curve). The ACM model is re-estimated once a month (history can revise). Daily posting time is undocumented. Modifications (changes, residual) are the author's and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. The New York Fed does not endorse this page or its conclusions. Accessed 14 December 2026 (ACM official Excel and H.15 in the 14 Dec 2026, 06:13:13 Europe/Zurich tidy delivery). Residual = DGS10 minus ACMY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs model-fitted yield; ACM is built on the GSW curve). The ACM model is re-estimated once a month (history can revise). Daily posting time is undocumented. Modifications (changes, residual) are the author's and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 2040
@@ -827,26 +843,26 @@
      {
       "file": "charts/ust10y_splitB_kw_waterfalls_1d_1w_1m.png",
       "title": "Composition of the 10-year Treasury — Kim-Wright split (expected short + term premium)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). Source: Board of Governors of the Federal Reserve System, Three-Factor Nominal Term Structure Model (Kim and Wright), feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm (accessed 23 November 2026). This is a staff research product, not an official Board statistical release. Shown without endorsement by the Board of Governors of the Federal Reserve System. Any conclusions drawn here are the author's own and are not to be attributed to the Board or the Federal Reserve System. Kim-Wright is posted weekly (typically Tuesday, through the previous Friday). Expected average short rate = THREEFY10 minus THREEFYTP10 (d). Residual = DGS10 minus THREEFY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs fitted zero-coupon yield). KW term premium includes the convexity premium. Never extrapolated past the last Kim-Wright date. Modifications (changes, expected-short construction, residual) are the author's (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). Source: Board of Governors of the Federal Reserve System, Three-Factor Nominal Term Structure Model (Kim and Wright), feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm (accessed 14 December 2026). This is a staff research product, not an official Board statistical release. Shown without endorsement by the Board of Governors of the Federal Reserve System. Any conclusions drawn here are the author's own and are not to be attributed to the Board or the Federal Reserve System. Kim-Wright is posted weekly (typically Tuesday, through the previous Friday). Expected average short rate = THREEFY10 minus THREEFYTP10 (d). Residual = DGS10 minus THREEFY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs fitted zero-coupon yield). KW term premium includes the convexity premium. Never extrapolated past the last Kim-Wright date. Modifications (changes, expected-short construction, residual) are the author's (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1940,
       "stale": true,
-      "note": "The 1-day Kim-Wright panel is flagged STALE: there is no new KW data in the market 1-day window (18–19 November). That panel shows the last published KW session, 12–13 November (DGS10 +5 bp, 5.10% to 5.15%), not Thursday’s H.15 move, and is not extrapolated."
+      "note": "The 1-day Kim-Wright panel is flagged STALE: there is no new KW data in the market 1-day window (9–10 December). That panel shows the last published KW session, 3–4 December (DGS10 −7 bp, 5.08% to 5.01%), not the latest H.15 move, and is not extrapolated."
      },
      {
       "file": "charts/ust10y_splitB_kw_history_5y_2y.png",
       "title": "Composition of the 10-year Treasury — Kim-Wright levels (expected short + term premium)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). Source: Board of Governors of the Federal Reserve System, Three-Factor Nominal Term Structure Model (Kim and Wright), feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm (accessed 23 November 2026). This is a staff research product, not an official Board statistical release. Shown without endorsement by the Board of Governors of the Federal Reserve System. Any conclusions drawn here are the author's own and are not to be attributed to the Board or the Federal Reserve System. Kim-Wright is posted weekly (typically Tuesday, through the previous Friday). Expected average short rate = THREEFY10 minus THREEFYTP10 (d). Residual = DGS10 minus THREEFY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs fitted zero-coupon yield). KW term premium includes the convexity premium. Never extrapolated past the last Kim-Wright date. Modifications (changes, expected-short construction, residual) are the author's (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). Source: Board of Governors of the Federal Reserve System, Three-Factor Nominal Term Structure Model (Kim and Wright), feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm (accessed 14 December 2026). This is a staff research product, not an official Board statistical release. Shown without endorsement by the Board of Governors of the Federal Reserve System. Any conclusions drawn here are the author's own and are not to be attributed to the Board or the Federal Reserve System. Kim-Wright is posted weekly (typically Tuesday, through the previous Friday). Expected average short rate = THREEFY10 minus THREEFYTP10 (d). Residual = DGS10 minus THREEFY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs fitted zero-coupon yield). KW term premium includes the convexity premium. Never extrapolated past the last Kim-Wright date. Modifications (changes, expected-short construction, residual) are the author's (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 2040,
-      "note": "Kim-Wright history ends on 13 November 2026 and is not extrapolated to the 19 November H.15 date. On that KW date, DGS10 is 5.15%."
+      "note": "Kim-Wright history ends on 4 December 2026 and is not extrapolated to the 10 December H.15 date. On that KW date, DGS10 is 5.01%."
      },
      {
       "file": "charts/ust10y_splitB_term_premium_acm_vs_kw_5y.png",
       "title": "10-year term premium — model dependence (ACM and Kim-Wright, shown separately)",
-      "caption": "Term-premium levels from two models, shown separately, never averaged. ACM: © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Kim-Wright: Board of Governors, Three-Factor Nominal Term Structure Model, feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm. Staff research product, not an official Board statistical release. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. Accessed 23 November 2026 (tidy delivery 23 Nov 2026, 06:40:53 Europe/Zurich). KW term premium includes the convexity premium; ACM, as described in the Board Q&A, is a 'pure' (ex-convexity) concept — levels are not strictly comparable. Last observation dates differ (ACM daily, KW weekly) and are printed on the chart. Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Term-premium levels from two models, shown separately, never averaged. ACM: © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Kim-Wright: Board of Governors, Three-Factor Nominal Term Structure Model, feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm. Staff research product, not an official Board statistical release. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. Accessed 14 December 2026 (tidy delivery 14 Dec 2026, 06:13:13 Europe/Zurich). KW term premium includes the convexity premium; ACM, as described in the Board Q&A, is a 'pure' (ex-convexity) concept — levels are not strictly comparable. Last observation dates differ (ACM daily, KW weekly) and are printed on the chart. Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1760
@@ -856,27 +872,27 @@
   ]
  },
  "data_refresh": {
-  "data_as_of": "2026-12-09",
+  "data_as_of": "2026-12-11",
   "commentary_as_of": "10 Dec 2026, ~06:30 Europe/Zurich (2.1 Summary); FOMC section 9 Dec",
-  "stamp": "Run 20261210T050936Z_daily; tiles refreshed by hand 10 Dec 2026 ~12:00 Europe/Zurich",
-  "latest": "Treasury 10y 4.92 on 2026-12-09; FRED DGS10 5.01, ACM TP 0.615 and Brent 101.36 on 2026-12-08; GDPNow 1.51 (9 Dec run)"
+  "stamp": "Run 20261210T050936Z_daily; tiles refreshed by hand 10 Dec 2026 ~12:00 Europe/Zurich; tiles refreshed by hand 14 Dec 2026, ~09:00 Europe/Zurich (payrolls re-verified, UR Q4 average, CPI real-time check, real policy rate, 10-year decomposition, Indeed postings; inflation-pressure gauge recomputed, as of 11 Dec 2026)",
+  "latest": "Treasury 10y 4.88 on 2026-12-11; FRED DGS10 4.93 and ACM TP 0.596 on 2026-12-10; Brent 101.36 on 2026-12-08; GDPNow 1.51 (9 Dec run)"
  },
  "fedspeak_barometer": {
   "title": "Fedspeak hawk–dove barometer",
   "quality": "d",
-  "as_of": "2026-12-01",
-  "as_of_display": "1 Dec 2026 (remarks 29 Oct–27 Nov; blackout since 28 Nov)",
-  "value": 0.82,
-  "value_all": 0.85,
+  "as_of": "2026-12-14",
+  "as_of_display": "14 Dec 2026 (post-meeting window 10–14 Dec 2026; remarks since 10 Dec)",
+  "value": 1.25,
+  "value_all": 1.12,
   "scale_note": "−2 cut · 0 wait · +1 25 bp steps · +2 50 bp or faster",
-  "label": "Hawkish: further hikes, debate is 25 vs 50 bp",
+  "label": "Hawkish: further 25 bp hikes; debate is the pace (January or later)",
   "reference": {
-   "meeting": "FOMC 27–28 Oct 2026",
-   "speech_based": "n/a (no speech-based reading scored for that meeting)",
+   "meeting": "FOMC 8–9 Dec 2026",
+   "speech_based": "+0.82 voters / +0.85 all speakers in the pre-meeting window 29 Oct–27 Nov 2026 (d)",
    "vote_based_all": 0.17,
-   "vote_based_same": 0.2,
-   "direction": "More hawkish: +0.62 vs the same voters' 28 Oct positions (+0.20, votes, d)",
-   "note": "Reference uses the 28 Oct votes from the minutes (hold = 0, dissent for +25 bp = +1), not speeches; indicative only. All 12 voters at 28 Oct: +0.17."
+   "vote_based_same": 0.5,
+   "direction": "More hawkish: +0.43 (voters) / +0.27 (all) vs the pre-meeting window (different speakers; on the 3 speakers in both windows +0.00, d)",
+   "note": "Speech-based reference = the tile values before the 8–9 Dec 2026 meeting. Vote-based fields refer to the 28 Oct meeting and are kept for continuity only. The new window has few speakers so far; read the change with care."
   },
   "source": "Staff scoring of public remarks; Federal Reserve Board and Reserve Bank texts, CNBC interviews (primary, weight 2/3), press headlines and press-only reports (U, weight 1/3, wording internal). Not a Federal Reserve product.",
   "speakers": [
@@ -884,179 +900,67 @@
     "speaker": "Christopher Waller",
     "bank": "Governor",
     "voter_2026": "Y",
-    "date": "2026-11-18",
-    "venue": "CNBC Squawk Box live interview",
-    "score": 2.0,
-    "stance": "Hike: a 50 bp increase in December is \"probably necessary\"; 25 bp only if the Fed clearly signals a January move. \"You might need to, like, shock people.\"",
-    "url": "https://www.cnbc.com/2026/11/18/federal-reserve-governor-christopher-waller.html",
-    "quality": "V (interview, quotes as reported by CNBC)",
-    "sort_date": "2026-11-18",
-    "source_type": "Interview (primary)",
-    "date_display": "18 Nov"
-   },
-   {
-    "speaker": "Alberto Musalem",
-    "bank": "St. Louis",
-    "voter_2026": "N",
-    "date": "2026-11-17",
-    "venue": "Speech, Central Bank of Argentina",
+    "date": "2026-12-11",
+    "venue": "Atlantic Council moderated interview (event transcript)",
     "score": 1.5,
-    "stance": "Hike: \"several interest rate increases before the spring of 2027\"; real policy rate should be \"solidly between 2% and 2.5%\".",
-    "url": "https://www.stlouisfed.org/from-the-president/remarks/2026/remarks-on-us-economy-and-monetary-policy-argentina",
-    "quality": "V (Fed text)",
-    "sort_date": "2026-11-17",
-    "source_type": "Speech",
-    "date_display": "17 Nov"
-   },
-   {
-    "speaker": "Anna Paulson",
-    "bank": "Philadelphia",
-    "voter_2026": "Y",
-    "date": "2026-11-19",
-    "venue": "Speech, Money Marketeers",
-    "score": 1.0,
-    "stance": "Hike, gradual: holding in October was \"a matter of pace, not direction\"; would \"move more quickly\" if expectations drift up or underlying inflation moves higher.",
-    "url": "https://www.philadelphiafed.org/the-economy/monetary-policy/261119-money-marketeers-speech",
-    "quality": "V (Fed text) 19 Nov (+1.0) ×2/3; headline 20 Nov (+1.0, U, wording internal) ×1/3",
-    "sort_date": "2026-11-20",
-    "source_type": "Speech 2/3 + headline 1/3 (U)",
-    "date_display": "19 Nov / 20 Nov"
-   },
-   {
-    "speaker": "Beth Hammack",
-    "bank": "Cleveland",
-    "voter_2026": "Y",
-    "date": "2026-11-05",
-    "venue": "Speech, Reserve Currencies and Stablecoins",
-    "score": 1.0,
-    "stance": "Hike: \"I expect that monetary policy will need to move to a restrictive stance to bring inflation back to 2 percent in a timely manner.\"",
-    "url": "https://www.clevelandfed.org/collections/speeches/2026/sp-20261105-reserve-currencies-and-stablecoins",
-    "quality": "V (Fed text) 5 Nov (+1.0) ×2/3; headline 12 Nov (+1.0, U, wording internal) ×1/3",
-    "sort_date": "2026-11-12",
-    "source_type": "Speech 2/3 + headline 1/3 (U)",
-    "date_display": "5 Nov / 12 Nov"
-   },
-   {
-    "speaker": "Lisa Cook",
-    "bank": "Governor",
-    "voter_2026": "Y",
-    "date": "2026-11-20",
-    "venue": "Speech, The U.S. Economy in Global Context (Santiago)",
-    "score": 1.0,
-    "stance": "Hike: dissented in October, preferring \"another 1/4 percentage point\"; \"waiting longer to implement rate increases risks getting behind the curve\". No 50 bp call.",
-    "url": "https://www.federalreserve.gov/newsevents/speech/cook20261120a.htm",
-    "quality": "V (Fed text)",
-    "sort_date": "2026-11-20",
-    "source_type": "Speech",
-    "date_display": "20 Nov"
-   },
-   {
-    "speaker": "Lorie Logan",
-    "bank": "Dallas",
-    "voter_2026": "Y",
-    "date": "2026-11-10",
-    "venue": "Speech, Dallas–Kansas City energy conference",
-    "score": 1.0,
-    "stance": "Hike: \"at least two more 25-basis-point rate increases\"; \"may be possible to move more rapidly this winter\".",
-    "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl261110",
-    "quality": "V (Fed text)",
-    "sort_date": "2026-11-10",
-    "source_type": "Speech",
-    "date_display": "10 Nov"
-   },
-   {
-    "speaker": "Michael Barr",
-    "bank": "Governor",
-    "voter_2026": "Y",
-    "date": "2026-11-18",
-    "venue": "Speech, community development",
-    "score": 1.0,
-    "stance": "Hike: \"I expect it will be appropriate to raise rates further.\"",
-    "url": "https://www.federalreserve.gov/newsevents/speech/barr20261118a.htm",
-    "quality": "V (Fed text)",
-    "sort_date": "2026-11-18",
-    "source_type": "Speech",
-    "date_display": "18 Nov"
-   },
-   {
-    "speaker": "John Williams",
-    "bank": "New York",
-    "voter_2026": "Y",
-    "date": "2026-11-23",
-    "venue": "Speech, University of Mount Saint Vincent",
-    "score": 0.67,
-    "stance": "Lean hike, no step: \"We must take actions over time ... There is still work to do to get that done.\"",
-    "url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil261123",
-    "quality": "V (NY Fed text) 23 Nov (+0.5) ×2/3; headline 23 Nov (+1.0, U, wording internal) ×1/3",
-    "sort_date": "2026-11-23",
-    "source_type": "Speech 2/3 + headline 1/3 (U)",
-    "date_display": "23 Nov"
+    "stance": "Hike, back-to-back 25 bp: \"twenty-five in December and twenty-five in January it's the same as fifty in December\"; not 50 bp in January; \"either two or three more after December\".",
+    "url": "https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/",
+    "quality": "V (Atlantic Council transcript, uncorrected)",
+    "source_type": "Interview (primary)",
+    "date_display": "11 Dec",
+    "sort_date": "2026-12-11"
    },
    {
     "speaker": "Austan Goolsbee",
     "bank": "Chicago",
     "voter_2026": "N",
-    "date": "2026-11-13",
-    "venue": "CNBC Squawk Box interview",
-    "score": 0.5,
-    "stance": "Lean hike, no pace: the Fed \"has definitely got work to do\" on inflation.",
-    "url": "https://www.cnbc.com/2026/11/13/chicago-feds-goolsbee-says-central-bank-has-definitely-got-work-to-do-on-inflation.html",
-    "quality": "V (interview, quotes as reported by CNBC) 13 Nov (+0.5) ×2/3; headline 19 Nov (+0.5, U, wording internal) ×1/3",
-    "sort_date": "2026-11-19",
-    "source_type": "Interview (primary) 2/3 + headline 1/3 (U)",
-    "date_display": "13 Nov / 19 Nov"
-   },
-   {
-    "speaker": "Neel Kashkari",
-    "bank": "Minneapolis",
-    "voter_2026": "Y",
-    "date": "2026-11-18",
-    "venue": "FinRegLab AI Symposium (press report)",
-    "score": 0.5,
+    "date": "2026-12-11",
+    "venue": "Chicago Fed Economic Outlook Symposium Q&A (press headlines)",
+    "score": 1.0,
     "stance": "Press report only; wording kept internal (score, source type and date shown).",
-    "url": "https://www.minneapolisfed.org/speeches/2026/neel-kashkari-at-the-finreglab-ai-symposium",
-    "quality": "headline only 18 Nov (U)",
-    "sort_date": "2026-11-18",
+    "url": "",
+    "quality": "headline only 11 Dec (U)",
     "source_type": "headline only (U)",
-    "date_display": "18 Nov"
+    "date_display": "11 Dec",
+    "sort_date": "2026-12-11"
    },
    {
-    "speaker": "Michelle Bowman",
-    "bank": "Governor (VC Supervision)",
+    "speaker": "Lisa Cook",
+    "bank": "Governor",
     "voter_2026": "Y",
-    "date": "2026-11-10",
-    "venue": "Speech",
-    "score": 0.0,
-    "stance": "Wait: further changes \"should wait\".",
-    "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm",
-    "quality": "V (Fed text)",
-    "sort_date": "2026-11-10",
-    "source_type": "Speech",
-    "date_display": "10 Nov"
+    "date": "2026-12-11",
+    "venue": "NYABE Q&A (press headlines)",
+    "score": 1.0,
+    "stance": "Press report only; wording kept internal (score, source type and date shown).",
+    "url": "",
+    "quality": "headline only 11 Dec (U)",
+    "source_type": "headline only (U)",
+    "date_display": "11 Dec",
+    "sort_date": "2026-12-11"
    },
    {
-    "speaker": "Philip Jefferson",
-    "bank": "Vice Chair",
-    "voter_2026": "Y",
-    "date": "2026-11-19",
-    "venue": "Speech, Monetary Policy amid Frequent and Complex Shocks",
-    "score": 0.0,
-    "stance": "No rate guidance: \"If inflation expectations risk becoming unanchored, a stronger reaction to inflation is warranted.\"",
-    "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261119a.htm",
-    "quality": "V (Fed text)",
-    "sort_date": "2026-11-19",
-    "source_type": "Speech",
-    "date_display": "19 Nov"
+    "speaker": "Tom Barkin",
+    "bank": "Richmond",
+    "voter_2026": "N",
+    "date": "2026-12-11",
+    "venue": "WSJ interview (press report)",
+    "score": 1.0,
+    "stance": "Press report only; wording kept internal (score, source type and date shown).",
+    "url": "",
+    "quality": "headline only 11 Dec (U)",
+    "source_type": "headline only (U)",
+    "date_display": "11 Dec",
+    "sort_date": "2026-12-11"
    }
   ],
   "layout_v2": {
    "title": "FOMC · Hawk–dove barometer (Fedspeak)",
-   "data_as_of": "27 Nov 2026 (blackout since 28 Nov)",
-   "comment_as_of": "1 Dec 2026",
-   "delta": "Not recomputed on 3 Dec (Fed in blackout since 28 Nov). Reading dated 1 Dec; remarks 29 Oct–27 Nov.",
-   "value": 0.82,
-   "value_all": 0.85,
-   "value_label": "voters · all speakers +0.85 · hawkish: further hikes, debate is 25 vs 50 bp",
+   "data_as_of": "14 Dec 2026",
+   "comment_as_of": "14 Dec 2026",
+   "delta": "FOMC 9 Dec 2026: +25 bp to 4.00–4.25%, 12-0. First post-meeting window 10–14 Dec 2026 with 4 speakers (2 voters). Δ vs the pre-meeting window 29 Oct–27 Nov: voters +0.43, all +0.27; on the 3 speakers in both windows +0.00 (d).",
+   "value": 1.25,
+   "value_all": 1.12,
+   "value_label": "voters · all speakers +1.12 · hawkish: further 25 bp hikes; debate is the pace (January or later)",
    "scale": [
     "−2 cut",
     "−1",
@@ -1081,138 +985,74 @@
     {
      "name": "Waller (Governor)",
      "voter": true,
-     "score": 2.0,
-     "source_type": "Interview (primary)",
-     "date_display": "18 Nov",
-     "sort_date": "2026-11-18",
-     "stance": "Hike: a 50 bp increase in December is \"probably necessary\"; 25 bp only if the Fed clearly signals a January move. \"You might need to, like, shock people.\"",
-     "url": "https://www.cnbc.com/2026/11/18/federal-reserve-governor-christopher-waller.html",
-     "venue": "CNBC Squawk Box live interview"
-    },
-    {
-     "name": "Musalem (St. Louis)",
-     "voter": false,
      "score": 1.5,
-     "source_type": "Speech",
-     "date_display": "17 Nov",
-     "sort_date": "2026-11-17",
-     "stance": "Hike: \"several interest rate increases before the spring of 2027\"; real policy rate should be \"solidly between 2% and 2.5%\".",
-     "url": "https://www.stlouisfed.org/from-the-president/remarks/2026/remarks-on-us-economy-and-monetary-policy-argentina",
-     "venue": "Speech, Central Bank of Argentina"
+     "source_type": "Interview (primary)",
+     "date_display": "11 Dec",
+     "sort_date": "2026-12-11",
+     "stance": "Hike, back-to-back 25 bp: \"twenty-five in December and twenty-five in January it's the same as fifty in December\"; not 50 bp in January; \"either two or three more after December\".",
+     "url": "https://www.atlanticcouncil.org/news/transcripts/the-federal-reserves-christopher-waller-on-where-interest-rates-are-headed-in-2027/",
+     "venue": "Atlantic Council moderated interview (event transcript)"
     },
     {
-     "name": "Paulson (Philadelphia)",
-     "voter": true,
+     "name": "Goolsbee (Chicago)",
+     "voter": false,
      "score": 1.0,
-     "source_type": "Speech 2/3 + headline 1/3 (U)",
-     "date_display": "19 Nov / 20 Nov",
-     "sort_date": "2026-11-20",
-     "stance": "Hike, gradual: holding in October was \"a matter of pace, not direction\"; would \"move more quickly\" if expectations drift up or underlying inflation moves higher.",
-     "url": "https://www.philadelphiafed.org/the-economy/monetary-policy/261119-money-marketeers-speech",
-     "venue": "Speech, Money Marketeers"
-    },
-    {
-     "name": "Hammack (Cleveland)",
-     "voter": true,
-     "score": 1.0,
-     "source_type": "Speech 2/3 + headline 1/3 (U)",
-     "date_display": "5 Nov / 12 Nov",
-     "sort_date": "2026-11-12",
-     "stance": "Hike: \"I expect that monetary policy will need to move to a restrictive stance to bring inflation back to 2 percent in a timely manner.\"",
-     "url": "https://www.clevelandfed.org/collections/speeches/2026/sp-20261105-reserve-currencies-and-stablecoins",
-     "venue": "Speech, Reserve Currencies and Stablecoins"
+     "source_type": "headline only (U); event listed by Chicago Fed",
+     "date_display": "11 Dec",
+     "sort_date": "2026-12-11",
+     "stance": "Supported the December rate increase: \"that's why I supported that rate increase\"; inflation \"at best stalled out, and several indicators go in the wrong way\". Barometer entry scored from press headlines (U); gist from the interviewing outlet's edited transcript.",
+     "url": "https://www.marketplace.org/story/2026/12/11/chicago-fed-president-goolsbee-speaks-with-marketplaces-kai-ryssdal",
+     "venue": "Marketplace interview at the Chicago Fed symposium, 11 Dec 2026 (edited transcript)"
     },
     {
      "name": "Cook (Governor)",
      "voter": true,
      "score": 1.0,
-     "source_type": "Speech",
-     "date_display": "20 Nov",
-     "sort_date": "2026-11-20",
-     "stance": "Hike: dissented in October, preferring \"another 1/4 percentage point\"; \"waiting longer to implement rate increases risks getting behind the curve\". No 50 bp call.",
-     "url": "https://www.federalreserve.gov/newsevents/speech/cook20261120a.htm",
-     "venue": "Speech, The U.S. Economy in Global Context (Santiago)"
+     "source_type": "headline only (U)",
+     "date_display": "11 Dec",
+     "sort_date": "2026-12-11",
+     "stance": "Prepared speech on financial stability analysis, no policy-rate content. Q&A: press report only (U); wording kept internal (score, source type and date shown).",
+     "url": "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
+     "venue": "Prepared speech, NYABE, 11 Dec 2026 (financial stability)"
     },
     {
-     "name": "Logan (Dallas)",
-     "voter": true,
-     "score": 1.0,
-     "source_type": "Speech",
-     "date_display": "10 Nov",
-     "sort_date": "2026-11-10",
-     "stance": "Hike: \"at least two more 25-basis-point rate increases\"; \"may be possible to move more rapidly this winter\".",
-     "url": "https://www.dallasfed.org/news/speeches/logan/2026/lkl261110",
-     "venue": "Speech, Dallas–Kansas City energy conference"
-    },
-    {
-     "name": "Barr (Governor)",
-     "voter": true,
-     "score": 1.0,
-     "source_type": "Speech",
-     "date_display": "18 Nov",
-     "sort_date": "2026-11-18",
-     "stance": "Hike: \"I expect it will be appropriate to raise rates further.\"",
-     "url": "https://www.federalreserve.gov/newsevents/speech/barr20261118a.htm",
-     "venue": "Speech, community development"
-    },
-    {
-     "name": "Williams (New York)",
-     "voter": true,
-     "score": 0.67,
-     "source_type": "Speech 2/3 + headline 1/3 (U)",
-     "date_display": "23 Nov",
-     "sort_date": "2026-11-23",
-     "stance": "Lean hike, no step: \"We must take actions over time ... There is still work to do to get that done.\"",
-     "url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil261123",
-     "venue": "Speech, University of Mount Saint Vincent"
-    },
-    {
-     "name": "Goolsbee (Chicago)",
+     "name": "Barkin (Richmond)",
      "voter": false,
-     "score": 0.5,
-     "source_type": "Interview (primary) 2/3 + headline 1/3 (U)",
-     "date_display": "13 Nov / 19 Nov",
-     "sort_date": "2026-11-19",
-     "stance": "Lean hike, no pace: the Fed \"has definitely got work to do\" on inflation.",
-     "url": "https://www.cnbc.com/2026/11/13/chicago-feds-goolsbee-says-central-bank-has-definitely-got-work-to-do-on-inflation.html",
-     "venue": "CNBC Squawk Box interview"
+     "score": 1.0,
+     "source_type": "headline only (U)",
+     "date_display": "11 Dec",
+     "sort_date": "2026-12-11",
+     "stance": "Interview: press report only (U); wording kept internal (score, source type and date shown)."
     },
     {
      "name": "Kashkari (Minneapolis)",
      "voter": true,
-     "score": 0.5,
-     "source_type": "headline only (U)",
-     "date_display": "18 Nov",
-     "sort_date": "2026-11-18",
-     "stance": "Press report only; wording kept internal (score, source type and date shown)."
+     "score": null,
+     "source_type": "TV interview, CBS transcript (not scored)",
+     "date_display": "13 Dec",
+     "sort_date": "2026-12-13",
+     "stance": "Inflation has been too high and is \"still way too high\"; the unanimous September and December votes show the committee's resolve; no timing or size for the next move. Not part of the barometer score.",
+     "url": "https://www.cbsnews.com/news/neel-kashkari-minneapolis-fed-face-the-nation-transcript-12-13-2026/",
+     "venue": "CBS Face the Nation transcript, 13 Dec 2026"
     },
     {
-     "name": "Bowman (Vice Chair for Supervision)",
+     "name": "Warsh (Chair)",
      "voter": true,
-     "score": 0.0,
-     "source_type": "Speech",
-     "date_display": "10 Nov",
-     "sort_date": "2026-11-10",
-     "stance": "Wait: further changes \"should wait\".",
-     "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm",
-     "venue": "Speech"
-    },
-    {
-     "name": "Jefferson (Vice Chair)",
-     "voter": true,
-     "score": 0.0,
-     "source_type": "Speech",
-     "date_display": "19 Nov",
-     "sort_date": "2026-11-19",
-     "stance": "No rate guidance: \"If inflation expectations risk becoming unanchored, a stronger reaction to inflation is warranted.\"",
-     "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261119a.htm",
-     "venue": "Speech, Monetary Policy amid Frequent and Complex Shocks"
+     "score": null,
+     "source_type": "Press conference, official transcript (preliminary) (not scored)",
+     "date_display": "9 Dec",
+     "sort_date": "2026-12-09",
+     "stance": "Decision +25 bp to 4.00–4.25%, unanimous: \"by unanimous vote just earlier today, we removed a second dose of accommodation\"; \"Inflation is elevated\"; on the next meeting: \"We'll apply the Jackson Hole standard when we meet seven, seven half weeks from now ... I'll keep mine a little closer to the vest.\" Not part of the barometer score.",
+     "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+     "venue": "Chair's press conference transcript, 9 Dec 2026 (official, preliminary)"
     }
    ],
    "method": [
     "Scale (d): −2 cut · 0 wait · +1 25 bp steps · +2 50 bp or faster. Large marker = 2026 voters, small marker = all speakers.",
     "Score per member (d): primary source (speech, blog, testimony, interview with the interviewing outlet) 2/3, headline or press-only report 1/3; if a headline only reports on an already scored speech, only the speech counts. Without a primary source in the window the headline counts alone (U).",
-    "Window 29 Oct–27 Nov 2026. Value = simple mean of the 10 voters or all 12 speakers (d). Table: all 12 members, latest first, each with the stance from its primary source and the public source link; press-only wording stays internal.",
+    "Window 10–14 Dec 2026. Value = simple mean of the 2 voters or all 4 speakers (d): voters +1.25 (n=2), all speakers +1.12 (n=4). Rows marked \"not scored\" (Chair, 9 Dec; Kashkari, 13 Dec) are shown for context only.",
+    "By day: 9 Dec FOMC decision and Chair's press conference; 10 Dec no policy remarks found (Board statements on bank capital rules only); 11 Dec Waller, Cook, Goolsbee, Barkin; 12 Dec none found; 13 Dec Kashkari (TV interview); 14 Dec none found as of the morning check.",
+    "Sources: FOMC statement https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm; Chair's press conference transcript (official, preliminary) https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf; Waller: Atlantic Council event transcript (uncorrected); Cook: prepared speech on federalreserve.gov, Q&A secondary only (U); Goolsbee: Chicago Fed speaking list and Marketplace edited transcript; Barkin: secondary only (U); Kashkari: CBS transcript of the interview.",
     "Staff assessment, not a Federal Reserve product and not a recommendation. Adjusted only on new evidence; quiet days stay silent."
    ]
   }
@@ -1222,9 +1062,9 @@
   "nowcast": {
    "CPI_card": {
     "month": "2026-12",
-    "h": null,
-    "c": null,
-    "sealed": false
+    "h": 0.09323384069396581,
+    "c": 0.27058400241341074,
+    "sealed": true
    },
    "PCE": {
     "month": "2026-11",
@@ -1255,6 +1095,12 @@
     "sha256": "9828aeb57901e1c6",
     "sealed": true,
     "month": "2026-11"
+   },
+   "model_cpi": {
+    "file": "000008-f8cd7bc31e92ab78a36973f4d22f0deba9c5c61ba98387c6f813dd580e43afa2.json",
+    "sha256": "f8cd7bc31e92ab78",
+    "sealed": true,
+    "month": "2026-12"
    }
   }
  },

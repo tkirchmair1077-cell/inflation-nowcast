@@ -1,5 +1,4 @@
-month,policy_rate_pct,cpi_yoy_pct,core_yoy_pct,pce_yoy_pct,core_pce_yoy_pct,real_headline_pp,real_core_pp,real_pce_pp,real_core_pce_pp
-2016-11,0.5,1.7,2.1,1.4,1.7,-1.2,-1.6,-0.9,-1.2
+month,policy_rate_pct_upper_bound_of_target_range,cpi_yoy_pct,core_yoy_pct,pce_yoy_pct,core_pce_yoy_pct,real_headline_pp,real_core_pp,real_pce_pp,real_core_pce_pp
 2016-12,0.75,2.1,2.2,1.7,1.8,-1.35,-1.45,-0.95,-1.05
 2017-01,0.75,2.5,2.3,2.0,1.9,-1.75,-1.55,-1.25,-1.15
 2017-02,0.75,2.7,2.2,2.2,1.9,-1.95,-1.45,-1.45,-1.15
@@ -119,3 +118,4 @@ month,policy_rate_pct,cpi_yoy_pct,core_yoy_pct,pce_yoy_pct,core_pce_yoy_pct,real
 2026-08,3.75,3.4,2.4,3.5,3.0,0.35,1.35,0.25,0.75
 2026-09,4.0,3.7,2.6,3.7,3.1,0.3,1.4,0.3,0.9
 2026-10,4.0,,,3.8,3.3,,,0.2,0.7
+2026-11,4.25,3.7,2.9,,,0.55,1.35,,
