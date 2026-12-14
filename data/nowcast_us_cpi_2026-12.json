@@ -1,0 +1,68 @@
+{
+ "title": "US CPI Nowcast — December 2026 (frozen)",
+ "mode": "research_provisional_workaround",
+ "certified_production": false,
+ "sealed": true,
+ "target_month": "2026-12",
+ "unit": "percent_mom_sa",
+ "asof_zurich": "2026-12-14T07:59:15.290183+01:00",
+ "point_forecasts_(d)": {
+  "headline_mom_sa_full": 0.09323384069396581,
+  "core_mom_sa_full": 0.27058400241341074,
+  "headline_mom_sa_4dp": 0.0932,
+  "core_mom_sa_4dp": 0.2706
+ },
+ "derived_yoy_nsa_(d)": {
+  "headline": 3.454825194214184,
+  "core": 2.9445514279146767
+ },
+ "core_band_80pct_(d)": {
+  "lo": 0.12765896180656275,
+  "hi": 0.4135090430202587
+ },
+ "contributions_pp_(d)": [
+  {
+   "component": "core",
+   "mom_pct": 0.27058400241341074,
+   "weight": 0.7927479796754726,
+   "contribution_pp": 0.21450492124573456,
+   "method": "ar1_or_persistence",
+   "note": "CUSR0000SA0L1E SA MoM"
+  },
+  {
+   "component": "food",
+   "mom_pct": 0.5219603900787684,
+   "weight": 0.13573581740005497,
+   "contribution_pp": 0.07084872019779317,
+   "method": "persistence_or_ar1",
+   "note": "CUSR0000SAF1 FOOD aggregate SA MoM (not food-at-home)"
+  },
+  {
+   "component": "energy",
+   "mom_pct": -2.6862920314805017,
+   "weight": 0.07151858342210043,
+   "contribution_pp": -0.1921198007495619,
+   "method": "approx_gas_plus_ng_contribution_identity",
+   "note": "CHAIN_DRIFTED_RI_WEIGHTS; approximate decomposition"
+  },
+  {
+   "component": "gasoline_within_energy",
+   "mom_pct": -4.869066781535307,
+   "weight": 0.03603905725526511,
+   "contribution_pp": -0.17547657651946033,
+   "method": "eia_monday_calendar_month_bridge_nsa_then_sa",
+   "note": "subset of energy; not additive to core+food+energy"
+  }
+ ],
+ "eia": {
+  "target_month_avg_usd_gal": 3.464,
+  "origin_month_avg_usd_gal": 3.8199999999999994,
+  "target_complete": false,
+  "n_mondays_observed": 1,
+  "n_mondays_expected": 4,
+  "eia_mom_pct": -9.319371727748681,
+  "eia_last_week": "2026-12-07"
+ },
+ "source_file": "000008-f8cd7bc31e92ab78a36973f4d22f0deba9c5c61ba98387c6f813dd580e43afa2.json",
+ "source_sha256": "f8cd7bc31e92ab78a36973f4d22f0deba9c5c61ba98387c6f813dd580e43afa2"
+}
