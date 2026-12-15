@@ -49,7 +49,7 @@
    "prior": "–",
    "source": "Inflation Nowcasts page, NOWCAST_DATA (inline on the live page)",
    "as_of": "Frozen 14 Dec 2026 07:59 Zurich, before the BLS release",
-   "rationale": "Own model (d), not certified. BLS first release (10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core +0.2% m/m SA, +2.9% y/y (V). Frozen nowcast 0.09 / 0.30 m/m; y/y is not modelled.",
+   "rationale": "Own model (d), not certified. BLS first release (10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core +0.2% m/m SA, +2.9% y/y (V). Frozen nowcast 0.09 / 0.27 m/m; y/y is not modelled.",
    "headline": false,
    "kpi_group": "inflation_nowcast",
    "kpi_label": "CPI",
@@ -78,7 +78,20 @@
    ],
    "page_url": "../",
    "page_label": "Main nowcast page",
-   "cardCaption": "Realised vs nowcast · y/y 3.7% / 2.9% (BLS, V)"
+   "cardCaption": "Realised vs nowcast · y/y 3.7% / 2.9% (BLS, V)",
+   "prior_month_actual": {
+    "period": "Nov 2026",
+    "headline_mm": -0.1,
+    "headline_yy": 3.7,
+    "core_mm": 0.2,
+    "core_yy": 2.9,
+    "quality": "V",
+    "source": "BLS CPI",
+    "release_date": "10 Dec 2026",
+    "release_id": "USDL-26-1764",
+    "series": "m/m SA: CUSR0000SA0, CUSR0000SA0L1E; y/y NSA: CUUR0000SA0, CUUR0000SA0L1E",
+    "line": "Prior month, released: Nov 2026 CPI (BLS, released 10 Dec 2026, USDL-26-1764): headline −0.1% m/m SA, +3.7% y/y; core +0.2% m/m SA, +2.9% y/y (V)."
+   }
   },
   {
    "id": "pce-nowcast",
@@ -625,7 +638,8 @@
   "The Split B residual is a fitting / curve-basis residual (d), not a liquidity term. It is DGS10 minus the model’s fitted 10-year. DGS10 is a par CMT; ACM is a model fitted to the GSW curve; Kim-Wright is a fitted zero-coupon yield. The residual therefore mixes model fit, par-versus-zero (and on-the-run / H.15 versus the off-the-run GSW universe), and any compounding-convention difference. Compounding conventions for ACM and Kim-Wright were not stated in the file headers and remain unverified from these sources. Residual history is wide (ACM SD 23.7 bp; KW SD 14.6 bp): a quiet residual on one day is not a structural series.",
   "FIPI-US is an internal staff construction (d), source labelled intern. The V12R composite is shown (fixed 2000–2019 baseline, H2); licensed component values are shown in the internal component breakdown above. Not validated for an investment decision.",
   "FIPI-US momentum is classified with the v1.1 rule GAP3 (distance to the 3-month average) as rising, bottoming, topping or falling. This is a descriptive classification (d), not a forecast signal. The 2020-01 to 2026-10 holdout test was not statistically significant (internal FIPI-Momentum v1.1, Auditor green, 22 Nov 2026). Inflation used in that study is the current vintage only (no real-time ALFRED vintages).",
-  "Before Aug 2015 (EA: Dec 2012) the line is a different basket (L9 / EXK9), spliced without adjustment; the splice decision uses the 2015–2026 (EA: 2012–2026) overlap (ex post). The history is pseudo-real-time, not a real-time record. Join gap +0.213 is close to the 0.25 threshold. History from Aug 2015 revised vs the 20 Nov freeze (109 months, max 0.015 in Jul 2023; current-vintage fixed baseline); L9 basket also revised before the splice (max 0.002)."
+  "Before Aug 2015 (EA: Dec 2012) the line is a different basket (L9 / EXK9), spliced without adjustment; the splice decision uses the 2015–2026 (EA: 2012–2026) overlap (ex post). The history is pseudo-real-time, not a real-time record. Join gap +0.213 is close to the 0.25 threshold. History from Aug 2015 revised vs the 20 Nov freeze (109 months, max 0.015 in Jul 2023; current-vintage fixed baseline); L9 basket also revised before the splice (max 0.002).",
+  "FIPI-US latest point can be incomplete. Method: a component without a new release for the latest month keeps its latest released value (carry-forward at fixed weights of 1/12, baseline and ±3 caps unchanged); the point is marked incomplete on the chart with its coverage and the carried components, and it is replaced by the complete value once all components are released."
  ],
  "excluded": [
   {
