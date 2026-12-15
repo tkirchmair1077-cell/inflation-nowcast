@@ -21,10 +21,10 @@
  "freshness": {
   "status": "current",
   "dot": "amber",
-  "label": "Last automatic run 10 Dec 2026, 06:12 Europe/Zurich · tiles carry their own as-of dates",
-  "banner": "<b>Last automatic data run: 10 Dec 2026, 06:12 Europe/Zurich</b> (the time of the run, not the date of each data point). <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026, ~15:00 Europe/Zurich (January call in the FOMC section re-derived after the November CPI; 2.1 Summary; the rest of the FOMC section is of 9 Dec).</span> Tiles refreshed by hand on 10 Dec 2026, ~12:00 Europe/Zurich, with their own dates: GDPNow (9 Dec run), cyclical payrolls (to Nov), labour claims chart (week ended 5 Dec, redrawn 11 Dec), 10-year decomposition text (8–9 Dec), key data and calendar. Run manifest 20261210T050936Z_daily (status \"ok_with_warnings\"; only warning: FIPI-EA, ECB page, non-blocking). Not refreshed, update pending: NY Fed Staff Nowcast (carried from 27 Nov, update pending). Each section and chart caption states its own as-of date. <span class=\"commentary-as-of\">Tiles refreshed by hand on 14 Dec 2026, ~09:00 Europe/Zurich, with their own dates: November payrolls (re-verified), 2026 unemployment Q4 average, CPI real-time check (November CPI), real policy rate (November row), 10-year decomposition (H.15 and ACM 10 Dec, Treasury 11 Dec), Indeed job postings (to 4 Dec); posted wages still end October (update pending). Also refreshed: Fedspeak barometer (as of 14 Dec 2026), the US CPI backtest chart (to Nov 2026) and the inflation-pressure gauge (as of 11 Dec 2026, recomputed 14 Dec 2026, 09:45 Europe/Zurich with the refreshed official core y/y inputs); leading-indicator charts (out_v4 set) as of 14 Dec 2026, 06:45 Europe/Zurich, inputs to the latest available observation; correlations recomputed from current data for 12 charts; the T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed); the NFCI vintage is 9 Dec 2026.</span>",
-  "data_refreshed_at": "2026-12-10T06:12:31",
-  "data_refreshed_display": "10 Dec 2026, 06:12 Europe/Zurich (run time, not the data date)",
+  "label": "Last automatic run 15 Dec 2026, 06:16 Europe/Zurich · tiles carry their own as-of dates",
+  "banner": "<b>Last automatic data run: 15 Dec 2026, 06:16 Europe/Zurich</b> (the time of the run, not the date of each data point). <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026, ~15:00 Europe/Zurich (January call in the FOMC section re-derived after the November CPI; 2.1 Summary; the rest of the FOMC section is of 9 Dec).</span> Tiles refreshed by hand on 10 Dec 2026, ~12:00 Europe/Zurich, with their own dates: GDPNow (9 Dec run), cyclical payrolls (to Nov), labour claims chart (week ended 5 Dec, redrawn 11 Dec), 10-year decomposition text (8–9 Dec), key data and calendar. Run manifest 20261210T050936Z_daily (status \"ok_with_warnings\"; only warning: FIPI-EA, ECB page, non-blocking). Not refreshed, update pending: NY Fed Staff Nowcast (carried from 27 Nov, update pending). Each section and chart caption states its own as-of date. <span class=\"commentary-as-of\">Tiles refreshed by hand on 14 Dec 2026, ~09:00 Europe/Zurich, with their own dates: November payrolls (re-verified), 2026 unemployment Q4 average, CPI real-time check (November CPI), real policy rate (November row), 10-year decomposition (H.15 and ACM 10 Dec, Treasury 11 Dec), Indeed job postings (to 4 Dec); posted wages still end October (update pending). Also refreshed: Fedspeak barometer (as of 14 Dec 2026), the US CPI backtest chart (to Nov 2026) and the inflation-pressure gauge (as of 11 Dec 2026, recomputed 14 Dec 2026, 09:45 Europe/Zurich with the refreshed official core y/y inputs); leading-indicator charts (out_v4 set) as of 14 Dec 2026, 06:45 Europe/Zurich, inputs to the latest available observation; correlations recomputed from current data for 12 charts; the T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed); the NFCI vintage is 9 Dec 2026.</span> <span class=\"commentary-as-of\">Refreshed by the automatic run of 15 Dec 2026, 06:16 Europe/Zurich (manifest 20261215T051504Z_daily, status ok): Treasury par and real yields and FRED T5YIE, T10Y3M and T10Y2Y to 14 Dec, NY Fed ACM to 11 Dec; 10-year decomposition charts and text, and the T5YIE and T10Y3M leading-indicator charts, redrawn; core-inflation inputs (Cleveland median and trimmed-mean CPI, Atlanta sticky-price CPI, Dallas trimmed-mean PCE) unchanged from the live page.</span>",
+  "data_refreshed_at": "2026-12-15T06:16:53",
+  "data_refreshed_display": "15 Dec 2026, 06:16 Europe/Zurich (run time, not the data date)",
   "commentary_older_badge": ""
  },
  "summary": {
@@ -334,8 +334,8 @@
    "as_of": "Page 13 Nov; unchanged 3 Dec"
   }
  ],
- "recent_hint": "US market data to 11 Dec 2026 (Treasury par and real yields, FRED spreads), 10 Dec 2026 (H.15 via FRED, NY Fed ACM) and 8 Dec 2026 (Brent); labour data BLS 4 Dec (re-verified 14 Dec). Rows refreshed 14 Dec 2026, ~09:00 Europe/Zurich.",
- "recent_note": "Treasury par and real yields and FRED spreads are as of 11 Dec, H.15 (FRED DGS10, DFII10) and NY Fed ACM as of 10 Dec (the H.15 value for 11 Dec was not yet posted at this refresh), Brent as of 8 Dec (carried from the 10 Dec refresh, not re-checked today); they come from different publishers and dates, and changes are only shown within one publisher. Kim-Wright ends 4 Dec (weekly Board file), update pending. November CPI (BLS, released 10 Dec; see 2.1 and the CPI card in 2.2) and the 10 Dec jobless claims (3.1) are not rows in this table.",
+ "recent_hint": "US market data to 14 Dec 2026 (Treasury par and real yields, FRED spreads), 11 Dec 2026 (H.15 via FRED, NY Fed ACM) and 8 Dec 2026 (Brent); labour data BLS 4 Dec (re-verified 14 Dec). Market rows refreshed 15 Dec 2026, ~06:15 Europe/Zurich; other rows refreshed 14 Dec 2026, ~09:00 Europe/Zurich.",
+ "recent_note": "Treasury par and real yields and FRED spreads are as of 14 Dec, H.15 (FRED DGS10, DFII10) and NY Fed ACM as of 11 Dec (the H.15 value for 14 Dec was not yet posted at this refresh), Brent as of 8 Dec (carried from the 10 Dec refresh, not re-checked today); they come from different publishers and dates, and changes are only shown within one publisher. Kim-Wright ends 4 Dec (weekly Board file), update pending. November CPI (BLS, released 10 Dec; see 2.1 and the CPI card in 2.2) and the 10 Dec jobless claims (3.1) are not rows in this table.",
  "recent_data": [
   {
    "release": "FOMC target range, upper bound",
@@ -347,67 +347,67 @@
   },
   {
    "release": "10y UST par yield (Treasury CMT)",
-   "date": "US Treasury, 11 Dec (prior 10 Dec)",
+   "date": "US Treasury, 14 Dec (prior 11 Dec)",
    "quality": "V",
-   "actual": "4.88",
-   "prior": "4.93",
-   "why": "−5 bp (d)"
+   "actual": "4.86",
+   "prior": "4.88",
+   "why": "−2 bp (d)"
   },
   {
    "release": "10y real (Treasury real CMT)",
-   "date": "US Treasury, 11 Dec (prior 10 Dec)",
+   "date": "US Treasury, 14 Dec (prior 11 Dec)",
    "quality": "V",
-   "actual": "2.79",
-   "prior": "2.80",
+   "actual": "2.78",
+   "prior": "2.79",
    "why": "−1 bp (d)"
   },
   {
    "release": "10y breakeven (CMT − real)",
-   "date": "Staff calculation (d), 11 Dec (prior 10 Dec)",
+   "date": "Staff calculation (d), 14 Dec (prior 11 Dec)",
    "quality": "d",
-   "actual": "2.09",
-   "prior": "2.13",
-   "why": "−4 bp (d); FRED T10YIE 2.09 on 11 Dec (V)"
+   "actual": "2.08",
+   "prior": "2.09",
+   "why": "−1 bp (d); FRED T10YIE 2.08 on 14 Dec (V)"
   },
   {
    "release": "5y breakeven (T5YIE)",
-   "date": "FRED, 11 Dec (prior 10 Dec)",
+   "date": "FRED, 14 Dec (prior 11 Dec)",
    "quality": "V",
-   "actual": "2.09",
-   "prior": "2.14",
-   "why": "−5 bp (d)"
+   "actual": "2.07",
+   "prior": "2.09",
+   "why": "−2 bp (d)"
   },
   {
    "release": "10y−3m (T10Y3M)",
-   "date": "FRED, 11 Dec (prior 10 Dec)",
+   "date": "FRED, 14 Dec (prior 11 Dec)",
    "quality": "V",
-   "actual": "0.51",
-   "prior": "0.57",
-   "why": "−6 bp (d); not inverted"
+   "actual": "0.47",
+   "prior": "0.51",
+   "why": "−4 bp (d); not inverted"
   },
   {
    "release": "10y−2y (T10Y2Y)",
-   "date": "FRED, 11 Dec (prior 10 Dec)",
+   "date": "FRED, 14 Dec (prior 11 Dec)",
    "quality": "V",
    "actual": "0.14",
-   "prior": "0.15",
-   "why": "−1 bp (d)"
+   "prior": "0.14",
+   "why": "±0 bp (d)"
   },
   {
    "release": "ACM 10y term premium (daily)",
-   "date": "NY Fed ACM, 10 Dec (prior 9 Dec)",
+   "date": "NY Fed ACM, 11 Dec (prior 10 Dec)",
    "quality": "V",
-   "actual": "0.60",
-   "prior": "0.59",
-   "why": "+0.1 bp (d)"
+   "actual": "0.56",
+   "prior": "0.60",
+   "why": "−3.8 bp (d)"
   },
   {
    "release": "ACM 10y risk-neutral yield",
-   "date": "NY Fed ACM, 10 Dec (prior 9 Dec)",
+   "date": "NY Fed ACM, 11 Dec (prior 10 Dec)",
    "quality": "V",
-   "actual": "4.36",
+   "actual": "4.35",
    "prior": "4.36",
-   "why": "+0.4 bp (d)"
+   "why": "−1.5 bp (d)"
   },
   {
    "release": "Kim-Wright 10y term premium",
@@ -605,7 +605,7 @@
   "BLS published no October CPI year-on-year change (October 2025 gap). Unrounded CPI 0.350 / 0.296 (d) is carried from the 10 Nov staff draft’s API derivation, not re-fetched on 12 Nov.",
   "Atlanta GDPNow and the New York Fed Staff Nowcast are model outputs, not official FOMC forecasts. Taylor figures are carried, not recalculated, and are not optimal-policy estimates.",
   "The US CPI nowcast-versus-actual chart and its error statistics come from the staff inflation-nowcast model’s already-produced pseudo out-of-sample backtest of 6 Nov 2026, 10:46 Europe/Zurich. That backtest uses revised (current-vintage) history, not a real-time vintage, and is not a track record of the staff-judgment nowcasts in the table. Its history ends at September 2026; October and November 2026 were added on 14 Dec 2026 as the sealed production nowcasts against the BLS first prints (d).",
-  "Leading-indicator charts (out_v4 set) on this page are as of 14 Dec 2026, 06:45 Europe/Zurich, drawn from the leading_indicators tidy inputs to the latest available observation (public sources only). They were originally added from the Fed Staff Desk note leading_indicators_2026-11-12.md, after the 07:40 cutoff on 12 Nov. Every chart carries a source credit and a “Shown without endorsement by …” line. Correlations are recomputed from current data for 12 charts. The T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed). The NFCI vintage is 9 Dec 2026.",
+  "Leading-indicator charts (out_v4 set) on this page are as of 14 Dec 2026, 06:45 Europe/Zurich, drawn from the leading_indicators tidy inputs to the latest available observation (public sources only). They were originally added from the Fed Staff Desk note leading_indicators_2026-11-12.md, after the 07:40 cutoff on 12 Nov. Every chart carries a source credit and a “Shown without endorsement by …” line. Correlations are recomputed from current data for 12 charts. The T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed). The NFCI vintage is 9 Dec 2026. The T5YIE and T10Y3M charts were redrawn on 15 Dec 2026, 06:15 Europe/Zurich with the 14 Dec observations.",
   "Several full-sample leads on the leading-indicator charts are driven by 2020–23. Where the pre-pandemic lead is the economically meaningful one and the full-sample best lag is contemporaneous under the 2020 spike, the chart is shifted by the pre-pandemic lead and says so. The 10-year minus 3-month Treasury spread is not shifted, because its linear correlation with quarterly real GDP growth is near zero (d).",
   "The Chicago Fed National Financial Conditions Index (NFCI) and its nonfinancial-leverage subindex are shown as the latest vintage only (FRED vintage 9 Dec 2026). There is no real-time vintage test.",
   "There is no October 2026 year-on-year figure for CPI (headline or core) or for import prices excluding fuels, because October 2025 is missing at source. Those gaps are not imputed and are hatched on the charts. The October 2026 import-price level (138.5) is in the current leading_indicators tidy delivery (14 Dec 2026, 06:45 Europe/Zurich); the October 2026 y/y remains n/a.",
@@ -614,7 +614,7 @@
   "The Atlanta Business Inflation Expectations (BIE) year-ahead unit-cost series is shown without endorsement by the Federal Reserve Bank of Atlanta, for noncommercial use.",
   "The last initial-claims week on the labour leading-indicator chart, ended 5 Dec 2026 (weekly 193,000 and 4-week average 191,750), is an advance figure (DOL release of 10 Dec 2026, USDL 26-1767-NAT) and is subject to revision; the claims chart was redrawn on 14 Dec 2026, 06:45 Europe/Zurich (out_v4 set) (continuing claims are not charted). The best-lag box in it is recomputed from current data (out_v4 chart text: \"Best-lag Pearson (d), monthly avg vs UNRATE; recomputed\").",
   "November 2026 monthly averages are now complete: the 5-year breakeven (2.24%) and the 10-year minus 3-month spread (0.67) use n=19 trading days, and the NFCI (-0.431) and leverage (-0.453) averages use n=4 weeks (d). The incomplete December 2026 monthly averages are described in the out_v4 caveat below.",
-  "Data and sources – caveats (leading indicators, out_v4 set, 14 Dec 2026, 06:45 Europe/Zurich): latest observations on the redrawn leading-indicator charts are T5YIE (11 Dec 2026, 2.09), T10Y3M (11 Dec 2026, 0.51), initial claims and the 4-week average (week ended 5 Dec 2026, 193,000 and 191,750, advance), NFCI and nonfinancial leverage (week of 4 Dec 2026, -0.422 and -0.444; latest vintage, FRED 9 Dec 2026), the Atlanta Fed BIE (14 Nov 2026 survey, 2.51%), building permits and housing starts (Oct 2026: 1,297k and 1,309k), GSCPI (Nov 2026, 1.08), Richmond survey prices received (Nov 2026: manufacturing 5.27%, non-manufacturing 4.04%), Cleveland 1-year expected inflation (Dec 2026, 3.31), ECI wages (2026 Q3), temporary-help employment and manufacturing hours (Nov 2026), the JOLTS openings rate (Oct 2026, 4.6%) and SLOOS C&I lending standards (October 2026 survey, 1.7). The staff (d) December monthly averages of T5YIE (2.14%) and T10Y3M (0.64%) use n=9 trading days through 11 Dec, and the December NFCI and leverage averages use n=1 week (4 Dec); all are incomplete months. Import prices excluding fuels have an Oct 2026 level of 138.5, but y/y stays n/a because Oct 2025 is a source gap; the chart still ends at Sep 2026 y/y (5.86%). October core PCE is published (Oct 2026 core PCE y/y 3.26% (d) on the charts). The four official core-inflation charts (Cleveland Fed median CPI, Cleveland Fed 16% trimmed-mean CPI, Dallas Fed trimmed-mean PCE and Atlanta Fed sticky-price core CPI) are not part of the out_v4 set; the Dallas Fed trimmed-mean PCE chart was redrawn on 14 Dec 2026 to Oct 2026, the other three are unchanged from the live page.",
+  "Data and sources – caveats (leading indicators, out_v4 set, 14 Dec 2026, 06:45 Europe/Zurich; T5YIE and T10Y3M charts redrawn 15 Dec 2026, 06:15 Europe/Zurich): latest observations on the redrawn leading-indicator charts are T5YIE (14 Dec 2026, 2.07), T10Y3M (14 Dec 2026, 0.47), initial claims and the 4-week average (week ended 5 Dec 2026, 193,000 and 191,750, advance), NFCI and nonfinancial leverage (week of 4 Dec 2026, -0.422 and -0.444; latest vintage, FRED 9 Dec 2026), the Atlanta Fed BIE (14 Nov 2026 survey, 2.51%), building permits and housing starts (Oct 2026: 1,297k and 1,309k), GSCPI (Nov 2026, 1.08), Richmond survey prices received (Nov 2026: manufacturing 5.27%, non-manufacturing 4.04%), Cleveland 1-year expected inflation (Dec 2026, 3.31), ECI wages (2026 Q3), temporary-help employment and manufacturing hours (Nov 2026), the JOLTS openings rate (Oct 2026, 4.6%) and SLOOS C&I lending standards (October 2026 survey, 1.7). The staff (d) December monthly averages of T5YIE (2.13%) and T10Y3M (0.63%) use n=10 trading days through 14 Dec, and the December NFCI and leverage averages use n=1 week (4 Dec); all are incomplete months. Import prices excluding fuels have an Oct 2026 level of 138.5, but y/y stays n/a because Oct 2025 is a source gap; the chart still ends at Sep 2026 y/y (5.86%). October core PCE is published (Oct 2026 core PCE y/y 3.26% (d) on the charts). The four official core-inflation charts (Cleveland Fed median CPI, Cleveland Fed 16% trimmed-mean CPI, Dallas Fed trimmed-mean PCE and Atlanta Fed sticky-price core CPI) are not part of the out_v4 set; the Dallas Fed trimmed-mean PCE chart was redrawn on 14 Dec 2026 to Oct 2026, the other three are unchanged from the live page.",
   "Correlations on the leading-indicator charts are pairwise-complete Pearson (d) and are not a forecast evaluation. Correlation is not causation. Lead stability is not assumed.",
   "10-year Treasury composition charts are from the Fed Staff Desk note ust10y_decomposition_charts_2026-11-12.md, redrawn from the 17 Nov 2026, 07:17:21 Europe/Zurich tidy pull. H.15 and NY Fed ACM run through 13 November 2026; Board Kim-Wright through 6 November 2026. 11 November was Veterans Day (Board closed; no H.15). Treasury’s own daily CSVs already show 16 November (nominal 5.12, real 2.92, difference 2.20) — a verified figure from this pull, used here only as a caveat and not shown on the public charts.",
   "The 10-year breakeven on every public composition chart is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage. FRED T10YIE is not used. On all 5,971 common H.15 days, 2 January 2003–13 November 2026, the staff breakeven equals DGS10 minus DFII10 (max absolute residual 0 within floating-point rounding). The identity does not hold across mixed close dates.",
@@ -663,15 +663,15 @@
   "Hawk–dove barometer not recomputed on 3 Dec (blackout)."
  ],
  "leading_indicators": {
-  "hint": "Staff charts and staff reads versus the current staff baseline (baseline table). Leading-indicator charts (out_v4 set) as of 14 Dec 2026, 06:45 Europe/Zurich, inputs to the latest available observation; correlations recomputed from current data for 12 charts; the T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed); the NFCI vintage is 9 Dec 2026. Source: leading_indicators tidy (Research Manager). Public sources only.",
-  "as_of": "2026-12-14",
-  "as_of_display": "leading-indicator charts (out_v4 set) 14 Dec 2026, 06:45 Europe/Zurich",
+  "hint": "Staff charts and staff reads versus the current staff baseline (baseline table). Leading-indicator charts (out_v4 set) as of 14 Dec 2026, 06:45 Europe/Zurich, inputs to the latest available observation; correlations recomputed from current data for 12 charts; the T10Y3M and NFCI correlation boxes are carried over from the 12 Nov 2026 analysis (not recomputed); the NFCI vintage is 9 Dec 2026; T5YIE and T10Y3M charts redrawn 15 Dec 2026, 06:15 Europe/Zurich with the 14 Dec observations. Source: leading_indicators tidy (Research Manager). Public sources only.",
+  "as_of": "2026-12-15",
+  "as_of_display": "leading-indicator charts (out_v4 set) 14 Dec 2026, 06:45 Europe/Zurich; T5YIE and T10Y3M charts redrawn 15 Dec 2026, 06:15 Europe/Zurich",
   "source": "leading_indicators_2026-11-12.md",
   "blocks": [
    {
     "id": "inflation",
     "title": "Inflation",
-    "read": "Staff read as of 14 Dec 2026; leading-indicator charts (out_v4 set) as of 14 Dec 2026. Mixed: core inflation is still above the 2% goal and the staff baseline puts 2026 core PCE at about 3.3% Q4/Q4 (d). October core PCE y/y is 3.26% and headline PCE y/y 3.84% (d); November core CPI y/y is 2.93% and headline CPI y/y 3.73% (d). The 5-year breakeven eased to 2.09% on 11 Dec (V), from 2.18% on 20 Nov (V); the Atlanta Fed BIE year-ahead unit-cost mean rose to 2.51% in the November survey (from 2.30% in October) (d). Richmond survey prices received were mixed to firmer in November (manufacturing unchanged at 5.27%, non-manufacturing 4.04% from 3.86% in October) (V); import prices excluding fuels were up 5.86% y/y in September, from 5.32% in August (d), with October y/y n/a because the October 2025 level is missing. GSCPI is still tight but off its September high (1.08 in November, from 1.34 in September) (V); Cleveland 1-year expected inflation rose to 3.31 in December (V), from 3.04 in November (V).",
+    "read": "Staff read as of 14 Dec 2026; leading-indicator charts (out_v4 set) as of 14 Dec 2026. Mixed: core inflation is still above the 2% goal and the staff baseline puts 2026 core PCE at about 3.3% Q4/Q4 (d). October core PCE y/y is 3.26% and headline PCE y/y 3.84% (d); November core CPI y/y is 2.93% and headline CPI y/y 3.73% (d). The 5-year breakeven eased to 2.07% on 14 Dec (V), from 2.18% on 20 Nov (V); the Atlanta Fed BIE year-ahead unit-cost mean rose to 2.51% in the November survey (from 2.30% in October) (d). Richmond survey prices received were mixed to firmer in November (manufacturing unchanged at 5.27%, non-manufacturing 4.04% from 3.86% in October) (V); import prices excluding fuels were up 5.86% y/y in September, from 5.32% in August (d), with October y/y n/a because the October 2025 level is missing. GSCPI is still tight but off its September high (1.08 in November, from 1.34 in September) (V); Cleveland 1-year expected inflation rose to 3.31 in December (V), from 3.04 in November (V).",
     "charts": [
      {
       "file": "charts/leading_gscpi.png",
@@ -702,7 +702,7 @@
      {
       "file": "charts/leading_t5yie.png",
       "title": "5-year breakeven inflation (advanced 3 months, d) vs core PCE",
-      "caption": "Source: Federal Reserve Bank of St. Louis, 5-Year Breakeven Inflation Rate [T5YIE], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/T5YIE, 14 December 2026. Shown without endorsement by the Federal Reserve Bank of St. Louis. T5YIE is derived from Treasury nominal and TIPS yields (Fed H.15 / U.S. Treasury). Core PCE: BEA via FRED; y/y is a staff construction (d). Monthly average is a staff construction (d): mean of non-missing daily observations in the calendar month.",
+      "caption": "Source: Federal Reserve Bank of St. Louis, 5-Year Breakeven Inflation Rate [T5YIE], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/T5YIE, 15 December 2026. Shown without endorsement by the Federal Reserve Bank of St. Louis. T5YIE is derived from Treasury nominal and TIPS yields (Fed H.15 / U.S. Treasury). Core PCE: BEA via FRED; y/y is a staff construction (d). Monthly average is a staff construction (d): mean of non-missing daily observations in the calendar month.",
       "companion": true
      },
      {
@@ -763,12 +763,12 @@
    {
     "id": "growth",
     "title": "Growth",
-    "read": "Staff read as of 14 Dec 2026; leading-indicator charts (out_v4 set) as of 14 Dec 2026. Financial conditions and the curve are consistent with continued expansion around the 3.0% Q4 GDP baseline (d); real GDP grew 4.3% SAAR in 2026 Q3 (V). The 10-year minus 3-month spread is 0.51 on 11 Dec (V), down from 0.60 on 20 Nov (V), and is not inverted; NFCI was -0.422 for the week of 4 Dec (V), looser than average, and SLOOS C&I lending standards tightened by a net 1.7% of banks in the October survey (V). Housing is mixed in October (permits 1,297k, -8.5% y/y (d); starts 1,309k, +2.8% y/y (d)); there is no inversion and no credit crunch.",
+    "read": "Staff read as of 14 Dec 2026; leading-indicator charts (out_v4 set) as of 14 Dec 2026 (T5YIE and T10Y3M redrawn 15 Dec 2026). Financial conditions and the curve are consistent with continued expansion around the 3.0% Q4 GDP baseline (d); real GDP grew 4.3% SAAR in 2026 Q3 (V). The 10-year minus 3-month spread is 0.47 on 14 Dec (V), down from 0.60 on 20 Nov (V), and is not inverted; NFCI was -0.422 for the week of 4 Dec (V), looser than average, and SLOOS C&I lending standards tightened by a net 1.7% of banks in the October survey (V). Housing is mixed in October (permits 1,297k, -8.5% y/y (d); starts 1,309k, +2.8% y/y (d)); there is no inversion and no credit crunch.",
     "charts": [
      {
       "file": "charts/leading_t10y3m.png",
       "title": "Treasury 10-year minus 3-month yield spread vs real GDP growth",
-      "caption": "Source: Federal Reserve Board / U.S. Treasury, 10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity [T10Y3M], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/T10Y3M, 14 December 2026. Shown without endorsement by the Federal Reserve Board, the U.S. Treasury, or the Federal Reserve Bank of St. Louis. Real GDP: BEA, Real Gross Domestic Product, Percent Change from Preceding Period [A191RL1Q225SBEA], published SAAR (FRED notes confirmed). Monthly average is a staff construction (d)."
+      "caption": "Source: Federal Reserve Board / U.S. Treasury, 10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity [T10Y3M], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/T10Y3M, 15 December 2026. Shown without endorsement by the Federal Reserve Board, the U.S. Treasury, or the Federal Reserve Bank of St. Louis. Real GDP: BEA, Real Gross Domestic Product, Percent Change from Preceding Period [A191RL1Q225SBEA], published SAAR (FRED notes confirmed). Monthly average is a staff construction (d)."
      },
      {
       "file": "charts/leading_drtscilm.png",
@@ -790,11 +790,11 @@
   ]
  },
  "ust10y_decomposition": {
-  "hint": "H.15 and NY Fed ACM through 10 Dec 2026; Board Kim-Wright through 4 Dec 2026; Treasury par yield 11 Dec 2026 in the text only. Source: Research Manager ust10y tidy (fetched 14 Dec 2026, 06:13 Europe/Zurich), re-checked against FRED and the official NY Fed ACM file on 14 Dec 2026; charts redrawn 14 Dec 2026 (chart footers print the 14 Dec fetch).",
-  "as_of": "2026-12-10",
-  "as_of_display": "H.15 and ACM 10 Dec 2026; Kim-Wright 4 Dec 2026 (update pending); Treasury par 11 Dec 2026 (text); charts redrawn 14 Dec 2026",
+  "hint": "H.15 and NY Fed ACM through 11 Dec 2026; Board Kim-Wright through 4 Dec 2026; Treasury par yield 14 Dec 2026 in the text only. Source: Research Manager ust10y tidy (fetched 15 Dec 2026, 06:15 Europe/Zurich); charts redrawn 15 Dec 2026 (chart footers print the 15 Dec fetch).",
+  "as_of": "2026-12-11",
+  "as_of_display": "H.15 and ACM 11 Dec 2026; Kim-Wright 4 Dec 2026 (update pending); Treasury par 14 Dec 2026 (text); charts redrawn 15 Dec 2026",
   "source": "ust10y_decomposition_charts_2026-11-12.md",
-  "read": "Read as of H.15 and NY Fed ACM 10 December 2026 and Kim-Wright 4 December 2026 (the Board file and FRED THREEFYTP10 end 4 December; update pending); the charts below were redrawn on 14 December from the Research Manager tidy of 14 December, 06:13, re-checked against FRED and the official NY Fed ACM file. Over the latest H.15 session (9–10 December) the 10-year rose 1 bp (4.92% to 4.93%): the real yield fell 1 bp (2.81% to 2.80%) and the staff breakeven (d) rose 2 bp (2.11% to 2.13%). In ACM terms the expected-rate component moved +0.4 bp (4.36% to 4.36%) and the term premium +0.1 bp (0.59% to 0.60%), with the fitting residual +0.5 bp (d). Over the week (3–10 December) the 10-year fell 15 bp (5.08% to 4.93%): real −15 bp, staff breakeven ±0 bp; ACM expected rate −3 bp, term premium −5 bp, residual −7 bp (d). Over the month (9 November–10 December) the 10-year rose 5 bp (4.88% to 4.93%): real +14 bp, staff breakeven −9 bp; ACM expected rate +15 bp, term premium −11 bp, residual +1 bp (d). Kim-Wright (Board, 4 December): term premium 0.90% (0.93% on 3 December); over its week (27 November–4 December) term premium +3 bp and expected rate +2 bp, 10-year +7 bp. After the chart end: the Treasury par yield for 10 years was 4.88% on 11 December, −5 bp versus 4.93% on 10 December, with the real par yield at 2.79% and a staff breakeven of 2.09% (d) (U.S. Treasury; not in the charts and not decomposed). FRED T10YIE was 2.09% on 11 December (not used in the charts). Term-premium levels differ by model (ACM 0.60% on 10 December, Kim-Wright 0.90% on 4 December), so Split B depends on the model.",
+  "read": "Read as of H.15 and NY Fed ACM 11 December 2026 and Kim-Wright 4 December 2026 (the Board file and FRED THREEFYTP10 end 4 December; update pending); the charts below were redrawn on 15 December from the Research Manager tidy of 15 December, 06:15. Over the latest H.15 session (10–11 December) the 10-year fell 5 bp (4.93% to 4.88%): the real yield fell 1 bp (2.80% to 2.79%) and the staff breakeven (d) fell 4 bp (2.13% to 2.09%). In ACM terms the expected-rate component moved −1.5 bp (4.36% to 4.35%) and the term premium −3.8 bp (0.60% to 0.56%), with the fitting residual +0.3 bp (d). Over the week (4–11 December) the 10-year fell 13 bp (5.01% to 4.88%): real −11 bp, staff breakeven −2 bp; ACM expected rate ±0 bp, term premium −7 bp, residual −6 bp (d). Over the month (10 November–11 December) the 10-year fell 10 bp (4.98% to 4.88%): real +1 bp, staff breakeven −11 bp; ACM expected rate +4 bp, term premium −9 bp, residual −5 bp (d). Kim-Wright (Board, 4 December): term premium 0.90% (0.93% on 3 December); over its week (27 November–4 December) term premium +3 bp and expected rate +2 bp, 10-year +7 bp. After the chart end: the Treasury par yield for 10 years was 4.86% on 14 December, −2 bp versus 4.88% on 11 December, with the real par yield at 2.78% and a staff breakeven of 2.08% (d) (U.S. Treasury; not in the charts and not decomposed). FRED T10YIE was 2.08% on 14 December (not used in the charts). Term-premium levels differ by model (ACM 0.56% on 11 December, Kim-Wright 0.90% on 4 December), so Split B depends on the model.",
   "blocks": [
    {
     "id": "split_a",
@@ -804,7 +804,7 @@
      {
       "file": "charts/ust10y_splitA_waterfalls_1d_1w_1m.png",
       "title": "Composition of the 10-year Treasury — market split (real + breakeven)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10, DFII10). 10-year breakeven is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage; FRED T10YIE is not used on this chart. Accessed 14 December 2026 (Research Manager tidy delivery, fetched 14 Dec 2026, 06:13:13 Europe/Zurich). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. The breakeven is inflation compensation, not pure expected inflation: it embeds an inflation risk premium and is affected by TIPS liquidity (Board TIPS-curve note, feds200805). Changes and the staff breakeven are the author's modifications and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10, DFII10). 10-year breakeven is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage; FRED T10YIE is not used on this chart. Accessed 15 December 2026 (Research Manager tidy delivery, fetched 15 Dec 2026, 06:15:42 Europe/Zurich). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. The breakeven is inflation compensation, not pure expected inflation: it embeds an inflation risk premium and is affected by TIPS liquidity (Board TIPS-curve note, feds200805). Changes and the staff breakeven are the author's modifications and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1720
@@ -812,7 +812,7 @@
      {
       "file": "charts/ust10y_splitA_history_5y_2y.png",
       "title": "Composition of the 10-year Treasury — market split, levels",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10, DFII10). 10-year breakeven is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage; FRED T10YIE is not used on this chart. Accessed 14 December 2026 (Research Manager tidy delivery, fetched 14 Dec 2026, 06:13:13 Europe/Zurich). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. The breakeven is inflation compensation, not pure expected inflation: it embeds an inflation risk premium and is affected by TIPS liquidity (Board TIPS-curve note, feds200805). Changes and the staff breakeven are the author's modifications and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10, DFII10). 10-year breakeven is a staff calculation (d): DGS10 minus DFII10, same H.15 date and vintage; FRED T10YIE is not used on this chart. Accessed 15 December 2026 (Research Manager tidy delivery, fetched 15 Dec 2026, 06:15:42 Europe/Zurich). Shown without endorsement by the Board of Governors of the Federal Reserve System or the Federal Reserve Bank of St. Louis. The breakeven is inflation compensation, not pure expected inflation: it embeds an inflation risk premium and is affected by TIPS liquidity (Board TIPS-curve note, feds200805). Changes and the staff breakeven are the author's modifications and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1800
@@ -827,7 +827,7 @@
      {
       "file": "charts/ust10y_splitB_acm_waterfalls_1d_1w_1m.png",
       "title": "Composition of the 10-year Treasury — ACM split (expected short + term premium)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. The New York Fed does not endorse this page or its conclusions. Accessed 14 December 2026 (ACM official Excel and H.15 in the 14 Dec 2026, 06:13:13 Europe/Zurich tidy delivery). Residual = DGS10 minus ACMY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs model-fitted yield; ACM is built on the GSW curve). The ACM model is re-estimated once a month (history can revise). Daily posting time is undocumented. Modifications (changes, residual) are the author's and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. The New York Fed does not endorse this page or its conclusions. Accessed 15 December 2026 (ACM official Excel and H.15 in the 15 Dec 2026, 06:15:42 Europe/Zurich tidy delivery). Residual = DGS10 minus ACMY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs model-fitted yield; ACM is built on the GSW curve). The ACM model is re-estimated once a month (history can revise). Daily posting time is undocumented. Modifications (changes, residual) are the author's and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1830
@@ -835,7 +835,7 @@
      {
       "file": "charts/ust10y_splitB_acm_history_5y_2y.png",
       "title": "Composition of the 10-year Treasury — ACM levels (expected short + term premium)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. The New York Fed does not endorse this page or its conclusions. Accessed 14 December 2026 (ACM official Excel and H.15 in the 14 Dec 2026, 06:13:13 Europe/Zurich tidy delivery). Residual = DGS10 minus ACMY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs model-fitted yield; ACM is built on the GSW curve). The ACM model is re-estimated once a month (history can revise). Daily posting time is undocumented. Modifications (changes, residual) are the author's and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. The New York Fed does not endorse this page or its conclusions. Accessed 15 December 2026 (ACM official Excel and H.15 in the 15 Dec 2026, 06:15:42 Europe/Zurich tidy delivery). Residual = DGS10 minus ACMY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs model-fitted yield; ACM is built on the GSW curve). The ACM model is re-estimated once a month (history can revise). Daily posting time is undocumented. Modifications (changes, residual) are the author's and are not attributable to the source (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 2040
@@ -843,26 +843,26 @@
      {
       "file": "charts/ust10y_splitB_kw_waterfalls_1d_1w_1m.png",
       "title": "Composition of the 10-year Treasury — Kim-Wright split (expected short + term premium)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). Source: Board of Governors of the Federal Reserve System, Three-Factor Nominal Term Structure Model (Kim and Wright), feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm (accessed 14 December 2026). This is a staff research product, not an official Board statistical release. Shown without endorsement by the Board of Governors of the Federal Reserve System. Any conclusions drawn here are the author's own and are not to be attributed to the Board or the Federal Reserve System. Kim-Wright is posted weekly (typically Tuesday, through the previous Friday). Expected average short rate = THREEFY10 minus THREEFYTP10 (d). Residual = DGS10 minus THREEFY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs fitted zero-coupon yield). KW term premium includes the convexity premium. Never extrapolated past the last Kim-Wright date. Modifications (changes, expected-short construction, residual) are the author's (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). Source: Board of Governors of the Federal Reserve System, Three-Factor Nominal Term Structure Model (Kim and Wright), feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm (accessed 15 December 2026). This is a staff research product, not an official Board statistical release. Shown without endorsement by the Board of Governors of the Federal Reserve System. Any conclusions drawn here are the author's own and are not to be attributed to the Board or the Federal Reserve System. Kim-Wright is posted weekly (typically Tuesday, through the previous Friday). Expected average short rate = THREEFY10 minus THREEFYTP10 (d). Residual = DGS10 minus THREEFY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs fitted zero-coupon yield). KW term premium includes the convexity premium. Never extrapolated past the last Kim-Wright date. Modifications (changes, expected-short construction, residual) are the author's (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1940,
       "stale": true,
-      "note": "The 1-day Kim-Wright panel is flagged STALE: there is no new KW data in the market 1-day window (9–10 December). That panel shows the last published KW session, 3–4 December (DGS10 −7 bp, 5.08% to 5.01%), not the latest H.15 move, and is not extrapolated."
+      "note": "The 1-day Kim-Wright panel is flagged STALE: there is no new KW data in the market 1-day window (10–11 December). That panel shows the last published KW session, 3–4 December (DGS10 −7 bp, 5.08% to 5.01%), not the latest H.15 move, and is not extrapolated."
      },
      {
       "file": "charts/ust10y_splitB_kw_history_5y_2y.png",
       "title": "Composition of the 10-year Treasury — Kim-Wright levels (expected short + term premium)",
-      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). Source: Board of Governors of the Federal Reserve System, Three-Factor Nominal Term Structure Model (Kim and Wright), feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm (accessed 14 December 2026). This is a staff research product, not an official Board statistical release. Shown without endorsement by the Board of Governors of the Federal Reserve System. Any conclusions drawn here are the author's own and are not to be attributed to the Board or the Federal Reserve System. Kim-Wright is posted weekly (typically Tuesday, through the previous Friday). Expected average short rate = THREEFY10 minus THREEFYTP10 (d). Residual = DGS10 minus THREEFY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs fitted zero-coupon yield). KW term premium includes the convexity premium. Never extrapolated past the last Kim-Wright date. Modifications (changes, expected-short construction, residual) are the author's (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Source: Federal Reserve Board H.15 via FRED (DGS10). Source: Board of Governors of the Federal Reserve System, Three-Factor Nominal Term Structure Model (Kim and Wright), feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm (accessed 15 December 2026). This is a staff research product, not an official Board statistical release. Shown without endorsement by the Board of Governors of the Federal Reserve System. Any conclusions drawn here are the author's own and are not to be attributed to the Board or the Federal Reserve System. Kim-Wright is posted weekly (typically Tuesday, through the previous Friday). Expected average short rate = THREEFY10 minus THREEFYTP10 (d). Residual = DGS10 minus THREEFY10 is a fitting / curve-basis residual (d), not a liquidity term (par CMT vs fitted zero-coupon yield). KW term premium includes the convexity premium. Never extrapolated past the last Kim-Wright date. Modifications (changes, expected-short construction, residual) are the author's (d). Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 2040,
-      "note": "Kim-Wright history ends on 4 December 2026 and is not extrapolated to the 10 December H.15 date. On that KW date, DGS10 is 5.01%."
+      "note": "Kim-Wright history ends on 4 December 2026 and is not extrapolated to the 11 December H.15 date. On that KW date, DGS10 is 5.01%."
      },
      {
       "file": "charts/ust10y_splitB_term_premium_acm_vs_kw_5y.png",
       "title": "10-year term premium — model dependence (ACM and Kim-Wright, shown separately)",
-      "caption": "Term-premium levels from two models, shown separately, never averaged. ACM: © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Kim-Wright: Board of Governors, Three-Factor Nominal Term Structure Model, feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm. Staff research product, not an official Board statistical release. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. Accessed 14 December 2026 (tidy delivery 14 Dec 2026, 06:13:13 Europe/Zurich). KW term premium includes the convexity premium; ACM, as described in the Board Q&A, is a 'pure' (ex-convexity) concept — levels are not strictly comparable. Last observation dates differ (ACM daily, KW weekly) and are printed on the chart. Staff-style chart, not an official Federal Reserve or FOMC product.",
+      "caption": "Term-premium levels from two models, shown separately, never averaged. ACM: © 2026 Federal Reserve Bank of New York, Treasury Term Premia (Adrian, Crump and Moench), https://www.newyorkfed.org/research/data_indicators/term-premia-tabs. These data do not represent official estimates of the Federal Reserve Bank of New York, its President, the Federal Reserve System, or the Federal Open Market Committee. Kim-Wright: Board of Governors, Three-Factor Nominal Term Structure Model, feds200533, https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm. Staff research product, not an official Board statistical release. Shown without endorsement by the Federal Reserve Bank of New York or the Board of Governors of the Federal Reserve System. Accessed 15 December 2026 (tidy delivery 15 Dec 2026, 06:15:42 Europe/Zurich). KW term premium includes the convexity premium; ACM, as described in the Board Q&A, is a 'pure' (ex-convexity) concept — levels are not strictly comparable. Last observation dates differ (ACM daily, KW weekly) and are printed on the chart. Staff-style chart, not an official Federal Reserve or FOMC product.",
       "wide": true,
       "width": 2666,
       "height": 1760
@@ -872,10 +872,10 @@
   ]
  },
  "data_refresh": {
-  "data_as_of": "2026-12-11",
+  "data_as_of": "2026-12-14",
   "commentary_as_of": "10 Dec 2026, ~06:30 Europe/Zurich (2.1 Summary); FOMC section 9 Dec",
-  "stamp": "Run 20261210T050936Z_daily; tiles refreshed by hand 10 Dec 2026 ~12:00 Europe/Zurich; tiles refreshed by hand 14 Dec 2026, ~09:00 Europe/Zurich (payrolls re-verified, UR Q4 average, CPI real-time check, real policy rate, 10-year decomposition, Indeed postings; inflation-pressure gauge recomputed, as of 11 Dec 2026)",
-  "latest": "Treasury 10y 4.88 on 2026-12-11; FRED DGS10 4.93 and ACM TP 0.596 on 2026-12-10; Brent 101.36 on 2026-12-08; GDPNow 1.51 (9 Dec run)"
+  "stamp": "Run 20261210T050936Z_daily; tiles refreshed by hand 10 Dec 2026 ~12:00 Europe/Zurich; tiles refreshed by hand 14 Dec 2026, ~09:00 Europe/Zurich (payrolls re-verified, UR Q4 average, CPI real-time check, real policy rate, 10-year decomposition, Indeed postings; inflation-pressure gauge recomputed, as of 11 Dec 2026); daily run 20261215T051504Z (Treasury par and FRED spreads 14 Dec, NY Fed ACM 11 Dec; 10-year decomposition, T5YIE and T10Y3M charts redrawn)",
+  "latest": "Treasury 10y 4.86 on 2026-12-14; FRED T10Y3M 0.47 and T5YIE 2.07 on 2026-12-14; FRED DGS10 4.88 and ACM TP 0.558 on 2026-12-11; Brent 101.36 on 2026-12-08; GDPNow 1.51 (9 Dec run)"
  },
  "fedspeak_barometer": {
   "title": "Fedspeak hawk–dove barometer",
