@@ -1,7 +1,7 @@
 {
   "meta": {
-    "freeze": "20261201T050852Z",
-    "freeze_display": "official reading 20261201T050852Z",
+    "freeze": "ea_latest_20261215",
+    "freeze_display": "official reading ea_latest_20261215",
     "definition_freeze": "FIPI-EA_BASE_20261120T191342Z",
     "lifted": true,
     "variant": "BASE",
@@ -9,22 +9,22 @@
     "baseline": "fixed, 2013-01..2019-12",
     "source": "intern",
     "quality": "(d)",
-    "h2_sha256": "e9f347f37a40c6ce7c4525e513fe2a20c70027040394abca4f261415c45aad5a",
+    "h2_sha256": "301dedc455902389209a9157e9d7ac427869eebec6e4f39e8877f52faddf5f2c",
     "n_slots": 11,
     "statements_file": "ecb_council/statements.csv",
     "chart_start": "2015-01-01"
   },
   "latest": {
     "info_date": "2026-11-30",
-    "value": 2.408,
-    "mom3": 0.031,
+    "value": 2.244,
+    "mom3": -0.13,
     "zone": "high",
     "threshold": 0.5,
     "provisional": false,
     "n_available": 11,
     "stichtag_date": "2026-11-30",
-    "stichtag_value": 2.408,
-    "stichtag_mom3": 0.031,
+    "stichtag_value": 2.244,
+    "stichtag_mom3": -0.13,
     "history_from": "2012-12-31",
     "n_months": 168,
     "momentum": {
@@ -35,13 +35,34 @@
       "as_of_T": "2026-11-30",
       "as_of_month": "2026-11",
       "provisional": false,
-      "FIPI_fix": 2.408,
+      "FIPI_fix": 2.244,
       "stichtag_T": "2026-11-30",
-      "stichtag_FIPI_fix": 2.408,
+      "stichtag_FIPI_fix": 2.244,
       "quality": "(d)",
       "source": "FIPI-Momentum v1.1",
-      "h2_sha256": "e9f347f37a40c6ce7c4525e513fe2a20c70027040394abca4f261415c45aad5a"
-    }
+      "h2_sha256": "301dedc455902389209a9157e9d7ac427869eebec6e4f39e8877f52faddf5f2c"
+    },
+    "incomplete": true,
+    "coverage": 0.667,
+    "target_month": "2026-11",
+    "carried": [
+      {
+        "id": "R1_PPI",
+        "ref_month": "2026-10"
+      },
+      {
+        "id": "R2_IMP",
+        "ref_month": "2026-10"
+      },
+      {
+        "id": "K8",
+        "ref_month": "2026-09"
+      }
+    ],
+    "data_as_of": "2026-12-15",
+    "method_note": "Latest month: components without a release for that month keep their latest released z-score (carry-forward, fixed weights, baseline and z-caps unchanged); the point is marked incomplete, coverage = weight share of components released for that month.",
+    "info_date_label": "Info date 15 Dec 2026 (latest releases; R1/R2 Oct published 3–4 Dec)",
+    "history_restated_note": "History restated for source revisions as of 15 Dec 2026 (17 of 95 rows changed, max change 0.0098 before November)."
   },
   "components": [
     {
@@ -104,9 +125,9 @@
       "href2_label": null,
       "unit": "100 × ln 6-month change",
       "gas_flag": null,
-      "ref": "2026-09",
-      "value": 4.249,
-      "contrib": 0.375
+      "ref": "2026-10",
+      "value": 2.908,
+      "contrib": 0.289
     },
     {
       "id": "R2_IMP",
@@ -120,9 +141,9 @@
       "href2_label": null,
       "unit": "100 × ln 6-month change",
       "gas_flag": null,
-      "ref": "2026-09",
-      "value": 5.936,
-      "contrib": 0.259
+      "ref": "2026-10",
+      "value": 5.739,
+      "contrib": 0.251
     },
     {
       "id": "K7",
@@ -152,9 +173,9 @@
       "href2_label": "Unemployment rate",
       "unit": "ratio",
       "gas_flag": null,
-      "ref": "2026-06",
-      "value": 0.328,
-      "contrib": 0.165
+      "ref": "2026-09",
+      "value": 0.323,
+      "contrib": 0.159
     },
     {
       "id": "K9",
@@ -177,16 +198,16 @@
       "name": "Energy (gas + Brent)",
       "weight": "1/12",
       "publish": "energy_flagged",
-      "source": "Brent: EIA (original) via FRED; ECB USD per euro. Gas: private/internal.",
+      "source": "Brent: EIA (original) via FRED; ECB USD per euro. Gas: public EEX spot gas price, spliced onto the earlier internal series at the overlap (15 Dec 2026).",
       "href": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
       "href_label": "Brent (EIA via FRED)",
       "href2": null,
       "href2_label": null,
       "unit": "derived energy aggregate",
-      "gas_flag": "historische Gasdaten privat/intern – keine Zeitreihe veröffentlicht",
+      "gas_flag": "historical gas data private/internal – no time series published",
       "ref": null,
       "value": null,
-      "contrib": 0.177
+      "contrib": 0.128
     },
     {
       "id": "K11",
@@ -202,7 +223,7 @@
       "gas_flag": null,
       "ref": null,
       "value": null,
-      "contrib": 0.25
+      "contrib": 0.229
     },
     {
       "id": "K12",
@@ -216,12 +237,12 @@
       "href2_label": null,
       "unit": "−100 × ln 6-month change",
       "gas_flag": null,
-      "ref": "2026-10",
-      "value": 2.564,
-      "contrib": 0.077
+      "ref": "2026-11",
+      "value": 2.771,
+      "contrib": 0.082
     }
   ],
-  "contrib_sum": 2.408,
+  "contrib_sum": 2.243,
   "statements": [
     {
       "date": "2026-11-30",
@@ -379,7 +400,7 @@
     },
     {
       "date": "2026-03",
-      "date_display": "März 2026 (Tag n/a)",
+      "date_display": "March 2026 (day n/a)",
       "person": "François Villeroy de Galhau",
       "role": "Governor, Banque de France; Governing Council member",
       "quote": "Ce dont nous parlons peut entraîner un peu plus d'inflation et un peu moins de croissance. Mais [...] mars 2026 n'est pas 2022. [...] la première, c'est qu'en 2022, [il y avait des] ports qui étaient congestionnés. Ça…",
