@@ -1095,9 +1095,16 @@
   "actuals": {
    "CPI": "2026-11",
    "UK": "2026-10",
-   "CH": "2026-11"
+   "CH": "2026-11",
+   "PPI": "2026-11"
   },
   "model_sources": {
+   "model_cpi": {
+    "file": "000008-f8cd7bc31e92ab78a36973f4d22f0deba9c5c61ba98387c6f813dd580e43afa2.json",
+    "sha256": "f8cd7bc31e92ab78",
+    "sealed": true,
+    "month": "2026-12"
+   },
    "model_pce": {
     "file": "000007-ff2e0352589c407f7406e3d2b9a7339a1f1cd213aa154d0ded913cef1fcf87b0.json",
     "sha256": "ff2e0352589c407f",
@@ -1109,12 +1116,6 @@
     "sha256": "9828aeb57901e1c6",
     "sealed": true,
     "month": "2026-11"
-   },
-   "model_cpi": {
-    "file": "000008-f8cd7bc31e92ab78a36973f4d22f0deba9c5c61ba98387c6f813dd580e43afa2.json",
-    "sha256": "f8cd7bc31e92ab78",
-    "sealed": true,
-    "month": "2026-12"
    }
   }
  },
