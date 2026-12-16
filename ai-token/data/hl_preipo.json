@@ -1,41 +1,41 @@
 {
- "as_of": "2026-12-14T07:03+01:00",
+ "as_of": "2026-12-16T06:30+01:00",
  "source": "https://api.hyperliquid.xyz/info",
  "markets": [
   {
    "coin": "xyz:ANT",
    "issuer": "Anthropic PBC",
    "unit": "USD per share (perp mark)",
-   "mark": 116.9,
-   "chg_24h_pct": -3.0,
-   "volume_24h_usd": 63032369,
+   "mark": 133.91,
+   "chg_24h_pct": 6.63,
+   "volume_24h_usd": 466440106,
    "thin": false
   },
   {
    "coin": "io:ANTH",
    "issuer": "Anthropic PBC",
    "unit": "implied FD valuation, USD bn (d)",
-   "mark": 2059.3,
-   "chg_24h_pct": -3.07,
-   "volume_24h_usd": 1522776,
+   "mark": 2359.1,
+   "chg_24h_pct": 6.74,
+   "volume_24h_usd": 10838731,
    "thin": false
   },
   {
    "coin": "io:OAI",
    "issuer": "OpenAI Group PBC",
    "unit": "implied FD valuation, USD bn (d)",
-   "mark": 1333.3,
-   "chg_24h_pct": -5.43,
-   "volume_24h_usd": 1943889,
+   "mark": 1418.3,
+   "chg_24h_pct": 5.6,
+   "volume_24h_usd": 2888784,
    "thin": false
   },
   {
    "coin": "para:ANTH",
    "issuer": "Anthropic PBC",
    "unit": "USD per share (perp mark)",
-   "mark": 116.91,
-   "chg_24h_pct": -2.86,
-   "volume_24h_usd": 106396,
+   "mark": 133.93,
+   "chg_24h_pct": 6.63,
+   "volume_24h_usd": 696815,
    "thin": true
   }
  ],
@@ -239,7 +239,15 @@
    ],
    [
     "2026-12-14",
-    116.93
+    125.16
+   ],
+   [
+    "2026-12-15",
+    130.67
+   ],
+   [
+    "2026-12-16",
+    133.92
    ]
   ],
   "io:ANTH": [
@@ -713,7 +721,15 @@
    ],
    [
     "2026-12-14",
-    2059.4
+    2203.9
+   ],
+   [
+    "2026-12-15",
+    2302.7
+   ],
+   [
+    "2026-12-16",
+    2359.2
    ]
   ],
   "io:OAI": [
@@ -1131,7 +1147,15 @@
    ],
    [
     "2026-12-14",
-    1333.1
+    1314.2
+   ],
+   [
+    "2026-12-15",
+    1390.4
+   ],
+   [
+    "2026-12-16",
+    1418.5
    ]
   ],
   "para:ANTH": [
@@ -1329,7 +1353,15 @@
    ],
    [
     "2026-12-14",
-    117.52
+    125.15
+   ],
+   [
+    "2026-12-15",
+    130.47
+   ],
+   [
+    "2026-12-16",
+    134.0
    ]
   ]
  },

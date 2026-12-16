@@ -1,7 +1,7 @@
 {
  "feed": "gpu_list_prices",
  "schema_version": "0.1-draft",
- "as_of": "2026-12-14T07:03:04+01:00",
+ "as_of": "2026-12-16T06:30:31+01:00",
  "timezone": "Europe/Zurich",
  "title": "GPU rental list prices (public provider pricing pages)",
  "rows": [
@@ -12,9 +12,9 @@
    "usd_per_gpu_hr": 4.59,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://lambda.ai/pricing",
-   "retrieved": "2026-12-14T07:03:04+01:00",
+   "retrieved": "2026-12-16T06:30:31+01:00",
    "quality": "V",
-   "wow_base_date": "2026-12-07",
+   "wow_base_date": "2026-12-09",
    "wow_pct": null
   },
   {
@@ -24,9 +24,9 @@
    "usd_per_gpu_hr": 7.69,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://lambda.ai/pricing",
-   "retrieved": "2026-12-14T07:03:04+01:00",
+   "retrieved": "2026-12-16T06:30:31+01:00",
    "quality": "V",
-   "wow_base_date": "2026-12-07",
+   "wow_base_date": "2026-12-09",
    "wow_pct": null
   },
   {
@@ -36,21 +36,9 @@
    "usd_per_gpu_hr": 4.39,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-14T07:03:04+01:00",
+   "retrieved": "2026-12-16T06:30:31+01:00",
    "quality": "V",
-   "wow_base_date": "2026-12-07",
-   "wow_pct": null
-  },
-  {
-   "chip": "H100 SXM",
-   "provider": "Runpod",
-   "product": "Community Cloud, lowest offer",
-   "usd_per_gpu_hr": 2.69,
-   "basis": "'from' price, marketplace floor",
-   "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-14T07:03:04+01:00",
-   "quality": "V",
-   "wow_base_date": "2026-12-07",
+   "wow_base_date": "2026-12-09",
    "wow_pct": null
   },
   {
@@ -60,9 +48,9 @@
    "usd_per_gpu_hr": 5.29,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-14T07:03:04+01:00",
+   "retrieved": "2026-12-16T06:30:31+01:00",
    "quality": "V",
-   "wow_base_date": "2026-12-07",
+   "wow_base_date": "2026-12-09",
    "wow_pct": null
   },
   {
@@ -72,9 +60,9 @@
    "usd_per_gpu_hr": 8.99,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-14T07:03:04+01:00",
+   "retrieved": "2026-12-16T06:30:31+01:00",
    "quality": "V",
-   "wow_base_date": "2026-12-07",
+   "wow_base_date": "2026-12-09",
    "wow_pct": null
   },
   {
@@ -84,9 +72,9 @@
    "usd_per_gpu_hr": 9.29,
    "basis": "on-demand list price per GPU-hour",
    "source_url": "https://www.runpod.io/pricing",
-   "retrieved": "2026-12-14T07:03:04+01:00",
+   "retrieved": "2026-12-16T06:30:31+01:00",
    "quality": "V",
-   "wow_base_date": "2026-12-07",
+   "wow_base_date": "2026-12-09",
    "wow_pct": null
   },
   {
@@ -96,9 +84,9 @@
    "usd_per_gpu_hr": 12.29,
    "basis": "list price per VM-hour ÷ 8 GPUs (d); VM list price 98.32 USD/h, effective since 2023-12-01",
    "source_url": "https://prices.azure.com/api/retail/prices",
-   "retrieved": "2026-12-14T07:03:04+01:00",
+   "retrieved": "2026-12-16T06:30:31+01:00",
    "quality": "(d)",
-   "wow_base_date": "2026-12-07",
+   "wow_base_date": "2026-12-09",
    "wow_pct": null
   }
  ],
@@ -108,6 +96,7 @@
  ],
  "h100_note": "(d) Range of the H100 SXM on-demand list prices shown (Lambda, Runpod Secure Cloud, Azure per-GPU). List prices, not transaction prices or a market index.",
  "caveats": [
+  "Runpod no longer lists a Community Cloud price on its pricing page (checked 2026-12-16 06:30 Zurich); the earlier 'Community Cloud, lowest offer' row for H100 SXM is therefore omitted from this snapshot rather than carried forward.",
   "List prices from the providers' own public pricing pages and Azure's public Retail Prices API, read once on the date shown. They are not traded prices, discounts for commitments are not included, and instance specs differ (CPU, RAM, storage, interconnect).",
   "Hyperscaler on-demand list prices change rarely (the Azure H100 list price shown has been in effect since its effective date); specialist clouds change prices more often. Week-on-week changes start once the daily snapshot has history.",
   "Ornn OCPI daily settles and Polymarket/Kalshi forward ladders are shown only because this is an internal page (Cloudflare Access planned). Ornn's terms forbid republication outside the organisation; prediction-market prices are used without a data licence. Do not forward screenshots or figures externally."
