@@ -13,11 +13,17 @@ fetched, with cache bypass, and both indices are rebuilt.
 from __future__ import annotations
 
 import csv
+import http.client
 import io
 import json
 import math
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from calendar import monthrange
 from dataclasses import dataclass
@@ -50,6 +56,15 @@ HEADERS = {
     "Cache-Control": "no-cache",
     "Pragma": "no-cache",
 }
+# Akamai Bot Manager in front of fred.stlouisfed.org completes TLS and then
+# holds the response with zero bytes for Python urllib on GitHub Actions
+# runners, so response.read() raises TimeoutError ("The read operation timed
+# out"). curl's own HTTP/1.1 client is served the CSV. Do not set a custom
+# or browser User-Agent on that call: Akamai holds that fingerprint too.
+CONNECT_TIMEOUT_S = 10
+READ_TIMEOUT_S = 45
+FETCH_ATTEMPTS = 3
+RETRY_HTTP = frozenset({429, 500, 502, 503, 504})
 
 
 @dataclass
@@ -171,18 +186,125 @@ def nearby_months(as_of: date) -> list[tuple[int, int]]:
     return months
 
 
+class _FetchError(Exception):
+    def __init__(self, kind: str, detail: str, *, retry: bool, http_code: int | None = None, body: bytes = b""):
+        super().__init__(detail)
+        self.kind = kind
+        self.retry = retry
+        self.http_code = http_code
+        self.body = body
+
+
+def _fred_host(url: str) -> bool:
+    host = urllib.parse.urlparse(url).hostname or ""
+    return host == "fred.stlouisfed.org" or host.endswith(".stlouisfed.org")
+
+
+def _fail_fetch(component_id: str, url: str, exc: _FetchError) -> None:
+    if exc.http_code is not None:
+        detail = exc.body[:180].decode("utf-8", "replace")
+        fail(component_id, f"HTTP {exc.http_code} {url} {detail}")
+    fail(component_id, f"{exc.kind}: {exc}")
+
+
+def _fetch_urllib(url: str) -> bytes:
+    request = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(request, timeout=READ_TIMEOUT_S) as response:
+            return response.read()
+    except urllib.error.HTTPError as exc:
+        raise _FetchError(
+            "HTTP",
+            f"HTTP {exc.code}",
+            retry=exc.code in RETRY_HTTP,
+            http_code=exc.code,
+            body=exc.read(180),
+        ) from exc
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, TimeoutError):
+            raise _FetchError("TimeoutError", "The read operation timed out", retry=True) from exc
+        raise _FetchError("URLError", str(exc), retry=True) from exc
+    except TimeoutError as exc:
+        raise _FetchError("TimeoutError", "The read operation timed out", retry=True) from exc
+    except (http.client.HTTPException, OSError) as exc:
+        raise _FetchError(type(exc).__name__, str(exc), retry=True) from exc
+
+
+def _fetch_curl(url: str) -> bytes:
+    with tempfile.TemporaryDirectory() as tmp:
+        body_path = Path(tmp) / "body"
+        command = [
+            "curl",
+            "--http1.1",
+            "--silent",
+            "--show-error",
+            "--location",
+            "--max-redirs", "5",
+            "--connect-timeout", str(CONNECT_TIMEOUT_S),
+            "--max-time", str(READ_TIMEOUT_S),
+            "--header", "Accept-Encoding: identity",
+            "--header", "Cache-Control: no-cache",
+            "--header", "Pragma: no-cache",
+            "--output", str(body_path),
+            "--write-out", "%{http_code}",
+            "--",
+            url,
+        ]
+        try:
+            proc = subprocess.run(
+                command,
+                capture_output=True,
+                check=False,
+                timeout=READ_TIMEOUT_S + 5,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise _FetchError("TimeoutError", "The read operation timed out", retry=True) from exc
+        body = body_path.read_bytes() if body_path.exists() else b""
+        if proc.returncode == 28:
+            raise _FetchError("TimeoutError", "The read operation timed out", retry=True)
+        if proc.returncode != 0:
+            detail = proc.stderr.decode("utf-8", "replace").strip().splitlines()
+            message = detail[-1] if detail else f"curl exited {proc.returncode}"
+            raise _FetchError("URLError", message, retry=True)
+        status = proc.stdout.decode("ascii", "replace").strip()
+        try:
+            code = int(status)
+        except ValueError:
+            code = 0
+        if code != 200:
+            raise _FetchError(
+                "HTTP",
+                f"HTTP {code}",
+                retry=code in RETRY_HTTP or code == 0,
+                http_code=code,
+                body=body[:180],
+            )
+        if not body or body.lstrip().startswith(b"<"):
+            raise _FetchError("URLError", "response was empty or HTML, not a data file", retry=True)
+        return body
+
+
+def _fetch(url: str) -> bytes:
+    if _fred_host(url) and shutil.which("curl"):
+        return _fetch_curl(url)
+    return _fetch_urllib(url)
+
+
 def get_bytes(url: str, component_id: str) -> bytes:
     stamp = int(datetime.now(ZURICH).timestamp())
     joiner = "&" if "?" in url else "?"
-    request = urllib.request.Request(url + joiner + f"_={stamp}", headers=HEADERS)
-    try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            return response.read()
-    except urllib.error.HTTPError as exc:
-        detail = exc.read(180).decode("utf-8", "replace")
-        fail(component_id, f"HTTP {exc.code} {url} {detail}")
-    except Exception as exc:  # network, timeout, DNS
-        fail(component_id, f"{type(exc).__name__}: {exc}")
+    fresh = url + joiner + f"_={stamp}"
+    for attempt in range(FETCH_ATTEMPTS):
+        try:
+            return _fetch(fresh)
+        except _FetchError as exc:
+            if not exc.retry or attempt + 1 == FETCH_ATTEMPTS:
+                _fail_fetch(component_id, url, exc)
+            print(
+                f"FIPI fetch attempt {attempt + 1}/{FETCH_ATTEMPTS} failed for {component_id}: {exc.kind}: {exc}",
+                file=sys.stderr,
+            )
+            time.sleep(2 ** attempt)
     raise AssertionError("unreachable")
 
 
