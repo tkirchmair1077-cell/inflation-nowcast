@@ -1,0 +1,97 @@
+{
+  "purpose": "FIPI components the weekday GitHub Action does not fetch. They stay on the existing daily pull.",
+  "cannot_fetch": [
+    {
+      "id": "c01_nfib_price_plans",
+      "index": "FIPI-US",
+      "name": "NFIB price plans",
+      "reason": "NFIB copyright. FRED has no public series for this input."
+    },
+    {
+      "id": "c03_richmond_svc_exp_prices_recd",
+      "index": "FIPI-US",
+      "name": "Richmond Fed services prices",
+      "reason": "Licence on the page is internal. No public series reproduced the sealed value."
+    },
+    {
+      "id": "c04_atl_bie_unit_cost_1y",
+      "index": "FIPI-US",
+      "name": "Atlanta Fed BIE unit costs",
+      "reason": "Not on FRED. The component register marks it internal for this index."
+    },
+    {
+      "id": "c05_ism_services_prices",
+      "index": "FIPI-US",
+      "name": "ISM services prices",
+      "reason": "ISM copyright. FRED search does not expose this prices index."
+    },
+    {
+      "id": "c06_ism_mfg_prices",
+      "index": "FIPI-US",
+      "name": "ISM manufacturing prices",
+      "reason": "ISM copyright. FRED search does not expose this prices index."
+    },
+    {
+      "id": "c07_nfib_comp_plans",
+      "index": "FIPI-US",
+      "name": "NFIB compensation plans",
+      "reason": "NFIB copyright. FRED has no public series for this input."
+    },
+    {
+      "id": "c10_zori_6m_ann",
+      "index": "FIPI-US",
+      "name": "Zillow rent (6m annualised)",
+      "reason": "The public Zillow research CSV downloads, but no 6-month transform of the national series reproduces the sealed October 2026 value 4.094594."
+    },
+    {
+      "id": "K8",
+      "index": "FIPI-EA",
+      "name": "Job vacancy / unemployment rate",
+      "reason": "Eurostat job-vacancy datasets return no 2026 quarters (last update March 2026)."
+    },
+    {
+      "id": "K9",
+      "index": "FIPI-EA",
+      "name": "ECB wage tracker (ex one-offs)",
+      "reason": "The public ECB series downloads, but the sealed November value 2.830931 is not a 3, 6, or 12 month mean of that series."
+    },
+    {
+      "id": "K10",
+      "index": "FIPI-EA",
+      "name": "Energy (gas + Brent)",
+      "reason": "The gas leg is an internal history. It is not reconstructed, and no new licensed source is added."
+    },
+    {
+      "id": "K12",
+      "index": "FIPI-EA",
+      "name": "Euro NEER-40, inverted 6m change",
+      "reason": "The public ECB data API returns 404 for the EER-40 EXR keys. The sealed series is not available to the runner."
+    }
+  ],
+  "fetchable_but_no_release_calendar": [
+    {
+      "id": "c08_vu_ratio",
+      "index": "FIPI-US",
+      "name": "Job openings per unemployed",
+      "reason": "FRED JTSJOL/UNEMPLOY reproduces the sealed October ratio. The BLS release calendar page returns 403, so there is no date to schedule. Stays on the daily pull."
+    },
+    {
+      "id": "c09_quits_rate",
+      "index": "FIPI-US",
+      "name": "Quits rate",
+      "reason": "FRED JTSQUR reproduces the sealed value. Same missing BLS calendar as the openings ratio. Stays on the daily pull."
+    },
+    {
+      "id": "c11_gscpi",
+      "index": "FIPI-US",
+      "name": "NY Fed supply chain (GSCPI)",
+      "reason": "The NY Fed workbook reproduces the sealed November value. The GSCPI page publishes no release date (the file has no Last-Modified). Stays on the daily pull."
+    },
+    {
+      "id": "K11",
+      "index": "FIPI-EA",
+      "name": "NY Fed supply chain (GSCPI)",
+      "reason": "Same GSCPI workbook as c11, with no published release date. Stays on the daily pull."
+    }
+  ]
+}
