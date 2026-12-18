@@ -1,0 +1,57 @@
+name: FIPI weekday refresh
+
+# 06:00 UTC is 07:00 Europe/Zurich in winter (CET), the morning slot the
+# pages already use. The script keys the release window off 07:00 Zurich,
+# not off the runner clock. No bot and no token beyond GITHUB_TOKEN.
+on:
+  schedule:
+    - cron: "0 6 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: "Job date YYYY-MM-DD in Europe/Zurich. Empty uses today."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fipi-weekday-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install chart libraries
+        run: pip install -r scripts/fipi/requirements.txt
+
+      - name: Release check, fetch, rebuild
+        run: python3 scripts/fipi/refresh.py --as-of "${{ inputs.as_of }}"
+
+      - name: Commit only when data or charts changed
+        run: |
+          if git diff --quiet; then
+            echo "No change. No commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            staff-fed/fipi \
+            staff-fed/fipi_us \
+            staff-fed/pressure_commodity/fipi_us.png \
+            staff-fed/pressure_commodity/fipi_us_composite.csv \
+            staff-fed/pressure_commodity/fipi_us_composite.json \
+            staff-ecb/fipi \
+            staff-ecb/fipi_ea
+          git diff --cached --quiet && echo "No change. No commit." && exit 0
+          git commit -m "FIPI refresh ${{ inputs.as_of || 'scheduled' }}"
+          git push

@@ -5,8 +5,8 @@
  "vintage": "H2",
  "field": "FIPI_fix",
  "source_file": "fipi_h2_V12R.csv",
- "latest_info_date": "2026-12-15",
- "latest": 1.635708,
+ "latest_info_date": "2026-12-18",
+ "latest": 1.541713,
  "first_info_date": "2015-08-31",
  "n": 137,
  "credit": "FIPI-US composite (V12R, fixed 2000–2019 baseline, H2 pseudo-real-time). Composite built by us from public and licensed survey inputs; components not shown. Authors’ calculations (d). Internal staff use.",
@@ -556,16 +556,16 @@
    "FIPI": 1.768643
   },
   {
-   "T": "2026-12-15",
-   "FIPI": 1.635708,
+   "T": "2026-12-18",
+   "FIPI": 1.541713,
    "incomplete": true
   }
  ],
  "latest_incomplete": true,
- "coverage_new_weight": 0.6667,
- "n_new": 8,
+ "coverage_new_weight": 0.75,
+ "n_new": 9,
  "n_components": 12,
- "carried_components_ref": "c02_philly_future_prices_recd:2026-11;c03_richmond_svc_exp_prices_recd:2026-11;c04_atl_bie_unit_cost_1y:2026-11;c10_zori_6m_ann:2026-10",
+ "carried_components_ref": "c03_richmond_svc_exp_prices_recd:2026-11;c04_atl_bie_unit_cost_1y:2026-11;c10_zori_6m_ann:2026-10",
  "last_complete_info_date": "2026-11-30",
  "last_complete": 1.768643,
  "method_note": "Incomplete latest point: carry-forward at fixed weights; baseline and caps unchanged; replaced by the complete value once all components are released."

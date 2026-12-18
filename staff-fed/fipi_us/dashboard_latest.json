@@ -10,22 +10,17 @@
     "freeze_display": "9 Dec 2026, 14:37 Europe/Zurich (snapshot 20261209T133747Z)"
   },
   "latest": {
-    "info_date": "2026-12-15",
-    "value": 1.636,
-    "mom3": 0.269,
+    "info_date": "2026-12-18",
+    "value": 1.542,
+    "mom3": 0.175,
     "zone": "high",
     "threshold": 0.5,
     "provisional": false,
     "incomplete": true,
-    "coverage_new_weight": 0.6667,
-    "n_new": 8,
+    "coverage_new_weight": 0.75,
+    "n_new": 9,
     "n_components": 12,
     "carried_components": [
-      {
-        "id": "c02",
-        "component": "Philly Fed future prices",
-        "ref_month": "2026-11"
-      },
       {
         "id": "c03",
         "component": "Richmond Fed services prices",
@@ -95,9 +90,9 @@
       {
         "id": "c02",
         "component": "Philly Fed future prices",
-        "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-15 07:52:31 +0100",
-        "new_release_this_month": false
+        "latest_ref_month": "2026-12",
+        "retrieved_at": "2026-12-18 07:00:00 +0100",
+        "new_release_this_month": true
       },
       {
         "id": "c03",
