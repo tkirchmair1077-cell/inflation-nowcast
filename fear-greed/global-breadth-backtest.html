@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Breadth Rule (50d/200d, USD &amp; Local) &middot; Backtest</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Backtest of the Global Breadth Rule (50d/200d, USD and local) as a 3-month equity stabilization signal. Research only.">
+<style>
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --surface-2:#f9fafc; --border:#e2e7ee; --border-strong:#cfd7e2;
+  --text:#0f1c30; --text-2:#56657c; --text-3:#8391a6; --grid:#e8ecf2;
+  --navy:#14305a; --navy-ink:#ffffff; --accent:#2f5d9e;
+  --green:#2e8b5a; --green-bg:#e7f4ec; --red:#c4514c; --red-bg:#fbebea; --amber:#a9741a; --amber-bg:#fdf2d9; --neutral-bg:#eef1f5;
+  --shadow:0 1px 2px rgba(15,28,48,.04);
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0a111e; --surface:#111a2b; --surface-2:#0e1626; --border:#223149; --border-strong:#2f4262;
+  --text:#e5ebf4; --text-2:#9aabc3; --text-3:#6f819b; --grid:#1d2a40;
+  --navy:#3d6cb3; --navy-ink:#ffffff; --accent:#7ba5e6;
+  --green:#4cc08a; --green-bg:#12301f; --red:#ec7b76; --red-bg:#3a1a1a; --amber:#e3b25a; --amber-bg:#33280f; --neutral-bg:#18233a;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+header.top{position:sticky;top:44px;z-index:20;background:var(--surface);border-bottom:1px solid var(--border)}
+.top-inner{display:flex;align-items:center;gap:20px;padding:14px 28px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.brand{flex:1 1 260px;min-width:200px}
+.brand h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em;color:var(--text)}
+.brand .sub{color:var(--text-2);font-size:12.5px;margin-top:2px}
+.meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--text-2);font-size:12.5px}
+.meta .lbl{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.meta .val{color:var(--text);font-weight:550}
+.actions{margin-left:auto}
+.btn-ghost{background:transparent;border:1px solid var(--border-strong);color:var(--text);border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.btn-ghost:hover{background:var(--surface-2)}
+.banner{margin:0;padding:10px 28px;font-size:13px;line-height:1.45;border-bottom:1px solid var(--border)}
+.banner.warn{background:var(--amber-bg);color:var(--text);border-bottom-color:var(--amber)}
+main{padding:22px 0 48px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.sec-head h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.sec-head .hint{color:var(--text-3);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.hero{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:22px;align-items:center}
+.gauge-wrap{text-align:center}
+.gauge-svg{width:100%;max-width:280px;height:auto}
+.g-val{font-size:44px;font-weight:650;letter-spacing:-.03em;line-height:1;color:var(--text)}
+.g-val small{font-size:16px;font-weight:550;color:var(--text-2);margin-left:2px}
+.g-lab{margin-top:6px;font-size:18px;font-weight:650}
+.g-lab.zone-efear,.pill.zone-efear{color:var(--red)}
+.g-lab.zone-fear,.pill.zone-fear{color:var(--amber)}
+.g-lab.zone-neutral,.pill.zone-neutral{color:var(--text-2)}
+.g-lab.zone-greed,.pill.zone-greed,.g-lab.zone-egreed,.pill.zone-egreed{color:var(--green)}
+.g-meta{margin-top:6px;font-size:12px;color:var(--text-3);line-height:1.45}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 11px}
+.kpi .l{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.kpi .v{display:block;font-size:18px;font-weight:650;margin-top:2px;color:var(--text)}
+.kpi-date{font-size:11px;color:var(--text-3);font-weight:500;margin-top:2px}
+.pill{display:inline-block;font-size:11px;font-weight:650;margin-left:4px}
+.prose{font-size:13.5px;color:var(--text);line-height:1.6;max-width:800px}
+.prose p{margin:0 0 10px}
+.prose p:last-child{margin:0}
+.chart-card img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+th{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;border-bottom:1px solid var(--border-strong)}
+td.num,th.num{text-align:right;white-space:nowrap}
+tbody th{color:var(--text);font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:600;border-bottom:1px solid var(--grid)}
+.note{font-size:12px;color:var(--text-2);margin:8px 0 0;line-height:1.5}
+.like-note{margin:10px 0 0;font-size:12px;color:var(--text-2);line-height:1.5;max-width:100%}
+.like-flag{color:var(--amber);font-weight:600}
+footer{padding:0 0 40px}
+.caveat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow)}
+.caveat h2{margin:0 0 8px;font-size:15px}
+.caveat ul{margin:0;padding:0 0 0 18px}
+.caveat li{margin:0 0 6px;font-size:12.5px;color:var(--text);line-height:1.5}
+.caveat li:last-child{margin:0}
+.fine{margin:10px 0 0;font-size:11.5px;color:var(--text-3)}
+@media (max-width:800px){
+  .wrap{padding:0 16px}
+  .top-inner{padding:12px 16px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-val{font-size:36px}
+  .banner{padding:10px 16px}
+}
+
+.state-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:800px){.state-row{grid-template-columns:minmax(0,1fr)}}
+.state-box .k{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.state-box .v{display:block;font-size:18px;font-weight:650;margin-top:4px}
+.state-box .d{display:block;font-size:12px;color:var(--text-2);margin-top:4px}
+.pill-off{background:var(--neutral-bg);color:var(--text-2);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600}
+.verdict{background:var(--surface-2);border-left:3px solid var(--amber);padding:10px 14px;margin:0 0 14px}
+img.chart{max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+.cap{font-size:12px;color:var(--text-2);margin:6px 0 0}
+
+.orient-box{border-left:3px solid var(--accent)}
+.orient-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+@media (max-width:800px){.orient-grid{grid-template-columns:minmax(0,1fr)}}
+.orient-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+@media (max-width:900px){.orient-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.orient-box .caveat-line{margin:12px 0 0;font-size:12.5px;color:var(--text-2)}
+
+.orient-hero{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:800px){.orient-hero{grid-template-columns:minmax(0,1fr)}}
+.orient-box .g-val{font-size:36px}
+.orient-box .g-meta{max-width:280px;margin-left:auto;margin-right:auto}
+
+
+
+
+/* fg-horizon-20261201 */
+.best-horizon{border-left:3px solid var(--accent);background:var(--surface-2)}
+.best-horizon .best-flag{display:inline-block;margin:0 0 10px;padding:3px 8px;border-radius:4px;background:var(--amber-bg);color:var(--amber);font-size:12px;font-weight:650}
+.best-horizon .best-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.best-horizon .note{margin:10px 0 0}
+tr.best-row{background:var(--amber-bg)}
+tr.best-row th,tr.best-row td{font-weight:600}
+#secHorizons .tblwrap{overflow-x:auto}
+@media (max-width:900px){.best-horizon .best-stats{grid-template-columns:1fr 1fr}}
+</style>
+<style>#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}#sitenav a:hover{background:#1e293b}#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}</style>
+<style>
+.gb-btn{display:inline-block;background:var(--navy);color:var(--navy-ink);text-decoration:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600}
+.back-link{display:inline-block;margin:18px 0 0;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+tr.fxrow th,tr.fxrow td{color:var(--text-2);font-style:italic}
+.chart-card img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff}
+</style>
+</head>
+<body>
+<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/" class="active" aria-current="page">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a></nav>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>Global Breadth Rule (50d/200d, USD &amp; Local)</h1>
+      <div class="sub">Backtest &amp; methodology &middot; 3-month equity stabilization signal &middot; research only, not investment advice</div>
+    </div>
+    <div class="meta">
+      <div><span class="lbl">Backtest sample</span><span class="val">2001 &ndash; 18 Dec 2026</span></div>
+      <div><span class="lbl">Live reading as of</span><span class="val"><!--GB_ASOF:BEGIN-->18 Dec 2026<!--GB_ASOF:END--></span></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back-link" href="./index.html">&larr; Back to Fear &amp; Greed</a>
+
+  <section aria-labelledby="hSum">
+    <div class="sec-head"><h2 id="hSum">Summary verdict</h2><span class="hint">Price returns, entry at the next close (t+1)</span></div>
+    <article class="card prose">
+      <p class="verdict"><b>A 3-month stabilization signal, not a 1-month bottom-caller.</b> After Global USD breadth (net % of markets below both the 50-day and 200-day average) reached +88% or more (16 completed episodes since 2001), markets were higher 3 months later 81% of the time on the global equity benchmark (+4.0% mean) and on the local-currency basket (+4.7%), and 75% of the time on the USD-unhedged basket (+7.2%). At 1 month the hit rate was a coin flip (56%) with a negative mean (&minus;0.8% benchmark).</p>
+      <p><b>FX hedging after a USD-breadth trigger hurt over 3 and 6 months.</b> The USD-unhedged basket beat the local (hedged-proxy) basket by +2.6 pp at 3m and +3.5 pp at 6m globally, winning in 62.5% of episodes: on average the dollar gave back ground after these spikes. The effect is largest in Asia (+7.7 pp at 3m, +8.0 pp at 6m).</p>
+      <!--GB_CURRENT:BEGIN--><p><b>Current reading (18 Dec 2026 close):</b> Global USD net +87.5%, Global Local net +42.5%, Europe USD net +88.2%, Asia USD net +84.6%. Status <b>RECENT TRIGGER</b>; current regime Neutral. Global USD breadth was at or above +88% from 15 to 17 Dec 2026 (peak +92.5% on 16 Dec 2026), a Regime A trigger.</p><!--GB_CURRENT:END-->
+      <p><b>Practical interpretation.</b> Treat a USD-breadth trigger as a medium-term (3-month) stabilization tailwind rather than an all-clear for the next few weeks. In the current trigger regime (Regime A, USD-tightening only; 7 completed episodes) the local basket was weak in month 1 (&minus;1.4%) before recovering to +4.4% at 3m and +8.9% at 6m (71% hit each). For near-term timing the signal needs confirmation, e.g. local-currency breadth washing out as well, or a USD rollover / volatility cooling. Mixed rules did not add a Global edge (Table 4).</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="hC1">
+    <div class="sec-head"><h2 id="hC1">Breadth in USD vs local currency</h2></div>
+    <article class="card chart-card">
+      <img src="global_breadth_usd_comparison.png" alt="Global, Europe and Asia breadth (net % below both 200-day and 50-day averages) in local currency and in USD, 2001-2026, and forward returns after USD-breadth triggers.">
+      <p class="cap">Top: net breadth in local currency (grey) and USD (blue); red line = +88% trigger. Bottom: mean forward price returns of the local and USD-unhedged equal-weight baskets after regional USD-breadth triggers, versus unconditional baselines.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="hT1">
+    <div class="sec-head"><h2 id="hT1">Table 1 &middot; USD signal (&ge; +88%) &rarr; local (FX-hedged proxy, ex-carry) vs unhedged USD</h2><span class="hint">Completed episodes, 63-session cooldown</span></div>
+    <article class="card">
+      <div class="tblwrap"><table>
+        <thead><tr><th>Region / return series</th><th class="num">n</th><th class="num" colspan="2">1m (21d)</th><th class="num" colspan="2">3m (63d)</th><th class="num" colspan="2">6m (126d)</th></tr>
+        <tr><th></th><th></th><th class="num">Mean</th><th class="num">Hit</th><th class="num">Mean</th><th class="num">Hit</th><th class="num">Mean</th><th class="num">Hit</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Global &mdash; Local basket (hedged proxy)</th><td class="num">16</td><td class="num">&minus;0.4%</td><td class="num">56%</td><td class="num">+4.7%</td><td class="num">81%</td><td class="num">+4.9%</td><td class="num">69%</td></tr>
+<tr><th scope="row">Global &mdash; USD-unhedged basket</th><td class="num">16</td><td class="num">&minus;0.7%</td><td class="num">56%</td><td class="num">+7.2%</td><td class="num">75%</td><td class="num">+8.5%</td><td class="num">69%</td></tr>
+<tr class="fxrow"><th scope="row"><i>Global &mdash; FX leg (unhedged &minus; local)</i></th><td class="num">16</td><td class="num">&minus;0.3 pp</td><td class="num">38%</td><td class="num">+2.6 pp</td><td class="num">62%</td><td class="num">+3.5 pp</td><td class="num">62%</td></tr>
+<tr><th scope="row">Europe &mdash; Local basket (hedged proxy)</th><td class="num">30</td><td class="num">+0.6%</td><td class="num">60%</td><td class="num">+2.5%</td><td class="num">63%</td><td class="num">+1.3%</td><td class="num">53%</td></tr>
+<tr><th scope="row">Europe &mdash; USD-unhedged basket</th><td class="num">30</td><td class="num">+0.1%</td><td class="num">60%</td><td class="num">+3.1%</td><td class="num">60%</td><td class="num">+2.1%</td><td class="num">57%</td></tr>
+<tr class="fxrow"><th scope="row"><i>Europe &mdash; FX leg (unhedged &minus; local)</i></th><td class="num">30</td><td class="num">&minus;0.6 pp</td><td class="num">30%</td><td class="num">+0.6 pp</td><td class="num">47%</td><td class="num">+0.8 pp</td><td class="num">50%</td></tr>
+<tr><th scope="row">Asia &mdash; Local basket (hedged proxy)</th><td class="num">17</td><td class="num">+1.4%</td><td class="num">59%</td><td class="num">+5.7%</td><td class="num">88%</td><td class="num">+8.2%</td><td class="num">76%</td></tr>
+<tr><th scope="row">Asia &mdash; USD-unhedged basket</th><td class="num">17</td><td class="num">+2.0%</td><td class="num">65%</td><td class="num">+13.4%</td><td class="num">88%</td><td class="num">+16.1%</td><td class="num">76%</td></tr>
+<tr class="fxrow"><th scope="row"><i>Asia &mdash; FX leg (unhedged &minus; local)</i></th><td class="num">17</td><td class="num">+0.6 pp</td><td class="num">65%</td><td class="num">+7.7 pp</td><td class="num">71%</td><td class="num">+8.0 pp</td><td class="num">71%</td></tr>
+<tr><th scope="row">Global &mdash; Global equity benchmark (USD)</th><td class="num">16</td><td class="num">&minus;0.8%</td><td class="num">56%</td><td class="num">+4.0%</td><td class="num">81%</td><td class="num">+4.3%</td><td class="num">69%</td></tr>
+        </tbody></table></div>
+      <p class="note">Mean forward price return and hit rate (share of episodes with a positive return). The FX leg is the USD-unhedged basket minus the local basket. Local-currency basket returns proxy FX-hedged returns before hedging carry. Europe n = 30 includes episodes before all markets were active; the global benchmark row is shown for Global only.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="hT2">
+    <div class="sec-head"><h2 id="hT2">Table 2 &middot; Local breadth signal (&ge; +88%) &rarr; regional ETF benchmarks</h2><span class="hint">Local-currency breadth, completed episodes</span></div>
+    <article class="card">
+      <div class="tblwrap"><table>
+        <thead><tr><th>Region &mdash; benchmark (USD price)</th><th class="num">Episodes</th><th class="num">n with data</th><th class="num" colspan="2">1m (21d)</th><th class="num" colspan="2">3m (63d)</th><th class="num" colspan="2">6m (126d)</th></tr>
+        <tr><th></th><th></th><th></th><th class="num">Mean</th><th class="num">Hit</th><th class="num">Mean</th><th class="num">Hit</th><th class="num">Mean</th><th class="num">Hit</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Global &mdash; Global equity ETF (ACWI)</th><td class="num">14</td><td class="num">11</td><td class="num">+3.0%</td><td class="num">73%</td><td class="num">+7.8%</td><td class="num">82%</td><td class="num">+10.2%</td><td class="num">82%</td></tr>
+<tr><th scope="row">US &mdash; US equity ETF (SPY)</th><td class="num">20</td><td class="num">20</td><td class="num">+0.8%</td><td class="num">60%</td><td class="num">+3.6%</td><td class="num">75%</td><td class="num">+3.9%</td><td class="num">75%</td></tr>
+<tr><th scope="row">Europe &mdash; Europe equity ETF (VGK)</th><td class="num">27</td><td class="num">22</td><td class="num">&minus;2.0%</td><td class="num">41%</td><td class="num">+2.0%</td><td class="num">50%</td><td class="num">+1.9%</td><td class="num">64%</td></tr>
+<tr><th scope="row">Europe (euro area) &mdash; Eurozone equity ETF (EZU)</th><td class="num">27</td><td class="num">27</td><td class="num">&minus;3.2%</td><td class="num">37%</td><td class="num">+0.6%</td><td class="num">48%</td><td class="num">+1.2%</td><td class="num">59%</td></tr>
+<tr><th scope="row">Asia &mdash; Asia ex Japan equity ETF (AAXJ)</th><td class="num">16</td><td class="num">11</td><td class="num">+3.8%</td><td class="num">64%</td><td class="num">+14.3%</td><td class="num">82%</td><td class="num">+17.6%</td><td class="num">82%</td></tr>
+        </tbody></table></div>
+      <p class="note">ETF histories start later (ACWI 2008, AAXJ 2008, VGK 2005), so n with data is below the episode count. Global local-breadth triggers had the best 1-month record (73% hit on the global ETF), unlike USD-breadth triggers. US sector breadth had little edge; Europe was weak at all horizons.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="hT3">
+    <div class="sec-head"><h2 id="hT3">Table 3 &middot; Global regime split</h2><span class="hint">Descriptive &plusmn;5-session classification</span></div>
+    <article class="card">
+      <div class="tblwrap"><table>
+        <thead><tr><th>Regime</th><th>Series</th><th class="num">n</th><th class="num" colspan="3">1m (21d)</th><th class="num" colspan="3">3m (63d)</th><th class="num" colspan="3">6m (126d)</th></tr>
+        <tr><th></th><th></th><th></th><th class="num">Mean</th><th class="num">Median</th><th class="num">Hit</th><th class="num">Mean</th><th class="num">Median</th><th class="num">Hit</th><th class="num">Mean</th><th class="num">Median</th><th class="num">Hit</th></tr></thead>
+        <tbody>
+<tr><th scope="row">A: USD-tightening only (Dec '26 trigger regime)</th><td>Local basket</td><td class="num">7</td><td class="num">&minus;1.4%</td><td class="num">+0.9%</td><td class="num">57%</td><td class="num">+4.4%</td><td class="num">+4.7%</td><td class="num">71%</td><td class="num">+8.9%</td><td class="num">+7.4%</td><td class="num">71%</td></tr>
+<tr><th scope="row"></th><td>USD-unhedged basket</td><td class="num">7</td><td class="num">&minus;1.9%</td><td class="num">57%</td><td class="num">+4.9%</td><td class="num">57%</td><td class="num">+10.9%</td><td class="num">71%</td></tr>
+<tr><th scope="row"></th><td>FX leg</td><td class="num">7</td><td class="num">&minus;0.6 pp</td><td class="num">43%</td><td class="num">+0.5 pp</td><td class="num">57%</td><td class="num">+2.0 pp</td><td class="num">71%</td></tr>
+<tr><th scope="row">B: Double washout (USD &amp; Local &ge; +88%)</th><td>Local basket</td><td class="num">9</td><td class="num">+0.4%</td><td class="num">+1.7%</td><td class="num">56%</td><td class="num">+4.9%</td><td class="num">+8.0%</td><td class="num">89%</td><td class="num">+1.9%</td><td class="num">+5.7%</td><td class="num">67%</td></tr>
+<tr><th scope="row"></th><td>USD-unhedged basket</td><td class="num">9</td><td class="num">+0.3%</td><td class="num">56%</td><td class="num">+9.0%</td><td class="num">89%</td><td class="num">+6.6%</td><td class="num">67%</td></tr>
+<tr><th scope="row"></th><td>FX leg</td><td class="num">9</td><td class="num">&minus;0.1 pp</td><td class="num">33%</td><td class="num">+4.2 pp</td><td class="num">67%</td><td class="num">+4.7 pp</td><td class="num">56%</td></tr>
+<tr><th scope="row">C: Local-only washout</th><td>Local basket</td><td class="num">3</td><td class="num">+6.2%</td><td class="num">+6.6%</td><td class="num">100%</td><td class="num">+6.7%</td><td class="num">+7.4%</td><td class="num">67%</td><td class="num">+2.7%</td><td class="num">&minus;6.8%</td><td class="num">33%</td></tr>
+<tr><th scope="row"></th><td>USD-unhedged basket</td><td class="num">3</td><td class="num">+7.6%</td><td class="num">100%</td><td class="num">+10.8%</td><td class="num">67%</td><td class="num">+8.1%</td><td class="num">33%</td></tr>
+<tr><th scope="row"></th><td>FX leg</td><td class="num">3</td><td class="num">+1.5 pp</td><td class="num">67%</td><td class="num">+4.1 pp</td><td class="num">100%</td><td class="num">+5.4 pp</td><td class="num">100%</td></tr>
+        </tbody></table></div>
+      <p class="note">Regime A: USD-signal episode with Local net &lt; +88% throughout [t&minus;5, t+5]. Regime B: USD-signal episode with Local net &ge; +88% somewhere in [t&minus;5, t+5]. Regime C: Local-signal episode with USD net &lt; +88% throughout [t&minus;5, t+5]. Because the window includes 5 sessions after the signal, the regime labels are descriptive classifications of history, not tradable on day t. Regime samples are very small (A: 7, B: 9, C: 3 completed episodes). Regime A episodes: Mar 2001, Feb 2009, Jun 2012, Oct 2018, Feb 2020, May 2022, Oct 2023 (plus the open Dec 2026 episode).</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="hT4">
+    <div class="sec-head"><h2 id="hT4">Table 4 &middot; Mixed signal rules (Global)</h2></div>
+    <article class="card">
+      <div class="tblwrap"><table>
+        <thead><tr><th>Rule</th><th class="num">Episodes</th><th>Series</th><th class="num">n</th><th class="num" colspan="2">1m (21d)</th><th class="num" colspan="2">3m (63d)</th><th class="num" colspan="2">6m (126d)</th></tr>
+        <tr><th></th><th></th><th></th><th></th><th class="num">Mean</th><th class="num">Hit</th><th class="num">Mean</th><th class="num">Hit</th><th class="num">Mean</th><th class="num">Hit</th></tr></thead>
+        <tbody>
+<tr><th scope="row">USD signal alone: USD net &ge; +88%</th><td class="num">17</td><td>Local basket</td><td class="num">16</td><td class="num">&minus;0.4%</td><td class="num">56%</td><td class="num">+4.7%</td><td class="num">81%</td><td class="num">+4.9%</td><td class="num">69%</td></tr>
+<tr><th scope="row"></th><td></td><td>USD-unhedged basket</td><td class="num">16</td><td class="num">&minus;0.7%</td><td class="num">56%</td><td class="num">+7.2%</td><td class="num">75%</td><td class="num">+8.5%</td><td class="num">69%</td></tr>
+<tr><th scope="row"></th><td></td><td>Global equity benchmark (USD)</td><td class="num">16</td><td class="num">&minus;0.8%</td><td class="num">56%</td><td class="num">+4.0%</td><td class="num">81%</td><td class="num">+4.3%</td><td class="num">69%</td></tr>
+<tr><th scope="row">Mix 1: 50/50 average of USD and Local net &ge; +88%</th><td class="num">15</td><td>Local basket</td><td class="num">15</td><td class="num">+0.9%</td><td class="num">67%</td><td class="num">+5.1%</td><td class="num">73%</td><td class="num">+3.6%</td><td class="num">60%</td></tr>
+<tr><th scope="row"></th><td></td><td>USD-unhedged basket</td><td class="num">15</td><td class="num">+0.9%</td><td class="num">53%</td><td class="num">+8.4%</td><td class="num">73%</td><td class="num">+7.8%</td><td class="num">60%</td></tr>
+<tr><th scope="row"></th><td></td><td>Global equity benchmark (USD)</td><td class="num">15</td><td class="num">+0.8%</td><td class="num">67%</td><td class="num">+4.5%</td><td class="num">73%</td><td class="num">+3.5%</td><td class="num">60%</td></tr>
+<tr><th scope="row">Mix 2: USD net &ge; +88% AND Local net &ge; +60%</th><td class="num">17</td><td>Local basket</td><td class="num">16</td><td class="num">&minus;0.4%</td><td class="num">56%</td><td class="num">+4.7%</td><td class="num">81%</td><td class="num">+4.9%</td><td class="num">69%</td></tr>
+<tr><th scope="row"></th><td></td><td>USD-unhedged basket</td><td class="num">16</td><td class="num">&minus;0.7%</td><td class="num">56%</td><td class="num">+7.2%</td><td class="num">75%</td><td class="num">+8.5%</td><td class="num">69%</td></tr>
+<tr><th scope="row"></th><td></td><td>Global equity benchmark (USD)</td><td class="num">16</td><td class="num">&minus;0.8%</td><td class="num">56%</td><td class="num">+4.0%</td><td class="num">81%</td><td class="num">+4.3%</td><td class="num">69%</td></tr>
+        </tbody></table></div>
+      <p class="note">Mix 2 produced exactly the same 16 completed Global episodes as the USD signal alone (it triggered on 16 Dec 2026: USD +92.5%, Local +65.0%). Mix 1 improved the 1m (+0.9% local) and 3m (+5.1% local) means slightly but weakened 6m (+3.6%), and did not trigger in Dec 2026 (peak of the 50/50 average +78.8%).</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="hC2">
+    <div class="sec-head"><h2 id="hC2">Local vs unhedged USD returns and regime split</h2></div>
+    <article class="card chart-card">
+      <img src="global_breadth_mixed_signal.png" alt="Mean forward returns of local-currency and USD-unhedged baskets after USD-breadth triggers for Global, Europe and Asia, and the Global regime split.">
+      <p class="cap">Left: local (hedged proxy) vs USD-unhedged baskets after USD-breadth triggers. Right: Global regime split of local-basket returns; labels show hit rates.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="hMeth">
+    <div class="sec-head"><h2 id="hMeth">Methodology and data</h2></div>
+    <article class="card prose">
+      <p><b>Breadth.</b> For each market, the daily close is compared with its own 50-day and 200-day simple moving averages (computed on that market's own trading days). Net breadth = % of active markets below both averages minus % above both. A market counts once it has at least 200 native trading days of history; a minimum of 20 active markets is required for Global and 8 for Europe and Asia.</p>
+      <p><b>Universe.</b> Global: 40 country equity markets (USA, Canada, Brazil, Mexico, Colombia, Chile, Argentina; Germany, France, UK, Switzerland, Italy, Spain, Netherlands, Sweden, Austria, Belgium, Ireland, Greece, Norway, Denmark, Finland, Portugal, Poland; Japan, Hong Kong, China, Taiwan, South Korea, India, Australia, Singapore, Indonesia, Malaysia, New Zealand, Thailand, Philippines; Israel, Turkey, South Africa). Europe: the 17 European markets; Asia: the 13 Asia-Pacific markets. Where no long country index history was available on Yahoo Finance, the corresponding US-listed country ETF is used (Chile, Argentina, Sweden, Denmark, Poland, Thailand, Philippines). USD breadth converts local closes to USD with the FX rate of the same day.</p>
+      <p><b>Signals.</b> An episode is the first day on which net breadth crosses to +88% or more, with a 63-trading-day cooldown before the next episode counts. Entry is at the close of the next session (t+1), so the signal uses no information after day t. Horizons are 21, 63 and 126 sessions of the common calendar (about 1, 3 and 6 months). Episodes whose forward window is not yet complete are excluded from the statistics.</p>
+      <p><b>Returns.</b> Price returns only (no dividends), gross of costs. Baskets are daily-rebalanced equal-weight baskets of the same markets, in local currency (hedged proxy) and in USD (unhedged). ETF benchmarks are USD prices.</p>
+      <p><b>Data sources.</b> Public Yahoo Finance daily closes of country equity indices and ETFs; ECB euro foreign-exchange reference rates for USD conversion, with Yahoo Finance FX rates where the ECB series starts later or the currency is not published (Taiwan dollar). Sample 2001 to 18 Dec 2026.</p>
+      <p><b>Checks.</b> The return identity (1 + local) &times; (1 + FX) &minus; 1 was verified to numerical precision; episode lists reproduce the underlying breadth series; truncation tests confirmed that breadth on day t uses only data up to day t.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="hCav">
+    <div class="sec-head"><h2 id="hCav">Caveats</h2></div>
+    <article class="card prose">
+      <p>Local-currency price returns proxy FX-hedged returns before FX-hedging carry (forward points / interest-rate differential), dividends and costs. Returns exclude dividends and transaction costs. Samples are small: 16 completed Global USD-breadth episodes, and only 3 to 9 per regime bucket, so hit rates carry wide uncertainty. Early USD breadth before 2006 covers fewer markets (Asia USD starts Dec 2003). Country ETFs used for a few markets are USD-listed. Research only, not investment advice; exploratory signal, not validated for trading.</p>
+    </article>
+  </section>
+  <p><a class="back-link" href="./index.html">&larr; Back to Fear &amp; Greed</a></p>
+</main>
+<script>
+function setTheme(t,persist){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('themeLbl').textContent=t==='dark'?'Light':'Dark';
+  if(persist){try{localStorage.setItem('nowcast-theme',t)}catch(e){}}
+}
+(function(){
+  var t='light';
+  try{t=localStorage.getItem('nowcast-theme')||'light'}catch(e){}
+  setTheme(t,false);
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
+  });
+})();
+</script>
+</body>
+</html>
