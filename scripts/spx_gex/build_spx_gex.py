@@ -586,6 +586,8 @@ def run_engine(df_raw, meta, work_dir: Path, out_dir: Path, q=DIV_YIELD_Q, val_d
             "expirations_total": meta["expirations_total"],
             "contracts_total": n_total,
             "contracts_nonzero_oi": n_nonzero_oi,
+            "contracts_solved": int(len(valid_df)),
+            "expirations_nonzero_oi": int(exp_grp["expiry_date"].nunique()),
             "iv_brentq_mid": cnt_mid_brentq,
             "iv_brentq_last": cnt_last_brentq,
             "iv_yahoo_live": cnt_yh_used,

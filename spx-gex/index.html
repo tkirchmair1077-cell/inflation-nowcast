@@ -74,6 +74,8 @@ th.l,td.l{text-align:left}
 .caveat ul{margin:0;padding:0 0 0 18px}
 .caveat li{margin:0 0 6px;font-size:12.5px;line-height:1.5}
 .fine{margin:10px 0 0;font-size:11.5px;color:var(--text-3)}
+.d{font-size:11px;font-weight:650;color:var(--text-3);margin-left:2px}
+.legend-d{margin:10px 0 0;font-size:12px;color:var(--text-2)}
 @media (max-width:900px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wrap,.top-inner{padding-left:16px;padding-right:16px}
@@ -112,19 +114,20 @@ th.l,td.l{text-align:left}
   <div class="sec-head"><h2>Regime Overview</h2><span class="hint">Session range 7,181.06 – 7,317.13</span></div>
   <div class="kpis">
     <div class="kpi"><span class="l">SPX Spot</span><span class="v">7,301.33</span><span class="s">Fri 18 Dec 2026 close</span></div>
-    <div class="kpi"><span class="l">All-Expiry Flip</span><span class="v">7,243.24</span><span class="s">≤90DTE 7,261.79 · 0DTE 7,119.44</span></div>
-    <div class="kpi"><span class="l">Net GEX / 1% (≤90DTE)</span><span class="v">+8.94B</span><span class="s">All-exp +15.18B · Post-EOY +2.70B</span></div>
-    <div class="kpi"><span class="l">Implied 1-Sigma Move</span><span class="v">±182</span><span class="s">ATM IV 14.0% · 50% band 7,172–7,422</span></div>
+    <div class="kpi"><span class="l">All-Expiry Flip</span><span class="v">7,243.24 <span class="d">(d)</span></span><span class="s">≤90DTE 7,261.79 (d) · Next expiry (2026-12-21) 7,119.44 (d)</span></div>
+    <div class="kpi"><span class="l">Net GEX / 1% (≤90DTE)</span><span class="v">+8.94B <span class="d">(d)</span></span><span class="s">All-exp +15.18B (d) · Post-EOY +2.70B (d)</span></div>
+    <div class="kpi"><span class="l">Implied 1-Sigma Move</span><span class="v">±182 <span class="d">(d)</span></span><span class="s">ATM IV 14.0% (d) · 50% band 7,172–7,422 (d)</span></div>
   </div>
+  <p class="legend-d">(d) = derived from public option chain</p>
 
   <div class="sec-head"><h2>Daily Interpretation</h2><span class="hint">Deterministic rules from the published summary · no model text generation</span></div>
   <div class="card">
-    <div class="callout green"><b>Long Gamma</b> Spot 7,301.33 sits above the all-expiry flip 7,243.24 with positive ≤90DTE net GEX of +8.94B per 1% move. The OI proxy implies dealers tend to fade extensions while this cushion holds.</div>
+    <div class="callout green"><b>Long Gamma</b> Spot 7,301.33 sits above the all-expiry flip (d) 7,243.24 with positive ≤90DTE net GEX (d) of +8.94B per 1% move. The OI proxy implies dealers tend to fade extensions while this cushion holds.</div>
     <ul class="bullets">
-      <li>Upside cap: the #1 near-spot call wall is 7,400 (net GEX +4,011M) and the #2 call wall is 7,500 (net GEX +2,966M). A long-gamma tape typically stalls into those strikes unless the walls roll off.</li>
-<li>Downside pivot: all-expiry flip 7,243.24; ≤90DTE flip 7,261.79; put shelves at 7,300 (net −3,178M), 7,250 (net −2,229M), 7,100 (net −1,885M). A break of the flip with fading positive GEX is the usual hand-off from pinning to trend.</li>
-<li>Expiry cushion: ≤90DTE net GEX is +8.94B versus +15.18B all-expiry and +2.70B after year-end. The next expiry 2026-12-21 carries +5.42B (3 calendar days). That 0DTE/next-expiry flip sits at 7,119.44. Upcoming OPEX 2027-01-15 still holds −4.60B; as those contracts expire, the pin can decay even if spot is unchanged.</li>
-<li>Implied range: the Thu 31 Dec 2026 ATM straddle is 145.32 with ATM IV 14.0% and a 1-sigma move of ±182 points. The skew-adjusted 50% risk-neutral band is 7,172.24–7,421.58.</li>
+      <li>Upside cap: the #1 near-spot call wall is 7,400 (net GEX (d) +4,011M) and the #2 call wall is 7,500 (net GEX (d) +2,966M). A long-gamma tape typically stalls into those strikes unless the walls roll off.</li>
+<li>Downside pivot: all-expiry flip (d) 7,243.24; ≤90DTE flip (d) 7,261.79; put shelves at 7,300 (net (d) −3,178M), 7,250 (net (d) −2,229M), 7,100 (net (d) −1,885M). A break of the flip with fading positive GEX is the usual hand-off from pinning to trend.</li>
+<li>Expiry cushion: ≤90DTE net GEX (d) is +8.94B versus +15.18B all-expiry (d) and +2.70B after year-end (d). The Next expiry (2026-12-21) carries +5.42B (d) (3 calendar days). That Next expiry (2026-12-21) flip (d) sits at 7,119.44. Upcoming OPEX 2027-01-15 still holds −4.60B (d); as those contracts expire, the pin can decay even if spot is unchanged.</li>
+<li>Implied range (d): the Thu 31 Dec 2026 ATM straddle is 145.32 with ATM IV 14.0% (d) and a 1-sigma move of ±182 points (d). The skew-adjusted 50% risk-neutral band is 7,172.24–7,421.58 (d).</li>
     </ul>
   </div>
 
@@ -154,16 +157,16 @@ th.l,td.l{text-align:left}
   <div class="card">
     <div id="tab-levels" class="tblwrap">
       <table>
-        <thead><tr><th class="l">Level</th><th class="l">Role</th><th>Call GEX $M</th><th>Put GEX $M</th><th>Net GEX $M</th><th>Call OI</th><th>Put OI</th></tr></thead>
+        <thead><tr><th class="l">Level</th><th class="l">Role</th><th>Call GEX $M (d)</th><th>Put GEX $M (d)</th><th>Net GEX $M (d)</th><th>Call OI</th><th>Put OI</th></tr></thead>
         <tbody>
           <tr><td class='l'>7,500.00</td><td class='l'>#2 Call Wall</td><td>+5,417</td><td>−2,451</td><td>+2,966</td><td>135,027</td><td>84,075</td></tr>
 <tr><td class='l'>7,400.00</td><td class='l'>#1 Call Wall</td><td>+7,894</td><td>−3,883</td><td>+4,011</td><td>130,704</td><td>96,904</td></tr>
 <tr><td class='l'>7,301.33</td><td class='l'>SPX Spot (nearest listed 7,300)</td><td>+4,917</td><td>−8,096</td><td>−3,178</td><td>65,170</td><td>121,720</td></tr>
 <tr><td class='l'>7,300.00</td><td class='l'>Vol Trigger / Put Wall</td><td>+4,917</td><td>−8,096</td><td>−3,178</td><td>65,170</td><td>121,720</td></tr>
-<tr><td class='l'>7,261.79</td><td class='l'>≤90DTE Flip (nearest listed 7,260)</td><td>+526</td><td>−569</td><td>−43</td><td>4,276</td><td>4,723</td></tr>
+<tr><td class='l'>7,261.79</td><td class='l'>≤90DTE Flip (d) (nearest listed 7,260)</td><td>+526</td><td>−569</td><td>−43</td><td>4,276</td><td>4,723</td></tr>
 <tr><td class='l'>7,250.00</td><td class='l'>Put Shelf #2</td><td>+5,004</td><td>−7,233</td><td>−2,229</td><td>60,950</td><td>96,272</td></tr>
-<tr><td class='l'>7,243.24</td><td class='l'>All-Expiry Flip (nearest listed 7,245)</td><td>+432</td><td>−742</td><td>−310</td><td>6,572</td><td>9,753</td></tr>
-<tr><td class='l'>7,119.44</td><td class='l'>Next-Expiry Flip</td><td>+131</td><td>−138</td><td>−6</td><td>2,871</td><td>3,063</td></tr>
+<tr><td class='l'>7,243.24</td><td class='l'>All-Expiry Flip (d) (nearest listed 7,245)</td><td>+432</td><td>−742</td><td>−310</td><td>6,572</td><td>9,753</td></tr>
+<tr><td class='l'>7,119.44</td><td class='l'>Next expiry (2026-12-21) Flip (d)</td><td>+131</td><td>−138</td><td>−6</td><td>2,871</td><td>3,063</td></tr>
 <tr><td class='l'>7,100.00</td><td class='l'>Put Shelf #3</td><td>+1,675</td><td>−3,560</td><td>−1,885</td><td>52,834</td><td>94,646</td></tr>
         </tbody>
       </table>
@@ -171,7 +174,7 @@ th.l,td.l{text-align:left}
     </div>
     <div id="tab-expiry" class="tblwrap hidden">
       <table>
-        <thead><tr><th class="l">Expiry</th><th>DTE</th><th>Call GEX $B</th><th>Put GEX $B</th><th>Net GEX $B</th><th>Total OI</th><th>Contracts</th></tr></thead>
+        <thead><tr><th class="l">Expiry</th><th>DTE</th><th>Call GEX $B (d)</th><th>Put GEX $B (d)</th><th>Net GEX $B (d)</th><th>Total OI</th><th>Contracts</th></tr></thead>
         <tbody>
           <tr><td class='l'>2026-12-21</td><td>3</td><td>+8.42</td><td>−2.99</td><td>+5.42</td><td>206,559</td><td>478</td></tr>
 <tr><td class='l'>2026-12-22</td><td>4</td><td>+3.48</td><td>−1.14</td><td>+2.34</td><td>103,950</td><td>460</td></tr>
@@ -240,9 +243,9 @@ th.l,td.l{text-align:left}
       <li><b>OI-proxy limits.</b> Open interest does not identify the dealer versus customer side. Multi-leg institutional spreads can place large call and put open interest on the same far strikes, so naive signs can inflate gross and net GEX. Treat walls as a public-data map, not a positioning tape.</li>
       <li><b>Flips and ranges.</b> The gamma flip is the sticky-strike spot where net GEX crosses zero. Implied ranges use the horizon expiry ATM straddle, ATM IV, and a skew-adjusted risk-neutral band from the OTM smile. Horizon for this snapshot: 2026-12-31.</li>
       <li><b>Automation.</b> A weekday GitHub Actions job runs after the US cash close, rebuilds the published files in this folder, and commits only when <code>spx-gex/</code> changed. Research output, not investment advice.</li>
-      <li><b>Coverage.</b> This snapshot solved 20679 non-zero-OI contracts across 54 expirations. Unsolved contracts are skipped.</li>
+      <li><b>Coverage.</b> This snapshot solved 20,617 of 20,679 non-zero-OI contracts (62 unsolved) across 54 expirations fetched (53 with non-zero OI). Unsolved contracts are skipped.</li>
     </ul>
-    <p class="fine">Published files: spx_gex_summary.json, spx_gex_by_strike.csv, spx_gex_by_expiry.csv, and the two PNG charts. Large contract-level intermediates are not stored in the repository.</p>
+    <p class="fine">(d) = derived from public option chain. Published files: spx_gex_summary.json, spx_gex_by_strike.csv, spx_gex_by_expiry.csv, and the two PNG charts. Large contract-level intermediates are not stored in the repository.</p>
   </footer>
 </main>
 <script>

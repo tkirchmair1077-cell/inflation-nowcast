@@ -106,6 +106,49 @@ def implied(summary):
     return summary.get("horizon_implied_ranges") or summary.get("dec31_implied_ranges") or {}
 
 
+def next_expiry_date(summary, expiry_rows):
+    as_of = summary.get("as_of") or {}
+    if as_of.get("next_expiry"):
+        return str(as_of["next_expiry"])
+    if expiry_rows:
+        return str(expiry_rows[0].get("expiry_date") or "")
+    return ""
+
+
+def next_expiry_label(expiry_date):
+    return f"Next expiry ({expiry_date})" if expiry_date else "Next expiry"
+
+
+def coverage_counts(summary, expiry_rows):
+    counts = summary.get("counts") or {}
+    nonzero = counts.get("contracts_nonzero_oi")
+    unsolved = counts.get("iv_unsolved_skipped")
+    solved = counts.get("contracts_solved")
+    if solved is None:
+        solved = ((summary.get("spot_gex") or {}).get("all_expiry") or {}).get("contracts")
+    if solved is None and nonzero is not None and unsolved is not None:
+        solved = int(nonzero) - int(unsolved)
+    if unsolved is None and nonzero is not None and solved is not None:
+        unsolved = int(nonzero) - int(solved)
+    fetched = counts.get("expirations_fetched")
+    if fetched is None:
+        fetched = counts.get("expirations_total")
+    active = counts.get("expirations_nonzero_oi")
+    if active is None:
+        active = len(expiry_rows)
+    return {
+        "solved": solved,
+        "nonzero": nonzero,
+        "unsolved": unsolved,
+        "fetched": fetched,
+        "active": active,
+    }
+
+
+def d_mark():
+    return ' <span class="d">(d)</span>'
+
+
 def load_csv(path: Path):
     with path.open(newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
@@ -150,22 +193,22 @@ def classify_regime(spot, flip, net_gex_b):
         return (
             "Near Flip",
             "amber",
-            f"Spot is {fmt_pts(spot)} versus the all-expiry gamma flip at {fmt_pts(flip)} "
+            f"Spot is {fmt_pts(spot)} versus the all-expiry gamma flip (d) at {fmt_pts(flip)} "
             f"({dist_pct:.2f}% away). Dealer hedging can switch quickly around this pivot.",
         )
     if spot > flip and net_gex_b > 0:
         return (
             "Long Gamma",
             "green",
-            f"Spot {fmt_pts(spot)} sits above the all-expiry flip {fmt_pts(flip)} with "
-            f"positive ≤90DTE net GEX of {fmt_num(net_gex_b, 2, signed=True)}B per 1% move. "
+            f"Spot {fmt_pts(spot)} sits above the all-expiry flip (d) {fmt_pts(flip)} with "
+            f"positive ≤90DTE net GEX (d) of {fmt_num(net_gex_b, 2, signed=True)}B per 1% move. "
             "The OI proxy implies dealers tend to fade extensions while this cushion holds.",
         )
     return (
         "Short Gamma",
         "red",
-        f"Spot {fmt_pts(spot)} is on the short-gamma side of the all-expiry flip {fmt_pts(flip)} "
-        f"and/or ≤90DTE net GEX is {fmt_num(net_gex_b, 2, signed=True)}B per 1% move. "
+        f"Spot {fmt_pts(spot)} is on the short-gamma side of the all-expiry flip (d) {fmt_pts(flip)} "
+        f"and/or ≤90DTE net GEX (d) is {fmt_num(net_gex_b, 2, signed=True)}B per 1% move. "
         "The OI proxy implies hedging can amplify directional moves.",
     )
 
@@ -190,27 +233,27 @@ def interpretation_bullets(summary, strike_rows, expiry_rows):
         c1, c2 = calls[0], calls[1]
         upside = (
             f"Upside cap: the #1 near-spot call wall is {fmt_pts(c1['strike'], 0)} "
-            f"(net GEX {fmt_num(c1['net_gex_m'], 0, signed=True)}M) and the #2 call wall is "
-            f"{fmt_pts(c2['strike'], 0)} (net GEX {fmt_num(c2['net_gex_m'], 0, signed=True)}M). "
+            f"(net GEX (d) {fmt_num(c1['net_gex_m'], 0, signed=True)}M) and the #2 call wall is "
+            f"{fmt_pts(c2['strike'], 0)} (net GEX (d) {fmt_num(c2['net_gex_m'], 0, signed=True)}M). "
             "A long-gamma tape typically stalls into those strikes unless the walls roll off."
         )
     elif len(calls) == 1:
         c1 = calls[0]
         upside = (
             f"Upside cap: the leading near-spot call wall is {fmt_pts(c1['strike'], 0)} "
-            f"(net GEX {fmt_num(c1['net_gex_m'], 0, signed=True)}M)."
+            f"(net GEX (d) {fmt_num(c1['net_gex_m'], 0, signed=True)}M)."
         )
     else:
         upside = "Upside cap: no near-spot call wall stood out in the published strike table."
 
     put_bits = []
     if flip is not None:
-        put_bits.append(f"all-expiry flip {fmt_pts(flip)}")
+        put_bits.append(f"all-expiry flip (d) {fmt_pts(flip)}")
     if flip_90 is not None:
-        put_bits.append(f"≤90DTE flip {fmt_pts(flip_90)}")
+        put_bits.append(f"≤90DTE flip (d) {fmt_pts(flip_90)}")
     if puts:
         shelves = ", ".join(
-            f"{fmt_pts(p['strike'], 0)} (net {fmt_num(p['net_gex_m'], 0, signed=True)}M)" for p in puts
+            f"{fmt_pts(p['strike'], 0)} (net (d) {fmt_num(p['net_gex_m'], 0, signed=True)}M)" for p in puts
         )
         put_bits.append(f"put shelves at {shelves}")
     downside = (
@@ -232,20 +275,22 @@ def interpretation_bullets(summary, strike_rows, expiry_rows):
                 opex = row
                 break
     cushion = (
-        f"Expiry cushion: ≤90DTE net GEX is {fmt_num(net_90, 2, signed=True)}B versus "
-        f"{fmt_num(net_all, 2, signed=True)}B all-expiry and {fmt_num(net_post, 2, signed=True)}B after year-end. "
+        f"Expiry cushion: ≤90DTE net GEX (d) is {fmt_num(net_90, 2, signed=True)}B versus "
+        f"{fmt_num(net_all, 2, signed=True)}B all-expiry (d) and {fmt_num(net_post, 2, signed=True)}B after year-end (d). "
     )
     if next_row:
         cushion += (
-            f"The next expiry {next_exp} carries {fmt_num(fnum(next_row, 'net_gex_m') / 1000.0, 2, signed=True)}B "
+            f"The {next_expiry_label(next_exp)} carries {fmt_num(fnum(next_row, 'net_gex_m') / 1000.0, 2, signed=True)}B (d) "
             f"({int(float(next_row.get('dte_cal') or 0))} calendar days). "
         )
     if flip_0 is not None:
-        cushion += f"That 0DTE/next-expiry flip sits at {fmt_pts(flip_0)}. "
+        cushion += (
+            f"That {next_expiry_label(next_exp)} flip (d) sits at {fmt_pts(flip_0)}. "
+        )
     if opex:
         cushion += (
             f"Upcoming OPEX {opex['expiry_date']} still holds "
-            f"{fmt_num(fnum(opex, 'net_gex_m') / 1000.0, 2, signed=True)}B; "
+            f"{fmt_num(fnum(opex, 'net_gex_m') / 1000.0, 2, signed=True)}B (d); "
             "as those contracts expire, the pin can decay even if spot is unchanged."
         )
     elif later:
@@ -261,9 +306,9 @@ def interpretation_bullets(summary, strike_rows, expiry_rows):
     sigma = ranges.get("one_sigma_pts")
     if band and straddle is not None and iv is not None and sigma is not None:
         implied_txt = (
-            f"Implied range: the {fmt_day(horizon) if horizon else 'horizon'} ATM straddle is {fmt_pts(straddle)} "
-            f"with ATM IV {iv * 100:.1f}% and a 1-sigma move of ±{fmt_pts(sigma, 0)} points. "
-            f"The skew-adjusted 50% risk-neutral band is {fmt_pts(band['low'])}–{fmt_pts(band['high'])}."
+            f"Implied range (d): the {fmt_day(horizon) if horizon else 'horizon'} ATM straddle is {fmt_pts(straddle)} "
+            f"with ATM IV {iv * 100:.1f}% (d) and a 1-sigma move of ±{fmt_pts(sigma, 0)} points (d). "
+            f"The skew-adjusted 50% risk-neutral band is {fmt_pts(band['low'])}–{fmt_pts(band['high'])} (d)."
         )
     else:
         implied_txt = "Implied range: the published snapshot did not include a complete ATM straddle block."
@@ -271,9 +316,10 @@ def interpretation_bullets(summary, strike_rows, expiry_rows):
     return [upside, downside, cushion.strip(), implied_txt]
 
 
-def levels_table_rows(summary, strike_rows):
+def levels_table_rows(summary, strike_rows, expiry_rows=None):
     as_of = summary["as_of"]
     spot = float(as_of["spot"])
+    next_label = next_expiry_label(next_expiry_date(summary, expiry_rows or []))
     wanted = []
 
     def add(strike, role):
@@ -287,9 +333,9 @@ def levels_table_rows(summary, strike_rows):
     for i, row in enumerate(near_call_walls(summary, spot, 2), start=1):
         add(row["strike"], f"#{i} Call Wall")
     add(spot, "SPX Spot")
-    add(flip_value(summary, "all_expiry"), "All-Expiry Flip")
-    add(flip_value(summary, "le_90dte"), "≤90DTE Flip")
-    add(flip_value(summary, "next_expiry", "mon_0dte"), "Next-Expiry Flip")
+    add(flip_value(summary, "all_expiry"), "All-Expiry Flip (d)")
+    add(flip_value(summary, "le_90dte"), "≤90DTE Flip (d)")
+    add(flip_value(summary, "next_expiry", "mon_0dte"), f"{next_label} Flip (d)")
     for i, row in enumerate(near_put_walls(summary, spot, 3), start=1):
         add(row["strike"], "Vol Trigger / Put Wall" if i == 1 else f"Put Shelf #{i}")
 
@@ -346,24 +392,29 @@ def render_html(summary, strike_rows, expiry_rows) -> str:
     if not horizon and as_of.get("val_date"):
         horizon = f"{str(as_of['val_date'])[:4]}-12-31"
     counts = summary.get("counts") or {}
+    coverage = coverage_counts(summary, expiry_rows)
+    next_exp = next_expiry_date(summary, expiry_rows)
+    next_label = next_expiry_label(next_exp)
 
     kpi_flip_sub = []
     if flip_90 is not None:
-        kpi_flip_sub.append(f"≤90DTE {fmt_pts(flip_90)}")
+        kpi_flip_sub.append(f"≤90DTE {fmt_pts(flip_90)} (d)")
     if flip_0 is not None:
-        kpi_flip_sub.append(f"0DTE {fmt_pts(flip_0)}")
+        kpi_flip_sub.append(f"{next_label} {fmt_pts(flip_0)} (d)")
     kpi_gex_sub = []
     if net_all is not None:
-        kpi_gex_sub.append(f"All-exp {fmt_num(net_all, 2, signed=True)}B")
+        kpi_gex_sub.append(f"All-exp {fmt_num(net_all, 2, signed=True)}B (d)")
     if net_post is not None:
-        kpi_gex_sub.append(f"Post-EOY {fmt_num(net_post, 2, signed=True)}B")
+        kpi_gex_sub.append(f"Post-EOY {fmt_num(net_post, 2, signed=True)}B (d)")
     kpi_iv_sub = []
     if iv is not None:
-        kpi_iv_sub.append(f"ATM IV {iv * 100:.1f}%")
+        kpi_iv_sub.append(f"ATM IV {iv * 100:.1f}% (d)")
     if band50:
-        kpi_iv_sub.append(f"50% band {fmt_pts(band50['low'], 0)}–{fmt_pts(band50['high'], 0)}")
+        kpi_iv_sub.append(
+            f"50% band {fmt_pts(band50['low'], 0)}–{fmt_pts(band50['high'], 0)} (d)"
+        )
 
-    levels = levels_table_rows(summary, strike_rows)
+    levels = levels_table_rows(summary, strike_rows, expiry_rows)
     level_rows_html = "\n".join(
         "<tr>"
         f"<td class='l'>{esc(fmt_pts(row['level']))}</td>"
@@ -471,6 +522,8 @@ th.l,td.l{{text-align:left}}
 .caveat ul{{margin:0;padding:0 0 0 18px}}
 .caveat li{{margin:0 0 6px;font-size:12.5px;line-height:1.5}}
 .fine{{margin:10px 0 0;font-size:11.5px;color:var(--text-3)}}
+.d{{font-size:11px;font-weight:650;color:var(--text-3);margin-left:2px}}
+.legend-d{{margin:10px 0 0;font-size:12px;color:var(--text-2)}}
 @media (max-width:900px){{
   .kpis{{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .wrap,.top-inner{{padding-left:16px;padding-right:16px}}
@@ -509,10 +562,11 @@ th.l,td.l{{text-align:left}}
   <div class="sec-head"><h2>Regime Overview</h2><span class="hint">{esc(session_line)}</span></div>
   <div class="kpis">
     <div class="kpi"><span class="l">SPX Spot</span><span class="v">{esc(fmt_pts(spot))}</span><span class="s">{esc(fmt_day(as_of.get("val_date")))} close</span></div>
-    <div class="kpi"><span class="l">All-Expiry Flip</span><span class="v">{esc(fmt_pts(flip_all) if flip_all is not None else "–")}</span><span class="s">{esc(" · ".join(kpi_flip_sub) or "–")}</span></div>
-    <div class="kpi"><span class="l">Net GEX / 1% (≤90DTE)</span><span class="v">{esc(fmt_num(net_90, 2, signed=True))}B</span><span class="s">{esc(" · ".join(kpi_gex_sub) or "–")}</span></div>
-    <div class="kpi"><span class="l">Implied 1-Sigma Move</span><span class="v">±{esc(fmt_pts(sigma, 0) if sigma is not None else "–")}</span><span class="s">{esc(" · ".join(kpi_iv_sub) or "–")}</span></div>
+    <div class="kpi"><span class="l">All-Expiry Flip</span><span class="v">{esc(fmt_pts(flip_all) if flip_all is not None else "–")}{d_mark()}</span><span class="s">{esc(" · ".join(kpi_flip_sub) or "–")}</span></div>
+    <div class="kpi"><span class="l">Net GEX / 1% (≤90DTE)</span><span class="v">{esc(fmt_num(net_90, 2, signed=True))}B{d_mark()}</span><span class="s">{esc(" · ".join(kpi_gex_sub) or "–")}</span></div>
+    <div class="kpi"><span class="l">Implied 1-Sigma Move</span><span class="v">±{esc(fmt_pts(sigma, 0) if sigma is not None else "–")}{d_mark()}</span><span class="s">{esc(" · ".join(kpi_iv_sub) or "–")}</span></div>
   </div>
+  <p class="legend-d">(d) = derived from public option chain</p>
 
   <div class="sec-head"><h2>Daily Interpretation</h2><span class="hint">Deterministic rules from the published summary · no model text generation</span></div>
   <div class="card">
@@ -548,7 +602,7 @@ th.l,td.l{{text-align:left}}
   <div class="card">
     <div id="tab-levels" class="tblwrap">
       <table>
-        <thead><tr><th class="l">Level</th><th class="l">Role</th><th>Call GEX $M</th><th>Put GEX $M</th><th>Net GEX $M</th><th>Call OI</th><th>Put OI</th></tr></thead>
+        <thead><tr><th class="l">Level</th><th class="l">Role</th><th>Call GEX $M (d)</th><th>Put GEX $M (d)</th><th>Net GEX $M (d)</th><th>Call OI</th><th>Put OI</th></tr></thead>
         <tbody>
           {level_rows_html}
         </tbody>
@@ -557,7 +611,7 @@ th.l,td.l{{text-align:left}}
     </div>
     <div id="tab-expiry" class="tblwrap hidden">
       <table>
-        <thead><tr><th class="l">Expiry</th><th>DTE</th><th>Call GEX $B</th><th>Put GEX $B</th><th>Net GEX $B</th><th>Total OI</th><th>Contracts</th></tr></thead>
+        <thead><tr><th class="l">Expiry</th><th>DTE</th><th>Call GEX $B (d)</th><th>Put GEX $B (d)</th><th>Net GEX $B (d)</th><th>Total OI</th><th>Contracts</th></tr></thead>
         <tbody>
           {expiry_html}
         </tbody>
@@ -574,9 +628,9 @@ th.l,td.l{{text-align:left}}
       <li><b>OI-proxy limits.</b> Open interest does not identify the dealer versus customer side. Multi-leg institutional spreads can place large call and put open interest on the same far strikes, so naive signs can inflate gross and net GEX. Treat walls as a public-data map, not a positioning tape.</li>
       <li><b>Flips and ranges.</b> The gamma flip is the sticky-strike spot where net GEX crosses zero. Implied ranges use the horizon expiry ATM straddle, ATM IV, and a skew-adjusted risk-neutral band from the OTM smile. Horizon for this snapshot: {esc(horizon or "n/a")}.</li>
       <li><b>Automation.</b> A weekday GitHub Actions job runs after the US cash close, rebuilds the published files in this folder, and commits only when <code>spx-gex/</code> changed. Research output, not investment advice.</li>
-      <li><b>Coverage.</b> This snapshot solved {esc(counts.get("contracts_nonzero_oi", "–"))} non-zero-OI contracts across {esc(counts.get("expirations_fetched", "–"))} expirations. Unsolved contracts are skipped.</li>
+      <li><b>Coverage.</b> This snapshot solved {esc(fmt_num(coverage["solved"], 0))} of {esc(fmt_num(coverage["nonzero"], 0))} non-zero-OI contracts ({esc(fmt_num(coverage["unsolved"], 0))} unsolved) across {esc(fmt_num(coverage["fetched"], 0))} expirations fetched ({esc(fmt_num(coverage["active"], 0))} with non-zero OI). Unsolved contracts are skipped.</li>
     </ul>
-    <p class="fine">Published files: spx_gex_summary.json, spx_gex_by_strike.csv, spx_gex_by_expiry.csv, and the two PNG charts. Large contract-level intermediates are not stored in the repository.</p>
+    <p class="fine">(d) = derived from public option chain. Published files: spx_gex_summary.json, spx_gex_by_strike.csv, spx_gex_by_expiry.csv, and the two PNG charts. Large contract-level intermediates are not stored in the repository.</p>
   </footer>
 </main>
 <script>
