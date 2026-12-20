@@ -1,0 +1,9 @@
+.work/
+spx_options_raw.csv
+spx_contracts_gex.csv
+spx_gex_profile_grid.csv
+spx_fetch_meta.json
+spx_ohlc_recent.csv
+fred_DTB3.csv
+__pycache__/
+*.pyc
