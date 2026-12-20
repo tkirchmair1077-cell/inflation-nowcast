@@ -126,6 +126,71 @@ tr.best-row th,tr.best-row td{font-weight:600}
 @media (max-width:900px){.best-horizon .best-stats{grid-template-columns:1fr 1fr}}
 </style>
 <style>#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}#sitenav a:hover{background:#1e293b}#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}</style>
+<style>
+/* compact three-signal layout with chart dropdowns (approved 20 Dec 2026) */
+.wrap{max-width:1500px}
+.top-inner{max-width:1500px}
+.sig3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:4px}
+.sig3 > article,.sig3 > section > article{display:flex;flex-direction:column;min-width:0;margin:0;padding:16px 18px}
+.sig3 > section{display:flex;min-width:0}
+.sig3 > section > article{flex:1}
+.sig3 .hero,.sig3 .orient-hero{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.sig3 .gauge-wrap{text-align:center}
+.sig3 .gauge-svg{max-width:250px}
+.sig3 .g-val{font-size:36px}
+.sig3 .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sig3 .kpi{padding:7px 9px}
+.sig3 .kpi .v{font-size:16px}
+.sig3 .orient-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0}
+.sig3 .orient-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;padding-top:10px}
+.sig3 .state-box .v{font-size:16px}
+.sig3 .state-box .d{font-size:11.5px}
+.sig3 .orient-box .caveat-line{font-size:11.5px}
+.sig-chart{margin:0;padding-top:0}
+.sig-chart a{display:block}
+.sig-chart img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+.sig-chart .cap{font-size:11.5px;color:var(--text-2);margin:6px 0 0}
+.gb-take{margin:6px 0 0;padding:0 0 0 18px}
+.gb-take li{margin:0 0 6px;font-size:13px;line-height:1.5}
+.gb-fig{margin:14px 0 0}
+.gb-fig a{display:block}
+.gb-fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+.gb-fig .cap{font-size:12px;color:var(--text-2);margin:6px 0 0;line-height:1.5}
+#bestHorizon{margin-top:16px}
+details.chart-drop,details.note-drop{margin-top:auto;padding-top:12px}
+details.note-drop{margin-top:10px;padding-top:0}
+details.note-drop + details.chart-drop{margin-top:auto}
+details.chart-drop > summary,details.note-drop > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--accent);padding:5px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-2);user-select:none}
+details.chart-drop > summary::-webkit-details-marker,details.note-drop > summary::-webkit-details-marker{display:none}
+details.chart-drop > summary::before,details.note-drop > summary::before{content:"B8";font-size:11px}
+details.chart-drop[open] > summary::before,details.note-drop[open] > summary::before{content:"BE"}
+details.chart-drop[open] > summary::after{content:" (hide)"}
+details.chart-drop .sig-chart{margin:10px 0 0}
+details.note-drop .caveat-line{margin-top:8px}
+.oos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.oos{display:flex;flex-direction:column;min-width:0;border-top:4px solid var(--border-strong)}
+.oos.st-green{border-top-color:var(--green)}
+.oos.st-amber{border-top-color:var(--amber)}
+.oos.st-red{border-top-color:var(--red)}
+.oos .oos-kicker{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.oos h3{margin:2px 0 10px;font-size:15.5px;line-height:1.3}
+.tl{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.tl::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.tl.st-green{background:var(--green-bg);color:var(--green)}
+.tl.st-amber{background:var(--amber-bg);color:var(--amber)}
+.tl.st-red{background:var(--red-bg);color:var(--red)}
+.oos .tl-date{font-size:11.5px;color:var(--text-3);margin:5px 0 10px}
+.oos-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.oos-kpis .kpi{padding:7px 9px}
+.oos-kpis .kpi .v{font-size:16px}
+.oos-kpis .kpi.wide{grid-column:1 / -1}
+.oos-kpis .kpi.lt{border:1px solid var(--border-strong);background:var(--surface-2)}
+.oos-kpis .kpi.lt .l{font-weight:700;color:var(--text)}
+.oos .rule{margin:10px 0 0;font-size:11.5px;color:var(--text-2);line-height:1.45}
+.oos .track{padding-top:10px;font-size:12px;color:var(--text);line-height:1.45;border-top:1px solid var(--border);margin-top:auto}
+.oos .prov{margin:6px 0 0;font-size:11px;color:var(--text-3)}
+@media (max-width:1180px){.sig3,.oos3{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/" class="active" aria-current="page">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a></nav>
@@ -148,10 +213,15 @@ tr.best-row th,tr.best-row td{font-weight:600}
 <div class="banner warn" role="status">As of the US cash close on 18 Dec 2026. The high-yield component for 18 Dec 2026 was not yet published and is omitted (4 of 5 live components). Official FRED closes for VIX and the S&amp;P 500 run through 17 Dec 2026; the 18 Dec 2026 VIX point uses the Yahoo close after an overlap check.</div>
 <main class="wrap">
   <section aria-labelledby="hCurrent">
-    <div class="sec-head"><h2 id="hCurrent">1 · Current reading</h2><span class="hint">Equal-weighted composite, 0–100</span></div>
+    <div class="sec-head">
+<h2 id="hCurrent">1 &middot; Current signals</h2>
+<span class="hint">Fear &amp; Greed indicator &middot; VIX curve trading signal &middot; Global breadth signal</span>
+</div>
+    <div class="sig3">
     <article class="card" aria-labelledby="hOverall">
       <div class="sec-head" style="padding:0 0 8px;border:0;margin:0 0 8px;flex-wrap:wrap">
         <h3 id="hOverall" style="margin:0;font-size:16px">Overall Index Reading</h3>
+        <span class="hint">Fear &amp; Greed indicator</span>
       </div>
       <div class="hero">
         <div class="gauge-wrap">
@@ -170,6 +240,12 @@ tr.best-row th,tr.best-row td{font-weight:600}
         </div>
       </div>
       <p class="note like-note">Not like-for-like: 17 Dec, 11 Dec and 18 Nov include the high-yield component; 18 Dec does not.</p>
+      <details class="chart-drop"><summary>Show chart</summary>
+      <figure class="sig-chart">
+        <a href="#hHist"><img src="charts/composite_history.png" alt="History of the derived Fear and Greed composite, with Extreme Fear to Extreme Greed bands."></a>
+        <figcaption class="cap">Composite history. Full chart in section 3.</figcaption>
+      </figure>
+      </details>
     </article>
 
     <article class="card orient-box" id="kurzfristigeOrientierung" aria-labelledby="hVixCurve">
@@ -209,8 +285,111 @@ tr.best-row th,tr.best-row td{font-weight:600}
       </div>
         </div>
       </div>
+      <details class="note-drop"><summary>Methodology &amp; caveat</summary>
       <p class="orient-box caveat-line"><b>Comparison rule, exploratory, not statistically significant in the holdout.</b> “Enter inversion” (first day with VIX/VIX3M &gt; 1) was a predeclared standalone comparator in the 1 Dec 2026 run, not a separately validated study. It was selected for this box after the holdout results were known (results at 07:42, box request at 07:50 Europe/Zurich). The 30-calendar-day spacing means the 21 one-month windows do not overlap (n effective = 21). The iid-bootstrap p-value for the mean is 0.17 (t-test 0.18); the binomial p-value for the hit rate is 0.49. Exploratory signal, not validated for trading. The barometer shows only the zone: Contango (ruhig) if the derived ratio is below 0.95; flach from 0.95 through 1.00 inclusive; invertiert (Stress) above 1, which is the predeclared backtest rule. The needle is drawn at the midpoint of the current zone, not at the numerical ratio. Raw VIX3M prints and the numerical ratio are omitted because Cboe historical index values generally require a data agreement for redistribution.</p>
+      </details>
+      <details class="chart-drop"><summary>Show chart</summary>
+      <figure class="sig-chart">
+        <a href="#hTerm"><img src="charts/term_state_derived.png" alt="Fear and Greed composite with shaded sessions when the VIX term structure was inverted. Derived state only."></a>
+        <figcaption class="cap">Composite with inversion shading (derived state only). Full chart in section 6.</figcaption>
+      </figure>
+      </details>
     </article>
+
+<!--GLOBAL_BREADTH:BEGIN-->
+<section aria-labelledby="hGlobalBreadth" id="secGlobalBreadth">
+  <article class="card gb-card orient-box" aria-labelledby="hGlobalBreadth">
+    <div class="sec-head" style="padding:0 0 8px;border:0;margin:0 0 8px;flex-wrap:wrap">
+      <h3 id="hGlobalBreadth" style="margin:0;font-size:16px">Global breadth signal</h3>
+      <span class="hint">Global Breadth Rule (50d / 200d, USD &amp; Local) &middot; 18 Dec 2026 close</span>
+    </div>
+    <div class="orient-hero">
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" viewBox="-18 8 316 170" role="img" aria-label="Global USD net breadth +87.5%, trigger level +88%">
+  <path d="M 32.00 132.00 A 108.00 108.00 0 1 1 248.00 132.00" fill="none" stroke="#e2e7ee" stroke-width="16" stroke-linecap="butt"/>
+  <path d="M 32.00 132.00 A 108.00 108.00 0 0 1 245.92 110.93" fill="none" stroke="#2f5d9e" stroke-width="16" stroke-linecap="butt" opacity="0.85"/>
+  <line x1="239.21" y1="113.07" x2="254.93" y2="110.08" stroke="#c4514c" stroke-width="3"/>
+  <line x1="140.00" y1="132.00" x2="242.00" y2="111.71" stroke="#14305a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="140.00" cy="132.00" r="5.5" fill="#14305a"/>
+  <text x="8.0" y="140.0" text-anchor="middle" fill="#8391a6" font-size="9">&minus;100%</text>
+  <text x="140.0" y="12.0" text-anchor="middle" fill="#8391a6" font-size="9">0%</text>
+  <text x="272.0" y="140.0" text-anchor="middle" fill="#8391a6" font-size="9">+100%</text>
+  <text x="269.66" y="99.3" text-anchor="middle" fill="#c4514c" font-size="9">+88%</text>
+</svg>
+        <div class="g-val">+87.5%<small> USD net</small></div>
+        <div class="g-lab"><span class="gb-pill" style="background:var(--amber-bg);color:var(--amber)">RECENT TRIGGER</span></div>
+        <div class="g-meta">Trigger 15&ndash;17 Dec 2026 &middot; peak +92.5% (16 Dec 2026) &middot; trigger level +88%</div>
+      </div>
+      <div>
+        <div class="orient-grid">
+          <div class="state-box"><span class="k">Global Local net %</span><span class="v">+42.5%</span><span class="d">Local-currency breadth, below the +88% washout level.</span></div>
+          <div class="state-box"><span class="k">Europe USD net %</span><span class="v">+88.2%</span><span class="d">Local +11.8%.</span></div>
+          <div class="state-box"><span class="k">Asia USD net %</span><span class="v">+84.6%</span><span class="d">Local +69.2%.</span></div>
+        </div>
+        <div class="orient-stats">
+          <div class="state-box"><span class="k">Current regime</span><span class="v">Neutral</span><span class="d">At trigger 17 Dec 2026: Regime A (USD-tightening only).</span></div>
+          <div class="state-box"><span class="k">3-month hit rate</span><span class="v">75&ndash;81%</span><span class="d">Global USD breadth &ge; +88%, n=16 completed episodes, 2001&ndash;2026.</span></div>
+          <div class="state-box"><span class="k">3-month mean</span><span class="v">+4.0%</span><span class="d">Global equity benchmark (USD). Local basket +4.7%, USD-unhedged basket +7.2%.</span></div>
+          <div class="state-box"><span class="k">Horizon</span><span class="v">3 months</span><span class="d">Stabilization signal, not a 1-month bottom-caller (1m hit 56%).</span></div>
+        </div>
+      </div>
+    </div>
+    
+    <details class="chart-drop"><summary>Show chart</summary>
+      <figure class="sig-chart">
+        <a href="./global-breadth-backtest.html"><img src="./global_breadth_global_panel.png" alt="Global breadth (net % of markets below both the 200-day and 50-day averages) in local currency and in USD, 2001-2026, with the +88% trigger line."></a>
+        <figcaption class="cap">Global net breadth, local currency (grey) vs USD (blue); red line = +88%. Full chart below.</figcaption>
+      </figure>
+    </details>
+  </article>
+</section>
+<!--GLOBAL_BREADTH:END-->
+    </div>
+  </section>
+
+  <section aria-labelledby="hOOS" id="secOOS">
+    <div class="sec-head">
+      <h2 id="hOOS">2 &middot; OOS-validated entry signals</h2>
+      <span class="hint">Holdout from 2017 &middot; signal at close t, entry at the next close &middot; provisional</span>
+    </div>
+    <div class="oos3">
+    <article class="card oos st-green">
+      <div class="oos-kicker">Equities &middot; 3-month horizon</div>
+      <h3>2-of-3 Washout &rarr; VIX Normalizes</h3>
+      <span class="tl st-green">Signal triggered</span>
+      <div class="tl-date">As of 18 Dec 2026 close</div>
+      <div class="oos-kpis">
+        <div class="kpi"><span class="l">Alarms fired, last 15 sessions</span><span class="v">3 / 3</span><div class="kpi-date">At least 2 of 3 needed</div></div><div class="kpi"><span class="l">VIX curve zone</span><span class="v">Contango</span><div class="kpi-date">Normal (Contango) needed for the trigger</div></div><div class="kpi"><span class="l">Fear &amp; Greed &le; 25</span><span class="v">Fired</span><div class="kpi-date">10 Dec 2026 (23.5), 15 Dec 2026 (24.7) &middot; now 42.7</div></div><div class="kpi"><span class="l">VIX curve inverted</span><span class="v">Fired</span><div class="kpi-date">10 Dec 2026</div></div><div class="kpi"><span class="l">Global USD breadth &ge; +88%</span><span class="v">Fired</span><div class="kpi-date">15&ndash;17 Dec 2026 &middot; peak +92.5% (16 Dec) &middot; now +87.5%</div></div><div class="kpi lt"><span class="l">Last trigger</span><span class="v">11&ndash;18 Dec 2026 (active)</span><div class="kpi-date">Setup active at the 18 Dec 2026 close</div></div>
+      </div>
+      <p class="rule"><b>Status rule:</b> Signal triggered = at least 2 of 3 alarms (Fear &amp; Greed &le; 25, VIX curve inverted, Global USD breadth &ge; +88%) fired within the last 15 sessions and the VIX curve is Contango. Close to trigger = 2 of 3 fired while the curve is still inverted or flat, or 1 of 3 fired with a second indicator near its threshold (Fear &amp; Greed &le; 30 or breadth &ge; +80%). Otherwise no trigger near.</p>
+      <div class="track"><b>Holdout 2017&ndash;2026:</b> global equity ETF total return +7.0% over 3 months vs +3.1% base, 80% hit, n = 10.</div>
+      <p class="prov">Provisional, exploratory research signal; not validated for trading.</p>
+    </article>
+    <article class="card oos st-green">
+      <div class="oos-kicker">Equities &middot; 3-month horizon</div>
+      <h3>Fear &amp; Greed Exits Extreme Fear</h3>
+      <span class="tl st-green">Signal triggered</span>
+      <div class="tl-date">As of 18 Dec 2026 close</div>
+      <div class="oos-kpis">
+        <div class="kpi"><span class="l">Fear &amp; Greed, latest</span><span class="v">42.7</span><div class="kpi-date">18 Dec 2026</div></div><div class="kpi"><span class="l">Previous close</span><span class="v">28.2</span><div class="kpi-date">17 Dec 2026</div></div><div class="kpi"><span class="l">Extreme Fear threshold</span><span class="v">25.0</span><div class="kpi-date">Signal = upward cross above 25</div></div><div class="kpi lt"><span class="l">Last trigger</span><span class="v">16 Dec 2026 (2 sessions ago)</span><div class="kpi-date">24.7 (15 Dec) &rarr; 26.6 (16 Dec)</div></div>
+      </div>
+      <p class="rule"><b>Status rule:</b> Signal triggered = Fear &amp; Greed crossed up from &le; 25 to &gt; 25 within the last 5 trading days (today counts as day 1). Close to trigger = currently in Extreme Fear (&le; 25), waiting to cross up. No trigger near = above 25 with no upward cross in the last 5 trading days.</p>
+      <div class="track"><b>Holdout 2017&ndash;2026:</b> global equity ETF total return +6.8% over 3 months vs +3.1% base, 78% hit, n = 9.</div>
+      <p class="prov">Provisional, exploratory research signal; not validated for trading.</p>
+    </article>
+    <article class="card oos st-red">
+      <div class="oos-kicker">Corporate credit &middot; 1-month horizon</div>
+      <h3>Wide Spreads &rarr; VIX Normalizes</h3>
+      <span class="tl st-red">No trigger near</span>
+      <div class="tl-date">As of 17 Dec 2026 close (latest spread data)</div>
+      <div class="oos-kpis">
+        <div class="kpi"><span class="l">1Y Corporate Spread Z-Score</span><span class="v">&minus;0.24 SD</span><div class="kpi-date">17 Dec 2026</div></div><div class="kpi"><span class="l">15-session peak Z-score</span><span class="v">+0.32 SD</span><div class="kpi-date">16 Dec 2026</div></div><div class="kpi"><span class="l">Wide-spread threshold</span><span class="v">+1.50 SD</span><div class="kpi-date">Trailing 1-year z-score</div></div><div class="kpi"><span class="l">VIX curve zone</span><span class="v">Contango</span><div class="kpi-date">17 Dec 2026</div></div><div class="kpi wide lt"><span class="l">Last trigger</span><span class="v">Apr&ndash;Jun 2025</span><div class="kpi-date">Last session with the setup active: 16 Jun 2025 (375 sessions ago)</div></div>
+      </div>
+      <p class="rule"><b>Status rule:</b> Signal triggered = 1Y corporate spread z-score &gt; +1.50 SD within the last 15 sessions and the VIX curve is Contango. Close to trigger = z-score &gt; +1.50 SD within the last 15 sessions while the curve is still inverted or flat, or the current or 15-session peak z-score is between +1.00 and +1.50 SD. No trigger near = 15-session peak z-score below +1.00 SD.</p>
+      <div class="track"><b>Holdout 2017&ndash;2026:</b> 1-month OOS pass, spreads tightened in 79% of cases (n = 19). 3-month: exploratory, 70% tightening hit (n = 10).</div>
+      <p class="prov">Provisional, exploratory research signal; not validated for trading.</p>
+    </article>
+    </div>
   </section>
 
   <article class="card best-horizon" id="bestHorizon">
@@ -226,60 +405,27 @@ tr.best-row th,tr.best-row td{font-weight:600}
   <p class="note">Exploratory signal, not validated for trading. Full results are in section 7.</p>
 </article>
 
-<!--GLOBAL_BREADTH:BEGIN-->
-<style>
-/* global-breadth card */
-.gb-card .gb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.gb-card .gb-head h3{margin:0;font-size:16px}
-.gb-card .gb-sub{color:var(--text-2);font-size:13px}
-.gb-pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650;letter-spacing:.02em}
-.gb-asof{margin-left:auto;color:var(--text-3);font-size:12px}
-.gb-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
-@media (max-width:900px){.gb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.gb-take{margin:14px 0 0;padding:0 0 0 18px}
-.gb-take li{margin:0 0 6px;font-size:13px;line-height:1.5}
-.gb-btn{display:inline-block;margin-top:12px;background:var(--navy);color:var(--navy-ink);text-decoration:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600}
-.gb-btn:hover{opacity:.9}
-.gb-fig{margin:14px 0 0}
-.gb-fig a{display:block}
-.gb-fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
-.gb-fig .cap{font-size:12px;color:var(--text-2);margin:6px 0 0;line-height:1.5}
-</style>
-<section aria-labelledby="hGlobalBreadth" id="secGlobalBreadth">
-  <div class="sec-head">
-    <h2 id="hGlobalBreadth">Global breadth signal</h2>
-    <span class="hint">Share of markets below both the 50-day and 200-day average, minus share above both</span>
-  </div>
-  <article class="card gb-card">
-    <div class="gb-head">
-      <h3>Global Breadth Rule (50d / 200d, USD &amp; Local)</h3>
-      <span class="gb-sub">&middot; 3-Month Equity Stabilization Signal</span>
-      <span class="gb-pill" style="background:var(--amber-bg);color:var(--amber)">RECENT TRIGGER</span>
-      <span class="gb-asof">As of 18 Dec 2026 close</span>
+  <section aria-labelledby="hGbDetails" id="secGbDetails">
+    <div class="sec-head">
+      <h2 id="hGbDetails">Global breadth signal &middot; chart and backtest takeaways</h2>
+      <span class="hint">Share of markets below both the 50-day and 200-day average, minus share above both</span>
     </div>
-    <div class="gb-kpis">
-      <div class="kpi"><span class="l">Global USD net %</span><span class="v">+87.5%</span><div class="kpi-date">Trigger 15&ndash;17 Dec 2026<br>peak +92.5% (16 Dec)</div></div>
-      <div class="kpi"><span class="l">Global Local net %</span><span class="v">+42.5%</span></div>
-      <div class="kpi"><span class="l">Europe USD net %</span><span class="v">+88.2%</span><div class="kpi-date">Local +11.8%</div></div>
-      <div class="kpi"><span class="l">Asia USD net %</span><span class="v">+84.6%</span><div class="kpi-date">Local +69.2%</div></div>
-      <div class="kpi"><span class="l">Current regime</span><span class="v" style="font-size:15px">Neutral</span><div class="kpi-date">At trigger 17 Dec 2026: Regime A</div></div>
-    </div>
-    
-    <p class="note" style="margin-top:12px"><b>Key Backtest Takeaways (2001&ndash;2026)</b></p>
-    <ul class="gb-take">
-      <li><b>3-month stabilization tailwind (~75&ndash;81% hit):</b> After Global USD breadth &ge; +88% (n=16), markets were higher 3m later 81% of the time on the global all-country equity benchmark (+4.0% mean) &amp; the local basket (+4.7%), and 75% on the unhedged USD basket (+7.2%). Asia was strongest (n=17: 88% hit at 3m, +13.4% unhedged USD).</li>
-      <li><b>Not a 1-month bottom-caller:</b> The 1m Global hit rate is a coin flip (56%, &minus;0.8% global benchmark; &minus;1.4% local basket in USD-tightening-only episodes). Needs local-breadth or USD-rollover confirmation for near-term timing.</li>
-      <li><b>Skip the FX hedge:</b> Dollar mean-reversion added +2.6 pp (3m) and +3.5 pp (6m) globally (+7.7 / +8.0 pp in Asia) after USD triggers.</li>
-    </ul>
-    <figure class="gb-fig">
-      <a href="./global-breadth-backtest.html"><img src="./global_breadth_usd_comparison.png" alt="Global, Europe and Asia breadth (net % below both the 200-day and 50-day averages) in local currency and in USD, 2001-2026, with the +88% trigger line, and mean forward returns after USD-breadth triggers." loading="lazy"></a>
-      <p class="cap">Global Breadth Rule, 2001&ndash;2026: net breadth in local currency (grey) and in USD (blue) for Global, Europe and Asia; red line = +88% trigger. Bottom row: mean forward price returns of the local-currency and USD-unhedged baskets after regional USD-breadth triggers, versus unconditional baselines. Source: public Yahoo Finance country equity indices; ECB / Yahoo Finance FX rates.</p>
-    </figure>
-    <a class="gb-btn" href="./global-breadth-backtest.html">View full Global Breadth backtest &amp; methodology &rarr;</a>
-    <p class="note">Breadth from public Yahoo Finance country equity indices (40 markets; Europe 17, Asia 13), in USD using ECB euro reference rates (Yahoo Finance FX where needed) and in local currency. Status: TRIGGERED = Global USD net &ge; +88% on the as-of date; RECENT TRIGGER = &ge; +88% within the last 21 sessions; WATCH = Global USD net &ge; +80% or Global Local net &ge; +88%; NEUTRAL otherwise. Price returns, research only, not investment advice.</p>
-  </article>
-</section>
-<!--GLOBAL_BREADTH:END-->
+    <article class="card gb-card">
+      <p class="note" style="margin-top:0"><b>Key Backtest Takeaways (2001&ndash;2026)</b></p>
+      <ul class="gb-take">
+        <li><b>3-month stabilization tailwind (~75&ndash;81% hit):</b> After Global USD breadth &ge; +88% (n=16), markets were higher 3m later 81% of the time on the global all-country equity benchmark (+4.0% mean) &amp; the local basket (+4.7%), and 75% on the unhedged USD basket (+7.2%). Asia was strongest (n=17: 88% hit at 3m, +13.4% unhedged USD).</li>
+        <li><b>Not a 1-month bottom-caller:</b> The 1m Global hit rate is a coin flip (56%, &minus;0.8% global benchmark; &minus;1.4% local basket in USD-tightening-only episodes). Needs local-breadth or USD-rollover confirmation for near-term timing.</li>
+        <li><b>Skip the FX hedge:</b> Dollar mean-reversion added +2.6 pp (3m) and +3.5 pp (6m) globally (+7.7 / +8.0 pp in Asia) after USD triggers.</li>
+      </ul>
+      <figure class="gb-fig">
+        <a href="./global-breadth-backtest.html"><img src="./global_breadth_usd_comparison.png" alt="Global, Europe and Asia breadth (net % below both the 200-day and 50-day averages) in local currency and in USD, 2001-2026, with the +88% trigger line, and mean forward returns after USD-breadth triggers." loading="lazy"></a>
+        <p class="cap">Global Breadth Rule, 2001&ndash;2026: net breadth in local currency (grey) and in USD (blue) for Global, Europe and Asia; red line = +88% trigger. Bottom row: mean forward price returns of the local-currency and USD-unhedged baskets after regional USD-breadth triggers, versus unconditional baselines. Source: public Yahoo Finance country equity indices; ECB / Yahoo Finance FX rates.</p>
+      </figure>
+      <a class="gb-btn" href="./global-breadth-backtest.html">View full Global Breadth backtest &amp; methodology &rarr;</a>
+      <p class="note">Breadth from public Yahoo Finance country equity indices (40 markets; Europe 17, Asia 13), in USD using ECB euro reference rates (Yahoo Finance FX where needed) and in local currency. Status: TRIGGERED = Global USD net &ge; +88% on the as-of date; RECENT TRIGGER = &ge; +88% within the last 21 sessions; WATCH = Global USD net &ge; +80% or Global Local net &ge; +88%; NEUTRAL otherwise. Price returns, research only, not investment advice.</p>
+    </article>
+  </section>
+
 
   <section aria-labelledby="hComp">
     <div class="sec-head"><h2 id="hComp">2 · Component scores</h2><span class="hint">Displayed components only</span></div>
