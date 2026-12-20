@@ -240,6 +240,10 @@ tr.best-row th,tr.best-row td{font-weight:600}
 .gb-take li{margin:0 0 6px;font-size:13px;line-height:1.5}
 .gb-btn{display:inline-block;margin-top:12px;background:var(--navy);color:var(--navy-ink);text-decoration:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600}
 .gb-btn:hover{opacity:.9}
+.gb-fig{margin:14px 0 0}
+.gb-fig a{display:block}
+.gb-fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff}
+.gb-fig .cap{font-size:12px;color:var(--text-2);margin:6px 0 0;line-height:1.5}
 </style>
 <section aria-labelledby="hGlobalBreadth" id="secGlobalBreadth">
   <div class="sec-head">
@@ -267,6 +271,10 @@ tr.best-row th,tr.best-row td{font-weight:600}
       <li><b>Not a 1-month bottom-caller:</b> The 1m Global hit rate is a coin flip (56%, &minus;0.8% global benchmark; &minus;1.4% local basket in USD-tightening-only episodes). Needs local-breadth or USD-rollover confirmation for near-term timing.</li>
       <li><b>Skip the FX hedge:</b> Dollar mean-reversion added +2.6 pp (3m) and +3.5 pp (6m) globally (+7.7 / +8.0 pp in Asia) after USD triggers.</li>
     </ul>
+    <figure class="gb-fig">
+      <a href="./global-breadth-backtest.html"><img src="./global_breadth_usd_comparison.png" alt="Global, Europe and Asia breadth (net % below both the 200-day and 50-day averages) in local currency and in USD, 2001-2026, with the +88% trigger line, and mean forward returns after USD-breadth triggers." loading="lazy"></a>
+      <p class="cap">Global Breadth Rule, 2001&ndash;2026: net breadth in local currency (grey) and in USD (blue) for Global, Europe and Asia; red line = +88% trigger. Bottom row: mean forward price returns of the local-currency and USD-unhedged baskets after regional USD-breadth triggers, versus unconditional baselines. Source: public Yahoo Finance country equity indices; ECB / Yahoo Finance FX rates.</p>
+    </figure>
     <a class="gb-btn" href="./global-breadth-backtest.html">View full Global Breadth backtest &amp; methodology &rarr;</a>
     <p class="note">Breadth from public Yahoo Finance country equity indices (40 markets; Europe 17, Asia 13), in USD using ECB euro reference rates (Yahoo Finance FX where needed) and in local currency. Status: TRIGGERED = Global USD net &ge; +88% on the as-of date; RECENT TRIGGER = &ge; +88% within the last 21 sessions; WATCH = Global USD net &ge; +80% or Global Local net &ge; +88%; NEUTRAL otherwise. Price returns, research only, not investment advice.</p>
   </article>
