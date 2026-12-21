@@ -322,13 +322,13 @@ footer{margin:10px 0 48px}
         </tr></thead>
         <tbody><tr><td>Block</td><td>-0.592</td><td>—</td><td>-0.592</td><td><span class="zone-pill green">down</span></td><td>0.747</td><td>1.808</td><td>0.227</td></tr><tr><td>Energy</td><td>127.7</td><td>-4.59</td><td>-0.341</td><td><span class="zone-pill neutral">neutral</span></td><td>118.5</td><td>133.7</td><td>84.0</td></tr><tr><td>Food</td><td>118.2</td><td>-2.42</td><td>-0.347</td><td><span class="zone-pill neutral">neutral</span></td><td>119.6</td><td>121.1</td><td>109.0</td></tr><tr><td>Base metals</td><td>152.5</td><td>-8.54</td><td>-0.695</td><td><span class="zone-pill green">down</span></td><td>164.8</td><td>166.1</td><td>131.4</td></tr><tr><td>WB Total</td><td>126.2</td><td>-4.72</td><td>-0.462</td><td><span class="zone-pill neutral">neutral</span></td><td>121.9</td><td>132.3</td><td>94.5</td></tr><tr><td>WTI</td><td>89.38</td><td>-13.33</td><td>-0.613</td><td><span class="zone-pill green">down</span></td><td>83.9</td><td>102.13</td><td>60.06</td></tr><tr><td>Henry Hub</td><td>3.03</td><td>+3.02</td><td>+0.07</td><td><span class="zone-pill neutral">neutral</span></td><td>2.78</td><td>2.94</td><td>3.79</td></tr></tbody>
       </table></div>
-      <div class="pc-credit"><p>Source: The World Bank: Commodity Price Data (The Pink Sheet), Dec 2026 edition (retrieved 09 Dec 2026), licensed under CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a>); U.S. Energy Information Administration (02 Dec 2026). 6M changes and z-scores: own calculations.</p></div>
+      <div class="pc-credit"><p>Source: The World Bank: Commodity Price Data (The Pink Sheet), Dec 2026 edition (retrieved 09 Dec 2026), licensed under CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a>); U.S. Energy Information Administration (16 Dec 2026). 6M changes and z-scores: own calculations.</p></div>
     </div>
     </div>
     <div class="pc-vb">
       <h4>Data and sources — caveats</h4>
       <p>Validated on current-vintage data only; energy PCE RMSE 2.5–4 % better than AR, food PCE 4–9 % better than AR at 6–12M; food lead strongest since 2008; not valid for core PCE.</p>
-      <p>Composite built by us from public and licensed survey inputs; components not shown. Source: The World Bank: Commodity Price Data (The Pink Sheet), Dec 2026 edition (retrieved 09 Dec 2026), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); U.S. Energy Information Administration (02 Dec 2026). 6M changes and z-scores: own calculations.</p>
+      <p>Composite built by us from public and licensed survey inputs; components not shown. Source: The World Bank: Commodity Price Data (The Pink Sheet), Dec 2026 edition (retrieved 09 Dec 2026), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); U.S. Energy Information Administration (16 Dec 2026). 6M changes and z-scores: own calculations.</p>
     </div>
   </section>
 <!--PRESSURE_COMMODITY:END-->
@@ -1166,12 +1166,12 @@ const NOWCAST_DATA = {
    "coreLabel": "FD less foods & energy",
    "status": {
     "flag": "UNAUDITED",
-    "label": "Status not audited",
-    "note": "Sealed research nowcast (ppi_us:2026-11, chain seq 000003, SHA 9828aeb5…), status not audited; BLS release 15 Dec 2026"
+    "label": "Nov 2026 Released & Scored (15 Dec 2026 BLS)",
+    "note": "Sealed Nov 2026 nowcast (ppi_us:2026-11, chain seq 000003, SHA 9828aeb5…) scored against the BLS first print of 15 Dec 2026 (score record, chain seq 000004, SHA 440c55c7…); status not audited."
    },
    "release": {
-    "reference": "Nov 2026",
-    "dateLabel": "BLS release 15 Dec 2026"
+    "reference": "Nov 2026 (released & scored)",
+    "dateLabel": "BLS first print 15 Dec 2026"
    },
    "nowcast": {
     "headline": {
@@ -1727,12 +1727,12 @@ const NOWCAST_DATA = {
      "contrib": 0.0108
     }
    ],
-   "cardCaption": "Stage B1 (post-CPI) · SEALED · y/y n/a",
+   "cardCaption": "Nov 2026 Released & Scored (15 Dec 2026 BLS) · stage B1 (post-CPI) · y/y n/a",
    "cardNotes": [
-    "SEALED 13 Dec 2026 14:51 Zurich, stage B1; local hash chain ppi_us:2026-11, chain seq 000003, SHA 9828aeb5… (d). Research nowcast, not an official forecast.",
-    "Unrounded: final demand -0.116 (80% band -0.54 … 0.43), core FD 0.273 (band -0.04 … 0.77), FD ex food, energy & trade 0.242 (band 0.05 … 0.61) (d).",
-    "BLS release: 15 Dec 2026 (V). y/y not modelled.",
-    "Actual: BLS (derived (d) from FRED PPIFIS/PPIFES): final demand -0.13, core +0.44 % m/m SA."
+    "Sealed Nov 2026 nowcast (d), sealed 13 Dec 2026 14:51 Zurich, stage B1; local hash chain ppi_us:2026-11, chain seq 000003, SHA 9828aeb5…: final demand -0.116 (80% band -0.54 … 0.43), FD less foods & energy 0.273 (band -0.04 … 0.77), FD less foods, energy & trade 0.242 (band 0.05 … 0.61).",
+    "BLS first print, 15 Dec 2026 (V), m/m SA: final demand -0.1, FD less foods & energy 0.4, FD less foods, energy & trade 0.4. Scored in chain seq 000004 (SHA 440c55c7…).",
+    "Error (d) = sealed nowcast − BLS first-print actual: final demand -0.016 pp, FD less foods & energy -0.127 pp, FD less foods, energy & trade -0.158 pp. All 3 within the 80% band.",
+    "Dec 2026 Stage A opens after 31 Dec (BLS release 14 Jan 2027): the pinned PPI model scores a month only once full-month December market data exist (≥90% daily coverage and 4/4 EIA Mondays). Research nowcast, not an official forecast."
    ],
    "perfNote": "Backtest RMSE 2024-01…2026-09, 26 CPI-first months, vs BLS first prints (d): final demand 0.367 (random walk 0.513), core 0.309 (0.416). 80% band coverage 0.73 (nominal 0.80: bands under-cover).",
    "contribNote": "Seven final-demand blocks, stage B1; weights = relative importance price-updated with the as-seen path (d). Contributions sum to the headline nowcast.",

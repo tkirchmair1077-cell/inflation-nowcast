@@ -1,8 +1,8 @@
 # Inflation breadth — EA (v1, public package)
 
-- **Data date:** 2026-10 (monthly)
-- **Share above threshold:** 42.5% (d, unrounded 42.535280)
-- **Share below threshold:** 31.3% (d, unrounded 31.326802)
+- **Data date:** 2026-11 (monthly)
+- **Share above threshold:** 41.9% (d, unrounded 41.881857)
+- **Share below threshold:** 30.7% (d, unrounded 30.685537)
 - **Diffusion (above − below):** +11.2 pp (d)
 - **Z-score of diffusion vs 2011–2019:** +1.58 (d)
 - **Thresholds:** strict > 3% / < 1%

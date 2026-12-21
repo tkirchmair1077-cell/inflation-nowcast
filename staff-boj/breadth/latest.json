@@ -1,17 +1,17 @@
 {
   "country": "JP",
   "desk": "staff-boj",
-  "data_date": "2026-10",
-  "data_date_iso": "2026-10",
+  "data_date": "2026-11",
+  "data_date_iso": "2026-11",
   "frequency": "monthly",
-  "share_above": 52.032259,
-  "share_above_1dp": 52.0,
-  "share_below": 11.130657,
-  "share_below_1dp": 11.1,
-  "diffusion": 40.901603,
-  "diffusion_1dp": 40.9,
-  "z_vs_2011_2019": 2.616465,
-  "z_vs_2011_2019_2dp": 2.62,
+  "share_above": 53.692607,
+  "share_above_1dp": 53.7,
+  "share_below": 9.644156,
+  "share_below_1dp": 9.6,
+  "diffusion": 44.048451,
+  "diffusion_1dp": 44.0,
+  "z_vs_2011_2019": 2.74881,
+  "z_vs_2011_2019_2dp": 2.75,
   "thresholds": "strict > 2% / < 0%, 3-month trailing average of monthly shares",
   "n_used": 104,
   "n_target": 104,
@@ -21,7 +21,7 @@
     "official_indexes_and_weights": "V"
   },
   "snapshot_ids": [
-    "20261123T075113Z_breadth_jp"
+    "20261218T052636Z_breadth_jp"
   ],
   "research_status": "research prototype; not sealed; not a trade input"
 }

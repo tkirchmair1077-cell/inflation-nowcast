@@ -2,7 +2,7 @@
 
 ## Commodity prices
 
-Source: The World Bank: Commodity Price Data (The Pink Sheet), Dec 2026 edition (retrieved 09 Dec 2026), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); U.S. Energy Information Administration (02 Dec 2026). 6M changes and z-scores: own calculations.
+Source: The World Bank: Commodity Price Data (The Pink Sheet), Dec 2026 edition (retrieved 09 Dec 2026), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); U.S. Energy Information Administration (16 Dec 2026). 6M changes and z-scores: own calculations.
 
 
 ## Inflation pressure

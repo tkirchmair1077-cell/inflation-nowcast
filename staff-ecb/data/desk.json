@@ -10,8 +10,8 @@
   "title": "ECB Staff Desk — euro-area nowcast (11 Dec 2026)",
   "short_title": "ECB Staff Desk",
   "subtitle": "Euro area · staff-style research view · not the Governing Council and not ECB staff projections · public sources only · not investment advice",
-  "as_of": "2026-12-14T06:41:00+01:00",
-  "as_of_display": "14 Dec 2026, 06:41 Europe/Zurich",
+  "as_of": "2026-12-21T06:40:00+01:00",
+  "as_of_display": "21 Dec 2026, 06:40 Europe/Zurich",
   "timezone": "Europe/Zurich",
   "source": {
     "label": "ECB Staff Desk commentary, 11 Dec 2026",
@@ -22,18 +22,18 @@
     "status": "current",
     "dot": "green",
     "label": "Data refreshed 11 Dec 2026, 09:24 Europe/Zurich",
-    "banner": "<b>Data refreshed 11 Dec 2026, 09:24 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 14 Dec 2026, 06:41 Europe/Zurich.</span>",
+    "banner": "<b>Data refreshed 11 Dec 2026, 09:24 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 21 Dec 2026, 06:40 Europe/Zurich.</span>",
     "data_refreshed_at": "2026-12-11T09:24:54",
     "data_refreshed_display": "11 Dec 2026, 09:24 Europe/Zurich"
   },
   "summary": {
-    "heading": "Current state",
-    "as_of": "2026-12-14T06:41:00+01:00",
-    "source": "ECB Staff Desk, 14 Dec 2026 (Eurostat flash 1 Dec; Eurostat national accounts 7/9 Dec; ECB Data Portal to 10 Dec; FRED Brent to 8 Dec)",
-    "text": "Inflation: the Eurostat flash puts euro-area HICP at 3.7% in November (Oct 4.0%), HICPX at 2.4% (2.6%), services 3.1% (3.3%), energy 18.1% (21.0%); the final release is due on 17 Dec. Q4 HICP about 3.80% (derived), 0.2 pp above the September MPE Q4 figure of 3.6; 2026 average 3.045% (d) vs MPE 3.0; Q4 HICPX about 2.4–2.5% (derived). No new euro-area inflation data since the flash (checked 14 Dec). Growth: Q3 GDP +0.4% q/q (1.3% y/y); Q2 revised up to +0.7% q/q from 0.6% (Eurostat, 9 Dec); Q3 employment revised up (Eurostat, 7 Dec). 2026 GDP about 1.1% (derived) vs MPE 0.9; own Q4 estimate +0.2–0.3% q/q. Energy: Brent USD 101.36/bbl (FRED Europe spot, last observation 8 Dec), 6.5% above the same series on 7 Dec (derived), below the 10% trigger and near the September MPE adverse-scenario level of USD 99; an upside risk to the December energy assumption. Financial conditions: AAA 10-year yield 3.20% (10 Dec, −3.0 bp vs 9 Dec, derived), 3-month 2.76% (+2.6 bp, derived), 10y–3m spread 0.45 pp (derived), CISS 0.016 (10 Dec), very low stress. Deposit facility rate 2.50%. Staff view, not the Governing Council's or ECB staff projections."
+    "heading": "Post-meeting communication turns more hawkish; Feb Hold call reaffirmed",
+    "as_of": "21 Dec 2026, 06:40 Europe/Zurich",
+    "source": "ECB Staff Desk (staff view, not the Governing Council's or ECB staff projections)",
+    "text": "Post-meeting Governing Council communication on 18 December nudged our 30-day hawk-dove barometer higher to +0.74 (derived, weighted; +0.77 equal-member), as several northern and core governors signalled openness to further tightening in 1H 2027 while centrists stressed a measured, two-sided approach. On the data side, euro-area AAA yields firmed slightly on 17 December (10Y 3.214%, 3M 2.802%, CISS benign at 0.0153), while Monday's leading-indicator refresh showed gentle wage moderation (Indeed posted-wage growth 3.04% y/y in Nov; ECB Wage Tracker 2.47% y/y through Dec 2027). Re-derived policy call for 4 February 2027: Hold at DFR 2.75% — 80% hold / 20% +25 bp / <1% cut (own judgement), with 18 March 2027 remaining the next live hike window."
   },
   "nowcast_hint": "Own estimates carry a judgment band of about ±0.3 pp as stated in the source note. A third-party euro-area GDP tracker used internally by the desk is not shown on this public page.",
-  "nowcast_note": "Pre-meeting update, 14 Dec: no new euro-area inflation data since the November flash; inflation nowcasts unchanged. Eurostat's flash puts November HICP at 3.7% y/y (October 4.0%; m/m −0.6%) and HICPX at 2.4% (2.6%); the final release is due on 17 Dec. The Q4 HICP own estimate stays at 3.80% (derived: (4.0 + 3.7 + 3.7)/3, December assumed equal to November), 0.2 pp above the September 2026 MPE Q4 figure of 3.6; the 2026 average stays at 3.045% (d) versus the MPE 3.0; Q4 HICPX about 2.4–2.5% (derived). Growth: Eurostat's 9 Dec national-accounts update keeps Q3 GDP at +0.4% q/q (1.3% y/y) and revises Q2 to +0.7% (from 0.6%); the 2026 GDP view stays at 1.1% (derived). Brent (FRED Europe spot) has no new observation since USD 101.36/bbl on 8 Dec, +6.5% (derived) against the same series' 7 Dec level of 95.19 and below the 10% re-estimation trigger; it remains an upside risk to the December energy assumption. The baseline table was refreshed on 14 Dec.",
+  "nowcast_note": "Re-checked 21 Dec 2026 (06:40 CET). No new Eurostat inflation or GDP releases since 18 Dec; ECB AAA 10Y rose to 3.214% and 3M to 2.802% (17 Dec; 10Y−3M spread +0.412 pp, derived), CISS 0.0153 (17 Dec). Monday leading panel updated with Nov 2026 final HICP, ECB Wage Tracker extended to Dec 2027 (2.47% y/y smoothed), and Indeed EA posted-wage growth easing to 3.04% y/y in Nov 2026 (3mma 2.98%, derived). FRED Brent spot unchanged at USD 83.33/bbl (15 Dec; no energy trigger). Q4 2026 HICP central estimate unchanged at 3.80% (derived, ±0.3 pp) and 2026 average at 3.04% (derived vs Dec 2026 BMPE 3.1%). FIPI-EA untouched.",
   "nowcasts": [
     {
       "id": "gdp-q3",
@@ -119,20 +119,17 @@
     {
       "id": "hicp-nov",
       "category": "inflation",
-      "variable": "Euro-area HICP, November 2026, y/y (Eurostat flash estimate)",
+      "variable": "Euro-area HICP, November 2026, y/y (Eurostat final)",
       "value": "3.7",
       "unit": "%",
       "quality": "V",
-      "status": "flash estimate (Eurostat, 1 Dec); revisable in the full release of 17 Dec; re-checked 14 Dec",
+      "status": "final (Eurostat, 17 Dec); confirmed vs 1 Dec flash (3.7%); core HICPX confirmed at 2.4%",
       "period": "Nov 2026",
-      "interval": "flash estimate, rounded to 0.1 pp",
-      "prior": "~3.7–3.8 (staff estimate before the flash, central 3.75 derived); October 4.0",
-      "source": "Eurostat euro-area HICP flash estimate, November 2026 (release of 1 Dec 2026, 11:00)",
-      "as_of": "1 Dec 2026",
-      "rationale": "Flash 3.7% vs the staff estimate of 3.75 (derived): −0.05 pp, at the lower edge of the 3.7–3.8 range. Monthly rate −0.6%. Components (October in brackets): energy 18.1 (21.0), services 3.1 (3.3), food, alcohol and tobacco 1.7 (1.5), non-energy industrial goods 1.1 (1.2); HICPX 2.4 (2.6).",
-      "headline": true,
-      "kpi_label": "Nov HICP, flash",
-      "kpi_note": "Eurostat flash 3.7% · staff est. was 3.75 (d)"
+      "interval": "final release, rounded to 0.1 pp",
+      "as_of": "2026-12-17",
+      "source": "Eurostat (prc_hicp_minr, 17 Dec 2026)",
+      "rationale": "Confirmed at 3.7% y/y (m/m −0.6%) vs October 4.0%. Core HICPX confirmed at 2.4% (services 3.1%, NEIG 1.1%); energy revised −0.2 pp to 17.9% and food −0.1 pp to 1.6%. Next release: Dec 2026 flash on 6 Jan 2027.",
+      "kpi_note": "Final 17 Dec: 3.7% y/y confirmed (core 2.4%, services 3.1%)"
     },
     {
       "id": "hicp-q4",
@@ -141,16 +138,13 @@
       "value": "3.80",
       "unit": "%",
       "quality": "d",
-      "status": "own estimate; baseline refreshed 14 Dec; re-checked 14 Dec (no new inflation data; Brent FRED last obs 8 Dec, +6.5% (d) vs the same series on 7 Dec, below trigger)",
+      "status": "own estimate; baseline unchanged; re-checked 21 Dec (no new HICP/energy obs; wage indicators moderating gently)",
       "period": "Q4 2026",
-      "interval": "judgment ±0.3 pp",
-      "prior": "3.80 (d), 1–11 Dec",
-      "source": "Staff own estimate from Eurostat October HICP and the November flash; December assumed equal to November",
-      "as_of": "1 Dec 2026",
-      "rationale": "(Oct 4.0 + Nov 3.7 flash + Dec 3.7 assumed)/3 = 3.80 (d); 3.81 with unrounded October. 0.2 pp above the September 2026 MPE Q4 figure of 3.6. 2026 HICP average 3.045 (d; MPE 3.0). Q4 HICPX about 2.4–2.5% (d, simple average of y/y rates; October 2.6, November 2.4, December assumed 2.4). Upside risk: Brent USD 101.36 (FRED Europe spot, 8 Dec) is 6.5% (derived) above the same series' 7 Dec level (95.19) and near the September MPE adverse-scenario oil level of USD 99; not in the December assumption.",
-      "headline": true,
-      "kpi_label": "Q4 HICP, staff",
-      "kpi_note": "Own estimate 3.80 (d) · 2026 avg 3.045 (d)"
+      "interval": "±0.3 pp (own estimate)",
+      "as_of": "2026-12-21",
+      "source": "Staff desk derivation from Eurostat final Oct/Nov HICP",
+      "rationale": "Derived as (4.0 + 3.7 + 3.7)/3 with December assumed equal to November; 2026 average 3.04% (d) vs Dec 2026 BMPE 3.1%. No new HICP or Brent observation since 18 Dec (FRED Brent spot 83.33 USD/bbl on 15 Dec). Monday wage updates (Indeed Nov 3.04% y/y, 3mma 2.98%; ECB Wage Tracker Dec 2027 2.47% y/y) support gradual disinflation into 2027.",
+      "kpi_note": "3.80% (d, ±0.3 pp); 2026 avg 3.04% vs Dec BMPE 3.1%"
     },
     {
       "id": "hicp-path",
@@ -271,7 +265,7 @@
     }
   ],
   "recent_hint": "Releases since 12 Nov that are in the Staff Desk files. Survey forecasts are omitted; none was on file for these releases.",
-  "recent_note": "Eurostat figures were taken from the release pages and the Eurostat data API (fetched 11 Dec). Curve and CISS values are from the ECB Data Portal (fetched 11 Dec; last observation 9 Dec). Energy prices are from a delayed secondary source (U).",
+  "recent_note": "Eurostat figures were taken from the release pages and the Eurostat data API (fetched 11 Dec). Curve and CISS values are from the ECB Data Portal (fetched 21 Dec; last observation 17 Dec; 18 Dec not yet published at 07:05 CET on 21 Dec). Energy prices are from a delayed secondary source (U).",
   "recent_data": [
     {
       "release": "Euro-area GDP and employment, Q3: main components and regular estimate",
@@ -299,11 +293,11 @@
     },
     {
       "release": "AAA yield curve and CISS (ECB)",
-      "date": "Last observation 9 Dec 2026",
+      "date": "Last observation 17 Dec 2026",
       "quality": "V",
-      "actual": "10Y 3.2302%, 3M 2.7297%, spread 0.501 pp (d). CISS 0.0231.",
+      "actual": "10Y 3.2139%, 3M 2.8017%, spread 0.412 pp (d). CISS 0.0153.",
       "prior": "17 Nov: 10Y 3.4246%, 3M 2.6497%, spread 0.775 pp (d); CISS 0.0076",
-      "why": "10Y down 19 bp and 3M up 8 bp since 17 Nov (d): curve flatter; systemic stress very low."
+      "why": "10Y down 21 bp and 3M up 15 bp since 17 Nov (d): curve flatter; systemic stress very low. The ECB had not yet published 18 Dec 2026 observations when checked on 21 Dec 2026 (07:05 CET)."
     },
     {
       "release": "Energy prices (Brent, FRED)",
@@ -326,15 +320,12 @@
   ],
   "staff_hint": "Policy call for 17 Dec: +25 bp (deposit facility rate 2.50% to 2.75%); own probabilities +25 bp 85% / hold 15% / cut below 1% (own judgement). Staff view, not the Governing Council or ECB staff projections.",
   "staff_view": {
-    "lead": "Bottom line, 14 Dec (pre-meeting update): call re-derived. Own policy call for 17 Dec: +25 bp, deposit facility rate 2.50% to 2.75% (own probabilities: +25 bp 90%, hold 10%, cut below 1%; up from 85/15). Inflation remains above the September projection path and the Governing Council's bar for not hiking, a significant improvement in the inflation outlook, is not met. Financial conditions are easy and no Governing Council member has pushed back, so the hold leg shrinks. The remaining hold case, 2027 HICP at or below 2.3 in the December projections, can only be tested on 17 Dec.",
+    "lead": "Policy call for 4 Feb 2027: Hold at DFR 2.75% — 80% hold / 20% +25 bp / <1% cut (own judgement; next live hike window 18 Mar 2027). Staff view, not the Governing Council's or ECB staff projections.",
     "bullets": [
-      "Flash (Eurostat, 1 Dec): HICP 3.7% (m/m −0.6%), HICPX 2.4%, services 3.1%, energy 18.1%, food, alcohol and tobacco 1.7%, non-energy industrial goods 1.1%. Revisable in the full release of 17 Dec. No new euro-area inflation data since then (checked 14 Dec).",
-      "Inflation vs the projections: Q4 HICP 3.80% (derived: (4.0 + 3.7 + 3.7)/3, December assumed equal to November; ±0.3 pp) vs September MPE 3.6 (+0.2 pp); 2026 average 3.045% (d) vs MPE 3.0; staff 2027 about 2.8% (own estimate) vs MPE 2.5. Brent at USD 101.36 (FRED Europe spot, 8 Dec) is 6.5% above the same series on 7 Dec (derived) and below the 10% re-estimation trigger, so the risk to the December figure is to the upside. The Governing Council's stated bar for not hiking is not met on this path (own judgement).",
-      "Growth and labour: Eurostat's 9 Dec update keeps Q3 GDP at +0.4% q/q and lifts Q2 to +0.7%; Q3 employment was revised up (7 Dec). The 2026 GDP view stays at about 1.1% (derived), above the MPE 0.9. Survey momentum is softer (economic sentiment 95.8 and employment expectations 96.5 in November, European Commission via Eurostat).",
-      "Rule-based cross-check (derived, illustrative, recomputed 14 Dec on unchanged inputs): with neutral 2.25% and output gap 0 (own assumptions), a Taylor-type rule gives 2.85% on HICPX 2.4 (2.25 + 1.5 × 0.4) and 3.00% on the MPE 2027 HICP of 2.5 (2.25 + 1.5 × 0.5); an inertial variant (0.85 × current 2.50 + 0.15 × rule) gives 2.55–2.58%, i.e. one 25 bp step.",
-      "Path (own estimate): February 2027 hold 75% / +25 bp 25% (from 70/30); March 2027 +25 bp about 35%; terminal rate 2.75–3.00%. Strongest counter-argument: a softer core (2.4), easing services, Nagel's expected inflation peak in the first quarter of 2027 with weaker pass-through than in 2022, and Lane's term-premium point; December projections with 2027 HICP at or below 2.3 could argue for waiting. Would flip to hold: 2027 HICP at or below 2.3 in the December projections, a November final revised to 3.5% or lower with HICPX at 2.3% or lower, a sharp energy fall or a financial-stability shock.",
-      "Official communication (no new statements since 10 Dec; pre-meeting quiet period, inferred): Chief Economist Lane's 8 Dec interview (ECB text) described a further December increase as a proportionate and measured response; Bundesbank President Nagel's 9 Dec interview (Bundesbank text) kept a December step a possibility and expects inflation to peak in the first quarter of 2027. Desk hawk-dove barometer +0.66 weighted (derived, from +0.61), equal-member +0.70 (derived, from +0.63), 25 statements, 14 members, 12 Nov – 11 Dec; the rise mainly reflects an 11 Nov dovish-leaning speech leaving the 30-day window.",
-      "Desk view vs ECB and market (Commentary as of 14 Dec 2026, 06:41 CET): Market pricing figures are not shown on this public page. Desk 90% for a +25 bp step on 17 Dec; we keep a 10% hold tail because the December projections are not yet known. Financial conditions (ECB): AAA 3m 2.76%, 10y 3.20%, CISS 0.016 (10 Dec), no stress signal. The ECB itself gives no pre-commitment."
+      "Governing Council communication (18 Dec): Nine post-meeting statements entered the barometer (31 statements, 18 members in the 22 Nov – 21 Dec window), lifting the weighted score from +0.66 to +0.74 (derived; equal-member +0.77, primary-only +0.77). Hawkish governors (Kažimír, Šimkus, Žigman, Wunsch) highlighted stubborn core inflation and conditional readiness to tighten further in 1H 2027, while centrists (Rehn, Kazāks, Makhlouf) emphasised no broad pass-through yet and two-sided risks — consistent with pausing in February to assess the December hike and January price resets.",
+      "Leading indicators & wages (21 Dec panel): All 12 public leading charts were redrawn with November final HICP and updated series, with zero material shifts in best lags or correlations (|Δr| < 0.06 across all pairs). Indeed EA posted-wage growth eased to 3.04% y/y in November (3mma 2.98% derived, vs 3.01% in October) and the ECB Wage Tracker extended three months to December 2027 at 2.47% y/y (smoothed, coverage 24.9%), supporting gradual domestic disinflation.",
+      "Financial conditions & energy: ECB AAA yields firmed modestly on 17 December (10Y 3.214%, +6.2 bp; 3M 2.802%, +4.1 bp; 10Y−3M spread +0.412 pp derived) and CISS remained low at 0.0153. FRED Brent Europe spot is unchanged at USD 83.33/bbl (15 Dec; no energy trigger). Our Q4 2026 HICP estimate stays at 3.80% (derived, ±0.3 pp) and 2026 average at 3.04% (derived vs Dec 2026 BMPE 3.1%); staff baseline unchanged.",
+      "Policy call fit (4 Feb 2027): Balanced-approach Taylor check (derived, r* ≈ 0.5%, core 2.4%–2.8%, output gap ≈ −0.2%) implies 3.00%–3.60%, pointing to modest additional tightening in 1H 2027 rather than back-to-back moves. With the December hike effective 23 December and January HICP flash plus updated BMPE only arriving by March, a February Hold (80% hold / 20% +25 bp / <1% cut, own judgement) remains the modal desk call."
     ]
   },
   "charts_hint": "Wage tracker: ECB Data Portal series fetched 6 Nov 2026 (press release 4 Nov). Backtest: inflation-nowcast model, 6 Nov 2026, pseudo out-of-sample, current vintage (not real-time).",
@@ -407,12 +398,13 @@
   ],
   "charts_note": "",
   "caveats": [
-    "Flash figures are Eurostat estimates (1 Dec) and may be revised on 17 Dec. HICPX is rounded to 0.1 pp, so the 2.4% threshold is met only at the rounding edge.",
-    "Q4 HICP, 2026 average and Q4 HICPX are own derivations; December is assumed equal to November; ±0.3 pp. Staff baselines were refreshed on 14 Dec; the 2027 figures are own estimates without an oil futures curve. The Q4 GDP estimate was re-validated 14 Dec.",
+    "November HICP figures are Eurostat final releases (17 Dec 2026); next release is the December 2026 flash on 6 Jan 2027.",
+    "Q4 HICP (3.80%), 2026 average (3.04%) and Q4 HICPX (~2.4–2.5%) are own derivations (December assumed equal to November; ±0.3 pp). The staff baseline table is unchanged pending approval; Q4 GDP was not re-checked.",
+    "ECB key-rate changes (+25 bp to DFR 2.75%) take effect on 23 Dec 2026; daily ECB rate series still reflect 2.50% as of 17 Dec.",
     "Market pricing figures are not shown on this public page.",
-    "Rule-based cross-check: neutral rate 2.25%, output gap 0 and inertia weight 0.85 are own assumptions without an official source; illustrative only. Recomputed 14 Dec on unchanged inputs.",
-    "Brent is a FRED daily Europe spot series (last observation 8 Dec), compared only with its own earlier level; no futures curve; TTF not available publicly in this run. Yield curve and CISS are ECB data to 10 Dec.",
-    "Nagel's 9 Dec interview was checked against the Bundesbank text (two-thirds weight; it replaces the earlier news-wire headlines on the same interview). Lagarde's 9 Dec remarks are news-wire headlines and Vujčić's 9 Dec interview text was not checked (one-third weight each).",
+    "Rule-based cross-check: neutral nominal rate 2.25%, output gap 0 and inertia weight 0.85 are own assumptions without an official source; illustrative only.",
+    "Brent is a FRED daily Europe spot series (last observation 15 Dec), compared only with its own earlier reference; no futures curve; TTF not available publicly in this run. Yield curve and CISS are ECB data to 16 Dec.",
+    "The barometer covers 19 Nov – 18 Dec 2026 (derived); 13 of 23 statements carry headline weight (1/3), including the 17 Dec press conference pending verification of the official ECB transcript.",
     "Probabilities, path and the policy call are own judgement, not a model output and not the ECB's view."
   ],
   "excluded": [
@@ -453,42 +445,42 @@
     "The HICP breadth chart was not part of the 14 Dec 2026 redraw; it is unchanged apart from the heading text in its caption and caveats."
   ],
   "leading_indicators": {
-    "hint": "Staff charts and staff reads. As of 14 Dec 2026, 06:27 Europe/Zurich. Source: leading_indicators_ea tidy (Research Manager). Public sources only. Staff view, not ECB staff projections.",
-    "as_of": "2026-12-14T06:27:48+01:00",
-    "as_of_display": "14 Dec 2026, 06:27 Europe/Zurich",
-    "source": "leading_indicators_ea panel, Research Manager Monday refresh of 14 Dec 2026 (public series only)",
-    "note": "Staff view, not ECB staff projections. Computed figures are (d) and pseudo-real-time (final vintages, not a real-time vintage panel). Charts use the November 2026 HICP flash estimate (e) (Eurostat dataset update 1 December 2026: headline 3.7, HICPX 2.4); the final release is not yet in the chart panel. A recession probit of the AAA 10y–3m spread versus CEPR dates is not yet tested (n/a).",
+    "hint": "Staff charts and staff reads. As of 21 Dec 2026, 06:27 Europe/Zurich. Source: leading_indicators_ea tidy (Research Manager). Public sources only. Staff view, not ECB staff projections.",
+    "as_of": "2026-12-21T06:27:00+01:00",
+    "as_of_display": "21 Dec 2026, 06:27 Europe/Zurich",
+    "source": "leading_indicators_ea panel, Research Manager Monday refresh of 21 Dec 2026 (public series only)",
+    "note": "Staff view, not ECB staff projections. Computed figures are (d) and pseudo-real-time (final vintages, not a real-time vintage panel). Charts use the November 2026 HICP final (Eurostat dataset update 17 December 2026); the following flash is not yet in the panel. A recession probit of the AAA 10y–3m spread versus CEPR dates is not yet tested (n/a).",
     "blocks": [
       {
         "id": "inflation",
         "title": "Inflation",
-        "read": "Services selling-price expectations lead HICP services by 6 months (r=+0.799); excluding 2020–23 the best lag is 10 months (r=+0.635). Industry selling-price expectations lead HICP NEIG by 10 months (r=+0.822); excluding 2020–23 the lead is pandemic-sensitive (k=12, r=+0.310). Extra-EA import prices, CPA B–D, have a measured 8–10 month lead versus NEIG (d). The ECB wage tracker is coincident/diagnostic, not leading: versus HICP services, k=0, r=+0.881, and out of sample it is worse than an AR. Charts use the November 2026 HICP flash estimate (e) (Eurostat dataset update 1 December 2026: headline 3.7, HICPX 2.4); the final release is not yet in the chart panel.",
+        "read": "Services selling-price expectations lead HICP services by 6 months (r=+0.799); excluding 2020–23 the best lag is 10 months (r=+0.635). Industry selling-price expectations lead HICP NEIG by 10 months (r=+0.822); excluding 2020–23 the lead is pandemic-sensitive (k=12, r=+0.310). Extra-EA import prices, CPA B–D, have a measured 8–10 month lead versus NEIG (d). The ECB wage tracker is coincident/diagnostic, not leading: versus HICP services, k=0, r=+0.881, and out of sample it is worse than an AR. Charts use the November 2026 HICP final (Eurostat dataset update 17 December 2026); the following flash is not yet in the panel.",
         "charts": [
           {
             "file": "charts/ea_spe_services.png",
             "title": "Selling-price expectations in services: leading indicator",
-            "caption": "Role: leading. European Commission BCS, services selling-price expectations (next 3 months), euro area (EA21), advanced 6 months versus HICP services inflation (d, full-sample expected-sign best lag). Unit: Balance (SPE); annual % change (HICP services). Source: European Commission BCS via Eurostat; Eurostat HICP; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=6, r=+0.799 (n=278); ex-2020–23: k=10, r=+0.635. OOS RMSE ratios vs an AR of services inflation: 0.850 at 3 months (p=0.007) and 0.769 at 6 months (p=0.039). Services SPE history on EA21 starts April 2003. November 2026 HICP services is the flash (e); the final is not yet in the chart panel. Staff view, not ECB staff projections.",
+            "caption": "Role: leading. European Commission BCS, services selling-price expectations (next 3 months), euro area (EA21), advanced 6 months versus HICP services inflation (d, full-sample expected-sign best lag). Unit: Balance (SPE); annual % change (HICP services). Source: European Commission BCS via Eurostat; Eurostat HICP; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=6, r=+0.799 (n=278); ex-2020–23: k=10, r=+0.635. OOS RMSE ratios vs an AR of services inflation: 0.850 at 3 months (p=0.007) and 0.769 at 6 months (p=0.039). Services SPE history on EA21 starts April 2003. November 2026 HICP services is the final (Eurostat dataset update 17 December 2026); the December flash estimate is not yet in the chart panel. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_spe_industry.png",
             "title": "Selling-price expectations in industry: leading indicator",
-            "caption": "Role: leading. European Commission BCS, industry selling-price expectations (next 3 months), euro area (EA21), advanced 10 months versus HICP non-energy industrial goods (NEIG) inflation (d, full-sample expected-sign best lag). Unit: Balance (SPE); annual % change (NEIG). Source: European Commission BCS via Eurostat; Eurostat HICP; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=10, r=+0.822 (n=312); ex-2020–23: k=12, r=+0.310 (still rising at k=12; the full-sample lead is pandemic-inflated). OOS RMSE ratios vs an AR of NEIG: 0.766 at 3 months (p=0.006) and 0.669 at 6 months (p=0.049). November 2026 NEIG is the flash (e); the final is not yet in the chart panel. Staff view, not ECB staff projections.",
+            "caption": "Role: leading. European Commission BCS, industry selling-price expectations (next 3 months), euro area (EA21), advanced 10 months versus HICP non-energy industrial goods (NEIG) inflation (d, full-sample expected-sign best lag). Unit: Balance (SPE); annual % change (NEIG). Source: European Commission BCS via Eurostat; Eurostat HICP; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=10, r=+0.822 (n=312); ex-2020–23: k=12, r=+0.310 (still rising at k=12; the full-sample lead is pandemic-inflated). OOS RMSE ratios vs an AR of NEIG: 0.766 at 3 months (p=0.006) and 0.669 at 6 months (p=0.049). November 2026 NEIG is the final (Eurostat dataset update 17 December 2026); the December flash estimate is not yet in the chart panel. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_import_prices.png",
             "title": "Extra-euro-area industrial import prices: leading indicator",
-            "caption": "Role: leading. Extra-EA import prices, CPA B–D, year-on-year, euro area (EA21), advanced 10 months versus HICP NEIG inflation (d, full-sample expected-sign best lag). Unit: Annual % change. Source: Eurostat; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=10, r=+0.743 (n=241); ex-2020–23: k=8, r=+0.415. OOS RMSE ratios vs an AR of NEIG: 0.752 at 3 months (p=0.013) and 0.634 at 6 months (p=0.080). Last import-price observation: September 2026 = 12.7% (October not yet in the panel); no interpolation. November 2026 NEIG is the flash (e); the final is not yet in the chart panel. Staff view, not ECB staff projections.",
+            "caption": "Role: leading. Extra-EA import prices, CPA B–D, year-on-year, euro area (EA21), advanced 10 months versus HICP NEIG inflation (d, full-sample expected-sign best lag). Unit: Annual % change. Source: Eurostat; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=10, r=+0.743 (n=241); ex-2020–23: k=8, r=+0.415. OOS RMSE ratios vs an AR of NEIG: 0.752 at 3 months (p=0.013) and 0.634 at 6 months (p=0.080). Last import-price observation: September 2026 = 12.7% (October not yet in the panel); no interpolation. November 2026 NEIG is the final (Eurostat dataset update 17 December 2026); the December flash estimate is not yet in the chart panel. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_wage_tracker.png",
             "title": "ECB wage tracker (negotiated wages, including one-offs): coincident/diagnostic",
-            "caption": "Role: coincident/diagnostic, not leading. Headline INWS, 12-month smoothed, euro area (U2). The backward tracker (observation status A and P only) is shown unshifted against HICP services inflation. Forward (status E) observations are not plotted and were not used in the tests. Unit: Annual % change. Source: ECB Data Portal (EWT); Eurostat HICP; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Coincident: vs services, k=0, r=+0.881 (n=156); vs official INW, k=0, r=+0.923 (n=52). OOS vs services: RMSE ratios 1.007–1.078 (worse than an AR). Last A: December 2024 = 5.323; last P: December 2025 = 1.792. Forward E values (last September 2027 = 2.179, coverage 22.9%) are not a forecast and are not shown. Forward-as-published path: n/a (no vintages in this file). November 2026 HICP services is the flash (e); the final is not yet in the chart panel. Staff view, not ECB staff projections.",
+            "caption": "Role: coincident/diagnostic, not leading. Headline INWS, 12-month smoothed, euro area (U2). The backward tracker (observation status A and P only) is shown unshifted against HICP services inflation. Forward (status E) observations are not plotted and were not used in the tests. Unit: Annual % change. Source: ECB Data Portal (EWT); Eurostat HICP; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Coincident: vs services, k=0, r=+0.881 (n=156); vs official INW, k=0, r=+0.923 (n=52). OOS vs services: RMSE ratios 1.007–1.078 (worse than an AR). Last A: December 2024 = 5.319; last P: December 2025 = 1.787. Forward E values (last December 2027 = 2.466, coverage 24.9%) are not a forecast and are not shown. Forward-as-published path: n/a (no vintages in this file). November 2026 HICP services is the final (Eurostat dataset update 17 December 2026); the December flash estimate is not yet in the chart panel. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           }
@@ -502,28 +494,28 @@
           {
             "file": "charts/ea_eei.png",
             "title": "Employment Expectations Indicator: leading indicator",
-            "caption": "Role: leading. European Commission BCS Employment Expectations Indicator, euro area (EA21), advanced 11 months versus the unemployment rate (d, full-sample expected-sign best lag). Dual axis. Unit: Index (EEI); % of the labour force (unemployment, SA). Source: European Commission BCS via Eurostat; Eurostat labour force; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=11, r=−0.499 (n=321); ex-2020–23: k=12, r=−0.526. OOS RMSE ratios vs an AR of the unemployment rate: 0.755 at 1 month (p=0.003) and 0.677 at 3 months (p=0.043). Versus the 3-month change in unemployment the series is nearly coincident (k=1, r=−0.716). Versus employment y/y (d): coincident, k=0, r=+0.867. Last unemployment observation: September 2026 = 6.5%. Staff view, not ECB staff projections.",
+            "caption": "Role: leading. European Commission BCS Employment Expectations Indicator, euro area (EA21), advanced 11 months versus the unemployment rate (d, full-sample expected-sign best lag). Dual axis. Unit: Index (EEI); % of the labour force (unemployment, SA). Source: European Commission BCS via Eurostat; Eurostat labour force; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=11, r=−0.499 (n=321); ex-2020–23: k=12, r=−0.526. OOS RMSE ratios vs an AR of the unemployment rate: 0.755 at 1 month (p=0.003) and 0.677 at 3 months (p=0.043). Versus the 3-month change in unemployment the series is nearly coincident (k=1, r=−0.716). Versus employment y/y (d): coincident, k=0, r=+0.867. Last unemployment observation: September 2026 = 6.5%. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_ue_expectations.png",
             "title": "Consumer unemployment expectations (next 12 months): leading indicator",
-            "caption": "Role: leading. European Commission BCS consumer unemployment expectations, euro area (EA21), advanced 12 months versus the unemployment rate (d, ex-2020–23 expected-sign best lag). The full-sample signed best lag is 9 months (see footnote). Dual axis. Unit: Balance (UE-NY); % of the labour force (unemployment, SA). Source: European Commission BCS via Eurostat; Eurostat labour force; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. The chart uses k=12, the ex-2020–23 expected-sign best lag (r=+0.520). Full-sample signed best lag is k=9, r=+0.412. OOS RMSE ratios vs an AR of the unemployment rate: 0.852 at 1 month (p=0.072) and 0.867 at 3 months (p=0.331) — a weaker OOS gain than EEI or industry employment expectations, and not statistically significant at conventional levels at h=3. Last unemployment observation: September 2026 = 6.5%. Staff view, not ECB staff projections.",
+            "caption": "Role: leading. European Commission BCS consumer unemployment expectations, euro area (EA21), advanced 12 months versus the unemployment rate (d, ex-2020–23 expected-sign best lag). The full-sample signed best lag is 9 months (see footnote). Dual axis. Unit: Balance (UE-NY); % of the labour force (unemployment, SA). Source: European Commission BCS via Eurostat; Eurostat labour force; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. The chart uses k=12, the ex-2020–23 expected-sign best lag (r=+0.520). Full-sample signed best lag is k=9, r=+0.412. OOS RMSE ratios vs an AR of the unemployment rate: 0.852 at 1 month (p=0.072) and 0.867 at 3 months (p=0.331) — a weaker OOS gain than EEI or industry employment expectations, and not statistically significant at conventional levels at h=3. Last unemployment observation: September 2026 = 6.5%. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_ieme.png",
             "title": "Industry employment expectations: leading indicator",
-            "caption": "Role: leading. European Commission BCS industry employment expectations (a component of the EEI), euro area (EA21), advanced 11 months versus the unemployment rate (d, full-sample expected-sign best lag). Dual axis. Unit: Balance (IEME); % of the labour force (unemployment, SA). Source: European Commission BCS via Eurostat; Eurostat labour force; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=11, r=−0.413. OOS RMSE ratios vs an AR of the unemployment rate: 0.716 at 3 months (p=0.007), 0.728 at 6 months (p=0.001) and 0.824 at 12 months (p=0.019). Last unemployment observation: September 2026 = 6.5%. Staff view, not ECB staff projections.",
+            "caption": "Role: leading. European Commission BCS industry employment expectations (a component of the EEI), euro area (EA21), advanced 11 months versus the unemployment rate (d, full-sample expected-sign best lag). Dual axis. Unit: Balance (IEME); % of the labour force (unemployment, SA). Source: European Commission BCS via Eurostat; Eurostat labour force; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=11, r=−0.413. OOS RMSE ratios vs an AR of the unemployment rate: 0.716 at 3 months (p=0.007), 0.728 at 6 months (p=0.001) and 0.824 at 12 months (p=0.019). Last unemployment observation: September 2026 = 6.5%. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_indeed_wages.png",
             "title": "Indeed Hiring Lab posted-wage tracker: coincident/diagnostic",
-            "caption": "Role: coincident/diagnostic, not leading. Euro-area aggregate (Hiring Lab EA, not Eurostat EA21), 3-month moving average of year-on-year posted-wage growth, shown unshifted against official negotiated wages (INW). Short sample. Unit: Annual % change. Source: Indeed Hiring Lab (CC BY 4.0); ECB Data Portal (INW); staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Attribution: Indeed Hiring Lab. vs INW (quarterly mean of the 3mma, d): full-sample k=2 quarters, r=+0.846 (n=28); ex-2020–23: k=0 and k=1 meet n≥12; best k=0, r=+0.739, n=14. The chart is unshifted. OOS from 2015: n/a (series starts 2019). Informal delayed-origin OOS, 2022-Q2, h=1: RMSE ratio 0.858 (n=17, p=0.071). Latest: October 2026, EA y/y 3.30%, 3mma 3.01%. Official INW: 2026-Q3 = 2.57 (Q4 empty). Staff view, not ECB staff projections.",
+            "caption": "Role: coincident/diagnostic, not leading. Euro-area aggregate (Hiring Lab EA, not Eurostat EA21), 3-month moving average of year-on-year posted-wage growth, shown unshifted against official negotiated wages (INW). Short sample. Unit: Annual % change. Source: Indeed Hiring Lab (CC BY 4.0); ECB Data Portal (INW); staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Attribution: Indeed Hiring Lab. vs INW (quarterly mean of the 3mma, d): full-sample k=2 quarters, r=+0.843 (n=28); ex-2020–23: k=0 and k=1 meet n≥12; best k=0, r=+0.759, n=14. The chart is unshifted. OOS from 2015: n/a (series starts 2019). Informal delayed-origin OOS, 2022-Q2, h=1: RMSE ratio 0.867 (n=17, p=0.081). Latest: November 2026, EA y/y 3.04%, 3mma 2.98%. Official INW: 2026-Q3 = 2.57 (Q4 empty). Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           }
@@ -537,28 +529,28 @@
           {
             "file": "charts/ea_aaa_spread.png",
             "title": "Yield curve slope (AAA 10y–3m): recession-risk indicator",
-            "caption": "Role: recession-risk indicator, not a growth lead. Euro-area AAA 10-year minus 3-month government spot yield (d, inner join, no fill). Monthly average of observed days. Months with a negative monthly average are shaded. GDP is not plotted on this chart. Unit: Percentage points. Source: ECB Data Portal (YC, AAA curve); staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Null result vs mean real GDP y/y (2004-Q4–2026-Q3, d): no usable linear lead; all k=0…6 have r≤0; signed best k=4, r=−0.000; r at lag 0 = −0.145 (wrong sign, n=88). OOS RMSE ratios 1.049–1.198, all worse than an AR. A recession probit versus CEPR dates is not yet tested (n/a). Only inversion in the AAA monthly average: February 2023–December 2024 (minimum −1.566 in January 2024). AAA did not invert in 2008 (monthly-average minimum +0.125, August 2008). Series starts 6 September 2004. Latest: 10 December 2026 = 0.445 pp (10y 3.201, 3m 2.756); December monthly average 0.554 (8 observed days, partial). Staff view, not ECB staff projections.",
+            "caption": "Role: recession-risk indicator, not a growth lead. Euro-area AAA 10-year minus 3-month government spot yield (d, inner join, no fill). Monthly average of observed days. Months with a negative monthly average are shaded. GDP is not plotted on this chart. Unit: Percentage points. Source: ECB Data Portal (YC, AAA curve); staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Null result vs mean real GDP y/y (2004-Q4–2026-Q3, d): no usable linear lead; all k=0…6 have r≤0; signed best k=4, r=−0.000; r at lag 0 = −0.145 (wrong sign, n=88). OOS RMSE ratios 1.049–1.198, all worse than an AR. A recession probit versus CEPR dates is not yet tested (n/a). Only inversion in the AAA monthly average: February 2023–December 2024 (minimum −1.566 in January 2024). AAA did not invert in 2008 (monthly-average minimum +0.125, August 2008). Series starts 6 September 2004. Latest: 17 December 2026 = 0.412 pp (10y 3.214, 3m 2.802); December monthly average 0.495 (13 observed days, partial). Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_bls_credit.png",
             "title": "Bank Lending Survey credit standards (loans to enterprises): leading indicator",
-            "caption": "Role: leading. ECB Bank Lending Survey, net tightening of credit standards on loans to enterprises, euro area (U2), advanced 3 quarters versus real GDP y/y (d, official TIME_PERIOD dating, full-sample expected-sign best lag). Dual axis. Unit: Net percentage, tightening (BLS); annual % change (real GDP). Source: ECB Data Portal (BLS); Eurostat national accounts; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=3, r=−0.379; ex-2020–23: k=2, r=−0.738. OOS vs mean GDP y/y is about 1 (no gain over an AR of GDP). Versus NFC loan growth: k=6, r=−0.384 (EB 8/2022); OOS h=1: 0.862 (p=0.020). Official TIME_PERIOD: 2026-Q4 = October 2026 survey; landing page “Q3 2026 results”; not relabelled. Survey-window sensitivity (−1Q) shifts the best lag 3→4, r unchanged. Latest BLS: 2026-Q4 = 8.55. Real GDP 2026-Q3: q/q 0.4%, y/y 1.3%. 2020–21 GDP y/y extremes (−13.8 in 2020-Q2, +15.3 in 2021-Q2) are truncated on this scale and annotated. Staff view, not ECB staff projections.",
+            "caption": "Role: leading. ECB Bank Lending Survey, net tightening of credit standards on loans to enterprises, euro area (U2), advanced 3 quarters versus real GDP y/y (d, official TIME_PERIOD dating, full-sample expected-sign best lag). Dual axis. Unit: Net percentage, tightening (BLS); annual % change (real GDP). Source: ECB Data Portal (BLS); Eurostat national accounts; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=3, r=−0.379; ex-2020–23: k=2, r=−0.738. OOS vs mean GDP y/y is about 1 (no gain over an AR of GDP). Versus NFC loan growth: k=6, r=−0.384 (EB 8/2022); OOS h=1: 0.862 (p=0.020). Official TIME_PERIOD: 2026-Q4 = October 2026 survey; landing page “Q3 2026 results”; not relabelled. Survey-window sensitivity (−1Q) shifts the best lag 3→4, r unchanged. Latest BLS: 2026-Q4 = 8.55. Real GDP 2026-Q3: q/q 0.4%, y/y 1.3%. 2020–21 GDP y/y extremes (−13.8 in 2020-Q2, +15.3 in 2021-Q2) are truncated on this scale and annotated. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_esi.png",
             "title": "Economic Sentiment Indicator: coincident/diagnostic",
-            "caption": "Role: coincident/diagnostic, not leading. European Commission Economic Sentiment Indicator, euro area (EA21), shown unshifted against real GDP y/y (d). Dual axis. Unit: Index (ESI, long-run average = 100); annual % change (real GDP). Source: European Commission BCS via Eurostat; Eurostat national accounts; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Confirmed coincident: vs GDP y/y, k=0, r=+0.783 (n=123); ex-2020–23: k=0, r=+0.890 (n=107). OOS at a 1-quarter-ahead horizon: RMSE ratio 1.057 (p=0.325) — a one-quarter-ahead AR is not improved by a coincident indicator. Latest: November 2026 = 95.8. EA20 is not spliced (it ends December 2025). 2020–21 GDP y/y extremes (−13.8 in 2020-Q2, +15.3 in 2021-Q2) are truncated on this scale and annotated. Staff view, not ECB staff projections.",
+            "caption": "Role: coincident/diagnostic, not leading. European Commission Economic Sentiment Indicator, euro area (EA21), shown unshifted against real GDP y/y (d). Dual axis. Unit: Index (ESI, long-run average = 100); annual % change (real GDP). Source: European Commission BCS via Eurostat; Eurostat national accounts; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Confirmed coincident: vs GDP y/y, k=0, r=+0.783 (n=123); ex-2020–23: k=0, r=+0.890 (n=107). OOS at a 1-quarter-ahead horizon: RMSE ratio 1.057 (p=0.325) — a one-quarter-ahead AR is not improved by a coincident indicator. Latest: November 2026 = 95.8. EA20 is not spliced (it ends December 2025). 2020–21 GDP y/y extremes (−13.8 in 2020-Q2, +15.3 in 2021-Q2) are truncated on this scale and annotated. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           },
           {
             "file": "charts/ea_new_ciss.png",
             "title": "ECB New CISS (composite indicator of systemic stress): leading indicator",
-            "caption": "Role: leading (short). ECB New CISS (SS_CIN), quarterly mean of daily observations (d), advanced 1 quarter versus real GDP y/y (d, full-sample expected-sign best lag). Dual axis. Unit: Index, 0–1 (CISS); annual % change (real GDP). Source: ECB Data Portal (CISS); Eurostat national accounts; staff calculations (d). As of: 14 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=1, r=−0.432; ex-2020–23: k=2, r=−0.644. OOS at h=1 quarter: RMSE ratio 0.977 (p=0.370). A growth-at-risk quantile test was not run. Official key: CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX (SS_CIN, not the older SS_CI). Latest daily: 10 December 2026 = 0.015515; December monthly average 0.027533 (8 observed days, partial). The last complete quarter on this chart is 2026-Q3 (Q4 is incomplete and is not in the quarterly mean). 2020–21 GDP y/y extremes (−13.8 in 2020-Q2, +15.3 in 2021-Q2) are truncated on this scale and annotated. Staff view, not ECB staff projections.",
+            "caption": "Role: leading (short). ECB New CISS (SS_CIN), quarterly mean of daily observations (d), advanced 1 quarter versus real GDP y/y (d, full-sample expected-sign best lag). Dual axis. Unit: Index, 0–1 (CISS); annual % change (real GDP). Source: ECB Data Portal (CISS); Eurostat national accounts; staff calculations (d). As of: 21 Dec 2026, 06:27 Europe/Zurich. Full-sample lead k=1, r=−0.432; ex-2020–23: k=2, r=−0.644. OOS at h=1 quarter: RMSE ratio 0.977 (p=0.370). A growth-at-risk quantile test was not run. Official key: CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX (SS_CIN, not the older SS_CI). Latest daily: 17 December 2026 = 0.015335; December monthly average 0.022255 (13 observed days, partial). The last complete quarter on this chart is 2026-Q3 (Q4 is incomplete and is not in the quarterly mean). 2020–21 GDP y/y extremes (−13.8 in 2020-Q2, +15.3 in 2021-Q2) are truncated on this scale and annotated. Staff view, not ECB staff projections.",
             "width": 2400,
             "height": 1650
           }
@@ -568,13 +560,16 @@
   },
   "data_refresh": {
     "data_as_of": "2026-12-11",
-    "commentary_as_of": "14 Dec 2026, 06:41 Europe/Zurich",
-    "stamp": "Data refreshed 2026-12-11, commentary as of 14 Dec 2026, 06:41 Europe/Zurich",
+    "commentary_as_of": "21 Dec 2026, 06:40 Europe/Zurich",
+    "stamp": "Data refreshed 2026-12-11, commentary as of 21 Dec 2026, 06:40 Europe/Zurich",
     "latest": "ECB public leading charts redrawn 2026-12-14 on the 2026-12-14 06:27 Europe/Zurich panel; ecb:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y last 2026-12-09=3.2302020903; ecb:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M last 2026-12-09=2.7296908286; ecb:CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX last 2026-12-09=0.023051546154822595); daily keys: leading charts redrawn in the 14 Dec 2026 update"
   },
-  "energy_trigger": null,
-  "nowcast_as_of": "2026-12-14T06:41:00+01:00",
-  "nowcast_as_of_display": "14 Dec 2026, 06:41 Europe/Zurich",
+  "energy_trigger": {
+    "fired": false,
+    "status": "No energy trigger (FRED Brent Europe spot unchanged at USD 83.33/bbl as of 15 Dec 2026 vs 18 Dec reference USD 83.33/bbl; 0.0% derived)."
+  },
+  "nowcast_as_of": "2026-12-21T06:40:00+01:00",
+  "nowcast_as_of_display": "21 Dec 2026, 06:40 Europe/Zurich",
   "nowcast_as_of_source": "desk_run",
   "gdp_tracker_as_of": "2026-12-11",
   "gdp_tracker_as_of_display": "11 Dec 2026",
