@@ -1,17 +1,17 @@
 {
   "country": "UK",
   "desk": "staff-boe",
-  "data_date": "2026-10",
-  "data_date_iso": "2026-10",
+  "data_date": "2026-11",
+  "data_date_iso": "2026-11",
   "frequency": "monthly",
-  "share_above": 54.6082,
-  "share_above_1dp": 54.6,
-  "share_below": 35.45348,
-  "share_below_1dp": 35.5,
-  "diffusion": 19.15472,
-  "diffusion_1dp": 19.2,
-  "z_vs_2011_2019": 0.719415,
-  "z_vs_2011_2019_2dp": 0.72,
+  "share_above": 56.88942,
+  "share_above_1dp": 56.9,
+  "share_below": 28.74553,
+  "share_below_1dp": 28.7,
+  "diffusion": 28.14389,
+  "diffusion_1dp": 28.1,
+  "z_vs_2011_2019": 1.038792,
+  "z_vs_2011_2019_2dp": 1.04,
   "thresholds": "strict > 3% / < 1%",
   "n_used": 86,
   "n_target": 86,
@@ -21,7 +21,7 @@
     "official_indexes_and_weights": "V"
   },
   "snapshot_ids": [
-    "20261123T075040Z_breadth_uk"
+    "20261217T052227Z_breadth_uk"
   ],
   "research_status": "research prototype; not sealed; not a trade input"
 }

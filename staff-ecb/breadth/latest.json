@@ -1,16 +1,16 @@
 {
   "country": "EA",
   "desk": "staff-ecb",
-  "data_date": "2026-10",
-  "data_date_iso": "2026-10",
+  "data_date": "2026-11",
+  "data_date_iso": "2026-11",
   "frequency": "monthly",
-  "share_above": 42.53528,
-  "share_above_1dp": 42.5,
-  "share_below": 31.326802,
-  "share_below_1dp": 31.3,
-  "diffusion": 11.208477,
+  "share_above": 41.881857,
+  "share_above_1dp": 41.9,
+  "share_below": 30.685537,
+  "share_below_1dp": 30.7,
+  "diffusion": 11.196321,
   "diffusion_1dp": 11.2,
-  "z_vs_2011_2019": 1.576086,
+  "z_vs_2011_2019": 1.575535,
   "z_vs_2011_2019_2dp": 1.58,
   "thresholds": "strict > 3% / < 1%",
   "n_used": 275,
@@ -21,7 +21,7 @@
     "official_indexes_and_weights": "V"
   },
   "snapshot_ids": [
-    "20261123T075245Z_breadth_ea"
+    "20261218T052539Z_breadth_ea"
   ],
   "research_status": "research prototype; not sealed; not a trade input"
 }

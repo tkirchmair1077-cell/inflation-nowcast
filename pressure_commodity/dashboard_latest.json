@@ -1,18 +1,18 @@
 {
  "meta": {
-  "snapshot": "20261209T1722Z_commodity_dashboard_usd",
-  "created_utc": "20261209T1722Z",
-  "created_zurich": "2026-12-09 18:22",
+  "snapshot": "20261221T0551Z_commodity_dashboard_usd",
+  "created_utc": "20261221T0551Z",
+  "created_zurich": "2026-12-21 06:51",
   "licence_status": "option_a_internal_staff",
-  "credit_line": "Source: The World Bank: Commodity Price Data (The Pink Sheet), Dec 2026 edition (retrieved 09 Dec 2026), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); U.S. Energy Information Administration (02 Dec 2026). 6M changes and z-scores: own calculations.",
+  "credit_line": "Source: The World Bank: Commodity Price Data (The Pink Sheet), Dec 2026 edition (retrieved 09 Dec 2026), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); U.S. Energy Information Administration (16 Dec 2026). 6M changes and z-scores: own calculations.",
   "eia_release": {
    "EIA_WTI": {
-    "Release Date": "12/2/2026",
-    "Next Release Date": "12/9/2026"
+    "Release Date": "12/16/2026",
+    "Next Release Date": "12/23/2026"
    },
    "EIA_HH": {
-    "Release Date": "12/2/2026",
-    "Next Release Date": "12/9/2026"
+    "Release Date": "12/16/2026",
+    "Next Release Date": "12/23/2026"
    }
   },
   "sources": {
@@ -21,11 +21,11 @@
     "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
    },
    "RNGWHHDm.xls": {
-    "sha256": "2e45401158a51b4c40146e4a60b45b30d1dcde9c4891de83950dae77433a28b3",
+    "sha256": "f0f94f20a7078d656fea139e111ed5e2074c4c8c69b0ec7af93e10a6a1550a18",
     "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDm.xls"
    },
    "RWTCm.xls": {
-    "sha256": "0b55fe631bdb7dec182ba65c562ee5e513221c1ab227b04f4b0eb16a4e9c409a",
+    "sha256": "e70837beb4152653506e275307df22ceada59175fd50144b8a2972c58b3ba75a",
     "url": "https://www.eia.gov/dnav/pet/hist_xls/RWTCm.xls"
    }
   },

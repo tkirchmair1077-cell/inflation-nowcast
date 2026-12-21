@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US PPI components – Nov 2026 nowcast (research, status not audited)</title>
+<title>US PPI components – Nov 2026 released &amp; scored (research, status not audited)</title>
 <meta name="color-scheme" content="light dark">
 <style>
 :root{
@@ -215,11 +215,25 @@ footer{margin:10px 0 48px}
 <nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/" class="active" aria-current="page">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a></nav>
 <div class="banner" role="alert">RESEARCH · STATUS NOT AUDITED<small>Sealed model output, not validated for trading · internal staff page</small></div>
 <main class="wrap pc-wrap">
-  <div class="pc-title"><h1>US PPI final demand by component <span style="font-weight:500;color:var(--text-2);font-size:15px">· Nov 2026 nowcast (m/m, SA)</span></h1><a class="pc-back" href="index.html">← Nowcasts</a></div>
+  <div class="pc-title"><h1>US PPI final demand by component <span style="font-weight:500;color:var(--text-2);font-size:15px">· Nov 2026 released &amp; scored (m/m, SA)</span></h1><a class="pc-back" href="index.html">← Nowcasts</a></div>
   <p class="pc-lead">Seven final-demand blocks of seal <b>ppi_us:2026-11</b> (chain seq 000003, sealed 2026-12-13 14:51 CET (Europe/Zurich), stage B1, SHA 9828aeb5…). BLS release 2026-12-15 14:30 CET (Europe/Zurich). Block values are copied from the seal; goods and services subtotals are derived (d). y/y (d) uses the BLS index level of Oct 2026 (preliminary) and Nov 2025. Block bands for Nov are FEHLT (seal frozen); the first block bands come with the Dec run.</p>
 
+  <section class="card pc-card" id="novScored">
+    <h2>Nov 2026 Released &amp; Scored Outcome <span style="font-weight:500;color:var(--text-2);font-size:14px">· sealed record 000004 vs. BLS first print, 15 Dec 2026</span></h2>
+    <div class="sub">Sealed Nov 2026 pre-release nowcast (ppi_us:2026-11, chain seq 000003, stage B1, sealed 13 Dec 2026 14:51 CET) scored in chain seq 000004 (15 Dec 2026) against the BLS first print of 15 Dec 2026 (V). m/m, seasonally adjusted, %. Error (d) = sealed nowcast − BLS first-print actual, in percentage points; a negative error means the nowcast was below the actual.</div>
+    <div class="pc-scroll"><table class="pc-t" aria-label="Nov 2026 PPI scored outcome">
+      <thead><tr><th class="l">Series</th><th>Sealed nowcast, m/m (d)</th><th>BLS first print 15 Dec 2026, m/m (V)</th><th>Error, pp (nowcast − actual, d)</th><th>80% band (d)</th><th>Inside 80% band</th></tr></thead>
+      <tbody>
+<tr><td class="l">Final demand (headline)</td><td>−0.116</td><td>−0.1</td><td>−0.016</td><td>−0.540 … 0.433</td><td>yes (PASS)</td></tr>
+<tr><td class="l">FD less foods &amp; energy (core)</td><td>0.273</td><td>0.4</td><td>−0.127</td><td>−0.037 … 0.768</td><td>yes (PASS)</td></tr>
+<tr><td class="l">FD less foods, energy &amp; trade</td><td>0.242</td><td>0.4</td><td>−0.158</td><td>0.047 … 0.613</td><td>yes (PASS)</td></tr>
+      </tbody></table></div>
+    <div class="pc-recon"><b>All 3 within the 80% band.</b> Final demand matched the first print at one decimal; the two core-type series came in 0.13–0.16 pp below the actual (d). 12-month change, Nov 2026, not seasonally adjusted (V): final demand 5.7%, FD less foods &amp; energy 4.9%, FD less foods, energy &amp; trade 4.9%. Status not audited. Research output, no trade authorization.</div>
+    <div class="pc-recon" id="decStatus"><b>Dec 2026 Stage A opens after 31 Dec (BLS release 14 Jan 2027).</b> The pinned PPI model scores a month only once full-month December market data exist (≥90% daily coverage and 4/4 EIA Mondays), so no Dec 2026 PPI nowcast is shown yet.</div>
+  </section>
+
   <section class="card pc-card" id="blocks">
-    <h2>Block table</h2><div class="sub">Weights in % of final demand. “Price-updated weight” is the model weight for Nov 2026 (d); “static RI” is the BLS relative importance, Dec 2025 vintage, as carried in the seal. Contribution = weight × m/m nowcast.</div>
+    <h2>Block table – sealed Nov 2026 pre-release nowcast (record 000003)</h2><div class="sub">Pre-release block nowcasts from the sealed Nov 2026 record (ppi_us:2026-11, chain seq 000003); the Nov 2026 block actuals from the BLS first print are in the table below. Weights in % of final demand. “Price-updated weight” is the model weight for Nov 2026 (d); “static RI” is the BLS relative importance, Dec 2025 vintage, as carried in the seal. Contribution = weight × m/m nowcast.</div>
     <div class="pc-scroll"><table class="pc-t" aria-label="PPI final demand block table">
       <thead><tr><th class="l">Block</th><th class="l">BLS id (SA)</th><th>Price-updated weight, % (d)</th><th>Static RI, % (Dec 2025 vintage)</th><th class="l">Model</th><th>m/m nowcast, % (d)</th><th>y/y nowcast, % (d)</th><th>50% band, m/m</th><th>80% band, m/m</th><th>Contribution, pp (d)</th></tr></thead>
       <tbody>
@@ -238,8 +252,24 @@ footer{margin:10px 0 48px}
     Core: blocks excl. foods and energy, weight-normalised = <b>0.2726 %</b> = sealed FD less foods &amp; energy 0.2726 % m/m. Excl. trade services as well = <b>0.2419 %</b> = sealed FD less foods, energy &amp; trade 0.2419 % m/m (d).</div>
   </section>
 
+  <section class="card pc-card" id="blockActuals">
+    <h2>Nov 2026 block actuals vs sealed block nowcasts</h2><div class="sub">Actual m/m SA (V): BLS first print 15 Dec 2026, Table 1 / Table A, published to one decimal. Nowcast and weights: sealed Nov 2026 pre-release record (chain seq 000003). Error (d) = nowcast − actual. Actual contribution (d, approximate) = seal weight × published block m/m.</div>
+    <div class="pc-scroll"><table class="pc-t" aria-label="Nov 2026 PPI block actuals versus sealed nowcasts">
+      <thead><tr><th class="l">Block</th><th>Price-updated weight, % (d)</th><th>Nowcast m/m, % (d)</th><th>Actual m/m, % (V)</th><th>Error, pp (d)</th><th>Nowcast contribution, pp (d)</th><th>Actual contribution, pp (d)</th></tr></thead>
+      <tbody>
+<tr><td class="l">Foods</td><td>5.258</td><td>0.202</td><td>−0.8</td><td>+1.002</td><td>+0.0106</td><td>−0.0421</td></tr>
+<tr><td class="l">Energy</td><td>6.433</td><td>−5.718</td><td>−6.8</td><td>+1.082</td><td>−0.3678</td><td>−0.4374</td></tr>
+<tr><td class="l">Goods less foods &amp; energy</td><td>18.318</td><td>0.366</td><td>0.4</td><td>−0.034</td><td>+0.0670</td><td>+0.0733</td></tr>
+<tr><td class="l">Trade services (margins)</td><td>19.391</td><td>0.382</td><td>0.8</td><td>−0.418</td><td>+0.0741</td><td>+0.1551</td></tr>
+<tr><td class="l">Transportation &amp; warehousing</td><td>5.390</td><td>−0.285</td><td>0.9</td><td>−1.185</td><td>−0.0154</td><td>+0.0485</td></tr>
+<tr><td class="l">Services less trade, transp. &amp; warehousing</td><td>42.575</td><td>0.245</td><td>0.3</td><td>−0.055</td><td>+0.1043</td><td>+0.1277</td></tr>
+<tr><td class="l">Construction</td><td>2.634</td><td>0.408</td><td>0.1</td><td>+0.308</td><td>+0.0107</td><td>+0.0026</td></tr>
+      </tbody></table></div>
+    <div class="pc-recon">Reading (d): the shortfall in the core-type series came mainly from trade services (actual +0.8 vs nowcast +0.382) and transportation &amp; warehousing (actual +0.9 vs nowcast −0.285). Foods (actual −0.8) and energy (actual −6.8) came in below their nowcasts, which offset part of this in headline final demand. Published blocks are rounded to one decimal, so contribution sums differ from the published headline by rounding.</div>
+  </section>
+
   <section class="card pc-card" id="chart">
-    <h2>Contribution to the headline nowcast (pp)</h2><div class="sub">Energy is the dominant negative block; goods and services subtotals derived (d) from the seal.</div>
+    <h2>Contribution to the headline nowcast (pp) – sealed Nov 2026 pre-release nowcast (record 000003)</h2><div class="sub">Energy is the dominant negative block; goods and services subtotals derived (d) from the seal.</div>
     <svg class="pc-svg" viewBox="0 0 900 370" role="img" aria-label="Contribution of each final-demand block to the sealed Nov 2026 PPI headline nowcast, in percentage points">
 <line class="gr" x1="270.0" y1="22" x2="270.0" y2="340"/><text class="mut" x="270.0" y="358" text-anchor="middle">−0.45</text>
 <line class="gr" x1="354.3" y1="22" x2="354.3" y2="340"/><text class="mut" x="354.3" y="358" text-anchor="middle">−0.35</text>
