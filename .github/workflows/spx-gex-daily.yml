@@ -27,7 +27,7 @@ jobs:
         run: pip install -r scripts/spx_gex/requirements.txt
 
       - name: Pull, build, plot, render
-        run: python scripts/spx_gex/run_daily.py --out-dir spx-gex
+        run: python3 scripts/spx_gex/run_daily.py --out-dir spx-gex
 
       - name: Commit only published spx-gex files when changed
         run: |

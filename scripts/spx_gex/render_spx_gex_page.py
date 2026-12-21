@@ -115,8 +115,31 @@ def next_expiry_date(summary, expiry_rows):
     return ""
 
 
-def next_expiry_label(expiry_date):
-    return f"Next expiry ({expiry_date})" if expiry_date else "Next expiry"
+def next_expiry_label(expiry_date, val_date=None):
+    if not expiry_date:
+        return "Next expiry"
+    if val_date:
+        try:
+            dte = (
+                dt.date.fromisoformat(str(expiry_date)[:10])
+                - dt.date.fromisoformat(str(val_date)[:10])
+            ).days
+        except ValueError:
+            dte = None
+        if dte == 0:
+            return f"0DTE ({expiry_date})"
+    return f"Next expiry ({expiry_date})"
+
+
+def source_sentence_html(summary) -> str:
+    as_of = summary.get("as_of") or {}
+    options_source = esc(as_of.get("options_source") or "public ^SPX options chain")
+    ohlc_source = esc(as_of.get("ohlc_source") or "public ^SPX daily OHLC")
+    return (
+        f"{options_source} (all listed expirations), {ohlc_source}, "
+        "and FRED <code>DTB3</code> as the risk-free rate. "
+        "Dividend yield is an explicit 1.25% assumption."
+    )
 
 
 def coverage_counts(summary, expiry_rows):
@@ -265,6 +288,7 @@ def interpretation_bullets(summary, strike_rows, expiry_rows):
     next_exp = as_of.get("next_expiry")
     if not next_exp and expiry_rows:
         next_exp = expiry_rows[0].get("expiry_date")
+    next_label = next_expiry_label(next_exp, as_of.get("val_date"))
     next_row = next((r for r in expiry_rows if r.get("expiry_date") == next_exp), None)
     later = [r for r in expiry_rows if next_exp and r.get("expiry_date") > next_exp][:3]
     opex = None
@@ -280,12 +304,12 @@ def interpretation_bullets(summary, strike_rows, expiry_rows):
     )
     if next_row:
         cushion += (
-            f"The {next_expiry_label(next_exp)} carries {fmt_num(fnum(next_row, 'net_gex_m') / 1000.0, 2, signed=True)}B (d) "
+            f"The {next_label} carries {fmt_num(fnum(next_row, 'net_gex_m') / 1000.0, 2, signed=True)}B (d) "
             f"({int(float(next_row.get('dte_cal') or 0))} calendar days). "
         )
     if flip_0 is not None:
         cushion += (
-            f"That {next_expiry_label(next_exp)} flip (d) sits at {fmt_pts(flip_0)}. "
+            f"That {next_label} flip (d) sits at {fmt_pts(flip_0)}. "
         )
     if opex:
         cushion += (
@@ -319,7 +343,10 @@ def interpretation_bullets(summary, strike_rows, expiry_rows):
 def levels_table_rows(summary, strike_rows, expiry_rows=None):
     as_of = summary["as_of"]
     spot = float(as_of["spot"])
-    next_label = next_expiry_label(next_expiry_date(summary, expiry_rows or []))
+    next_label = next_expiry_label(
+        next_expiry_date(summary, expiry_rows or []),
+        as_of.get("val_date"),
+    )
     wanted = []
 
     def add(strike, role):
@@ -394,7 +421,7 @@ def render_html(summary, strike_rows, expiry_rows) -> str:
     counts = summary.get("counts") or {}
     coverage = coverage_counts(summary, expiry_rows)
     next_exp = next_expiry_date(summary, expiry_rows)
-    next_label = next_expiry_label(next_exp)
+    next_label = next_expiry_label(next_exp, as_of.get("val_date"))
 
     kpi_flip_sub = []
     if flip_90 is not None:
@@ -453,7 +480,7 @@ def render_html(summary, strike_rows, expiry_rows) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPX Dealer GEX · public options snapshot</title>
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Public-data SPX dealer gamma exposure map from Yahoo Finance options and FRED DTB3. Research only.">
+<meta name="description" content="Public-data SPX dealer gamma exposure map from public SPX options and FRED DTB3. Research only.">
 <style>
 :root{{
   --bg:#f5f7fa; --surface:#ffffff; --surface-2:#f9fafc; --border:#e2e7ee; --border-strong:#cfd7e2;
@@ -623,7 +650,7 @@ th.l,td.l{{text-align:left}}
   <div class="sec-head"><h2>Methodology &amp; Public-Data Caveats</h2></div>
   <footer class="caveat">
     <ul>
-      <li><b>Sources.</b> Yahoo Finance v7 public <code>^SPX</code> options chain (all listed expirations), Yahoo Finance v8 <code>^SPX</code> daily OHLC, and FRED <code>DTB3</code> as the risk-free rate. Dividend yield is an explicit 1.25% assumption.</li>
+      <li><b>Sources.</b> {source_sentence_html(summary)}</li>
       <li><b>Gamma and GEX.</b> Implied volatility is solved with Black-Scholes (mid when both sides quote, otherwise last price). European contracts whose stale in-the-money last price violates intrinsic use same-expiry, same-strike put-call parity IV. Dealer GEX is the standard open-interest sign proxy: calls positive, puts negative, dollars per 1% SPX move.</li>
       <li><b>OI-proxy limits.</b> Open interest does not identify the dealer versus customer side. Multi-leg institutional spreads can place large call and put open interest on the same far strikes, so naive signs can inflate gross and net GEX. Treat walls as a public-data map, not a positioning tape.</li>
       <li><b>Flips and ranges.</b> The gamma flip is the sticky-strike spot where net GEX crosses zero. Implied ranges use the horizon expiry ATM straddle, ATM IV, and a skew-adjusted risk-neutral band from the OTM smile. Horizon for this snapshot: {esc(horizon or "n/a")}.</li>
