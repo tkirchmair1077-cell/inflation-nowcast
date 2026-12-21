@@ -4,3 +4,4 @@ scipy>=1.11,<2
 matplotlib>=3.8,<4
 pillow>=10,<12
 requests>=2.31,<3
+curl_cffi>=0.7,<1

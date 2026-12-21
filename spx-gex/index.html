@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPX Dealer GEX · public options snapshot</title>
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Public-data SPX dealer gamma exposure map from Yahoo Finance options and FRED DTB3. Research only.">
+<meta name="description" content="Public-data SPX dealer gamma exposure map from public SPX options and FRED DTB3. Research only.">
 <style>
 :root{
   --bg:#f5f7fa; --surface:#ffffff; --surface-2:#f9fafc; --border:#e2e7ee; --border-strong:#cfd7e2;
@@ -102,7 +102,7 @@ th.l,td.l{text-align:left}
       <div class="sub">Public-data gamma exposure, flip levels, and expiry roll-off · research only</div>
     </div>
     <div class="meta">
-      <div><span class="lbl">As of</span><span class="val">session close Fri 18 Dec 2026 · 20 Dec 2026 20:55 UTC</span></div>
+      <div><span class="lbl">As of</span><span class="val">session close Fri 18 Dec 2026 · 21 Dec 2026 06:03 UTC</span></div>
       <div><span class="lbl">Valuation date</span><span class="val">2026-12-18</span></div>
     </div>
     <button class="btn-ghost" id="themeBtn" type="button" aria-label="Toggle dark mode">◐ Theme</button>
@@ -114,34 +114,34 @@ th.l,td.l{text-align:left}
   <div class="sec-head"><h2>Regime Overview</h2><span class="hint">Session range 7,181.06 – 7,317.13</span></div>
   <div class="kpis">
     <div class="kpi"><span class="l">SPX Spot</span><span class="v">7,301.33</span><span class="s">Fri 18 Dec 2026 close</span></div>
-    <div class="kpi"><span class="l">All-Expiry Flip</span><span class="v">7,243.24 <span class="d">(d)</span></span><span class="s">≤90DTE 7,261.79 (d) · Next expiry (2026-12-21) 7,119.44 (d)</span></div>
-    <div class="kpi"><span class="l">Net GEX / 1% (≤90DTE)</span><span class="v">+8.94B <span class="d">(d)</span></span><span class="s">All-exp +15.18B (d) · Post-EOY +2.70B (d)</span></div>
-    <div class="kpi"><span class="l">Implied 1-Sigma Move</span><span class="v">±182 <span class="d">(d)</span></span><span class="s">ATM IV 14.0% (d) · 50% band 7,172–7,422 (d)</span></div>
+    <div class="kpi"><span class="l">All-Expiry Flip</span><span class="v">7,337.08 <span class="d">(d)</span></span><span class="s">≤90DTE 7,298.66 (d) · Next expiry (2026-12-21) 7,134.91 (d)</span></div>
+    <div class="kpi"><span class="l">Net GEX / 1% (≤90DTE)</span><span class="v">+0.66B <span class="d">(d)</span></span><span class="s">All-exp −9.84B (d) · Post-EOY −23.13B (d)</span></div>
+    <div class="kpi"><span class="l">Implied 1-Sigma Move</span><span class="v">±182 <span class="d">(d)</span></span><span class="s">ATM IV 14.0% (d) · 50% band 7,171–7,422 (d)</span></div>
   </div>
   <p class="legend-d">(d) = derived from public option chain</p>
 
   <div class="sec-head"><h2>Daily Interpretation</h2><span class="hint">Deterministic rules from the published summary · no model text generation</span></div>
   <div class="card">
-    <div class="callout green"><b>Long Gamma</b> Spot 7,301.33 sits above the all-expiry flip (d) 7,243.24 with positive ≤90DTE net GEX (d) of +8.94B per 1% move. The OI proxy implies dealers tend to fade extensions while this cushion holds.</div>
+    <div class="callout amber"><b>Near Flip</b> Spot is 7,301.33 versus the all-expiry gamma flip (d) at 7,337.08 (0.49% away). Dealer hedging can switch quickly around this pivot.</div>
     <ul class="bullets">
-      <li>Upside cap: the #1 near-spot call wall is 7,400 (net GEX (d) +4,011M) and the #2 call wall is 7,500 (net GEX (d) +2,966M). A long-gamma tape typically stalls into those strikes unless the walls roll off.</li>
-<li>Downside pivot: all-expiry flip (d) 7,243.24; ≤90DTE flip (d) 7,261.79; put shelves at 7,300 (net (d) −3,178M), 7,250 (net (d) −2,229M), 7,100 (net (d) −1,885M). A break of the flip with fading positive GEX is the usual hand-off from pinning to trend.</li>
-<li>Expiry cushion: ≤90DTE net GEX (d) is +8.94B versus +15.18B all-expiry (d) and +2.70B after year-end (d). The Next expiry (2026-12-21) carries +5.42B (d) (3 calendar days). That Next expiry (2026-12-21) flip (d) sits at 7,119.44. Upcoming OPEX 2027-01-15 still holds −4.60B (d); as those contracts expire, the pin can decay even if spot is unchanged.</li>
-<li>Implied range (d): the Thu 31 Dec 2026 ATM straddle is 145.32 with ATM IV 14.0% (d) and a 1-sigma move of ±182 points (d). The skew-adjusted 50% risk-neutral band is 7,172.24–7,421.58 (d).</li>
+      <li>Upside cap: the #1 near-spot call wall is 7,400 (net GEX (d) +2,959M) and the #2 call wall is 7,600 (net GEX (d) +2,314M). A long-gamma tape typically stalls into those strikes unless the walls roll off.</li>
+<li>Downside pivot: all-expiry flip (d) 7,337.08; ≤90DTE flip (d) 7,298.66; put shelves at 7,000 (net (d) −5,191M), 7,300 (net (d) −2,412M), 7,100 (net (d) −2,378M). A break of the flip with fading positive GEX is the usual hand-off from pinning to trend.</li>
+<li>Expiry cushion: ≤90DTE net GEX (d) is +0.66B versus −9.84B all-expiry (d) and −23.13B after year-end (d). The Next expiry (2026-12-21) carries +5.78B (d) (3 calendar days). That Next expiry (2026-12-21) flip (d) sits at 7,134.91. Upcoming OPEX 2027-01-15 still holds −8.93B (d); as those contracts expire, the pin can decay even if spot is unchanged.</li>
+<li>Implied range (d): the Thu 31 Dec 2026 ATM straddle is 145.32 with ATM IV 14.0% (d) and a 1-sigma move of ±182 points (d). The skew-adjusted 50% risk-neutral band is 7,170.65–7,422.03 (d).</li>
     </ul>
   </div>
 
   <div class="sec-head"><h2>Charts</h2><span class="hint">PNG snapshots · cache-busted with the build timestamp</span></div>
   <div class="charts">
     <div class="card chart-card">
-      <a href="spx_gex_levels_map.png?v=20261220205524" target="_blank" rel="noopener">
-        <img src="spx_gex_levels_map.png?v=20261220205524" alt="SPX dealer GEX levels map with call walls, put shelves, gamma flip, and implied ranges" width="1840" height="2208">
+      <a href="spx_gex_levels_map.png?v=20261221060314" target="_blank" rel="noopener">
+        <img src="spx_gex_levels_map.png?v=20261221060314" alt="SPX dealer GEX levels map with call walls, put shelves, gamma flip, and implied ranges" width="1840" height="2208">
       </a>
       <p class="cap">Levels map: spot, session range, gamma flips, call walls, put shelves, and the horizon implied-range bands. Tap the chart to open the full-size image.</p>
     </div>
     <div class="card chart-card">
-      <a href="spx_gex_profile_and_expiry.png?v=20261220205524" target="_blank" rel="noopener">
-        <img src="spx_gex_profile_and_expiry.png?v=20261220205524" alt="SPX net dealer GEX profile across spot and net GEX by expiration" width="1950" height="1710" loading="lazy">
+      <a href="spx_gex_profile_and_expiry.png?v=20261221060314" target="_blank" rel="noopener">
+        <img src="spx_gex_profile_and_expiry.png?v=20261221060314" alt="SPX net dealer GEX profile across spot and net GEX by expiration" width="1950" height="1710" loading="lazy">
       </a>
       <p class="cap">Gamma profile across spot and net GEX by expiration, including the next-expiry and year-end roll-off curves. Tap the chart to open the full-size image.</p>
     </div>
@@ -159,15 +159,15 @@ th.l,td.l{text-align:left}
       <table>
         <thead><tr><th class="l">Level</th><th class="l">Role</th><th>Call GEX $M (d)</th><th>Put GEX $M (d)</th><th>Net GEX $M (d)</th><th>Call OI</th><th>Put OI</th></tr></thead>
         <tbody>
-          <tr><td class='l'>7,500.00</td><td class='l'>#2 Call Wall</td><td>+5,417</td><td>−2,451</td><td>+2,966</td><td>135,027</td><td>84,075</td></tr>
-<tr><td class='l'>7,400.00</td><td class='l'>#1 Call Wall</td><td>+7,894</td><td>−3,883</td><td>+4,011</td><td>130,704</td><td>96,904</td></tr>
-<tr><td class='l'>7,301.33</td><td class='l'>SPX Spot (nearest listed 7,300)</td><td>+4,917</td><td>−8,096</td><td>−3,178</td><td>65,170</td><td>121,720</td></tr>
-<tr><td class='l'>7,300.00</td><td class='l'>Vol Trigger / Put Wall</td><td>+4,917</td><td>−8,096</td><td>−3,178</td><td>65,170</td><td>121,720</td></tr>
-<tr><td class='l'>7,261.79</td><td class='l'>≤90DTE Flip (d) (nearest listed 7,260)</td><td>+526</td><td>−569</td><td>−43</td><td>4,276</td><td>4,723</td></tr>
-<tr><td class='l'>7,250.00</td><td class='l'>Put Shelf #2</td><td>+5,004</td><td>−7,233</td><td>−2,229</td><td>60,950</td><td>96,272</td></tr>
-<tr><td class='l'>7,243.24</td><td class='l'>All-Expiry Flip (d) (nearest listed 7,245)</td><td>+432</td><td>−742</td><td>−310</td><td>6,572</td><td>9,753</td></tr>
-<tr><td class='l'>7,119.44</td><td class='l'>Next expiry (2026-12-21) Flip (d)</td><td>+131</td><td>−138</td><td>−6</td><td>2,871</td><td>3,063</td></tr>
-<tr><td class='l'>7,100.00</td><td class='l'>Put Shelf #3</td><td>+1,675</td><td>−3,560</td><td>−1,885</td><td>52,834</td><td>94,646</td></tr>
+          <tr><td class='l'>7,600.00</td><td class='l'>#2 Call Wall</td><td>+4,827</td><td>−2,513</td><td>+2,314</td><td>154,132</td><td>87,939</td></tr>
+<tr><td class='l'>7,400.00</td><td class='l'>#1 Call Wall</td><td>+8,699</td><td>−5,741</td><td>+2,959</td><td>150,402</td><td>123,179</td></tr>
+<tr><td class='l'>7,337.08</td><td class='l'>All-Expiry Flip (d) (nearest listed 7,335)</td><td>+616</td><td>−82</td><td>+534</td><td>3,745</td><td>931</td></tr>
+<tr><td class='l'>7,301.33</td><td class='l'>SPX Spot (nearest listed 7,300)</td><td>+5,843</td><td>−8,254</td><td>−2,412</td><td>80,822</td><td>125,295</td></tr>
+<tr><td class='l'>7,300.00</td><td class='l'>Put Shelf #2</td><td>+5,843</td><td>−8,254</td><td>−2,412</td><td>80,822</td><td>125,295</td></tr>
+<tr><td class='l'>7,298.66</td><td class='l'>≤90DTE Flip (d) (nearest listed 7,300)</td><td>+5,843</td><td>−8,254</td><td>−2,412</td><td>80,822</td><td>125,295</td></tr>
+<tr><td class='l'>7,134.91</td><td class='l'>Next expiry (2026-12-21) Flip (d)</td><td>+110</td><td>−119</td><td>−9</td><td>1,978</td><td>2,286</td></tr>
+<tr><td class='l'>7,100.00</td><td class='l'>Put Shelf #3</td><td>+2,288</td><td>−4,666</td><td>−2,378</td><td>70,331</td><td>129,851</td></tr>
+<tr><td class='l'>7,000.00</td><td class='l'>Vol Trigger / Put Wall</td><td>+25,628</td><td>−30,818</td><td>−5,191</td><td>1,111,058</td><td>1,260,823</td></tr>
         </tbody>
       </table>
       <p class="cap">Strike GEX is the published all-expiry aggregate. Flip levels that fall between listed strikes show the nearest listed strike’s GEX.</p>
@@ -176,59 +176,59 @@ th.l,td.l{text-align:left}
       <table>
         <thead><tr><th class="l">Expiry</th><th>DTE</th><th>Call GEX $B (d)</th><th>Put GEX $B (d)</th><th>Net GEX $B (d)</th><th>Total OI</th><th>Contracts</th></tr></thead>
         <tbody>
-          <tr><td class='l'>2026-12-21</td><td>3</td><td>+8.42</td><td>−2.99</td><td>+5.42</td><td>206,559</td><td>478</td></tr>
-<tr><td class='l'>2026-12-22</td><td>4</td><td>+3.48</td><td>−1.14</td><td>+2.34</td><td>103,950</td><td>460</td></tr>
-<tr><td class='l'>2026-12-23</td><td>5</td><td>+3.44</td><td>−1.62</td><td>+1.82</td><td>112,950</td><td>457</td></tr>
-<tr><td class='l'>2026-12-24</td><td>6</td><td>+6.73</td><td>−4.12</td><td>+2.61</td><td>359,311</td><td>560</td></tr>
-<tr><td class='l'>2026-12-28</td><td>10</td><td>+2.00</td><td>−1.93</td><td>+0.07</td><td>71,448</td><td>402</td></tr>
-<tr><td class='l'>2026-12-29</td><td>11</td><td>+1.24</td><td>−0.87</td><td>+0.37</td><td>39,608</td><td>374</td></tr>
-<tr><td class='l'>2026-12-30</td><td>12</td><td>+2.36</td><td>−1.58</td><td>+0.78</td><td>72,032</td><td>384</td></tr>
-<tr><td class='l'>2026-12-31</td><td>13</td><td>+17.37</td><td>−18.30</td><td>−0.93</td><td>1,803,894</td><td>1082</td></tr>
-<tr><td class='l'>2027-01-04</td><td>17</td><td>+1.38</td><td>−0.78</td><td>+0.59</td><td>54,513</td><td>304</td></tr>
-<tr><td class='l'>2027-01-05</td><td>18</td><td>+0.40</td><td>−0.26</td><td>+0.15</td><td>17,512</td><td>281</td></tr>
-<tr><td class='l'>2027-01-06</td><td>19</td><td>+0.45</td><td>−0.28</td><td>+0.17</td><td>19,238</td><td>273</td></tr>
-<tr><td class='l'>2027-01-07</td><td>20</td><td>+0.38</td><td>−0.27</td><td>+0.11</td><td>16,665</td><td>258</td></tr>
-<tr><td class='l'>2027-01-08</td><td>21</td><td>+7.56</td><td>−7.41</td><td>+0.15</td><td>452,034</td><td>483</td></tr>
-<tr><td class='l'>2027-01-11</td><td>24</td><td>+0.37</td><td>−0.30</td><td>+0.06</td><td>18,106</td><td>230</td></tr>
-<tr><td class='l'>2027-01-12</td><td>25</td><td>+0.16</td><td>−0.10</td><td>+0.05</td><td>8,698</td><td>205</td></tr>
-<tr><td class='l'>2027-01-13</td><td>26</td><td>+0.21</td><td>−0.08</td><td>+0.13</td><td>10,283</td><td>199</td></tr>
-<tr><td class='l'>2027-01-14</td><td>27</td><td>+0.20</td><td>−0.09</td><td>+0.11</td><td>9,291</td><td>168</td></tr>
-<tr><td class='l'>2027-01-15</td><td>28</td><td>+21.69</td><td>−26.28</td><td>−4.60</td><td>2,311,319</td><td>1052</td></tr>
-<tr><td class='l'>2027-01-19</td><td>32</td><td>+0.08</td><td>−0.06</td><td>+0.02</td><td>5,198</td><td>141</td></tr>
-<tr><td class='l'>2027-01-20</td><td>33</td><td>+0.06</td><td>−0.04</td><td>+0.03</td><td>3,455</td><td>139</td></tr>
-<tr><td class='l'>2027-01-21</td><td>34</td><td>+0.08</td><td>−0.04</td><td>+0.04</td><td>3,303</td><td>76</td></tr>
-<tr><td class='l'>2027-01-22</td><td>35</td><td>+0.97</td><td>−0.99</td><td>−0.02</td><td>200,397</td><td>388</td></tr>
-<tr><td class='l'>2027-01-25</td><td>38</td><td>+0.11</td><td>−0.11</td><td>−0.00</td><td>6,490</td><td>101</td></tr>
-<tr><td class='l'>2027-01-29</td><td>42</td><td>+2.19</td><td>−2.63</td><td>−0.44</td><td>350,532</td><td>857</td></tr>
-<tr><td class='l'>2027-02-01</td><td>45</td><td>+0.00</td><td>−0.05</td><td>−0.05</td><td>1,309</td><td>60</td></tr>
-<tr><td class='l'>2027-02-05</td><td>49</td><td>+0.24</td><td>−0.39</td><td>−0.15</td><td>26,039</td><td>264</td></tr>
-<tr><td class='l'>2027-02-12</td><td>56</td><td>+0.23</td><td>−0.14</td><td>+0.08</td><td>14,519</td><td>210</td></tr>
-<tr><td class='l'>2027-02-17</td><td>61</td><td>+0.00</td><td>−0.00</td><td>−0.00</td><td>63</td><td>23</td></tr>
-<tr><td class='l'>2027-02-19</td><td>63</td><td>+7.43</td><td>−7.52</td><td>−0.09</td><td>753,369</td><td>937</td></tr>
-<tr><td class='l'>2027-02-26</td><td>70</td><td>+0.98</td><td>−0.92</td><td>+0.06</td><td>208,610</td><td>707</td></tr>
-<tr><td class='l'>2027-03-05</td><td>77</td><td>+0.16</td><td>−0.10</td><td>+0.06</td><td>15,947</td><td>172</td></tr>
-<tr><td class='l'>2027-03-19</td><td>91</td><td>+20.69</td><td>−9.25</td><td>+11.43</td><td>1,699,830</td><td>832</td></tr>
-<tr><td class='l'>2027-03-31</td><td>103</td><td>+0.85</td><td>−1.31</td><td>−0.46</td><td>136,352</td><td>869</td></tr>
-<tr><td class='l'>2027-04-16</td><td>119</td><td>+2.64</td><td>−4.07</td><td>−1.43</td><td>432,586</td><td>561</td></tr>
-<tr><td class='l'>2027-04-30</td><td>133</td><td>+0.90</td><td>−0.40</td><td>+0.50</td><td>76,084</td><td>378</td></tr>
-<tr><td class='l'>2027-05-21</td><td>154</td><td>+2.03</td><td>−2.59</td><td>−0.55</td><td>394,513</td><td>549</td></tr>
-<tr><td class='l'>2027-05-28</td><td>161</td><td>+0.08</td><td>−0.05</td><td>+0.03</td><td>6,443</td><td>242</td></tr>
-<tr><td class='l'>2027-06-17</td><td>181</td><td>+10.80</td><td>−13.27</td><td>−2.46</td><td>1,752,849</td><td>437</td></tr>
-<tr><td class='l'>2027-06-30</td><td>194</td><td>+0.59</td><td>−0.65</td><td>−0.05</td><td>81,011</td><td>719</td></tr>
-<tr><td class='l'>2027-07-16</td><td>210</td><td>+1.59</td><td>−1.56</td><td>+0.03</td><td>226,497</td><td>356</td></tr>
-<tr><td class='l'>2027-08-20</td><td>245</td><td>+1.55</td><td>−1.28</td><td>+0.27</td><td>189,608</td><td>352</td></tr>
-<tr><td class='l'>2027-09-17</td><td>273</td><td>+5.13</td><td>−5.20</td><td>−0.07</td><td>712,800</td><td>389</td></tr>
-<tr><td class='l'>2027-09-30</td><td>286</td><td>+0.40</td><td>−0.27</td><td>+0.13</td><td>43,192</td><td>673</td></tr>
-<tr><td class='l'>2027-10-15</td><td>301</td><td>+1.33</td><td>−0.76</td><td>+0.57</td><td>153,241</td><td>354</td></tr>
-<tr><td class='l'>2027-11-19</td><td>336</td><td>+1.29</td><td>−0.63</td><td>+0.66</td><td>155,485</td><td>372</td></tr>
-<tr><td class='l'>2027-12-17</td><td>364</td><td>+8.21</td><td>−9.72</td><td>−1.52</td><td>1,844,746</td><td>384</td></tr>
-<tr><td class='l'>2028-01-21</td><td>399</td><td>+0.46</td><td>−0.55</td><td>−0.09</td><td>84,560</td><td>334</td></tr>
-<tr><td class='l'>2028-03-17</td><td>455</td><td>+0.02</td><td>−0.03</td><td>−0.02</td><td>7,989</td><td>134</td></tr>
-<tr><td class='l'>2028-06-16</td><td>546</td><td>+0.42</td><td>−0.64</td><td>−0.22</td><td>116,991</td><td>332</td></tr>
-<tr><td class='l'>2028-12-15</td><td>728</td><td>+1.25</td><td>−1.62</td><td>−0.37</td><td>481,197</td><td>251</td></tr>
-<tr><td class='l'>2029-12-21</td><td>1099</td><td>+0.61</td><td>−0.66</td><td>−0.06</td><td>272,473</td><td>158</td></tr>
-<tr><td class='l'>2030-12-20</td><td>1463</td><td>+0.31</td><td>−0.30</td><td>+0.00</td><td>146,406</td><td>147</td></tr>
-<tr><td class='l'>2031-12-19</td><td>1827</td><td>+0.47</td><td>−0.56</td><td>−0.10</td><td>246,576</td><td>69</td></tr>
+          <tr><td class='l'>2026-12-21</td><td>3</td><td>+8.70</td><td>−2.92</td><td>+5.78</td><td>206,559</td><td>478</td></tr>
+<tr><td class='l'>2026-12-22</td><td>4</td><td>+3.64</td><td>−1.13</td><td>+2.50</td><td>103,960</td><td>464</td></tr>
+<tr><td class='l'>2026-12-23</td><td>5</td><td>+3.53</td><td>−1.62</td><td>+1.91</td><td>112,953</td><td>458</td></tr>
+<tr><td class='l'>2026-12-24</td><td>6</td><td>+6.82</td><td>−4.10</td><td>+2.72</td><td>359,311</td><td>560</td></tr>
+<tr><td class='l'>2026-12-28</td><td>10</td><td>+2.03</td><td>−1.94</td><td>+0.09</td><td>71,470</td><td>404</td></tr>
+<tr><td class='l'>2026-12-29</td><td>11</td><td>+1.22</td><td>−0.88</td><td>+0.34</td><td>39,614</td><td>376</td></tr>
+<tr><td class='l'>2026-12-30</td><td>12</td><td>+2.33</td><td>−1.64</td><td>+0.69</td><td>72,034</td><td>385</td></tr>
+<tr><td class='l'>2026-12-31</td><td>13</td><td>+17.45</td><td>−18.19</td><td>−0.75</td><td>1,804,379</td><td>1134</td></tr>
+<tr><td class='l'>2027-01-04</td><td>17</td><td>+1.37</td><td>−0.80</td><td>+0.57</td><td>54,593</td><td>311</td></tr>
+<tr><td class='l'>2027-01-05</td><td>18</td><td>+0.40</td><td>−0.32</td><td>+0.07</td><td>17,576</td><td>288</td></tr>
+<tr><td class='l'>2027-01-06</td><td>19</td><td>+0.43</td><td>−0.30</td><td>+0.14</td><td>19,241</td><td>274</td></tr>
+<tr><td class='l'>2027-01-07</td><td>20</td><td>+0.37</td><td>−0.28</td><td>+0.09</td><td>16,665</td><td>258</td></tr>
+<tr><td class='l'>2027-01-08</td><td>21</td><td>+7.40</td><td>−7.42</td><td>−0.02</td><td>452,039</td><td>485</td></tr>
+<tr><td class='l'>2027-01-11</td><td>24</td><td>+0.36</td><td>−0.32</td><td>+0.04</td><td>18,177</td><td>234</td></tr>
+<tr><td class='l'>2027-01-12</td><td>25</td><td>+0.16</td><td>−0.11</td><td>+0.04</td><td>8,702</td><td>206</td></tr>
+<tr><td class='l'>2027-01-13</td><td>26</td><td>+0.21</td><td>−0.09</td><td>+0.12</td><td>10,283</td><td>199</td></tr>
+<tr><td class='l'>2027-01-14</td><td>27</td><td>+0.22</td><td>−0.09</td><td>+0.13</td><td>9,551</td><td>171</td></tr>
+<tr><td class='l'>2027-01-15</td><td>28</td><td>+30.80</td><td>−39.73</td><td>−8.93</td><td>3,335,360</td><td>1905</td></tr>
+<tr><td class='l'>2027-01-19</td><td>32</td><td>+0.08</td><td>−0.06</td><td>+0.02</td><td>5,260</td><td>144</td></tr>
+<tr><td class='l'>2027-01-20</td><td>33</td><td>+0.10</td><td>−0.08</td><td>+0.03</td><td>5,426</td><td>227</td></tr>
+<tr><td class='l'>2027-01-21</td><td>34</td><td>+0.08</td><td>−0.06</td><td>+0.02</td><td>3,318</td><td>77</td></tr>
+<tr><td class='l'>2027-01-22</td><td>35</td><td>+0.97</td><td>−1.04</td><td>−0.07</td><td>200,820</td><td>395</td></tr>
+<tr><td class='l'>2027-01-25</td><td>38</td><td>+0.11</td><td>−0.13</td><td>−0.02</td><td>6,511</td><td>103</td></tr>
+<tr><td class='l'>2027-01-29</td><td>42</td><td>+2.16</td><td>−2.68</td><td>−0.52</td><td>350,623</td><td>867</td></tr>
+<tr><td class='l'>2027-02-01</td><td>45</td><td>+0.00</td><td>−0.05</td><td>−0.05</td><td>1,310</td><td>61</td></tr>
+<tr><td class='l'>2027-02-05</td><td>49</td><td>+0.25</td><td>−0.41</td><td>−0.16</td><td>26,565</td><td>282</td></tr>
+<tr><td class='l'>2027-02-12</td><td>56</td><td>+0.22</td><td>−0.15</td><td>+0.07</td><td>14,815</td><td>214</td></tr>
+<tr><td class='l'>2027-02-17</td><td>61</td><td>+0.00</td><td>−0.00</td><td>−0.00</td><td>75</td><td>27</td></tr>
+<tr><td class='l'>2027-02-19</td><td>63</td><td>+12.46</td><td>−16.62</td><td>−4.16</td><td>1,430,514</td><td>1552</td></tr>
+<tr><td class='l'>2027-02-26</td><td>70</td><td>+0.92</td><td>−1.01</td><td>−0.09</td><td>208,618</td><td>713</td></tr>
+<tr><td class='l'>2027-03-05</td><td>77</td><td>+0.15</td><td>−0.11</td><td>+0.04</td><td>16,017</td><td>179</td></tr>
+<tr><td class='l'>2027-03-19</td><td>91</td><td>+25.72</td><td>−30.00</td><td>−4.27</td><td>3,050,165</td><td>1289</td></tr>
+<tr><td class='l'>2027-03-31</td><td>103</td><td>+0.84</td><td>−1.44</td><td>−0.60</td><td>137,012</td><td>912</td></tr>
+<tr><td class='l'>2027-04-16</td><td>119</td><td>+5.10</td><td>−6.34</td><td>−1.25</td><td>651,693</td><td>786</td></tr>
+<tr><td class='l'>2027-04-30</td><td>133</td><td>+0.88</td><td>−0.43</td><td>+0.45</td><td>76,090</td><td>380</td></tr>
+<tr><td class='l'>2027-05-21</td><td>154</td><td>+3.17</td><td>−3.26</td><td>−0.09</td><td>473,640</td><td>602</td></tr>
+<tr><td class='l'>2027-05-28</td><td>161</td><td>+0.07</td><td>−0.06</td><td>+0.01</td><td>6,443</td><td>242</td></tr>
+<tr><td class='l'>2027-06-17</td><td>181</td><td>+10.73</td><td>−13.53</td><td>−2.80</td><td>1,752,907</td><td>447</td></tr>
+<tr><td class='l'>2027-06-30</td><td>194</td><td>+0.56</td><td>−0.72</td><td>−0.16</td><td>82,037</td><td>757</td></tr>
+<tr><td class='l'>2027-07-16</td><td>210</td><td>+1.55</td><td>−1.67</td><td>−0.12</td><td>226,542</td><td>368</td></tr>
+<tr><td class='l'>2027-08-20</td><td>245</td><td>+1.45</td><td>−1.36</td><td>+0.09</td><td>189,901</td><td>365</td></tr>
+<tr><td class='l'>2027-09-17</td><td>273</td><td>+5.07</td><td>−5.31</td><td>−0.23</td><td>712,862</td><td>401</td></tr>
+<tr><td class='l'>2027-09-30</td><td>286</td><td>+0.37</td><td>−0.29</td><td>+0.08</td><td>43,358</td><td>701</td></tr>
+<tr><td class='l'>2027-10-15</td><td>301</td><td>+1.28</td><td>−0.84</td><td>+0.44</td><td>153,245</td><td>357</td></tr>
+<tr><td class='l'>2027-11-19</td><td>336</td><td>+1.26</td><td>−0.65</td><td>+0.61</td><td>155,490</td><td>373</td></tr>
+<tr><td class='l'>2027-12-17</td><td>364</td><td>+8.17</td><td>−9.78</td><td>−1.60</td><td>1,846,542</td><td>397</td></tr>
+<tr><td class='l'>2028-01-21</td><td>399</td><td>+0.45</td><td>−0.57</td><td>−0.12</td><td>84,630</td><td>340</td></tr>
+<tr><td class='l'>2028-03-17</td><td>455</td><td>+0.02</td><td>−0.05</td><td>−0.03</td><td>9,689</td><td>139</td></tr>
+<tr><td class='l'>2028-06-16</td><td>546</td><td>+0.40</td><td>−0.66</td><td>−0.26</td><td>117,111</td><td>363</td></tr>
+<tr><td class='l'>2028-12-15</td><td>728</td><td>+1.23</td><td>−1.65</td><td>−0.42</td><td>482,297</td><td>264</td></tr>
+<tr><td class='l'>2029-12-21</td><td>1099</td><td>+0.60</td><td>−0.67</td><td>−0.07</td><td>274,533</td><td>171</td></tr>
+<tr><td class='l'>2030-12-20</td><td>1463</td><td>+0.30</td><td>−0.32</td><td>−0.02</td><td>153,377</td><td>181</td></tr>
+<tr><td class='l'>2031-12-19</td><td>1827</td><td>+0.47</td><td>−0.60</td><td>−0.13</td><td>246,608</td><td>72</td></tr>
         </tbody>
       </table>
       <p class="cap">Net GEX by expiration in USD billions per 1% SPX move. Large quarterly expiries can include multi-leg institutional open interest.</p>
@@ -238,12 +238,12 @@ th.l,td.l{text-align:left}
   <div class="sec-head"><h2>Methodology &amp; Public-Data Caveats</h2></div>
   <footer class="caveat">
     <ul>
-      <li><b>Sources.</b> Yahoo Finance v7 public <code>^SPX</code> options chain (all listed expirations), Yahoo Finance v8 <code>^SPX</code> daily OHLC, and FRED <code>DTB3</code> as the risk-free rate. Dividend yield is an explicit 1.25% assumption.</li>
+      <li><b>Sources.</b> CBOE delayed quotes (_SPX options) (all listed expirations), CBOE historical chart (_SPX), and FRED <code>DTB3</code> as the risk-free rate. Dividend yield is an explicit 1.25% assumption.</li>
       <li><b>Gamma and GEX.</b> Implied volatility is solved with Black-Scholes (mid when both sides quote, otherwise last price). European contracts whose stale in-the-money last price violates intrinsic use same-expiry, same-strike put-call parity IV. Dealer GEX is the standard open-interest sign proxy: calls positive, puts negative, dollars per 1% SPX move.</li>
       <li><b>OI-proxy limits.</b> Open interest does not identify the dealer versus customer side. Multi-leg institutional spreads can place large call and put open interest on the same far strikes, so naive signs can inflate gross and net GEX. Treat walls as a public-data map, not a positioning tape.</li>
       <li><b>Flips and ranges.</b> The gamma flip is the sticky-strike spot where net GEX crosses zero. Implied ranges use the horizon expiry ATM straddle, ATM IV, and a skew-adjusted risk-neutral band from the OTM smile. Horizon for this snapshot: 2026-12-31.</li>
       <li><b>Automation.</b> A weekday GitHub Actions job runs after the US cash close, rebuilds the published files in this folder, and commits only when <code>spx-gex/</code> changed. Research output, not investment advice.</li>
-      <li><b>Coverage.</b> This snapshot solved 20,617 of 20,679 non-zero-OI contracts (62 unsolved) across 54 expirations fetched (53 with non-zero OI). Unsolved contracts are skipped.</li>
+      <li><b>Coverage.</b> This snapshot solved 23,338 of 23,339 non-zero-OI contracts (1 unsolved) across 54 expirations fetched (53 with non-zero OI). Unsolved contracts are skipped.</li>
     </ul>
     <p class="fine">(d) = derived from public option chain. Published files: spx_gex_summary.json, spx_gex_by_strike.csv, spx_gex_by_expiry.csv, and the two PNG charts. Large contract-level intermediates are not stored in the repository.</p>
   </footer>

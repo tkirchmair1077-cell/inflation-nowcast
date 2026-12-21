@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
 import os
@@ -75,6 +76,23 @@ def fmt_day(iso):
     year, month, day = iso.split("-")
     months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
     return f"{int(day)} {months[int(month) - 1]} {year}"
+
+
+def next_expiry_phrase(val_date, next_exp):
+    if not next_exp:
+        return "Next expiry"
+    try:
+        dte = (dt.date.fromisoformat(str(next_exp)[:10]) - dt.date.fromisoformat(str(val_date)[:10])).days
+    except ValueError:
+        dte = None
+    if dte == 0:
+        return f"0DTE ({next_exp})"
+    return f"Next expiry ({next_exp})"
+
+
+def options_source_label(summary):
+    as_of = summary.get("as_of") or {}
+    return as_of.get("options_source") or "public ^SPX options"
 
 
 def repel_y(ys, min_gap, y_lo, y_hi):
@@ -267,11 +285,11 @@ def make_levels_map(summary, strike_df, out_dir: Path):
         )
     levels.append((sess_lo, f"{sess_lo:,.2f} · {fmt_day(val_date)} Low", "#1D4ED8", ":", 1.3, "#EFF6FF", "#60A5FA"))
     if flip_0dte is not None:
-        nxt = fmt_day(next_exp) if next_exp else "next expiry"
+        nxt = next_expiry_phrase(val_date, next_exp)
         levels.append(
             (
                 flip_0dte,
-                f"{flip_0dte:,.0f} · {nxt} 0DTE Flip",
+                f"{flip_0dte:,.0f} · {nxt} Flip",
                 "#C2410C",
                 "-.",
                 2.0,
@@ -336,7 +354,7 @@ def make_levels_map(summary, strike_df, out_dir: Path):
     footer = (
         "Far OTM strikes can carry large gross call and put GEX from multi-leg institutional spreads; "
         "the naive OI sign still assigns + to calls and − to puts.\n"
-        f"Source: Yahoo Finance v7 ^SPX options ({counts.get('expirations_fetched', '?')} exp, "
+        f"Source: {options_source_label(summary)} ({counts.get('expirations_fetched', '?')} exp, "
         f"{counts.get('contracts_nonzero_oi', '?')} non-zero OI contracts; pulled {pull_utc}).\n"
         f"FRED DTB3 {as_of.get('dtb3_rate_pct')}% ({as_of.get('dtb3_date')}), q=1.25% assumed. "
         "Standard OI dealer-sign proxy (+Calls / −Puts), not a customer/dealer flow tape. Derived."
@@ -480,7 +498,7 @@ def make_profile_and_expiry(summary, grid_df, exp_df, out_dir: Path):
         value = row["net_gex_b"]
         tag = expiry[5:]
         if expiry == next_exp:
-            tag = "Next 0DTE"
+            tag = next_expiry_phrase(val_date, next_exp)
         elif expiry == horizon:
             tag = "Horizon"
         txt = f"{tag}\n{value:+.2f}B"
@@ -527,7 +545,7 @@ def make_profile_and_expiry(summary, grid_df, exp_df, out_dir: Path):
     footer = (
         "Large quarterly expiries can include multi-leg institutional call-spread open interest; "
         "the naive OI sign assigns + to both call legs and can inflate Net GEX.\n"
-        f"Source: Yahoo Finance v7 ^SPX options (pulled {as_of.get('pull_utc', '')}), "
+        f"Source: {options_source_label(summary)} (pulled {as_of.get('pull_utc', '')}), "
         f"FRED DTB3 {as_of.get('dtb3_rate_pct')}% ({as_of.get('dtb3_date')}), q=1.25% assumed. "
         "Standard OI dealer-sign proxy (+Calls/−Puts). Derived."
     )

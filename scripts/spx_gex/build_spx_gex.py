@@ -562,6 +562,8 @@ def run_engine(df_raw, meta, work_dir: Path, out_dir: Path, q=DIV_YIELD_Q, val_d
         "dtb3_rate_pct": float(meta["dtb3_rate_pct"]),
         "dtb3_date": meta["dtb3_date"],
         "dtb3_source": meta["dtb3_source"],
+        "options_source": meta.get("options_source"),
+        "ohlc_source": meta.get("ohlc_source"),
         "div_yield_q_pct": q * 100.0,
         "pull_utc": meta["pull_utc"],
         "next_expiry": next_expiry,
