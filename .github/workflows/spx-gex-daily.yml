@@ -1,9 +1,14 @@
 name: SPX GEX daily refresh
 
-# 22:30 UTC is after the US cash close. Weekdays only. No token beyond GITHUB_TOKEN.
+# 22:30 UTC = 23:30 CET nightly refresh after the US cash close (Mon-Fri).
+# 13:00 UTC = 14:00 CET pre-market refresh (Mon-Fri), about 90 min before the US cash open.
+# Note: during US daylight saving time (mid-Mar to early Nov) the UTC crons run one hour
+# earlier in CET/CEST terms (00:30 and 15:00 CEST), as for the existing nightly cron.
+# No token beyond GITHUB_TOKEN.
 on:
   schedule:
     - cron: "30 22 * * 1-5"
+    - cron: "0 13 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -26,7 +31,7 @@ jobs:
       - name: Install chart and numerics libraries
         run: pip install -r scripts/spx_gex/requirements.txt
 
-      - name: Pull, build, plot, render
+      - name: Pull, build, render (inline SVG; removes obsolete PNG charts)
         run: python3 scripts/spx_gex/run_daily.py --out-dir spx-gex
 
       - name: Commit only published spx-gex files when changed
