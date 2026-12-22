@@ -22,7 +22,7 @@
     "status": "current",
     "dot": "amber",
     "label": "Last automatic run 15 Dec 2026, 06:16 Europe/Zurich · tiles carry their own as-of dates",
-    "banner": "<b>Last staged freshness refresh: 21 Dec 2026</b> (base live 85c659c; FIPI_US_8W preserved). <span class=\"commentary-as-of\">Refreshed: Treasury par/real/BE10 &amp; FRED T5YIE/T10Y3M/T10Y2Y (18 Dec), H.15/ACM (17 Dec), Kim-Wright (11 Dec), Brent (15 Dec, 83.33), GDPNow Q4 (17 Dec, 1.47 / tile 1.5), NY Fed Staff Nowcast (18 Dec, Q4 2.984 / Q1 2.83), all 16 UST10Y &amp; 15 leading-indicator charts (incl. Claims wk ended 12 Dec, 181k), Indeed posted wages (Nov 2026, 2.86% y/y; postings latest 4 Dec), CPI ex-energy commodities (Nov 2026, 2.98% y/y), US CPI inflation breadth (Nov 2026, 72.8% &gt;3%), EA Core vs Food/Energy breadth (Nov 2026, Core 39.8%), and FIPI-US KPI/text aligned to 2026-12-18 (9/12, +1.542).</span> <span class=\"commentary-as-of\">Pending upstream: PPI Dec 2026 tile (awaiting Inflation Nowcast Specialist) and base-effect SVGs (awaiting commodity_passthrough rebase incl. Nov PCE due 23 Dec).</span>",
+    "banner": "<b>Last staged freshness refresh: 21 Dec 2026</b> (base live 85c659c; FIPI_US_8W preserved). <span class=\"commentary-as-of\">Refreshed: Treasury par/real/BE10 &amp; FRED T5YIE/T10Y3M/T10Y2Y (18 Dec), H.15/ACM (17 Dec), Kim-Wright (11 Dec), Brent (15 Dec, 83.33), GDPNow Q4 (17 Dec, 1.47 / tile 1.5), NY Fed Staff Nowcast (18 Dec, Q4 2.984 / Q1 2.83), all 16 UST10Y &amp; 15 leading-indicator charts (incl. Claims wk ended 12 Dec, 181k), Indeed posted wages (Nov 2026, 2.86% y/y; postings latest 4 Dec), CPI ex-energy commodities (Nov 2026, 2.98% y/y), US CPI inflation breadth (Nov 2026, 72.8% &gt;3%), EA Core vs Food/Energy breadth (Nov 2026, Core 39.8%), and FIPI-US KPI/text aligned to 2026-12-18 (9/12, +1.542).</span> <span class=\"commentary-as-of\">Pending upstream: PPI Dec 2026 tile (awaiting Inflation Nowcast Specialist) and base-effect SVGs (awaiting commodity_passthrough rebase incl. Nov PCE due 23 Dec).</span> <span class=\"commentary-as-of\">RM-85 rebuild 22 Dec 2026 on live 36ab52f: Treasury par/real/BE10 and FRED T5YIE/T10Y3M/T10Y2Y to 21 Dec; NY Fed ACM to 18 Dec; FIPI_US_8W kept.</span>",
     "data_refreshed_at": "2026-12-15T06:16:53",
     "data_refreshed_display": "15 Dec 2026, 06:16 Europe/Zurich (run time, not the data date)",
     "commentary_older_badge": ""
@@ -347,8 +347,8 @@
       "as_of": "Page 13 Nov; unchanged 3 Dec"
     }
   ],
-  "recent_hint": "US market data to 14 Dec 2026 (Treasury par and real yields, FRED spreads), 11 Dec 2026 (H.15 via FRED, NY Fed ACM) and 8 Dec 2026 (Brent); labour data BLS 4 Dec (re-verified 14 Dec). Market rows refreshed 15 Dec 2026, ~06:15 Europe/Zurich; other rows refreshed 14 Dec 2026, ~09:00 Europe/Zurich.",
-  "recent_note": "Treasury par and real yields and FRED spreads are as of 14 Dec, H.15 (FRED DGS10, DFII10) and NY Fed ACM as of 11 Dec (the H.15 value for 14 Dec was not yet posted at this refresh), Brent as of 8 Dec (carried from the 10 Dec refresh, not re-checked today); they come from different publishers and dates, and changes are only shown within one publisher. Kim-Wright ends 4 Dec (weekly Board file), update pending. November CPI (BLS, released 10 Dec; see 2.1 and the CPI card in 2.2) and the 10 Dec jobless claims (3.1) are not rows in this table.",
+  "recent_hint": "US market data to 21 Dec 2026 (Treasury par and real yields, FRED spreads), 18 Dec 2026 (H.15 via FRED, NY Fed ACM), 15 Dec 2026 (Brent) and 11 Dec 2026 (Kim-Wright); labour data BLS 4 Dec (re-verified 14 Dec). Market rows refreshed 22 Dec 2026 from the Research Manager data run of 22 Dec 2026, 06:15 Europe/Zurich; other rows as dated.",
+  "recent_note": "Treasury par and real yields and FRED spreads are as of 21 Dec, H.15 (FRED DGS10, DFII10) and NY Fed ACM as of 18 Dec, Brent as of 15 Dec and Kim-Wright as of 11 Dec (weekly Board file); they come from different publishers and dates, and changes are only shown within one publisher. November CPI (BLS, released 10 Dec; see 2.1 and the CPI card in 2.2) and the 10 Dec jobless claims (3.1) are not rows in this table.",
   "recent_data": [
     {
       "release": "FOMC target range, upper bound",
@@ -360,67 +360,67 @@
     },
     {
       "release": "10y UST par yield (Treasury CMT)",
-      "date": "US Treasury, 18 Dec (prior 17 Dec)",
+      "date": "US Treasury, 21 Dec (prior 18 Dec)",
       "quality": "V",
-      "actual": "4.98",
-      "prior": "4.99",
-      "why": "−1 bp (d); +12 bp vs 14 Dec 4.86"
+      "actual": "5.02",
+      "prior": "4.98",
+      "why": "+4 bp (d); +16 bp vs 14 Dec 4.86"
     },
     {
       "release": "10y real (Treasury real CMT)",
-      "date": "US Treasury, 18 Dec (prior 17 Dec)",
+      "date": "US Treasury, 21 Dec (prior 18 Dec)",
       "quality": "V",
-      "actual": "2.84",
-      "prior": "2.86",
-      "why": "−2 bp (d); +6 bp vs 14 Dec 2.78"
+      "actual": "2.87",
+      "prior": "2.84",
+      "why": "+3 bp (d); +9 bp vs 14 Dec 2.78"
     },
     {
       "release": "10y breakeven (CMT − real)",
-      "date": "Staff calculation (d), 18 Dec (prior 17 Dec)",
+      "date": "Staff calculation (d), 21 Dec (prior 18 Dec)",
       "quality": "d",
-      "actual": "2.14",
-      "prior": "2.13",
-      "why": "+1 bp (d); +6 bp vs 14 Dec 2.08"
+      "actual": "2.15",
+      "prior": "2.14",
+      "why": "+1 bp (d); +7 bp vs 14 Dec 2.08"
     },
     {
       "release": "5y breakeven (T5YIE)",
-      "date": "FRED, 18 Dec (prior 17 Dec)",
+      "date": "FRED, 21 Dec (prior 18 Dec)",
       "quality": "V",
       "actual": "2.13",
-      "prior": "2.11",
-      "why": "+2 bp (d)"
+      "prior": "2.13",
+      "why": "unchanged (d)"
     },
     {
       "release": "10y−3m (T10Y3M)",
-      "date": "FRED, 18 Dec (prior 17 Dec)",
+      "date": "FRED, 21 Dec (prior 18 Dec)",
       "quality": "V",
-      "actual": "0.56",
-      "prior": "0.59",
-      "why": "−3 bp (d); not inverted"
+      "actual": "0.57",
+      "prior": "0.56",
+      "why": "+1 bp (d); not inverted"
     },
     {
       "release": "10y−2y (T10Y2Y)",
-      "date": "FRED, 18 Dec (prior 17 Dec)",
+      "date": "FRED, 21 Dec (prior 18 Dec)",
       "quality": "V",
-      "actual": "0.17",
-      "prior": "0.18",
+      "actual": "0.16",
+      "prior": "0.17",
       "why": "−1 bp (d)"
     },
     {
       "release": "ACM 10y term premium (daily)",
-      "date": "NY Fed ACM, 17 Dec (prior 16 Dec)",
+      "date": "NY Fed ACM, 18 Dec (prior 17 Dec)",
       "quality": "V",
-      "actual": "0.65",
-      "prior": "0.61",
-      "why": "+4.5 bp (d); exact 0.653% vs 0.608%"
+      "actual": "0.64",
+      "prior": "0.65",
+      "why": "−1.7 bp (d); exact 0.636% vs 0.653%"
     },
     {
       "release": "ACM 10y risk-neutral yield",
-      "date": "NY Fed ACM, 17 Dec (prior 16 Dec)",
+      "date": "NY Fed ACM, 18 Dec (prior 17 Dec)",
       "quality": "V",
-      "actual": "4.36",
-      "prior": "4.31",
-      "why": "+5.2 bp (d); exact 4.365% vs 4.313%"
+      "actual": "4.37",
+      "prior": "4.36",
+      "why": "+0.8 bp (d); exact 4.373% vs 4.365%"
     },
     {
       "release": "Kim-Wright 10y term premium",
@@ -808,7 +808,7 @@
     "as_of": "2026-12-17",
     "as_of_display": "H.15 and ACM 17 Dec 2026; Kim-Wright 11 Dec 2026",
     "source": "ust10y_decomposition_charts_2026-11-12.md",
-    "read": "Read as of H.15 and NY Fed ACM 17 December 2026 and Kim-Wright 11 December 2026; the charts below were redrawn on 21 December from the Research Manager tidy of 21 December, 06:09 CET. Over the latest H.15 session (16–17 December) the 10-year rose 9 bp (4.90% to 4.99%): the real yield rose 5 bp (2.81% to 2.86%) and the staff breakeven (d) rose 4 bp (2.09% to 2.13%). In ACM terms the expected-rate component moved +5.2 bp (4.313% to 4.365%) and the term premium +4.5 bp (0.608% to 0.653%), with the fitting residual −0.7 bp (d). Kim-Wright (Board feds200533, 11 December): term premium 0.85% (0.847% vs 0.869% on 10 December, −2.1 bp; fitted 10y 4.924%). After the H.15 chart end: the U.S. Treasury par yield for 10 years was 4.98% on 18 December (−1 bp versus 4.99% on 17 December), with the real par yield at 2.84% (−2 bp) and a staff breakeven of 2.14% (+1 bp, d) (U.S. Treasury; not in the charts and not decomposed). Term-premium levels differ by model (ACM 0.65% on 17 December, Kim-Wright 0.85% on 11 December), so Split B depends on the model.",
+    "read": "Read as of H.15 and NY Fed ACM 17 December 2026 and Kim-Wright 11 December 2026; the charts below were redrawn on 21 December from the Research Manager tidy of 21 December, 06:09 CET. Over the latest H.15 session (16–17 December) the 10-year rose 9 bp (4.90% to 4.99%): the real yield rose 5 bp (2.81% to 2.86%) and the staff breakeven (d) rose 4 bp (2.09% to 2.13%). In ACM terms the expected-rate component moved +5.2 bp (4.313% to 4.365%) and the term premium +4.5 bp (0.608% to 0.653%), with the fitting residual −0.7 bp (d). Kim-Wright (Board feds200533, 11 December): term premium 0.85% (0.847% vs 0.869% on 10 December, −2.1 bp; fitted 10y 4.924%). After the H.15 chart end (17 December): on 18 December the H.15 10-year was 4.98% (−1 bp versus 4.99% on 17 December), the real yield 2.84% (−2 bp) and the staff breakeven 2.14% (+1 bp, d); in ACM terms the expected-rate component was 4.373% (+0.8 bp versus 4.365%) and the term premium 0.636% (−1.7 bp versus 0.653%). The U.S. Treasury par yield for 10 years was 5.02% on 21 December (+4 bp versus 4.98% on 18 December), with the real par yield at 2.87% (+3 bp) and a staff breakeven of 2.15% (+1 bp, d) (H.15 via FRED, NY Fed ACM, U.S. Treasury; not in the charts). Term-premium levels differ by model (ACM 0.65% on 17 December, Kim-Wright 0.85% on 11 December), so Split B depends on the model.",
     "blocks": [
       {
         "id": "split_a",
@@ -886,10 +886,10 @@
     ]
   },
   "data_refresh": {
-    "data_as_of": "2026-12-21",
+    "data_as_of": "2026-12-22",
     "commentary_as_of": "10 Dec 2026, ~06:30 Europe/Zurich (2.1 Summary); FOMC section 9 Dec",
-    "stamp": "Freshness refresh staged 21 Dec 2026 (base live 85c659c, FIPI_US_8W preserved): Treasury par/real/BE10 and FRED T5YIE/T10Y3M/T10Y2Y to 18 Dec; H.15 DGS10/DFII10 and NY Fed ACM to 17 Dec; Kim-Wright to 11 Dec; Brent DCOILBRENTEU to 15 Dec (83.33); GDPNow Q4 to 17 Dec (1.47 / tile 1.5); NY Fed Staff Nowcast to 18 Dec (Q4 2.984, Q1 2027 2.83); 16 ust10y charts and 15 leading-indicator charts (incl. Claims wk ended 12 Dec: 181k) redrawn 21 Dec; Indeed posted wages to Nov 2026 (2.86% y/y; postings latest 4 Dec); CPI ex-energy commodities to Nov 2026 (2.98% y/y); US CPI inflation breadth and EA Core vs Food/Energy breadth to Nov 2026; FIPI-US KPI/text aligned to live 2026-12-18 (9/12, +1.542). Pending upstream: PPI Dec 2026 tile (awaiting Inflation Nowcast Specialist) and Base-effect SVGs (awaiting commodity_passthrough rebase incl. Nov PCE due 23 Dec).",
-    "latest": "Treasury 10y 4.98 on 2026-12-18; FRED T10Y3M 0.56 and T5YIE 2.13 on 2026-12-18; DGS10 4.99 and ACM TP 0.653 on 2026-12-17; KW TP 0.847 on 2026-12-11; Brent 83.33 on 2026-12-15; GDPNow 1.47 (17 Dec); NY Fed 2.984 (18 Dec); ICSA 181k (wk 12 Dec)"
+    "stamp": "Freshness refresh staged 21 Dec 2026 (base live 85c659c, FIPI_US_8W preserved): Treasury par/real/BE10 and FRED T5YIE/T10Y3M/T10Y2Y to 18 Dec; H.15 DGS10/DFII10 and NY Fed ACM to 17 Dec; Kim-Wright to 11 Dec; Brent DCOILBRENTEU to 15 Dec (83.33); GDPNow Q4 to 17 Dec (1.47 / tile 1.5); NY Fed Staff Nowcast to 18 Dec (Q4 2.984, Q1 2027 2.83); 16 ust10y charts and 15 leading-indicator charts (incl. Claims wk ended 12 Dec: 181k) redrawn 21 Dec; Indeed posted wages to Nov 2026 (2.86% y/y; postings latest 4 Dec); CPI ex-energy commodities to Nov 2026 (2.98% y/y); US CPI inflation breadth and EA Core vs Food/Energy breadth to Nov 2026; FIPI-US KPI/text aligned to live 2026-12-18 (9/12, +1.542). Pending upstream: PPI Dec 2026 tile (awaiting Inflation Nowcast Specialist) and Base-effect SVGs (awaiting commodity_passthrough rebase incl. Nov PCE due 23 Dec). | RM-85 rebuild 22 Dec 2026 on live base 36ab52f (staff-fed c444e56): recent_data Treasury par/real/BE10 and FRED T5YIE/T10Y3M/T10Y2Y to 21 Dec, NY Fed ACM to 18 Dec; ust10y charts and read kept as live (H.15/ACM charts through 17 Dec); FIPI_US_8W block kept byte-identical to live; FIPI-US kept as live 2026-12-18 (9/12, +1.542).",
+    "latest": "Treasury 10y 5.02, real 2.87, breakeven 2.15 (d) on 2026-12-21; FRED T5YIE 2.13, T10Y3M 0.57, T10Y2Y 0.16 on 2026-12-21; DGS10 4.98 and ACM TP 0.636 on 2026-12-18; KW TP 0.847 on 2026-12-11; Brent 83.33 on 2026-12-15; GDPNow 1.47 (17 Dec); NY Fed 2.984 (18 Dec); ICSA 181k (wk 12 Dec)"
   },
   "fedspeak_barometer": {
     "title": "Fedspeak hawk–dove barometer",
