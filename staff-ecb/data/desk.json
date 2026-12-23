@@ -10,8 +10,8 @@
   "title": "ECB Staff Desk — euro-area nowcast (11 Dec 2026)",
   "short_title": "ECB Staff Desk",
   "subtitle": "Euro area · staff-style research view · not the Governing Council and not ECB staff projections · public sources only · not investment advice",
-  "as_of": "2026-12-22T06:40:00+01:00",
-  "as_of_display": "22 Dec 2026, 06:40 Europe/Zurich",
+  "as_of": "2026-12-23T06:40:00+01:00",
+  "as_of_display": "23 Dec 2026, 06:40 Europe/Zurich",
   "timezone": "Europe/Zurich",
   "source": {
     "label": "ECB Staff Desk commentary, 11 Dec 2026",
@@ -21,19 +21,19 @@
   "freshness": {
     "status": "current",
     "dot": "green",
-    "label": "Data refreshed 22 Dec 2026, 07:30 Europe/Zurich",
-    "banner": "<b>Data refreshed 22 Dec 2026, 07:30 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 22 Dec 2026, 06:40 Europe/Zurich.</span>",
-    "data_refreshed_at": "2026-12-22T07:30:00",
-    "data_refreshed_display": "22 Dec 2026, 07:30 Europe/Zurich"
+    "label": "Data refreshed 23 Dec 2026, 07:30 Europe/Zurich",
+    "banner": "<b>Data refreshed 23 Dec 2026, 07:30 Europe/Zurich.</b> <span class=\"commentary-as-of\">Commentary as of 23 Dec 2026, 06:40 Europe/Zurich.</span>",
+    "data_refreshed_at": "2026-12-23T07:30:00",
+    "data_refreshed_display": "23 Dec 2026, 07:30 Europe/Zurich"
   },
   "summary": {
-    "heading": "Orderly post-hike market conditions; February Hold call reaffirmed",
-    "as_of": "22 Dec 2026, 06:40 Europe/Zurich",
+    "heading": "December hike takes effect in orderly markets; February Hold call reaffirmed",
+    "as_of": "23 Dec 2026, 06:40 Europe/Zurich",
     "source": "ECB Staff Desk (staff view, not the Governing Council's or ECB staff projections)",
-    "text": "Euro-area AAA yields steepened slightly on 18 December (10Y 3.235%, +2.1 bp; 3M 2.775%, −2.7 bp; 10Y−3M spread +0.460 pp derived) while CISS eased to 0.0147, pointing to orderly transmission ahead of the December hike taking effect on 23 December. Incorporating the primary Central Bank of Ireland blog (replacing the 18 Dec headline) and Lagarde's 18 Dec interview trims our 30-day hawk-dove barometer marginally to +0.72 (derived, weighted; +0.77 equal-member). Re-derived policy call for 4 February 2027 is unchanged: Hold at DFR 2.75% — 80% hold / 20% +25 bp / <1% cut (own judgement), with 18 March 2027 remaining the next live hike window."
+    "text": "The 17 December +25 bp hike takes effect today (DFR 2.75%) amid orderly market conditions: euro-area AAA yields edged slightly higher in parallel on 21 December (10Y 3.256%, +2.0 bp; 3M 2.793%, +1.9 bp; 10Y−3M spread +0.462 pp derived) and CISS stays benign at 0.0147 (18 Dec). Adding Kazāks's 22 December remarks (+0.5, headline weight 1/3) as the 23 November entry rolls off trims our 30-day hawk-dove barometer marginally to +0.70 (derived, weighted; +0.79 equal-member). Re-derived policy call for 4 February 2027 is unchanged: Hold at DFR 2.75% — 80% hold / 20% +25 bp / <1% cut (own judgement), with 18 March 2027 remaining the next live hike window."
   },
   "nowcast_hint": "Own estimates carry a judgment band of about ±0.3 pp as stated in the source note. A third-party euro-area GDP tracker used internally by the desk is not shown on this public page.",
-  "nowcast_note": "Re-checked 22 Dec 2026 (06:40 CET). No new Eurostat inflation or GDP releases; ECB AAA 10Y edged up to 3.235% (+2.1 bp) while 3M eased to 2.775% (−2.7 bp) on 18 Dec (10Y−3M spread +0.460 pp, derived), and CISS edged lower to 0.0147 (18 Dec; benign). FRED Brent Europe spot unchanged at USD 83.33/bbl (15 Dec; no energy trigger). Q4 2026 HICP central estimate unchanged at 3.80% (derived, ±0.3 pp) and 2026 average at 3.04% (derived vs Dec 2026 BMPE 3.1%). FIPI-EA untouched.",
+  "nowcast_note": "Re-checked 23 Dec 2026 (06:40 CET). No new Eurostat inflation or GDP releases; ECB AAA yields edged up on 21 Dec (10Y 3.256%, +2.0 bp; 3M 2.793%, +1.9 bp; 10Y−3M spread +0.462 pp, derived), while CISS remains benign at 0.0147 (18 Dec). FRED Brent Europe spot unchanged at USD 83.33/bbl (15 Dec; no morning energy trigger). Q4 2026 HICP central estimate unchanged at 3.80% (derived, ±0.3 pp) and 2026 average at 3.04% (derived vs Dec 2026 BMPE 3.1%). FIPI-EA untouched.",
   "nowcasts": [
     {
       "id": "gdp-q3",
@@ -138,12 +138,12 @@
       "value": "3.80",
       "unit": "%",
       "quality": "d",
-      "status": "own estimate; baseline unchanged; re-checked 22 Dec (no new HICP/energy obs; AAA curve modestly steeper, CISS benign)",
+      "status": "own estimate; baseline unchanged; re-checked 23 Dec (no new HICP/energy obs; AAA yields +2 bp on 21 Dec, CISS benign)",
       "period": "Q4 2026",
       "interval": "±0.3 pp (own estimate)",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "source": "Staff desk derivation from Eurostat final Oct/Nov HICP",
-      "rationale": "Derived as (4.0 + 3.7 + 3.7)/3 with December assumed equal to November; 2026 average 3.04% (d) vs Dec 2026 BMPE 3.1%. No new HICP or Brent observation since 18 Dec (FRED Brent spot USD 83.33/bbl on 15 Dec). Daily ECB AAA 10Y (3.235%) and 3M (2.775%) plus CISS (0.0147) on 18 Dec confirm orderly post-meeting financial conditions.",
+      "rationale": "Derived as (4.0 + 3.7 + 3.7)/3 with December assumed equal to November; 2026 average 3.04% (d) vs Dec 2026 BMPE 3.1%. No new Eurostat HICP or FRED Brent spot observation since 18 Dec (FRED Brent spot USD 83.33/bbl on 15 Dec). ECB AAA 10Y (3.256%) and 3M (2.793%) on 21 Dec plus CISS (0.0147, 18 Dec) confirm orderly financial conditions as the December +25 bp hike takes effect today.",
       "kpi_note": "3.80% (d, ±0.3 pp); 2026 avg 3.04% vs Dec BMPE 3.1%"
     },
     {
@@ -293,11 +293,11 @@
     },
     {
       "release": "AAA yield curve and CISS (ECB)",
-      "date": "Last observation 18 Dec 2026",
+      "date": "Last observation 21 Dec 2026 (yield curve); 18 Dec 2026 (CISS)",
       "quality": "V",
-      "actual": "10Y 3.2354%, 3M 2.7750%, spread 0.460 pp (d). CISS 0.0147.",
+      "actual": "10Y 3.2558%, 3M 2.7935%, spread 0.462 pp (d). CISS 0.0147.",
       "prior": "17 Nov: 10Y 3.4246%, 3M 2.6497%, spread 0.775 pp (d); CISS 0.0076",
-      "why": "10Y down 19 bp and 3M up 13 bp since 17 Nov (d): curve flatter; systemic stress very low."
+      "why": "10Y down 17 bp and 3M up 14 bp since 17 Nov (d): curve flatter; systemic stress very low."
     },
     {
       "release": "Energy prices (Brent, FRED)",
@@ -322,9 +322,9 @@
   "staff_view": {
     "lead": "Policy call for 4 Feb 2027: Hold at DFR 2.75% — 80% hold / 20% +25 bp / <1% cut (own judgement; next live hike window 18 Mar 2027). Staff view, not the Governing Council's or ECB staff projections.",
     "bullets": [
-      "Financial conditions & curve (18 Dec): ECB AAA 10Y rose +2.1 bp to 3.235% and 3M edged down −2.7 bp to 2.775%, widening the 10Y−3M spread to +0.460 pp (derived), while CISS fell to 0.0147. Transmission of the 17 December +25 bp hike (effective 23 December) remains orderly with no signs of financial stress.",
-      "Governing Council communication (23 Nov – 22 Dec): Updating the barometer with Makhlouf's primary Central Bank of Ireland blog (replacing the 18 Dec headline, 2/3 weight, score 0.0) and Lagarde's 18 Dec interview (1/3 weight, +0.5) leaves the barometer at +0.72 weighted (derived; +0.77 equal-member, +0.71 primary-only; 32 statements, 18 members). Both 21 Dec Winter Workshop appearances (Lane's review slide deck and Makhlouf's opening remarks) carried no new rate guidance and were not scored. Overall communication stays consistent with a February pause to inspect Q1 2027 price resets and wage settlements.",
-      "Inflation & energy: No new Eurostat inflation or Brent observations. FRED Brent Europe spot stays at USD 83.33/bbl (15 Dec; no energy trigger). Our Q4 2026 HICP estimate remains 3.80% (derived, ±0.3 pp) and 2026 average 3.04% (derived vs Dec 2026 BMPE 3.1%); staff baseline unchanged.",
+      "Financial conditions & curve (21 Dec): ECB AAA yields shifted up ~2 bp in parallel (10Y 3.256%, +2.0 bp; 3M 2.793%, +1.9 bp; 10Y−3M spread +0.462 pp derived), while CISS remains benign at 0.0147 (18 Dec). Transmission as DFR steps up to 2.75% today (23 Dec) remains orderly with no signs of financial stress.",
+      "Governing Council communication (24 Nov – 23 Dec): Adding Mārtiņš Kazāks's 22 Dec remarks (media report, 1/3 weight, score +0.5 — noting the largest hikes are likely behind the ECB and rates are slowing activity, while keeping another hike open if inflation risks persist) as the 23 Nov Šimkus entry rolls off leaves the barometer at +0.70 weighted (derived, vs +0.72; +0.79 equal-member, +0.71 primary-only; 32 statements, 18 members). Tone remains consistent with a February pause to inspect Q1 2027 price resets and wage settlements.",
+      "Inflation & energy: No new Eurostat inflation or FRED Brent observations in today's morning manifest. FRED Brent Europe spot stays at USD 83.33/bbl (15 Dec; no morning energy trigger). Our Q4 2026 HICP estimate remains 3.80% (derived, ±0.3 pp) and 2026 average 3.04% (derived vs Dec 2026 BMPE 3.1%); staff baseline unchanged.",
       "Policy call fit (4 Feb 2027): Balanced-approach Taylor check (derived, r* ≈ 0.5%, core 2.4%–2.8%, output gap ≈ −0.2%) implies 3.00%–3.60% vs DFR 2.75%, supporting modest additional tightening in 1H 2027 rather than back-to-back moves. With December HICP flash due 6 January and the next staff projections due in March, a February Hold (80% hold / 20% +25 bp / <1% cut, own judgement) remains the modal desk call."
     ]
   },
@@ -400,11 +400,11 @@
   "caveats": [
     "November HICP figures are Eurostat final releases (17 Dec 2026); next release is the December 2026 flash on 6 Jan 2027.",
     "Q4 HICP (3.80%), 2026 average (3.04%) and Q4 HICPX (~2.4–2.5%) are own derivations (December assumed equal to November; ±0.3 pp). The staff baseline table is unchanged pending approval; Q4 GDP was not re-checked.",
-    "ECB key-rate changes (+25 bp to DFR 2.75%) take effect on 23 Dec 2026; daily ECB rate series still reflect 2.50% prior to implementation.",
+    "ECB key-rate changes (+25 bp to DFR 2.75%) take effect today (23 Dec 2026); daily ECB yield-curve observations reflect 21 Dec 2026.",
     "Market pricing figures are not shown on this public page.",
     "Rule-based cross-check: r* ≈ 0.5% and output gap ≈ −0.2% are own assumptions without an official source; illustrative only.",
-    "Brent is a FRED daily Europe spot series (last observation 15 Dec), compared only with its own earlier reference; no futures curve; TTF not available publicly in this run. Yield curve and CISS are ECB data to 18 Dec 2026.",
-    "The barometer covers 23 Nov – 22 Dec 2026 (derived); 20 of 32 statements carry headline weight (1/3), including the 17 Dec press conference pending verification of the official ECB transcript.",
+    "Brent is a FRED daily Europe spot series (last observation 15 Dec), compared only with its own earlier reference; no futures curve; TTF not available publicly in this run. Yield curve is ECB data to 21 Dec 2026 and CISS to 18 Dec 2026.",
+    "The barometer covers 24 Nov – 23 Dec 2026 (derived); 20 of 32 statements carry headline weight (1/3), including the 17 Dec press conference pending verification of the official ECB transcript.",
     "Probabilities, path and the policy call are own judgement, not a model output and not the ECB's view."
   ],
   "excluded": [
@@ -559,17 +559,17 @@
     ]
   },
   "data_refresh": {
-    "data_as_of": "2026-12-18",
-    "commentary_as_of": "22 Dec 2026, 06:40 Europe/Zurich",
-    "stamp": "Data refreshed 2026-12-18, commentary as of 22 Dec 2026, 06:40 Europe/Zurich",
-    "latest": "ECB AAA 10Y last 2026-12-18=3.2354; ECB AAA 3M last 2026-12-18=2.7750; ECB CISS last 2026-12-18=0.0147; leading charts redrawn in the 21 Dec 2026 update"
+    "data_as_of": "2026-12-21",
+    "commentary_as_of": "23 Dec 2026, 06:40 Europe/Zurich",
+    "stamp": "Data refreshed 2026-12-21, commentary as of 23 Dec 2026, 06:40 Europe/Zurich",
+    "latest": "ECB AAA 10Y last 2026-12-21=3.2558; ECB AAA 3M last 2026-12-21=2.7935; ECB CISS last 2026-12-18=0.0147; leading charts redrawn in the 21 Dec 2026 update"
   },
   "energy_trigger": {
     "fired": false,
-    "status": "No energy trigger (FRED Brent Europe spot unchanged at USD 83.33/bbl as of 15 Dec 2026 vs 18 Dec reference USD 83.33/bbl; 0.0% derived)."
+    "status": "No morning energy trigger (FRED Brent Europe spot unchanged at USD 83.33/bbl as of 15 Dec 2026 vs 18 Dec reference USD 83.33/bbl; 0.0% derived)."
   },
-  "nowcast_as_of": "2026-12-22T06:40:00+01:00",
-  "nowcast_as_of_display": "22 Dec 2026, 06:40 Europe/Zurich",
+  "nowcast_as_of": "2026-12-23T06:40:00+01:00",
+  "nowcast_as_of_display": "23 Dec 2026, 06:40 Europe/Zurich",
   "nowcast_as_of_source": "desk_run",
   "gdp_tracker_as_of": "2026-12-11",
   "gdp_tracker_as_of_display": "11 Dec 2026",
