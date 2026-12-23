@@ -1061,7 +1061,7 @@ th.l,td.l{text-align:left}
 }
 '''
 NAV_CSS = r'''#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}#sitenav a:hover{background:#1e293b}#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}'''
-SITENAV = '<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a><a href="/inflation-nowcast/spx-gex/" class="active" aria-current="page">SPX GEX</a></nav>'
+SITENAV = '<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a><a href="/inflation-nowcast/spx-gex/" class="active" aria-current="page">SPX GEX</a><a href="/inflation-nowcast/fx-1m/">FX 1M Setup</a></nav>'
 EXTRA_CSS = """
 .svgchart{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff}
 .cj{border:1px solid var(--border);border-top:5px solid var(--navy);border-radius:14px;background:var(--surface);padding:18px 20px;box-shadow:var(--shadow)}
@@ -1468,7 +1468,7 @@ def sanity_checks(out_dir: Path, res):
         if needle not in h:
             raise SystemExit(f"Sanity check failed: index.html missing {needle!r}")
     nav = re.search(r'<nav id="sitenav".*?</nav>', h, re.S).group(0)
-    if len(re.findall(r"<a ", nav)) != 10:
+    if len(re.findall(r"<a ", nav)) != 11:
         raise SystemExit("Sanity check failed: sitenav link count")
     if len(re.findall(r"<svg", h)) != 7:
         raise SystemExit("Sanity check failed: expected 7 inline SVGs")

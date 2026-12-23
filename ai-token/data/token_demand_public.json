@@ -1,6 +1,6 @@
 {
  "feed": "token_demand",
- "as_of": "2026-12-22T06:08:00+01:00",
+ "as_of": "2026-12-23T06:01:00+01:00",
  "timezone": "Europe/Zurich",
  "readings": [
   {
@@ -16,42 +16,42 @@
   {
    "id": "openrouter_partial_week",
    "label": "OpenRouter week of 21 Dec (partial)",
-   "value": 44.2,
+   "value": 90.5,
    "unit": "trillion tokens",
    "quality": "(d)",
    "wow_pct": null,
    "g4_pct": null,
-   "as_of": "2026-12-22T05:56:39+01:00"
+   "as_of": "2026-12-23T05:51:38+01:00"
   },
   {
    "id": "openrouter_trailing7d",
-   "label": "OpenRouter 7 days to 21 Dec",
-   "value": 307.3,
+   "label": "OpenRouter 7 days to 22 Dec",
+   "value": 307.4,
    "unit": "trillion tokens",
    "quality": "(d)",
    "wow_pct": null,
    "g4_pct": null,
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-22"
   },
   {
    "id": "openrouter_deepseek_share",
    "label": "DeepSeek share of OpenRouter 7-day tokens",
-   "value": 59.1,
+   "value": 61.0,
    "unit": "%",
    "quality": "(d)",
    "wow_pct": null,
    "g4_pct": null,
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-22"
   },
   {
    "id": "openrouter_frontier_trio_share",
    "label": "Anthropic + OpenAI + Google share of OpenRouter 7-day tokens",
-   "value": 15.3,
+   "value": 15.0,
    "unit": "%",
    "quality": "(d)",
    "wow_pct": null,
    "g4_pct": null,
-   "as_of": "2026-12-21"
+   "as_of": "2026-12-22"
   },
   {
    "id": "portkey_week",
@@ -129,7 +129,7 @@
    "id": 1,
    "title": "Volume stall",
    "status": "Watch",
-   "text": "The complete week of 14 Dec was 307.8T, +24.7% WoW and +46.8% over four weeks (d, latest vintage, earlier complete weeks unchanged since 18 Dec), a new weekly high above the 248.7T week of 23 Nov. The 7 days to 21 Dec are 307.3T (d); this overlaps the window to 20 Dec (307.8T) on six days, so it is not a window-over-window change. The partial week of 21 Dec (44.2T) is not a reading. Spend unpublished since the 7 days to 10 Oct. Watch: volume accelerating, no stall."
+   "text": "The complete week of 14 Dec was 307.8T, +24.7% WoW and +46.8% over four weeks (d, latest vintage, earlier complete weeks unchanged since 18 Dec), a new weekly high above the 248.7T week of 23 Nov. The 7 days to 22 Dec are 307.4T (d); this overlaps the window to 21 Dec (307.3T) on six days, so it is not a window-over-window change. The partial week of 21 Dec (90.5T) is not a reading. Spend unpublished since the 7 days to 10 Oct. Watch: volume accelerating, no stall."
   },
   {
    "id": 2,
@@ -147,7 +147,7 @@
    "id": 4,
    "title": "Cheap / open-weight share",
    "status": "Flag",
-   "text": "DeepSeek 59.1% of OpenRouter 7-day tokens to 21 Dec (57.8% to 20 Dec); Tencent 2.2%; frontier trio 15.3% (d). Contrary: Anthropic 56.5% of Ramp Tokenomics spend, week to 18 Dec (V, fetched 22 Dec)."
+   "text": "DeepSeek 61.0% of OpenRouter 7-day tokens to 22 Dec (59.1% to 21 Dec); Tencent 2.2%; frontier trio 15.0% (d). Contrary: Anthropic 56.5% of Ramp Tokenomics spend, week to 18 Dec (V, fetched 22 Dec)."
   },
   {
    "id": 5,
@@ -168,7 +168,7 @@
    "text": "CoreWeave backlog $132.5bn at 30 Sep (V, IR 10 Nov) versus $104bn in June (U, CNBC), +27.4% (d; 132.5/104 − 1). 2026 capex guide $37–39bn (V, same IR). CFO: no new parent-level unsecured debt at current yields through 2027 (U, CNBC). Anthropic is buying 1.7 GW of gas generators for $3.4bn (U, Fortune citing the FT; FT not fetched)."
   }
  ],
- "bottom_line": "View: OpenRouter's complete week of 14 Dec is 307.8T (d), +24.7% vs the week of 7 Dec (246.8T) and +46.8% over four weeks, a new weekly high above the 248.7T week of 23 Nov (latest vintage; earlier complete weeks unchanged since the 18 Dec revision). The 7 days to 21 Dec are 307.3T (d), with DeepSeek at 59.1% and the frontier trio at 15.3%. Ramp's Tokenomics table (V, fetched 22 Dec) shows week to 18 Dec volume +10.4% vs spend +0.6% against 20 Nov, blended price $0.40/M (-12.1%): spend again lags volume, after roughly keeping pace in the prior vintage (week to 11 Dec; vintages are not a time series). Ornn H100 rental $3.13/GPU-hour on 28 Nov (d, vendor data, not refreshed here). CoreWeave backlog $132.5bn (V, IR 10 Nov). View: token volume still supports the capex trajectory; financing terms, not demand, remain the binding transmission risk.",
+ "bottom_line": "View: OpenRouter's complete week of 14 Dec is 307.8T (d), +24.7% vs the week of 7 Dec (246.8T) and +46.8% over four weeks, a new weekly high above the 248.7T week of 23 Nov (latest vintage; earlier complete weeks unchanged since the 18 Dec revision). The 7 days to 22 Dec are 307.4T (d), with DeepSeek at 61.0% and the frontier trio at 15.0%. Ramp's Tokenomics table (V, fetched 22 Dec) shows week to 18 Dec volume +10.4% vs spend +0.6% against 20 Nov, blended price $0.40/M (-12.1%): spend again lags volume, after roughly keeping pace in the prior vintage (week to 11 Dec; vintages are not a time series). Ornn H100 rental $3.13/GPU-hour on 28 Nov (d, vendor data, not refreshed here). CoreWeave backlog $132.5bn (V, IR 10 Nov). View: token volume still supports the capex trajectory; financing terms, not demand, remain the binding transmission risk.",
  "series": {
   "openrouter_weekly": {
    "quality": "(d)",
@@ -659,53 +659,54 @@
   "17 Dec refresh (d): OpenRouter weekly chart (cachedAt 2026-12-17T05:43:18+01:00) and 7-day models endpoint fetched live on 17 Dec. No new complete week: the week of 7 Dec remains 250.0T. The partial week of 14 Dec (145.8T) is not a reading. The 7-day window to 16 Dec (280.2T) overlaps the window to 15 Dec on six days. Ramp AI Index fetched 17 Dec: Tokenomics table now week to 11 Dec vs 13 Nov (latest vintage only), adoption series extended to Nov 2026 (Oct/Nov from the current page; earlier months kept from the 18 Oct vintage, about 0.1 pp higher). Ramp spend-per-employee series not updated: the current page no longer publishes p90 and its history differs from the stored 18 Oct vintage, so it is not spliced. npm, Portkey, Vercel and Ornn not re-fetched.",
   "18 Dec refresh (d): OpenRouter weekly chart (cachedAt 2026-12-18T05:37:48+01:00) and 7-day models endpoint fetched live on 18 Dec. OpenRouter revised the weekly chart: the \"Others\" bucket is about 3.0-3.5T lower in each week from mid-Aug to the week of 7 Dec, so complete weeks of 2 Nov to 7 Dec are re-based to this latest vintage (week of 7 Dec 246.8T, previously 250.0T); weeks before 2 Nov stay on older vintages and are not spliced. No new complete week. The partial week of 14 Dec (202.7T) is not a reading. The 7-day window to 17 Dec (297.5T) overlaps the window to 16 Dec on six days. Ramp AI Index fetched 18 Dec: Tokenomics table and adoption unchanged versus 17 Dec. npm, Portkey, Vercel and Ornn not re-fetched.",
   "21 Dec refresh (d): OpenRouter weekly chart (cachedAt 2026-12-21T06:06:06+01:00) and 7-day models endpoint fetched live on 21 Dec. New complete week: 14 Dec at 307.8T (d). Complete weeks of 2 Nov to 7 Dec unchanged versus the 18 Dec vintage. The partial week of 21 Dec (6.2T, early hours) is not a reading. The 7-day window to 20 Dec (307.8T) is the same calendar week as the complete week of 14 Dec and overlaps the window to 17 Dec on four days. npm windows 7-12 Dec and 14-19 Dec added from the npm downloads API fetched 21 Dec (d; includes CI installs). Ramp AI Index fetched 21 Dec: Tokenomics table unchanged (week to 11 Dec vs 13 Nov). Portkey, Vercel and Ornn not re-fetched; the Vercel team-preference series in this feed still ends 29 Oct.",
-  "22 Dec refresh (d): OpenRouter weekly chart (cachedAt 2026-12-22T05:56:39+01:00) and 7-day models endpoint fetched live on 22 Dec. No new complete week: the week of 14 Dec remains 307.8T (d). Complete weeks of 2 Nov to 7 Dec unchanged versus the 21 Dec vintage. The partial week of 21 Dec (44.2T, 21 Dec plus early hours of 22 Dec) is not a reading. The 7-day window to 21 Dec (307.3T) overlaps the window to 20 Dec on six days, so no window-over-window comparison is made. Ramp AI Index fetched 22 Dec: new Tokenomics vintage, week to 18 Dec vs 20 Nov (V); adoption still ends Nov 2026. Portkey, Vercel, npm and Ornn not re-fetched; the Vercel team-preference series in this feed still ends 29 Oct."
+  "22 Dec refresh (d): OpenRouter weekly chart (cachedAt 2026-12-22T05:56:39+01:00) and 7-day models endpoint fetched live on 22 Dec. No new complete week: the week of 14 Dec remains 307.8T (d). Complete weeks of 2 Nov to 7 Dec unchanged versus the 21 Dec vintage. The partial week of 21 Dec (44.2T, 21 Dec plus early hours of 22 Dec) is not a reading. The 7-day window to 21 Dec (307.3T) overlaps the window to 20 Dec on six days, so no window-over-window comparison is made. Ramp AI Index fetched 22 Dec: new Tokenomics vintage, week to 18 Dec vs 20 Nov (V); adoption still ends Nov 2026. Portkey, Vercel, npm and Ornn not re-fetched; the Vercel team-preference series in this feed still ends 29 Oct.",
+  "23 Dec refresh (d): OpenRouter weekly chart (cachedAt 2026-12-23T05:51:38+01:00) and 7-day models endpoint fetched live on 23 Dec. No new complete week; complete weeks of 2 Nov to 14 Dec unchanged versus the 22 Dec vintage. The partial week of 21 Dec (90.5T, 21-22 Dec plus early hours of 23 Dec) is not a reading. The 7-day window to 22 Dec (307.4T) overlaps the window to 21 Dec on six days, so no window-over-window comparison is made. Ramp AI Index fetched 23 Dec: page text unchanged versus 22 Dec. Portkey, Vercel, npm and Ornn not re-fetched."
  ],
  "author_share_7d": {
-  "window_end": "2026-12-21",
+  "window_end": "2026-12-22",
   "quality": "(d)",
   "top": [
    {
     "author": "deepseek",
-    "share": 59.145293567127226
+    "share": 61.00612586846603
    },
    {
     "author": "openai",
-    "share": 6.423325003795412
+    "share": 6.274755164046186
    },
    {
     "author": "anthropic",
-    "share": 5.612064984385356
+    "share": 5.488104857406144
    },
    {
     "author": "z-ai",
-    "share": 4.943987262254406
-   },
-   {
-    "author": "meta",
-    "share": 3.8468767961416255
+    "share": 4.6756047359308655
    },
    {
     "author": "google",
-    "share": 3.2742816477344627
+    "share": 3.2745749155493975
+   },
+   {
+    "author": "meta",
+    "share": 2.6392609588935483
    },
    {
     "author": "typesafe",
-    "share": 2.7909478807751875
+    "share": 2.633971127469234
    },
    {
     "author": "nvidia",
-    "share": 2.446452677957106
+    "share": 2.4741186290950283
    },
    {
     "author": "tencent",
-    "share": 2.2132250535876454
+    "share": 2.2081071139579755
    },
    {
     "author": "moonshotai",
-    "share": 1.7588789707532386
+    "share": 1.7228067659388306
    }
   ],
-  "others": 7.54
+  "others": 7.6
  }
 }

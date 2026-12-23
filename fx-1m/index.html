@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FX 1M Setup · G10 Carry</title>
+<style>
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --surface-2:#f9fafc; --border:#e2e7ee; --border-strong:#cfd7e2;
+  --text:#0f1c30; --text-2:#56657c; --text-3:#8391a6; --grid:#e8ecf2;
+  --navy:#14305a; --navy-ink:#ffffff; --accent:#2f5d9e;
+  --green:#2e8b5a; --green-bg:#e7f4ec; --red:#c4514c; --red-bg:#fbebea; --amber:#a9741a; --amber-bg:#fdf2d9; --neutral-bg:#eef1f5;
+  --shadow:0 1px 2px rgba(15,28,48,.04);
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0a111e; --surface:#111a2b; --surface-2:#0e1626; --border:#223149; --border-strong:#2f4262;
+  --text:#e5ebf4; --text-2:#9aabc3; --text-3:#6f819b; --grid:#1d2a40;
+  --navy:#3d6cb3; --navy-ink:#ffffff; --accent:#7ba5e6;
+  --green:#4cc08a; --green-bg:#12301f; --red:#ec7b76; --red-bg:#3a1a1a; --amber:#e3b25a; --amber-bg:#33280f; --neutral-bg:#18233a;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}
+#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}
+#sitenav a:hover{background:#1e293b}
+#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header.top{position:sticky;top:44px;z-index:20;background:var(--surface);border-bottom:1px solid var(--border)}
+.top-inner{display:flex;align-items:center;gap:20px;padding:14px 28px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+.brand{flex:1 1 260px;min-width:200px}
+.brand h1{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+.brand .sub{color:var(--text-2);font-size:12.5px;margin-top:2px}
+.meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--text-2);font-size:12.5px}
+.meta .lbl{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.meta .val{color:var(--text);font-weight:550}
+.actions{margin-left:auto}
+.btn-ghost{background:transparent;border:1px solid var(--border-strong);color:var(--text);border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.btn-ghost:hover{background:var(--surface-2)}
+.banner{margin:0;padding:10px 28px;font-size:13px;line-height:1.45;border-bottom:1px solid var(--border)}
+.banner.warn{background:var(--amber-bg);color:var(--text);border-bottom-color:var(--amber)}
+main{padding:8px 0 32px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 12px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.sec-head .hint{color:var(--text-3);font-size:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .l{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.kpi .v{display:block;font-size:24px;font-weight:650;margin-top:4px;letter-spacing:-.02em}
+.kpi .s{display:block;font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.4}
+.gate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gate .g{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.gate .k{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.gate .v{display:block;font-size:17px;font-weight:650;margin-top:4px}
+.gate .d{display:block;font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.45}
+.gate .pending{border-style:dashed}
+.callout{border-radius:12px;padding:14px 16px;border:1px solid var(--border);margin:12px 0 0}
+.callout.green{background:var(--green-bg);border-color:transparent}
+.callout.amber{background:var(--amber-bg);border-color:transparent}
+.callout b.t{display:block;font-size:15px;margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rules{margin:0;padding-left:18px;font-size:13px}
+.rules li{margin:0 0 6px;line-height:1.5}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+.bt-tbl th,.bt-tbl td{padding:7px 5px;font-size:12px}
+.bt-tbl th{white-space:normal;vertical-align:bottom;line-height:1.25}
+th{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;border-bottom:1px solid var(--border-strong)}
+th.l,td.l{text-align:left}
+td.l br{line-height:1.2}
+tr.tot td{border-top:1px solid var(--border-strong);font-weight:650;background:var(--surface-2)}
+tr.grp td{border-top:1px solid var(--border-strong)}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:650}
+.tag.ok{background:var(--green-bg);color:var(--green)}
+.tag.bad{background:var(--red-bg);color:var(--red)}
+.tag.mix{background:var(--amber-bg);color:var(--amber)}
+.tag.neu{background:var(--neutral-bg);color:var(--text-2)}
+td.pos{color:var(--green)} td.neg{color:var(--red)}
+.note{font-size:12px;color:var(--text-2);margin:8px 0 0;line-height:1.5}
+.chartwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chartsvg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff}
+.chartsvg .ax{font:11px var(--font);fill:#56657c}
+.chartsvg .era{font:600 10.5px var(--font);fill:#56657c}
+.chartsvg .sub{font:600 12px var(--font);fill:#0f1c30}
+.chartsvg .call{font:650 12px var(--font)}
+.chartsvg .rowlab{font:600 12.5px var(--font);fill:#0f1c30}
+.chartsvg .val{font:600 11.5px var(--font);fill:#0f1c30}
+.chartsvg .valsm{font:500 10px var(--font);fill:#0f1c30}
+.btstrip{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(5,minmax(0,auto)) auto;gap:14px;align-items:center;margin-top:14px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:12px;box-shadow:var(--shadow);text-decoration:none;color:var(--text)}
+.btstrip:hover{border-color:var(--border-strong);border-left-color:var(--navy)}
+.bt-title{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.bt-title small{display:block;font-size:12px;font-weight:500;color:var(--text-2);margin-top:2px}
+.bt-item .l{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.bt-item .v{display:block;font-size:16px;font-weight:650;margin-top:2px;line-height:1.3;white-space:nowrap}
+.bt-item .l{line-height:1.35}
+.bt-item small{font-size:12px;font-weight:550;color:var(--text-2)}
+.bt-jump{font-size:12.5px;font-weight:650;color:var(--accent);white-space:nowrap}
+.bt-head h2{font-size:19px}
+#backtest{scroll-margin-top:96px;display:block}
+.kpi .v small{font-size:16px;font-weight:600;color:var(--text-2)}
+.assume{border-left:4px solid var(--accent)}
+.swipe{display:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin:8px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px}
+.cap{font-size:12px;color:var(--text-2);margin:8px 0 0}
+footer{padding:0 0 40px}
+.caveat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow)}
+.caveat h2{margin:0 0 8px;font-size:15px}
+.caveat ul{margin:0;padding:0 0 0 18px}
+.caveat li{margin:0 0 6px;font-size:12.5px;line-height:1.5}
+.fine{margin:10px 0 0;font-size:11.5px;color:var(--text-3)}
+.d{font-size:11px;font-weight:650;color:var(--text-3);margin-left:2px}
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gate{grid-template-columns:minmax(0,1fr)}
+  .btstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bt-title{grid-column:1 / -1}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .wrap,.top-inner{padding-left:16px;padding-right:16px}
+  .banner{padding:10px 16px}
+}
+@media (max-width:560px){
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .kpi .v{font-size:21px}
+  .brand h1{font-size:19px}
+  header.top{position:static}
+  .top-inner{padding:10px 16px;gap:10px}
+  .brand .sub{display:none}
+  .meta{gap:10px;width:100%}
+  .actions{margin-left:0}
+  .card{padding:14px}
+  .btstrip{grid-template-columns:minmax(0,1fr);gap:10px}
+  .chartsvg{min-width:720px}
+  .swipe{display:block;font-size:11.5px;color:var(--text-3);margin:0 0 6px}
+}
+</style>
+</head>
+<body>
+<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a><a href="/inflation-nowcast/spx-gex/">SPX GEX</a><a href="/inflation-nowcast/fx-1m/" class="active" aria-current="page">FX 1M Setup</a></nav>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>FX 1M Setup</h1>
+      <div class="sub">G10 carry, 30-day roll · 2-Pair Sticky · core sleeve CIO-A1 + drawdown-capped sleeve CIO-B2 · research only</div>
+    </div>
+    <div class="meta">
+      <div><span class="lbl">As of</span><span class="val">Tue 22 Dec 2026</span></div>
+      <div><span class="lbl">Next 30-day roll</span><span class="val">Thu 21 Jan 2027</span></div>
+      <div><span class="lbl">Minimum hold</span><span class="val">30 calendar days</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="themeBtn" type="button" aria-label="Toggle dark mode">◐ <span id="themeLbl">Dark</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="sec-head"><h2>1 · Core judgement (1M setup)</h2><span class="hint">Regime gate · active portfolio · illustrative sizing</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="l">Active carry basket</span><span class="v">Long AUD &amp; NOK</span><span class="s">Funded in JPY &amp; CHF · 2 pairs, 50% each</span></div>
+    <div class="kpi"><span class="l">2-Pair Sticky · CIO-A1</span><span class="v">100.0% gross</span><span class="s">LONG AUD/JPY + LONG NOK/CHF · 50.0% per leg · carry +3.93% p.a. (d)</span></div>
+    <div class="kpi"><span class="l">2-Pair Sticky · CIO-B2</span><span class="v">86.7% gross</span><span class="s">43.34% per leg · scale 0.8668x (d) · fresh-start launch sizing (22 Dec 2026) · carry +3.40% p.a. (d)</span></div>
+    <div class="kpi"><span class="l">Next roll</span><span class="v">Thu 21 Jan 2027</span><span class="s">Earliest change allowed by the 30-calendar-day minimum hold</span></div>
+  </div>
+
+
+  <a class="btstrip" href="#backtest" aria-label="Jump to the 18-year backtest section">
+    <span class="bt-title">18-Year Backtest (2009–2026)<small>2-Pair Sticky · CIO-A1 &amp; CIO-B2 · net of costs</small></span>
+    <span class="bt-item"><span class="l">Full ann. return,<br>net 10 bp</span><span class="v">6.23% <small>A1</small><br>3.39% <small>B2</small></span></span>
+    <span class="bt-item"><span class="l">Full Sharpe,<br>net 10 bp</span><span class="v">0.672 <small>A1</small><br>0.578 <small>B2</small></span></span>
+    <span class="bt-item"><span class="l">Holdout 2022–2026<br>Sharpe, net 10 bp</span><span class="v">0.721 <small>A1</small><br>0.676 <small>B2</small></span></span>
+    <span class="bt-item"><span class="l">Full max<br>drawdown</span><span class="v">−16.8% <small>A1</small><br>−13.6% <small>B2</small></span></span>
+    <span class="bt-item"><span class="l">Order tickets<br>per year</span><span class="v">3.55 <small>A1</small><br>8.44 <small>B2</small></span></span>
+    <span class="bt-jump">See full backtest ↓</span>
+  </a>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Current regime &amp; sizing gate</h3>
+    <div class="gate">
+      <div class="g"><span class="k">VIX / VIX3M term structure</span><span class="v">Contango / Normal (non-inverted)</span><span class="d">Derived zone only, as of 21 Dec 2026 (non-inverted since 11 Dec 2026). No stress flag from the volatility curve.</span></div>
+      <div class="g"><span class="k">Fear &amp; Greed 2-of-3 carry filter</span><span class="v">0 of 3 alarms active</span><span class="d">As of 21 Dec 2026: composite 41.5 (Fear; alarm ≤ 25), VIX curve not inverted, global USD breadth below the +88 alarm. No stress alarm.</span></div>
+      <div class="g pending"><span class="k">3-state carry regime indicator</span><span class="v">Not yet active</span><span class="d">Carry-Friendly / Neutral / Stress is scheduled to plug in here once walk-forward validation completes. Until then sizing follows the CIO-A1 / CIO-B2 rules only.</span></div>
+    </div>
+    <div class="callout green"><b class="t">Gate: open · full model exposure</b>No active stress alarm on 21 Dec 2026. CIO-A1 runs at 100% gross; CIO-B2 at 86.7% gross (d), fresh-start launch sizing (22 Dec 2026), because the 60-day basket volatility (6.92% p.a.) is above its 6% target.</div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Active 1M portfolio · 2-Pair Sticky · Tue 22 Dec 2026</h3>
+    <p class="swipe">Swipe the table sideways for carry, momentum and weights.</p>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th class="l">Leg</th><th>Spot</th><th>1M forward</th><th>Carry diff. p.a.</th><th>1M mom. (21d)</th><th>3M mom. (63d)</th><th>Momentum</th><th>CIO-A1 wt</th><th>CIO-B2 wt (d)</th></tr></thead>
+      <tbody>
+<tr><td class="l"><b>LONG AUD/JPY</b></td><td>104.801 <span class="d">(d)</span></td><td>104.509 <span class="d">(d)</span></td><td>+3.35%</td><td class="neg">−0.42%</td><td class="neg">−5.02%</td><td><span class="tag bad">Not confirmed</span></td><td>50.0%</td><td>43.34%</td></tr>
+<tr><td class="l"><b>LONG NOK/CHF</b></td><td>0.08696 <span class="d">(d)</span></td><td>0.08663 <span class="d">(d)</span></td><td>+4.50%</td><td class="pos">+1.19%</td><td class="pos">+1.05%</td><td><span class="tag ok">Confirmed</span></td><td>50.0%</td><td>43.34%</td></tr>
+<tr class="tot"><td class="l"><b>Total (2 legs)</b></td><td></td><td></td><td>+3.93% (A1) · +3.40% (B2)</td><td></td><td></td><td></td><td>100.0%</td><td>86.7%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Spot and 1M forward are derived (d): crosses are built from public USD legs; the 1M forward is a covered-interest-parity proxy from policy rates (30/360), not a dealer quote. Momentum = trailing total return (spot + CIP carry) over 21 and 63 trading days to 22 Dec 2026. Confirmed = both positive; Mixed = one positive; Not confirmed = both negative. Momentum is shown as confirmation only; it does not change the carry selection.</p>
+    <p class="note"><b>Pairing:</b> the primary 2-Pair Sticky legs are LONG AUD/JPY and LONG NOK/CHF. The alternative non-overlapping pairing, AUD/CHF + NOK/JPY, has identical currency exposure (Long AUD &amp; NOK, Funded in JPY &amp; CHF) and the same +3.93% p.a. carry. AUD/JPY + NOK/CHF is preferred for liquidity in the European and Swiss markets.</p>
+    <p class="note"><b>Read-through:</b> carry favours both legs, but momentum confirms only NOK/CHF on both horizons; AUD/JPY is negative on both. The USD has firmed against most G10 currencies over 1M and 3M, which weighs on the AUD and NOK legs.</p>
+    <p class="note">CIO-B2 scale = clip(6% / 6.92%, 0.25x, 1.00x) = 0.8668x (d): <b>fresh-start launch sizing (22 Dec 2026)</b>, next 30-day roll Thu 21 Jan 2027. A book continued from the backtest's last historical roll (11 Dec 2026, backtest-continued scale 0.9164x (d) = 45.82% per leg, next roll Mon 11 Jan 2027) would keep that scale, because the gap to the target is inside the 0.15 deadband; that continuation is reference only and is not the launch basis.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Illustrative sizing ticket · CHF 50’000 reference capital (d)</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th class="l">Leg</th><th>CIO-A1 notional</th><th>CIO-A1 wt</th><th>CIO-B2 notional</th><th>CIO-B2 wt (d)</th></tr></thead>
+      <tbody>
+<tr><td class="l"><b>LONG AUD/JPY</b></td><td>CHF 25’000</td><td>50.0%</td><td>CHF 21’670</td><td>43.34%</td></tr>
+<tr><td class="l"><b>LONG NOK/CHF</b></td><td>CHF 25’000</td><td>50.0%</td><td>CHF 21’670</td><td>43.34%</td></tr>
+<tr class="tot"><td class="l"><b>Gross exposure</b></td><td>CHF 50’000</td><td>100.0%</td><td>CHF 43’340</td><td>86.7%</td></tr>
+<tr><td class="l">Cash buffer</td><td>CHF 0</td><td>0.0%</td><td>CHF 6’660</td><td>13.3%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note"><b>Illustrative model sizing only. Opinion, not investment advice.</b> Notionals are in the reference currency of the illustration; each leg is long the first currency and short the second. Entry 22 Dec 2026; earliest change Thu 21 Jan 2027.</p>
+  </div>
+
+  <div class="sec-head"><h2>2 · 1M dual-sleeve breakdown</h2><span class="hint">CIO-A1 core carry · CIO-B2 drawdown-capped carry</span></div>
+  <div class="two">
+    <div class="card">
+      <h3>CIO-A1 · Core 30-day carry</h3>
+      <ul class="rules">
+        <li>Rank the 10 G10 currencies by central-bank policy rate.</li>
+        <li>Long the top 2, short the bottom 2, held as two non-overlapping pairs, 50% each, 100% gross.</li>
+        <li><b>Sticky pairing:</b> a pair keeps its funding currency while both currencies stay in the basket; only a currency that drops out is replaced. This avoids re-pairing trades when the internal rank order swaps.</li>
+        <li>Roll every ≥ 30 calendar days (first FX day on or after day 30); positions change only on a roll date.</li>
+        <li>Return = spot + carry accrued on calendar days (ACT/360) at policy rates fixed on the roll date.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>CIO-B2 · Drawdown-capped carry</h3>
+      <ul class="rules">
+        <li>Same two sticky pairs and 30-day roll as CIO-A1.</li>
+        <li>Scale = 6% target ÷ 60-day annualised basket volatility, floored at 0.25x and capped at 1.00x.</li>
+        <li>Resize only on a roll date, and only if the target scale moves by ≥ 0.15 from the current scale (or legs change).</li>
+        <li>Uninvested part stays in cash; lower volatility and drawdowns, lower return.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>G10 policy-rate &amp; carry ranking · 22 Dec 2026</h3>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th class="l">Rank</th><th class="l">Currency</th><th>Policy rate</th><th class="l">Role</th><th>1M vs USD</th><th>3M vs USD</th></tr></thead>
+      <tbody>
+<tr><td class="l">1</td><td class="l"><b>AUD</b></td><td>4.85%</td><td class="l"><span class="tag ok">Long</span></td><td class="neg">−2.26%</td><td class="neg">−7.26%</td></tr>
+<tr><td class="l">2</td><td class="l"><b>NOK</b></td><td>4.50%</td><td class="l"><span class="tag ok">Long</span></td><td class="neg">−2.08%</td><td class="neg">−4.33%</td></tr>
+<tr><td class="l">3</td><td class="l"><b>USD</b></td><td>4.25%</td><td class="l"><span class="tag neu">Neutral</span></td><td class="">+0.00%</td><td class="">+0.00%</td></tr>
+<tr><td class="l">4</td><td class="l"><b>GBP</b></td><td>4.00%</td><td class="l"><span class="tag neu">Neutral</span></td><td class="neg">−2.55%</td><td class="neg">−3.42%</td></tr>
+<tr><td class="l">5</td><td class="l"><b>NZD</b></td><td>3.00%</td><td class="l"><span class="tag neu">Neutral</span></td><td class="neg">−2.10%</td><td class="neg">−5.41%</td></tr>
+<tr><td class="l">6</td><td class="l"><b>CAD</b></td><td>2.75%</td><td class="l"><span class="tag neu">Neutral</span></td><td class="neg">−0.29%</td><td class="neg">−1.88%</td></tr>
+<tr><td class="l">7</td><td class="l"><b>EUR</b></td><td>2.50%</td><td class="l"><span class="tag neu">Neutral</span></td><td class="neg">−2.71%</td><td class="neg">−6.37%</td></tr>
+<tr><td class="l">8</td><td class="l"><b>SEK</b></td><td>2.00%</td><td class="l"><span class="tag neu">Neutral</span></td><td class="neg">−2.85%</td><td class="neg">−6.00%</td></tr>
+<tr><td class="l">9</td><td class="l"><b>JPY</b></td><td>1.50%</td><td class="l"><span class="tag bad">Funding</span></td><td class="neg">−1.86%</td><td class="neg">−2.36%</td></tr>
+<tr><td class="l">10</td><td class="l"><b>CHF</b></td><td>0.00%</td><td class="l"><span class="tag bad">Funding</span></td><td class="neg">−3.23%</td><td class="neg">−5.32%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Policy rates from central banks / BIS policy-rate data, with the latest decisions through 22 Dec 2026. 1M / 3M vs USD = trailing total return (spot + CIP carry) over 21 / 63 trading days; USD vs USD = 0.</p>
+  </div>
+
+  <section id="backtest" aria-labelledby="hBacktest">
+  <div class="sec-head bt-head"><h2 id="hBacktest">3 · 18-Year Backtest (2009–2026) — 2-Pair Sticky CIO-A1 &amp; CIO-B2</h2><span class="hint">2 Jan 2009 – 18 Dec 2026 · net of 5 bp / 10 bp round-trip costs · ≥ 30-day minimum hold</span></div>
+  <div class="kpis">
+    <div class="kpi"><span class="l">Full Sharpe, net 5 bp / 10 bp (d)</span><span class="v" style="font-size:20px;white-space:nowrap">0.68 <small>A1</small> / 0.59 <small>B2</small></span><span class="s">Net 10 bp: A1 0.672 · B2 0.578</span></div>
+    <div class="kpi"><span class="l">Full max drawdown (weekly / daily) (d)</span><span class="v" style="font-size:20px;white-space:nowrap">−16.76% <small>A1</small> / −13.61% <small>B2</small></span><span class="s">Daily basis: A1 −17.39% · B2 −14.26%</span></div>
+    <div class="kpi"><span class="l">Holdout 2022–2026 Sharpe, net 5 bp (d)</span><span class="v" style="font-size:20px;white-space:nowrap">0.73 <small>A1</small> / 0.69 <small>B2</small></span><span class="s">Net 10 bp: A1 0.721 · B2 0.676</span></div>
+    <div class="kpi"><span class="l">Full ann. return, net 10 bp (d)</span><span class="v" style="font-size:20px;white-space:nowrap">6.23% <small>A1</small> / 3.39% <small>B2</small></span><span class="s">Tickets/yr: A1 3.55 · B2 8.44</span></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Cumulative performance &amp; drawdown · 2009–2026</h3>
+    <p class="swipe">Swipe sideways to see the full chart.</p>
+    <div class="chartwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="sv1t sv1d" class="chartsvg">
+<title id="sv1t">Cumulative performance and drawdown, 2-Pair Sticky A1 and B2, 2009 to 2026</title>
+<desc id="sv1d">Weekly net-of-5-basis-point equity curves on a log scale and underwater drawdowns, with four shaded rate eras.</desc>
+<rect x="0" y="0" width="1000" height="560" fill="#ffffff"/>
+<rect x="64.0" y="34" width="305.5" height="296" fill="#eef3fa"/>
+<rect x="64.0" y="372" width="305.5" height="148" fill="#eef3fa"/>
+<text x="216.8" y="10" text-anchor="middle" class="era">Post-GFC ZIRP</text>
+<text x="216.8" y="23" text-anchor="middle" class="era">2009–2015</text>
+<rect x="369.7" y="34" width="182.3" height="296" fill="#f3f6f2"/>
+<rect x="369.7" y="372" width="182.3" height="148" fill="#f3f6f2"/>
+<text x="460.8" y="10" text-anchor="middle" class="era">Pre-COVID</text>
+<text x="460.8" y="23" text-anchor="middle" class="era">ZIRP/NIRP</text>
+<rect x="552.1" y="34" width="87.5" height="296" fill="#fdf4e3"/>
+<rect x="552.1" y="372" width="87.5" height="148" fill="#fdf4e3"/>
+<text x="595.9" y="10" text-anchor="middle" class="era">COVID +</text>
+<text x="595.9" y="23" text-anchor="middle" class="era">ZIRP 2.0</text>
+<rect x="639.7" y="34" width="210.3" height="296" fill="#f7f1f6"/>
+<rect x="639.7" y="372" width="210.3" height="148" fill="#f7f1f6"/>
+<text x="744.9" y="10" text-anchor="middle" class="era">Higher-rate era</text>
+<text x="744.9" y="23" text-anchor="middle" class="era">Mar 2022–Dec 2026</text>
+<line x1="64" x2="850" y1="287.0" y2="287.0" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="291.0" text-anchor="end" class="ax">1.00x</text>
+<line x1="64" x2="850" y1="240.5" y2="240.5" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="244.5" text-anchor="end" class="ax">1.25x</text>
+<line x1="64" x2="850" y1="202.5" y2="202.5" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="206.5" text-anchor="end" class="ax">1.50x</text>
+<line x1="64" x2="850" y1="170.3" y2="170.3" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="174.3" text-anchor="end" class="ax">1.75x</text>
+<line x1="64" x2="850" y1="142.4" y2="142.4" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="146.4" text-anchor="end" class="ax">2.00x</text>
+<line x1="64" x2="850" y1="95.9" y2="95.9" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="99.9" text-anchor="end" class="ax">2.50x</text>
+<line x1="64" x2="850" y1="57.9" y2="57.9" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="61.9" text-anchor="end" class="ax">3.00x</text>
+<line x1="64" x2="850" y1="372.0" y2="372.0" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="376.0" text-anchor="end" class="ax">0%</text>
+<line x1="64" x2="850" y1="409.0" y2="409.0" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="413.0" text-anchor="end" class="ax">−5%</text>
+<line x1="64" x2="850" y1="446.0" y2="446.0" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="450.0" text-anchor="end" class="ax">−10%</text>
+<line x1="64" x2="850" y1="483.0" y2="483.0" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="487.0" text-anchor="end" class="ax">−15%</text>
+<line x1="64" x2="850" y1="520.0" y2="520.0" stroke="#dfe5ee" stroke-width="1"/>
+<text x="56" y="524.0" text-anchor="end" class="ax">−20%</text>
+<line x1="106.8" x2="106.8" y1="520" y2="524" stroke="#8391a6"/>
+<text x="106.8" y="538" text-anchor="middle" class="ax">2010</text>
+<line x1="194.4" x2="194.4" y1="520" y2="524" stroke="#8391a6"/>
+<text x="194.4" y="538" text-anchor="middle" class="ax">2012</text>
+<line x1="282.1" x2="282.1" y1="520" y2="524" stroke="#8391a6"/>
+<text x="282.1" y="538" text-anchor="middle" class="ax">2014</text>
+<line x1="369.7" x2="369.7" y1="520" y2="524" stroke="#8391a6"/>
+<text x="369.7" y="538" text-anchor="middle" class="ax">2016</text>
+<line x1="457.4" x2="457.4" y1="520" y2="524" stroke="#8391a6"/>
+<text x="457.4" y="538" text-anchor="middle" class="ax">2018</text>
+<line x1="544.9" x2="544.9" y1="520" y2="524" stroke="#8391a6"/>
+<text x="544.9" y="538" text-anchor="middle" class="ax">2020</text>
+<line x1="632.6" x2="632.6" y1="520" y2="524" stroke="#8391a6"/>
+<text x="632.6" y="538" text-anchor="middle" class="ax">2022</text>
+<line x1="720.2" x2="720.2" y1="520" y2="524" stroke="#8391a6"/>
+<text x="720.2" y="538" text-anchor="middle" class="ax">2024</text>
+<line x1="807.9" x2="807.9" y1="520" y2="524" stroke="#8391a6"/>
+<text x="807.9" y="538" text-anchor="middle" class="ax">2026</text>
+<polyline points="64.0 287.0 64.0 287.8 64.8 300.8 65.7 309.3 66.5 314.1 67.4 300.8 68.2 305.5 69.0 307.7 69.9 305.8 70.7 304.6 71.6 297.7 72.4 287.9 73.2 282.7 74.1 274.6 74.9 274.8 75.8 277.7 76.6 278.9 77.4 275.5 78.3 265.5 79.1 274.9 80.0 264.0 80.8 257.7 81.6 257.3 82.5 252.4 83.3 255.0 84.2 256.2 85.0 259.0 85.8 265.2 86.7 257.4 87.5 252.8 88.4 249.4 89.2 244.7 90.0 247.3 90.9 246.7 91.7 246.0 92.6 245.0 93.4 243.7 94.2 241.6 95.1 242.2 95.9 242.4 96.8 235.1 97.6 231.5 98.4 227.3 99.3 236.9 100.1 234.1 100.9 229.9 101.8 235.7 102.6 241.1 103.5 234.4 104.3 235.0 105.1 237.8 106.0 238.4 106.8 232.1 107.7 227.4 108.5 229.5 109.3 237.0 110.2 239.5 111.0 244.3 111.9 239.6 112.7 236.2 113.5 239.7 114.4 236.9 115.2 234.9 116.1 233.6 116.9 233.4 117.7 228.7 118.6 227.2 119.4 230.2 120.3 226.5 121.1 225.4 121.9 233.8 122.8 234.0 123.6 247.5 124.5 244.3 125.3 247.3 126.1 241.2 127.0 237.1 127.8 237.4 128.7 246.5 129.5 237.7 130.3 241.1 131.2 234.3 132.0 234.6 132.9 233.4 133.7 237.3 134.5 239.8 135.4 242.3 136.2 237.6 137.1 234.8 137.9 230.9 138.7 230.2 139.6 229.0 140.4 226.0 141.3 224.6 142.1 228.0 142.9 228.0 143.8 218.0 144.6 220.0 145.5 218.8 146.3 222.5 147.1 222.8 148.0 222.8 148.8 223.1 149.7 221.5 150.5 218.9 151.3 221.0 152.2 218.7 153.0 222.0 153.9 219.1 154.7 217.8 155.5 218.4 156.4 217.6 157.2 220.2 158.1 221.0 158.9 222.0 159.7 229.8 160.6 219.9 161.4 214.1 162.2 208.4 163.1 208.0 163.9 206.0 164.8 204.1 165.6 210.8 166.4 208.3 167.3 207.7 168.1 206.2 169.0 205.3 169.8 205.0 170.6 207.7 171.5 206.8 172.3 203.0 173.2 201.0 174.0 202.7 174.8 199.8 175.7 198.3 176.5 206.6 177.4 210.7 178.2 211.2 179.0 208.7 179.9 205.2 180.7 197.2 181.6 202.9 182.4 210.1 183.2 212.3 184.1 210.0 184.9 204.4 185.8 204.0 186.6 200.8 187.4 201.7 188.3 204.0 189.1 207.3 190.0 212.3 190.8 201.3 191.6 201.5 192.5 204.4 193.3 199.7 194.2 200.0 195.0 196.8 195.8 195.6 196.7 194.3 197.5 190.6 198.4 190.4 199.2 188.1 200.0 185.4 200.9 185.9 201.7 182.8 202.6 185.1 203.4 182.7 204.2 187.2 205.1 187.7 205.9 186.9 206.8 186.1 207.6 187.7 208.4 188.6 209.3 191.9 210.1 194.8 211.0 197.8 211.8 198.7 212.6 199.2 213.5 195.2 214.3 192.8 215.2 190.3 216.0 190.5 216.8 184.4 217.7 186.6 218.5 183.3 219.4 184.5 220.2 181.8 221.0 180.7 221.9 180.7 222.7 183.9 223.6 187.0 224.4 186.6 225.2 183.9 226.1 184.5 226.9 184.4 227.8 186.9 228.6 187.0 229.4 185.2 230.3 182.9 231.1 181.6 231.9 182.8 232.8 181.9 233.6 179.9 234.5 179.5 235.3 177.0 236.1 174.2 237.0 176.2 237.8 176.2 238.7 171.3 239.5 167.5 240.3 165.8 241.2 166.3 242.0 166.9 242.9 165.8 243.7 163.1 244.5 164.4 245.4 166.3 246.2 162.0 247.1 160.0 247.9 159.2 248.7 159.0 249.6 156.8 250.4 150.6 251.3 156.8 252.1 153.0 252.9 155.9 253.8 154.4 254.6 156.7 255.5 158.2 256.3 161.7 257.1 166.5 258.0 165.1 258.8 173.8 259.7 170.3 260.5 170.2 261.3 170.3 262.2 169.8 263.0 168.5 263.9 173.2 264.7 171.7 265.5 169.8 266.4 174.2 267.2 175.4 268.1 169.8 268.9 166.5 269.7 163.4 270.6 165.7 271.4 166.4 272.3 164.4 273.1 161.1 273.9 163.7 274.8 164.5 275.6 162.7 276.5 164.7 277.3 166.6 278.1 170.5 279.0 170.3 279.8 172.7 280.7 172.5 281.5 172.9 282.3 171.9 283.2 170.2 284.0 170.0 284.9 172.1 285.7 172.5 286.5 169.9 287.4 169.0 288.2 169.6 289.1 169.4 289.9 167.3 290.7 167.9 291.6 166.8 292.4 162.1 293.2 163.2 294.1 161.6 294.9 162.5 295.8 163.3 296.6 162.7 297.4 161.3 298.3 160.0 299.1 161.9 300.0 161.3 300.8 161.9 301.6 157.6 302.5 157.9 303.3 157.0 304.2 157.9 305.0 156.6 305.8 158.0 306.7 157.7 307.5 159.1 308.4 160.0 309.2 159.2 310.0 159.7 310.9 158.8 311.7 158.1 312.6 161.5 313.4 163.4 314.2 166.6 315.1 165.9 315.9 166.7 316.8 167.5 317.6 166.7 318.4 165.0 319.3 166.3 320.1 163.8 321.0 166.0 321.8 165.6 322.6 166.9 323.5 167.9 324.3 165.9 325.2 165.3 326.0 162.2 326.8 157.1 327.7 171.7 328.5 175.0 329.4 174.9 330.2 173.0 331.0 169.8 331.9 165.9 332.7 165.3 333.6 164.6 334.4 160.5 335.2 161.0 336.1 160.1 336.9 164.4 337.8 158.3 338.6 160.2 339.4 160.8 340.3 164.7 341.1 168.9 342.0 167.1 342.8 167.4 343.6 170.8 344.5 174.0 345.3 175.8 346.2 179.1 347.0 176.9 347.8 177.3 348.7 178.6 349.5 180.6 350.4 179.3 351.2 178.6 352.0 176.0 352.9 179.0 353.7 179.6 354.6 184.2 355.4 187.4 356.2 188.5 357.1 188.9 357.9 187.7 358.8 186.7 359.6 181.6 360.4 179.7 361.3 176.7 362.1 177.4 362.9 175.9 363.8 176.4 364.6 173.4 365.5 170.8 366.3 173.5 367.1 173.3 368.0 175.1 368.8 173.7 369.7 171.3 370.5 178.6 371.3 178.7 372.2 177.0 373.0 177.0 373.9 174.7 374.7 178.5 375.5 176.0 376.4 172.7 377.2 170.5 378.1 172.2 378.9 171.5 379.7 172.7 380.6 171.2 381.4 175.4 382.3 170.7 383.1 168.3 383.9 170.7 384.8 173.2 385.6 175.0 386.5 172.9 387.3 174.0 388.1 172.1 389.0 169.4 389.8 168.8 390.7 166.5 391.5 163.7 392.3 159.8 393.2 159.6 394.0 161.9 394.9 160.5 395.7 159.3 396.5 158.4 397.4 161.3 398.2 159.6 399.1 157.4 399.9 156.7 400.7 159.2 401.6 156.7 402.4 157.9 403.3 157.4 404.1 156.0 404.9 151.9 405.8 150.8 406.6 149.8 407.5 150.2 408.3 151.5 409.1 150.3 410.0 149.7 410.8 148.4 411.7 146.9 412.5 153.6 413.3 154.9 414.2 154.1 415.0 151.1 415.9 149.1 416.7 150.7 417.5 150.2 418.4 149.1 419.2 148.7 420.1 145.7 420.9 148.2 421.7 152.0 422.6 152.8 423.4 152.6 424.2 150.6 425.1 151.0 425.9 150.0 426.8 151.9 427.6 156.4 428.4 158.1 429.3 156.1 430.1 158.6 431.0 158.1 431.8 158.8 432.6 154.2 433.5 152.3 434.3 152.4 435.2 155.0 436.0 156.4 436.8 153.9 437.7 153.3 438.5 150.2 439.4 152.2 440.2 155.8 441.0 155.3 441.9 156.7 442.7 158.8 443.6 157.5 444.4 156.2 445.2 155.3 446.1 155.5 446.9 156.6 447.8 156.3 448.6 156.9 449.4 157.2 450.3 154.8 451.1 155.4 452.0 157.7 452.8 159.1 453.6 159.4 454.5 157.7 455.3 154.2 456.2 153.9 457.0 154.3 457.8 154.2 458.7 152.3 459.5 153.3 460.4 155.8 461.2 157.2 462.0 158.4 462.9 157.5 463.7 156.1 464.6 155.4 465.4 153.6 466.2 154.5 467.1 156.3 467.9 153.5 468.8 151.4 469.6 149.8 470.4 150.5 471.3 148.3 472.1 145.8 473.0 148.2 473.8 148.4 474.6 148.4 475.5 147.2 476.3 148.6 477.2 147.1 478.0 147.3 478.8 146.7 479.7 149.5 480.5 147.5 481.4 147.9 482.2 148.7 483.0 148.3 483.9 149.0 484.7 146.7 485.6 147.7 486.4 149.4 487.2 150.7 488.1 152.6 488.9 153.7 489.7 151.7 490.6 149.8 491.4 150.1 492.3 148.4 493.1 147.2 493.9 145.7 494.8 143.9 495.6 142.1 496.5 143.8 497.3 142.3 498.1 143.1 499.0 142.6 499.8 145.5 500.7 145.9 501.5 146.1 502.3 146.1 503.2 143.9 504.0 143.0 504.9 141.0 505.7 140.1 506.5 138.1 507.4 137.8 508.2 139.4 509.1 136.4 509.9 137.6 510.7 139.5 511.6 139.3 512.4 139.0 513.3 139.1 514.1 138.1 514.9 135.8 515.8 135.5 516.6 135.5 517.5 136.9 518.3 138.8 519.1 139.5 520.0 141.0 520.8 139.8 521.7 140.7 522.5 141.9 523.3 140.0 524.2 138.7 525.0 139.9 525.9 138.4 526.7 136.5 527.5 139.0 528.4 138.8 529.2 137.4 530.1 135.9 530.9 136.3 531.7 136.1 532.6 135.6 533.4 134.7 534.3 133.6 535.1 133.6 535.9 134.6 536.8 134.0 537.6 135.3 538.5 135.1 539.3 135.2 540.1 135.6 541.0 135.7 541.8 136.6 542.7 138.2 543.5 137.9 544.3 137.3 545.2 137.8 546.0 136.7 546.9 137.4 547.7 137.8 548.5 139.0 549.4 137.9 550.2 137.4 551.1 134.7 551.9 139.4 552.7 145.1 553.6 151.0 554.4 143.7 555.2 141.3 556.1 141.4 556.9 138.4 557.8 141.0 558.6 142.1 559.4 139.6 560.3 140.0 561.1 140.9 562.0 137.5 562.8 135.8 563.6 126.2 564.5 132.2 565.3 130.4 566.2 130.2 567.0 128.3 567.8 127.6 568.7 127.1 569.5 126.5 570.4 128.0 571.2 126.7 572.0 128.7 572.9 129.5 573.7 125.7 574.6 125.6 575.4 126.1 576.2 125.2 577.1 129.4 577.9 126.7 578.8 127.5 579.6 129.6 580.4 129.0 581.3 130.4 582.1 127.3 583.0 123.7 583.8 123.5 584.6 121.6 585.5 121.5 586.3 120.3 587.2 120.6 588.0 120.5 588.8 115.2 589.7 117.6 590.5 117.6 591.4 118.2 592.2 119.1 593.0 116.2 593.9 116.5 594.7 115.0 595.6 110.4 596.4 109.4 597.2 107.4 598.1 107.2 598.9 109.4 599.8 106.4 600.6 109.2 601.4 108.2 602.3 109.4 603.1 106.1 604.0 105.3 604.8 105.9 605.6 106.3 606.5 104.2 607.3 105.3 608.2 106.4 609.0 107.6 609.8 106.0 610.7 107.0 611.5 110.8 612.4 110.0 613.2 109.8 614.0 110.6 614.9 110.0 615.7 108.3 616.6 114.6 617.4 111.4 618.2 108.3 619.1 109.2 619.9 108.6 620.8 108.3 621.6 109.0 622.4 107.5 623.3 103.0 624.1 101.8 624.9 102.0 625.8 103.7 626.6 104.9 627.5 104.1 628.3 105.7 629.1 111.0 630.0 109.5 630.8 110.4 631.7 107.4 632.5 107.0 633.3 107.7 634.2 106.4 635.0 109.1 635.9 110.0 636.7 107.6 637.5 107.3 638.4 108.9 639.2 109.5 640.1 108.7 640.9 107.7 641.7 104.1 642.6 100.1 643.4 102.1 644.3 100.1 645.1 99.0 645.9 97.2 646.8 98.7 647.6 98.7 648.5 102.8 649.3 102.3 650.1 101.4 651.0 98.2 651.8 95.6 652.7 100.2 653.5 100.0 654.3 100.7 655.2 99.5 656.0 96.9 656.9 97.3 657.7 99.2 658.5 101.0 659.4 98.8 660.2 99.5 661.1 98.4 661.9 97.7 662.7 95.8 663.6 100.1 664.4 102.9 665.3 104.8 666.1 104.6 666.9 102.2 667.8 99.3 668.6 98.8 669.5 97.2 670.3 99.4 671.1 99.0 672.0 101.4 672.8 105.4 673.7 105.4 674.5 105.8 675.3 110.9 676.2 109.7 677.0 109.7 677.9 111.1 678.7 112.8 679.5 109.4 680.4 111.1 681.2 110.1 682.1 108.4 682.9 107.6 683.7 105.3 684.6 108.1 685.4 109.9 686.2 112.4 687.1 110.3 687.9 112.8 688.8 112.8 689.6 113.1 690.4 113.4 691.3 111.6 692.1 110.0 693.0 106.4 693.8 108.2 694.6 108.7 695.5 108.8 696.3 106.0 697.2 104.2 698.0 104.2 698.8 103.5 699.7 108.1 700.5 108.4 701.4 109.3 702.2 107.5 703.0 106.6 703.9 107.1 704.7 106.0 705.6 105.4 706.4 104.5 707.2 103.3 708.1 101.6 708.9 98.5 709.8 99.1 710.6 99.3 711.4 102.4 712.3 101.2 713.1 98.9 714.0 98.6 714.8 99.2 715.6 98.8 716.5 99.0 717.3 101.3 718.2 102.7 719.0 102.6 719.8 103.8 720.7 102.1 721.5 101.4 722.4 99.0 723.2 99.4 724.0 100.6 724.9 97.2 725.7 95.7 726.6 93.7 727.4 95.1 728.2 95.7 729.1 95.3 729.9 92.6 730.8 93.4 731.6 92.3 732.4 90.3 733.3 90.6 734.1 88.7 735.0 90.5 735.8 87.9 736.6 86.2 737.5 84.4 738.3 85.2 739.2 86.0 740.0 85.0 740.8 84.5 741.7 83.0 742.5 81.7 743.4 84.4 744.2 86.8 745.0 92.4 745.9 95.4 746.7 95.7 747.6 94.2 748.4 95.9 749.2 95.2 750.1 97.1 750.9 98.2 751.8 96.4 752.6 93.2 753.4 93.0 754.3 92.9 755.1 91.2 755.9 90.2 756.8 90.8 757.6 88.0 758.5 87.4 759.3 89.7 760.1 90.6 761.0 91.3 761.8 90.5 762.7 87.6 763.5 87.1 764.3 87.0 765.2 87.0 766.0 88.5 766.9 86.4 767.7 87.2 768.5 88.4 769.4 85.6 770.2 87.1 771.1 88.3 771.9 85.7 772.7 83.1 773.6 81.3 774.4 79.0 775.3 82.1 776.1 93.7 776.9 91.7 777.8 86.8 778.6 85.0 779.5 84.7 780.3 84.1 781.1 83.8 782.0 83.6 782.8 83.5 783.7 83.3 784.5 81.9 785.3 84.4 786.2 85.0 787.0 83.6 787.9 81.8 788.7 83.1 789.5 80.1 790.4 81.9 791.2 80.3 792.1 79.0 792.9 79.8 793.7 78.1 794.6 77.6 795.4 77.6 796.3 76.8 797.1 78.3 797.9 73.8 798.8 76.9 799.6 75.5 800.5 75.0 801.3 75.0 802.1 75.1 803.0 73.9 803.8 72.9 804.7 72.5 805.5 72.2 806.3 73.1 807.2 70.7 808.0 70.5 808.9 69.9 809.7 68.8 810.5 67.0 811.4 68.0 812.2 68.7 813.1 68.4 813.9 66.6 814.7 65.5 815.6 65.9 816.4 63.3 817.2 61.3 818.1 64.2 818.9 63.6 819.8 59.9 820.6 57.9 821.4 57.1 822.3 57.7 823.1 58.0 824.0 56.0 824.8 55.6 825.6 55.6 826.5 55.7 827.3 57.6 828.2 58.7 829.0 60.5 829.8 60.9 830.7 58.0 831.5 56.3 832.4 54.0 833.2 55.8 834.0 55.9 834.9 54.1 835.7 53.6 836.6 51.2 837.4 52.5 838.2 52.9 839.1 52.4 839.9 52.7 840.8 55.3 841.6 53.7 842.4 53.6 843.3 52.4 844.1 49.9 845.0 53.0 845.8 53.5 846.6 56.9 847.5 58.4 848.3 56.3 849.2 57.1 850.0 58.3" fill="none" stroke="#14305a" stroke-width="2"/>
+<polyline points="64.0 374.7 64.8 419.3 65.7 447.1 66.5 462.2 67.4 419.3 68.2 434.8 69.0 441.7 69.9 435.5 70.7 431.7 71.6 408.8 72.4 375.1 73.2 372.0 74.1 372.0 74.9 372.6 75.8 382.7 76.6 387.2 77.4 375.1 78.3 372.0 79.1 404.6 80.0 372.0 80.8 372.0 81.6 372.0 82.5 372.0 83.3 381.2 84.2 385.3 85.0 395.0 85.8 415.9 86.7 389.3 87.5 373.3 88.4 372.0 89.2 372.0 90.0 381.4 90.9 379.2 91.7 376.8 92.6 373.1 93.4 372.0 94.2 372.0 95.1 374.3 95.9 375.0 96.8 372.0 97.6 372.0 98.4 372.0 99.3 405.4 100.1 396.0 100.9 381.2 101.8 401.2 102.6 419.4 103.5 397.0 104.3 399.0 105.1 408.5 106.0 410.6 106.8 388.9 107.7 372.5 108.5 380.0 109.3 405.9 110.2 414.3 111.0 430.0 111.9 414.6 112.7 402.9 113.5 414.9 114.4 405.4 115.2 398.5 116.1 394.0 116.9 393.3 117.7 377.2 118.6 372.0 119.4 382.7 120.3 372.0 121.1 372.0 121.9 401.2 122.8 402.0 123.6 446.4 124.5 436.0 125.3 445.8 126.1 426.2 127.0 412.3 127.8 413.3 128.7 443.4 129.5 414.5 130.3 425.6 131.2 402.8 132.0 403.9 132.9 399.9 133.7 413.2 134.5 421.5 135.4 429.5 136.2 414.1 137.1 404.7 137.9 391.1 138.7 388.9 139.6 384.6 140.4 374.0 141.3 372.0 142.1 383.9 142.9 383.8 143.8 372.0 144.6 379.2 145.5 374.8 146.3 387.6 147.1 389.0 148.0 388.8 148.8 389.7 149.7 384.1 150.5 375.3 151.3 382.4 152.2 374.6 153.0 385.9 153.9 375.8 154.7 372.0 155.5 374.0 156.4 372.0 157.2 381.1 158.1 384.0 158.9 387.5 159.7 414.2 160.6 380.2 161.4 372.0 162.2 372.0 163.1 372.0 163.9 372.0 164.8 372.0 165.6 395.4 166.4 386.7 167.3 384.5 168.1 379.4 169.0 376.1 169.8 375.1 170.6 384.6 171.5 381.7 172.3 372.0 173.2 372.0 174.0 378.1 174.8 372.0 175.7 372.0 176.5 401.0 177.4 414.7 178.2 416.6 179.0 408.1 179.9 396.2 180.7 372.0 181.6 391.9 182.4 416.1 183.2 423.6 184.1 416.0 184.9 397.2 185.8 395.8 186.6 384.5 187.4 387.8 188.3 395.7 189.1 406.8 190.0 423.7 190.8 386.4 191.6 387.1 192.5 396.9 193.3 380.9 194.2 381.6 195.0 372.0 195.8 372.0 196.7 372.0 197.5 372.0 198.4 372.0 199.2 372.0 200.0 372.0 200.9 373.8 201.7 372.0 202.6 380.2 203.4 372.0 204.2 387.6 205.1 389.4 205.9 386.7 206.8 383.8 207.6 389.4 208.4 392.7 209.3 403.9 210.1 413.8 211.0 423.6 211.8 426.5 212.6 428.2 213.5 415.0 214.3 406.9 215.2 398.6 216.0 399.0 216.8 377.9 217.7 385.8 218.5 374.2 219.4 378.2 220.2 372.0 221.0 372.0 221.9 372.2 222.7 383.5 223.6 394.0 224.4 392.8 225.2 383.3 226.1 385.3 226.9 385.2 227.8 393.8 228.6 394.2 229.4 388.0 230.3 380.0 231.1 375.3 231.9 379.4 232.8 376.5 233.6 372.0 234.5 372.0 235.3 372.0 236.1 372.0 237.0 378.9 237.8 379.0 238.7 372.0 239.5 372.0 240.3 372.0 241.2 373.7 242.0 375.7 242.9 372.0 243.7 372.0 244.5 376.6 245.4 383.2 246.2 372.0 247.1 372.0 247.9 372.0 248.7 372.0 249.6 372.0 250.4 372.0 251.3 393.7 252.1 380.5 252.9 390.6 253.8 385.3 254.6 393.3 255.5 398.4 256.3 410.2 257.1 426.4 258.0 421.6 258.8 449.8 259.7 438.6 260.5 438.4 261.3 438.8 262.2 436.9 263.0 433.0 263.9 447.8 264.7 443.2 265.5 436.9 266.4 451.1 267.2 454.9 268.1 437.2 268.9 426.3 269.7 416.1 270.6 423.6 271.4 425.8 272.3 419.2 273.1 408.2 273.9 416.9 274.8 419.7 275.6 413.7 276.5 420.4 277.3 426.6 278.1 439.2 279.0 438.7 279.8 446.3 280.7 445.8 281.5 447.0 282.3 443.7 283.2 438.4 284.0 437.7 284.9 444.6 285.7 445.8 286.5 437.5 287.4 434.5 288.2 436.3 289.1 435.8 289.9 428.7 290.7 430.8 291.6 427.2 292.4 411.6 293.2 415.3 294.1 410.0 294.9 413.0 295.8 415.7 296.6 413.8 297.4 408.9 298.3 404.5 299.1 411.0 300.0 409.1 300.8 411.0 301.6 396.4 302.5 397.4 303.3 394.2 304.2 397.3 305.0 393.1 305.8 397.8 306.7 396.7 307.5 401.5 308.4 404.4 309.2 401.8 310.0 403.5 310.9 400.7 311.7 398.2 312.6 409.8 313.4 415.9 314.2 426.8 315.1 424.3 315.9 426.9 316.8 429.7 317.6 426.9 318.4 421.4 319.3 425.6 320.1 417.4 321.0 424.6 321.8 423.3 322.6 427.5 323.5 430.9 324.3 424.2 325.2 422.5 326.0 411.9 326.8 394.7 327.7 443.2 328.5 453.6 329.4 453.2 330.2 447.2 331.0 436.9 331.9 424.3 332.7 422.5 333.6 419.9 334.4 406.2 335.2 408.0 336.1 404.9 336.9 419.4 337.8 398.6 338.6 405.1 339.4 407.1 340.3 420.5 341.1 434.0 342.0 428.2 342.8 429.3 343.6 440.2 344.5 450.5 345.3 456.0 346.2 466.6 347.0 459.7 347.8 460.9 348.7 464.8 349.5 471.0 350.4 467.1 351.2 464.9 352.0 456.7 352.9 466.2 353.7 468.0 354.6 481.9 355.4 491.6 356.2 494.9 357.1 496.0 357.9 492.5 358.8 489.4 359.6 474.2 360.4 468.3 361.3 458.9 362.1 461.2 362.9 456.6 363.8 457.9 364.6 448.5 365.5 440.3 366.3 448.9 367.1 448.1 368.0 453.9 368.8 449.6 369.7 441.8 370.5 465.0 371.3 465.2 372.2 459.9 373.0 459.9 373.9 452.7 374.7 464.5 375.5 456.7 376.4 446.2 377.2 439.3 378.1 444.9 378.9 442.5 379.7 446.4 380.6 441.6 381.4 454.8 382.3 440.0 383.1 432.2 383.9 439.9 384.8 448.0 385.6 453.7 386.5 446.9 387.3 450.5 388.1 444.5 389.0 435.9 389.8 433.6 390.7 426.2 391.5 417.1 392.3 404.0 393.2 403.1 394.0 411.1 394.9 406.2 395.7 402.3 396.5 399.1 397.4 409.0 398.2 403.3 399.1 395.8 399.9 393.1 400.7 401.8 401.6 393.4 402.4 397.3 403.3 395.9 404.1 390.8 404.9 376.7 405.8 372.7 406.6 372.0 407.5 373.4 408.3 378.1 409.1 373.8 410.0 372.0 410.8 372.0 411.7 372.0 412.5 395.1 413.3 399.7 414.2 397.1 415.0 386.7 415.9 379.7 416.7 385.2 417.5 383.6 418.4 379.6 419.2 378.2 420.1 372.0 420.9 381.0 421.7 394.0 422.6 396.9 423.4 396.3 424.2 389.3 425.1 390.5 425.9 387.3 426.8 393.9 427.6 409.0 428.4 414.8 429.3 408.1 430.1 416.4 431.0 414.9 431.8 417.1 432.6 401.6 433.5 395.3 434.3 395.5 435.2 404.5 436.0 409.2 436.8 400.6 437.7 398.4 438.5 388.0 439.4 394.7 440.2 407.2 441.0 405.5 441.9 410.0 442.7 417.1 443.6 412.7 444.4 408.4 445.2 405.4 446.1 406.0 446.9 409.9 447.8 408.9 448.6 410.7 449.4 411.9 450.3 403.7 451.1 405.9 452.0 413.6 452.8 418.3 453.6 419.3 454.5 413.4 455.3 401.8 456.2 400.7 457.0 401.9 457.8 401.8 458.7 395.1 459.5 398.7 460.4 407.0 461.2 411.7 462.0 415.8 462.9 413.0 463.7 408.2 464.6 405.8 465.4 399.5 466.2 402.6 467.1 408.6 467.9 399.3 468.8 392.2 469.6 386.6 470.4 388.8 471.3 381.2 472.1 372.6 473.0 380.9 473.8 381.5 474.6 381.5 475.5 377.3 476.3 382.3 477.2 377.2 478.0 377.7 478.8 375.6 479.7 385.4 480.5 378.3 481.4 379.8 482.2 382.7 483.0 381.2 483.9 383.7 484.7 375.8 485.6 379.3 486.4 385.1 487.2 389.8 488.1 396.1 488.9 399.8 489.7 392.9 490.6 386.7 491.4 387.5 492.3 381.5 493.1 377.4 493.9 372.1 494.8 372.0 495.6 372.0 496.5 378.0 497.3 373.0 498.1 375.8 499.0 373.9 499.8 384.0 500.7 385.7 501.5 386.3 502.3 386.1 503.2 378.5 504.0 375.4 504.9 372.0 505.7 372.0 506.5 372.0 507.4 372.0 508.2 377.7 509.1 372.0 509.9 376.2 510.7 382.9 511.6 382.1 512.4 381.3 513.3 381.7 514.1 378.0 514.9 372.0 515.8 372.0 516.6 372.0 517.5 376.9 518.3 383.6 519.1 386.1 520.0 391.1 520.8 387.1 521.7 390.1 522.5 394.2 523.3 387.6 524.2 383.3 525.0 387.4 525.9 382.3 526.7 375.6 527.5 384.1 528.4 383.7 529.2 378.5 530.1 373.2 530.9 374.6 531.7 374.1 532.6 372.1 533.4 372.0 534.3 372.0 535.1 372.0 535.9 375.6 536.8 373.5 537.6 378.3 538.5 377.5 539.3 377.9 540.1 379.2 541.0 379.5 541.8 382.8 542.7 388.3 543.5 387.1 544.3 385.2 545.2 386.8 546.0 383.2 546.9 385.3 547.7 386.9 548.5 391.1 549.4 387.3 550.2 385.5 551.1 376.1 551.9 392.3 552.7 411.9 553.6 431.3 554.4 407.2 555.2 398.8 556.1 399.3 556.9 389.1 557.8 398.0 558.6 401.6 559.4 393.0 560.3 394.6 561.1 397.7 562.0 385.8 562.8 380.0 563.6 372.0 564.5 392.9 565.3 386.9 566.2 386.0 567.0 379.6 567.8 377.0 568.7 375.3 569.5 373.0 570.4 378.4 571.2 373.9 572.0 380.8 572.9 383.8 573.7 372.0 574.6 372.0 575.4 373.6 576.2 372.0 577.1 386.7 577.9 377.3 578.8 380.1 579.6 387.3 580.4 385.5 581.3 390.4 582.1 379.3 583.0 372.0 583.8 372.0 584.6 372.0 585.5 372.0 586.3 372.0 587.2 373.1 588.0 372.5 588.8 372.0 589.7 380.6 590.5 380.4 591.4 382.7 592.2 385.9 593.0 375.5 593.9 376.9 594.7 372.0 595.6 372.0 596.4 372.0 597.2 372.0 598.1 372.0 598.9 379.9 599.8 372.0 600.6 381.8 601.4 378.4 602.3 382.5 603.1 372.0 604.0 372.0 604.8 374.0 605.6 375.7 606.5 372.0 607.3 375.8 608.2 379.6 609.0 383.7 609.8 378.3 610.7 381.6 611.5 395.0 612.4 392.3 613.2 391.3 614.0 394.1 614.9 392.1 615.7 386.1 616.6 408.0 617.4 396.9 618.2 386.2 619.1 389.3 619.9 387.5 620.8 386.2 621.6 388.6 622.4 383.3 623.3 372.0 624.1 372.0 624.9 372.6 625.8 378.7 626.6 383.0 627.5 379.9 628.3 385.6 629.1 403.9 630.0 398.7 630.8 401.8 631.7 391.6 632.5 390.2 633.3 392.7 634.2 388.2 635.0 397.3 635.9 400.5 636.7 392.3 637.5 391.1 638.4 396.9 639.2 398.8 640.1 396.1 640.9 392.6 641.7 380.2 642.6 372.0 643.4 379.1 644.3 372.2 645.1 372.0 645.9 372.0 646.8 377.2 647.6 377.4 648.5 391.5 649.3 389.8 650.1 386.8 651.0 375.5 651.8 372.0 652.7 387.9 653.5 387.5 654.3 389.6 655.2 385.5 656.0 376.6 656.9 378.0 657.7 384.3 658.5 390.6 659.4 383.2 660.2 385.5 661.1 381.7 661.9 379.1 662.7 372.7 663.6 387.6 664.4 397.4 665.3 403.7 666.1 403.0 666.9 394.7 667.8 384.9 668.6 383.2 669.5 377.5 670.3 385.3 671.1 383.9 672.0 392.0 672.8 405.8 673.7 405.9 674.5 407.1 675.3 424.2 676.2 420.1 677.0 420.1 677.9 424.9 678.7 430.5 679.5 419.3 680.4 424.9 681.2 421.7 682.1 416.0 682.9 413.1 683.7 405.4 684.6 415.0 685.4 420.7 686.2 429.1 687.1 422.3 687.9 430.4 688.8 430.4 689.6 431.4 690.4 432.5 691.3 426.3 692.1 421.3 693.0 409.2 693.8 415.3 694.6 416.9 695.5 417.1 696.3 407.7 697.2 401.8 698.0 401.9 698.8 399.2 699.7 414.9 700.5 415.8 701.4 419.0 702.2 412.9 703.0 409.8 703.9 411.6 704.7 407.8 705.6 405.9 706.4 402.6 707.2 398.7 708.1 392.9 708.9 382.0 709.8 384.2 710.6 385.0 711.4 395.5 712.3 391.5 713.1 383.5 714.0 382.3 714.8 384.5 715.6 383.0 716.5 383.9 717.3 391.8 718.2 396.5 719.0 396.3 719.8 400.4 720.7 394.5 721.5 392.1 722.4 383.7 723.2 385.2 724.0 389.4 724.9 377.4 725.7 372.2 726.6 372.0 727.4 377.0 728.2 379.3 729.1 377.8 729.9 372.0 730.8 374.8 731.6 372.0 732.4 372.0 733.3 373.0 734.1 372.0 735.0 378.1 735.8 372.0 736.6 372.0 737.5 372.0 738.3 374.7 739.2 377.7 740.0 374.1 740.8 372.5 741.7 372.0 742.5 372.0 743.4 381.4 744.2 389.8 745.0 408.9 745.9 418.9 746.7 420.1 747.6 415.0 748.4 420.5 749.2 418.2 750.1 424.6 750.9 428.1 751.8 422.3 752.6 411.7 753.4 410.9 754.3 410.7 755.1 404.9 755.9 401.5 756.8 403.5 757.6 393.9 758.5 391.9 759.3 399.9 760.1 402.7 761.0 405.1 761.8 402.5 762.7 392.7 763.5 391.0 764.3 390.4 765.2 390.5 766.0 395.5 766.9 388.2 767.7 391.2 768.5 395.3 769.4 385.7 770.2 390.9 771.1 395.0 771.9 385.8 772.7 377.0 773.6 372.0 774.4 372.0 775.3 382.9 776.1 422.2 776.9 415.8 777.8 399.1 778.6 392.8 779.5 391.7 780.3 389.6 781.1 388.8 782.0 388.2 782.8 387.6 783.7 387.0 784.5 382.1 785.3 390.7 786.2 393.0 787.0 388.1 787.9 381.7 788.7 386.2 789.5 376.0 790.4 382.1 791.2 376.3 792.1 372.0 792.9 374.6 793.7 372.0 794.6 372.0 795.4 372.0 796.3 372.0 797.1 377.5 797.9 372.0 798.8 382.8 799.6 378.0 800.5 376.0 801.3 376.2 802.1 376.4 803.0 372.3 803.8 372.0 804.7 372.0 805.5 372.0 806.3 375.1 807.2 372.0 808.0 372.0 808.9 372.0 809.7 372.0 810.5 372.0 811.4 375.6 812.2 378.0 813.1 377.0 813.9 372.0 814.7 372.0 815.6 373.3 816.4 372.0 817.2 372.0 818.1 382.4 818.9 380.1 819.8 372.0 820.6 372.0 821.4 372.0 822.3 373.8 823.1 375.2 824.0 372.0 824.8 372.0 825.6 372.0 826.5 372.7 827.3 379.2 828.2 382.9 829.0 389.2 829.8 390.8 830.7 380.5 831.5 374.5 832.4 372.0 833.2 378.6 834.0 378.7 834.9 372.3 835.7 372.0 836.6 372.0 837.4 376.6 838.2 378.1 839.1 376.2 839.9 377.4 840.8 386.3 841.6 380.9 842.4 380.5 843.3 376.2 844.1 372.0 845.0 383.0 845.8 384.7 846.6 396.7 847.5 401.8 848.3 394.5 849.2 397.3 850.0 401.3" fill="none" stroke="#14305a" stroke-width="1.4"/>
+<polyline points="64.0 287.0 64.0 287.2 64.8 290.4 65.7 292.5 66.5 293.7 67.4 290.3 68.2 291.5 69.0 292.0 69.9 291.5 70.7 291.2 71.6 289.4 72.4 287.0 73.2 285.6 74.1 283.6 74.9 283.6 75.8 284.4 76.6 284.7 77.4 283.8 78.3 281.3 79.1 283.6 80.0 280.8 80.8 279.3 81.6 279.1 82.5 277.9 83.3 278.5 84.2 278.8 85.0 279.5 85.8 281.0 86.7 279.1 87.5 277.9 88.4 277.1 89.2 275.9 90.0 276.5 90.9 276.4 91.7 276.2 92.6 275.9 93.4 275.6 94.2 275.1 95.1 275.2 95.9 275.3 96.8 271.9 97.6 270.3 98.4 268.4 99.3 272.7 100.1 271.4 100.9 269.5 101.8 272.1 102.6 274.5 103.5 271.5 104.3 271.7 105.1 273.0 106.0 273.3 106.8 270.4 107.7 268.2 108.5 269.2 109.3 272.6 110.2 273.7 111.0 275.9 111.9 273.7 112.7 272.2 113.5 273.8 114.4 272.5 115.2 271.5 116.1 270.9 116.9 270.9 117.7 268.7 118.6 268.0 119.4 269.4 120.3 267.7 121.1 267.2 121.9 271.0 122.8 271.1 123.6 277.1 124.5 275.6 125.3 277.0 126.1 274.2 127.0 272.3 127.8 272.4 128.7 276.6 129.5 274.0 130.3 275.0 131.2 272.9 132.0 273.0 132.9 272.7 133.7 273.8 134.5 274.5 135.4 275.3 136.2 273.9 137.1 273.0 137.9 271.9 138.7 271.7 139.6 271.3 140.4 269.9 141.3 269.3 142.1 270.9 142.9 270.9 143.8 266.2 144.6 267.1 145.5 266.5 146.3 268.2 147.1 268.4 148.0 268.4 148.8 268.5 149.7 267.7 150.5 266.6 151.3 267.5 152.2 266.5 153.0 268.0 153.9 266.6 154.7 265.5 155.5 265.9 156.4 265.4 157.2 267.0 158.1 267.6 158.9 268.3 159.7 273.4 160.6 266.8 161.4 263.0 162.2 259.3 163.1 259.0 163.9 257.6 164.8 256.4 165.6 260.8 166.4 259.1 167.3 258.7 168.1 257.8 169.0 257.2 169.8 257.1 170.6 258.3 171.5 258.0 172.3 256.2 173.2 255.3 174.0 256.0 174.8 254.7 175.7 254.0 176.5 257.8 177.4 259.6 178.2 259.8 179.0 258.6 179.9 256.8 180.7 254.6 181.6 256.1 182.4 258.1 183.2 258.7 184.1 258.0 184.9 256.5 185.8 256.4 186.6 255.5 187.4 255.7 188.3 256.4 189.1 257.2 190.0 258.6 190.8 255.6 191.6 255.7 192.5 256.4 193.3 255.2 194.2 255.2 195.0 253.6 195.8 253.0 196.7 252.4 197.5 250.5 198.4 250.5 199.2 249.3 200.0 248.0 200.9 248.2 201.7 246.0 202.6 247.9 203.4 245.9 204.2 249.6 205.1 250.0 205.9 249.4 206.8 248.7 207.6 250.0 208.4 250.8 209.3 253.5 210.1 255.9 211.0 258.3 211.8 259.1 212.6 259.5 213.5 256.2 214.3 254.2 215.2 252.2 216.0 252.3 216.8 247.3 217.7 249.1 218.5 246.4 219.4 247.3 220.2 245.3 221.0 244.5 221.9 244.6 222.7 246.7 223.6 248.6 224.4 248.4 225.2 246.6 226.1 247.0 226.9 247.0 227.8 249.0 228.6 249.1 229.4 247.7 230.3 245.7 231.1 244.3 231.9 245.5 232.8 244.7 233.6 242.7 234.5 242.3 235.3 239.7 236.1 237.0 237.0 238.9 237.8 238.9 238.7 234.1 239.5 230.3 240.3 228.5 241.2 229.0 242.0 229.6 242.9 228.5 243.7 225.9 244.5 227.2 245.4 229.3 246.2 226.2 247.1 224.8 247.9 224.2 248.7 224.1 249.6 222.5 250.4 218.1 251.3 222.5 252.1 219.8 252.9 221.6 253.8 220.8 254.6 222.0 255.5 222.7 256.3 224.8 257.1 228.8 258.0 227.6 258.8 234.6 259.7 231.8 260.5 231.8 261.3 231.8 262.2 231.5 263.0 230.8 263.9 233.5 264.7 232.6 265.5 231.5 266.4 234.1 267.2 234.8 268.1 231.5 268.9 229.5 269.7 227.7 270.6 229.0 271.4 229.5 272.3 228.3 273.1 226.3 273.9 227.8 274.8 228.3 275.6 227.3 276.5 228.5 277.3 229.6 278.1 232.2 279.0 232.0 279.8 233.9 280.7 233.8 281.5 234.1 282.3 233.3 283.2 232.0 284.0 231.8 284.9 233.5 285.7 233.7 286.5 231.7 287.4 231.0 288.2 231.4 289.1 231.3 289.9 229.6 290.7 230.1 291.6 229.2 292.4 225.5 293.2 226.4 294.1 225.1 294.9 225.9 295.8 226.5 296.6 226.0 297.4 224.9 298.3 223.9 299.1 225.4 300.0 224.8 300.8 225.3 301.6 221.0 302.5 221.3 303.3 220.4 304.2 221.3 305.0 220.1 305.8 221.4 306.7 221.1 307.5 222.5 308.4 223.4 309.2 222.6 310.0 223.1 310.9 222.3 311.7 221.5 312.6 225.0 313.4 226.8 314.2 230.1 315.1 229.3 315.9 230.1 316.8 230.9 317.6 230.1 318.4 228.4 319.3 229.7 320.1 227.2 321.0 229.4 321.8 229.2 322.6 230.0 323.5 230.7 324.3 229.4 325.2 229.0 326.0 226.9 326.8 223.4 327.7 233.2 328.5 235.4 329.4 235.6 330.2 234.9 331.0 233.8 331.9 232.6 332.7 232.4 333.6 232.1 334.4 230.8 335.2 230.9 336.1 230.6 336.9 232.1 337.8 230.0 338.6 230.6 339.4 230.8 340.3 233.9 341.1 236.5 342.0 235.4 342.8 235.6 343.6 237.7 344.5 239.8 345.3 240.9 346.2 243.0 347.0 241.6 347.8 241.9 348.7 242.7 349.5 243.9 350.4 243.1 351.2 242.7 352.0 241.0 352.9 242.9 353.7 243.3 354.6 246.8 355.4 248.0 356.2 248.5 357.1 248.6 357.9 248.1 358.8 247.7 359.6 245.7 360.4 244.9 361.3 243.7 362.1 244.0 362.9 243.4 363.8 243.6 364.6 242.4 365.5 241.2 366.3 242.8 367.1 242.6 368.0 243.7 368.8 242.9 369.7 241.4 370.5 245.7 371.3 245.8 372.2 244.8 373.0 244.8 373.9 243.4 374.7 245.6 375.5 244.1 376.4 242.2 377.2 240.9 378.1 241.9 378.9 241.5 379.7 242.2 380.6 241.3 381.4 243.7 382.3 241.0 383.1 239.6 383.9 241.0 384.8 242.4 385.6 243.5 386.5 242.2 387.3 242.9 388.1 241.8 389.0 240.2 389.8 239.8 390.7 238.5 391.5 236.8 392.3 234.5 393.2 234.4 394.0 235.8 394.9 234.9 395.7 234.2 396.5 233.7 397.4 235.4 398.2 234.4 399.1 232.6 399.9 232.0 400.7 234.0 401.6 232.1 402.4 233.0 403.3 232.6 404.1 231.4 404.9 228.2 405.8 227.3 406.6 226.4 407.5 226.7 408.3 227.8 409.1 226.8 410.0 226.4 410.8 225.3 411.7 224.1 412.5 229.5 413.3 230.6 414.2 229.9 415.0 227.5 415.9 225.9 416.7 227.2 417.5 226.8 418.4 225.9 419.2 225.5 420.1 223.1 420.9 225.1 421.7 228.2 422.6 228.8 423.4 228.7 424.2 227.0 425.1 227.3 425.9 226.6 426.8 228.1 427.6 231.7 428.4 233.1 429.3 231.5 430.1 233.5 431.0 233.1 431.8 233.7 432.6 229.9 433.5 228.4 434.3 228.5 435.2 230.6 436.0 231.8 436.8 229.7 437.7 229.2 438.5 226.7 439.4 228.3 440.2 231.3 441.0 230.9 441.9 231.9 442.7 233.6 443.6 232.6 444.4 231.5 445.2 230.8 446.1 230.9 446.9 231.9 447.8 231.6 448.6 232.1 449.4 232.4 450.3 230.4 451.1 230.9 452.0 232.8 452.8 233.9 453.6 234.2 454.5 232.7 455.3 229.9 456.2 229.7 457.0 230.0 457.8 229.9 458.7 228.4 459.5 229.2 460.4 231.7 461.2 233.1 462.0 234.3 462.9 233.5 463.7 232.1 464.6 231.3 465.4 229.5 466.2 230.4 467.1 232.2 467.9 229.4 468.8 227.4 469.6 225.8 470.4 226.4 471.3 224.2 472.1 221.8 473.0 224.1 473.8 224.3 474.6 224.3 475.5 223.1 476.3 224.5 477.2 223.1 478.0 223.2 478.8 222.6 479.7 225.4 480.5 223.4 481.4 223.8 482.2 224.6 483.0 224.2 483.9 224.9 484.7 222.7 485.6 223.7 486.4 225.3 487.2 226.7 488.1 228.5 488.9 229.6 489.7 227.6 490.6 225.8 491.4 226.0 492.3 224.3 493.1 223.1 493.9 221.6 494.8 219.9 495.6 218.0 496.5 219.7 497.3 218.3 498.1 219.1 499.0 218.5 499.8 221.4 500.7 221.9 501.5 222.1 502.3 222.0 503.2 219.8 504.0 218.9 504.9 217.0 505.7 216.0 506.5 214.0 507.4 213.7 508.2 215.3 509.1 212.3 509.9 213.5 510.7 215.4 511.6 215.2 512.4 215.0 513.3 215.1 514.1 214.0 514.9 211.8 515.8 211.5 516.6 211.5 517.5 212.8 518.3 214.8 519.1 215.5 520.0 216.9 520.8 215.7 521.7 216.6 522.5 217.8 523.3 215.9 524.2 214.6 525.0 215.8 525.9 214.4 526.7 212.5 527.5 214.9 528.4 214.8 529.2 213.3 530.1 211.8 530.9 212.2 531.7 212.0 532.6 211.5 533.4 210.6 534.3 209.6 535.1 209.5 535.9 210.5 536.8 209.9 537.6 211.3 538.5 211.0 539.3 211.2 540.1 211.5 541.0 211.6 541.8 212.6 542.7 214.1 543.5 213.8 544.3 213.2 545.2 213.7 546.0 212.7 546.9 213.3 547.7 213.7 548.5 215.0 549.4 213.9 550.2 213.3 551.1 210.6 551.9 215.3 552.7 221.1 553.6 226.9 554.4 219.7 555.2 218.7 556.1 218.8 556.9 217.7 557.8 218.6 558.6 219.0 559.4 218.0 560.3 218.2 561.1 218.5 562.0 217.1 562.8 216.5 563.6 212.6 564.5 215.0 565.3 214.3 566.2 214.2 567.0 213.4 567.8 213.1 568.7 213.0 569.5 212.7 570.4 213.3 571.2 212.8 572.0 213.6 572.9 214.1 573.7 212.0 574.6 212.0 575.4 212.2 576.2 211.7 577.1 215.5 577.9 213.1 578.8 213.8 579.6 215.7 580.4 215.2 581.3 216.5 582.1 213.6 583.0 210.4 583.8 210.2 584.6 208.8 585.5 208.7 586.3 207.8 587.2 208.1 588.0 207.9 588.8 204.0 589.7 205.8 590.5 205.8 591.4 206.2 592.2 206.9 593.0 204.7 593.9 205.0 594.7 203.8 595.6 200.5 596.4 199.7 597.2 198.2 598.1 198.1 598.9 199.7 599.8 197.5 600.6 199.6 601.4 198.8 602.3 199.7 603.1 197.3 604.0 196.7 604.8 197.1 605.6 197.4 606.5 195.9 607.3 196.7 608.2 197.5 609.0 198.3 609.8 196.8 610.7 197.8 611.5 201.6 612.4 200.8 613.2 200.6 614.0 201.4 614.9 200.8 615.7 199.1 616.6 205.1 617.4 202.4 618.2 199.8 619.1 200.5 619.9 200.1 620.8 199.8 621.6 200.4 622.4 199.1 623.3 195.3 624.1 194.3 624.9 194.5 625.8 195.9 626.6 197.0 627.5 196.2 628.3 197.6 629.1 202.0 630.0 200.8 630.8 201.5 631.7 199.6 632.5 199.3 633.3 199.8 634.2 199.0 635.0 200.7 635.9 201.3 636.7 199.7 637.5 199.5 638.4 200.6 639.2 201.1 640.1 200.4 640.9 199.4 641.7 195.9 642.6 191.9 643.4 193.9 644.3 192.0 645.1 190.8 645.9 189.2 646.8 190.6 647.6 190.7 648.5 194.4 649.3 194.2 650.1 193.7 651.0 191.7 651.8 190.1 652.7 192.9 653.5 192.8 654.3 193.3 655.2 192.4 656.0 190.4 656.9 190.8 657.7 191.9 658.5 193.0 659.4 191.7 660.2 192.1 661.1 191.4 661.9 191.0 662.7 189.8 663.6 192.5 664.4 195.1 665.3 196.8 666.1 196.7 666.9 194.4 667.8 191.8 668.6 191.3 669.5 189.8 670.3 191.9 671.1 191.9 672.0 193.6 672.8 196.5 673.7 196.6 674.5 196.8 675.3 201.3 676.2 200.2 677.0 200.2 677.9 201.5 678.7 202.9 679.5 200.0 680.4 201.5 681.2 200.6 682.1 199.2 682.9 198.6 683.7 197.2 684.6 199.0 685.4 200.1 686.2 202.2 687.1 200.5 687.9 202.5 688.8 202.5 689.6 202.8 690.4 203.0 691.3 201.5 692.1 200.3 693.0 197.4 693.8 198.8 694.6 199.2 695.5 199.2 696.3 197.0 697.2 195.6 698.0 195.6 698.8 195.0 699.7 198.7 700.5 198.9 701.4 199.7 702.2 198.2 703.0 197.5 703.9 198.1 704.7 196.9 705.6 196.4 706.4 195.5 707.2 194.4 708.1 192.7 708.9 189.7 709.8 190.3 710.6 190.5 711.4 193.5 712.3 192.3 713.1 190.1 714.0 189.8 714.8 190.4 715.6 190.0 716.5 190.2 717.3 192.4 718.2 193.7 719.0 193.7 719.8 194.8 720.7 193.2 721.5 192.5 722.4 190.2 723.2 190.6 724.0 191.7 724.9 188.4 725.7 187.0 726.6 185.0 727.4 186.4 728.2 187.0 729.1 186.6 729.9 184.0 730.8 184.7 731.6 183.7 732.4 181.8 733.3 182.1 734.1 180.2 735.0 181.9 735.8 179.4 736.6 177.8 737.5 176.1 738.3 176.8 739.2 177.6 740.0 176.6 740.8 176.2 741.7 174.7 742.5 173.5 743.4 176.0 744.2 178.4 745.0 183.8 745.9 186.7 746.7 187.0 747.6 186.1 748.4 187.3 749.2 186.8 750.1 188.1 750.9 188.9 751.8 187.6 752.6 185.3 753.4 185.1 754.3 185.1 755.1 183.9 755.9 183.3 756.8 183.7 757.6 181.9 758.5 181.5 759.3 183.4 760.1 184.1 761.0 184.7 761.8 184.1 762.7 181.4 763.5 180.9 764.3 180.7 765.2 180.8 766.0 182.1 766.9 180.2 767.7 181.0 768.5 182.1 769.4 179.5 770.2 180.9 771.1 182.0 771.9 179.5 772.7 177.2 773.6 175.4 774.4 173.3 775.3 176.2 776.1 186.9 776.9 184.9 777.8 182.6 778.6 181.8 779.5 181.6 780.3 181.4 781.1 181.2 782.0 181.2 782.8 181.1 783.7 181.0 784.5 180.3 785.3 181.5 786.2 181.8 787.0 181.1 787.9 179.9 788.7 180.9 789.5 178.7 790.4 180.0 791.2 178.7 792.1 177.7 792.9 178.3 793.7 176.9 794.6 176.5 795.4 176.4 796.3 175.7 797.1 177.1 797.9 173.2 798.8 176.2 799.6 174.8 800.5 174.2 801.3 174.3 802.1 174.4 803.0 173.2 803.8 172.2 804.7 171.8 805.5 171.5 806.3 172.3 807.2 170.0 808.0 169.8 808.9 169.2 809.7 168.1 810.5 166.2 811.4 167.3 812.2 167.9 813.1 167.6 813.9 165.9 814.7 165.0 815.6 165.3 816.4 162.9 817.2 161.1 818.1 163.8 818.9 163.2 819.8 159.9 820.6 158.4 821.4 157.8 822.3 158.2 823.1 158.5 824.0 157.2 824.8 156.8 825.6 156.8 826.5 156.9 827.3 158.6 828.2 159.6 829.0 161.2 829.8 161.7 830.7 159.0 831.5 157.4 832.4 155.3 833.2 157.0 834.0 157.0 834.9 155.4 835.7 154.9 836.6 152.7 837.4 153.9 838.2 154.3 839.1 153.8 839.9 154.1 840.8 156.5 841.6 155.0 842.4 154.9 843.3 153.8 844.1 151.5 845.0 154.4 845.8 154.8 846.6 158.0 847.5 159.4 848.3 157.4 849.2 158.2 850.0 159.2" fill="none" stroke="#c4762a" stroke-width="2"/>
+<polyline points="64.0 372.6 64.8 383.9 65.7 391.2 66.5 395.3 67.4 383.5 68.2 387.6 69.0 389.4 69.9 387.7 70.7 386.5 71.6 380.5 72.4 372.0 73.2 372.0 74.1 372.0 74.9 372.1 75.8 374.7 76.6 375.7 77.4 372.6 78.3 372.0 79.1 380.2 80.0 372.0 80.8 372.0 81.6 372.0 82.5 372.0 83.3 374.2 84.2 375.2 85.0 377.6 85.8 383.0 86.7 376.1 87.5 372.0 88.4 372.0 89.2 372.0 90.0 374.3 90.9 373.8 91.7 373.2 92.6 372.2 93.4 372.0 94.2 372.0 95.1 372.6 95.9 372.7 96.8 372.0 97.6 372.0 98.4 372.0 99.3 387.2 100.1 382.8 100.9 376.0 101.8 385.1 102.6 393.5 103.5 383.0 104.3 383.9 105.1 388.3 106.0 389.2 106.8 379.1 107.7 372.0 108.5 375.4 109.3 387.3 110.2 391.2 111.0 398.6 111.9 391.2 112.7 385.7 113.5 391.3 114.4 386.8 115.2 383.6 116.1 381.5 116.9 381.2 117.7 373.8 118.6 372.0 119.4 376.9 120.3 372.0 121.1 372.0 121.9 385.3 122.8 385.6 123.6 406.3 124.5 401.2 125.3 405.9 126.1 396.4 127.0 389.9 127.8 390.4 128.7 404.5 129.5 395.7 130.3 399.0 131.2 392.0 132.0 392.3 132.9 391.1 133.7 395.1 134.5 397.6 135.4 400.0 136.2 395.3 137.1 392.4 137.9 388.4 138.7 387.7 139.6 386.4 140.4 381.5 141.3 379.4 142.1 384.9 142.9 384.8 143.8 372.0 144.6 375.3 145.5 373.3 146.3 379.3 147.1 379.9 148.0 379.8 148.8 380.2 149.7 377.6 150.5 373.4 151.3 376.8 152.2 373.0 153.0 378.4 153.9 373.6 154.7 372.0 155.5 373.3 156.4 372.0 157.2 377.9 158.1 379.9 158.9 382.2 159.7 399.9 160.6 377.2 161.4 372.0 162.2 372.0 163.1 372.0 163.9 372.0 164.8 372.0 165.6 387.4 166.4 381.6 167.3 380.2 168.1 376.8 169.0 374.9 169.8 374.5 170.6 378.8 171.5 377.5 172.3 372.0 173.2 372.0 174.0 374.7 174.8 372.0 175.7 372.0 176.5 385.4 177.4 391.6 178.2 392.4 179.0 388.4 179.9 382.1 180.7 374.2 181.6 379.6 182.4 386.4 183.2 388.5 184.1 386.3 184.9 381.0 185.8 380.6 186.6 377.4 187.4 378.3 188.3 380.5 189.1 383.5 190.0 388.4 190.8 377.8 191.6 378.0 192.5 380.7 193.3 376.2 194.2 376.4 195.0 372.0 195.8 372.0 196.7 372.0 197.5 372.0 198.4 372.0 199.2 372.0 200.0 372.0 200.9 372.9 201.7 372.0 202.6 378.7 203.4 372.0 204.2 384.9 205.1 386.3 205.9 384.1 206.8 381.7 207.6 386.3 208.4 389.0 209.3 398.3 210.1 406.5 211.0 414.7 211.8 417.1 212.6 418.5 213.5 407.5 214.3 400.8 215.2 393.9 216.0 394.2 216.8 376.7 217.7 383.3 218.5 373.7 219.4 376.9 220.2 372.0 221.0 372.0 221.9 372.1 222.7 379.5 223.6 386.3 224.4 385.5 225.2 379.3 226.1 380.6 226.9 380.6 227.8 387.8 228.6 388.2 229.4 383.0 230.3 376.2 231.1 372.0 231.9 376.2 232.8 373.2 233.6 372.0 234.5 372.0 235.3 372.0 236.1 372.0 237.0 378.9 237.8 379.0 238.7 372.0 239.5 372.0 240.3 372.0 241.2 373.7 242.0 375.7 242.9 372.0 243.7 372.0 244.5 376.6 245.4 384.1 246.2 373.3 247.1 372.0 247.9 372.0 248.7 372.0 249.6 372.0 250.4 372.0 251.3 387.5 252.1 378.0 252.9 384.2 253.8 381.4 254.6 385.7 255.5 388.3 256.3 395.5 257.1 408.9 258.0 404.9 258.8 428.5 259.7 419.1 260.5 419.0 261.3 419.2 262.2 418.1 263.0 415.7 263.9 424.7 264.7 421.8 265.5 418.0 266.4 426.7 267.2 429.0 268.1 418.1 268.9 411.5 269.7 405.4 270.6 409.9 271.4 411.2 272.3 407.2 273.1 400.6 273.9 405.8 274.8 407.5 275.6 403.9 276.5 407.9 277.3 411.6 278.1 420.3 279.0 419.9 279.8 426.0 280.7 425.6 281.5 426.6 282.3 423.9 283.2 419.6 284.0 419.0 284.9 424.6 285.7 425.5 286.5 418.8 287.4 416.4 288.2 417.9 289.1 417.4 289.9 411.7 290.7 413.4 291.6 410.5 292.4 398.0 293.2 400.9 294.1 396.6 294.9 399.1 295.8 401.2 296.6 399.7 297.4 395.8 298.3 392.2 299.1 397.4 300.0 395.3 300.8 397.2 301.6 382.4 302.5 383.4 303.3 380.1 304.2 383.2 305.0 378.9 305.8 383.7 306.7 382.6 307.5 387.5 308.4 390.5 309.2 387.8 310.0 389.6 310.9 386.7 311.7 384.1 312.6 396.0 313.4 402.2 314.2 413.3 315.1 410.8 315.9 413.4 316.8 416.2 317.6 413.4 318.4 407.8 319.3 412.1 320.1 403.7 321.0 411.1 321.8 410.3 322.6 413.1 323.5 415.4 324.3 410.9 325.2 409.8 326.0 402.4 326.8 390.6 327.7 423.8 328.5 431.0 329.4 431.4 330.2 429.3 331.0 425.8 331.9 421.6 332.7 421.0 333.6 420.2 334.4 415.6 335.2 416.2 336.1 415.2 336.9 419.9 337.8 413.1 338.6 415.2 339.4 415.8 340.3 425.9 341.1 434.5 342.0 430.8 342.8 431.5 343.6 438.5 344.5 445.1 345.3 448.6 346.2 455.4 347.0 450.9 347.8 451.7 348.7 454.2 349.5 458.3 350.4 455.7 351.2 454.2 352.0 448.9 352.9 455.1 353.7 456.2 354.6 467.0 355.4 471.0 356.2 472.3 357.1 472.7 357.9 471.3 358.8 470.0 359.6 463.8 360.4 461.3 361.3 457.5 362.1 458.4 362.9 456.6 363.8 457.1 364.6 453.4 365.5 449.6 366.3 454.6 367.1 454.1 368.0 457.4 368.8 454.9 369.7 450.3 370.5 463.9 371.3 464.0 372.2 460.9 373.0 460.8 373.9 456.6 374.7 463.5 375.5 458.8 376.4 452.7 377.2 448.6 378.1 451.9 378.9 450.5 379.7 452.7 380.6 449.9 381.4 457.6 382.3 449.0 383.1 444.4 383.9 448.9 384.8 453.5 385.6 456.9 386.5 452.9 387.3 455.0 388.1 451.5 389.0 446.5 389.8 445.1 390.7 440.8 391.5 435.6 392.3 428.1 393.2 427.5 394.0 432.1 394.9 429.3 395.7 427.1 396.5 425.3 397.4 430.9 398.2 427.7 399.1 421.9 399.9 419.8 400.7 426.5 401.6 420.0 402.4 423.0 403.3 421.9 404.1 417.9 404.9 406.9 405.8 403.8 406.6 400.9 407.5 402.0 408.3 405.6 409.1 402.3 410.0 400.8 410.8 397.1 411.7 393.1 412.5 411.3 413.3 414.9 414.2 412.9 415.0 404.6 415.9 399.1 416.7 403.5 417.5 402.2 418.4 399.0 419.2 397.9 420.1 389.4 420.9 396.5 421.7 406.9 422.6 409.1 423.4 408.7 424.2 403.1 425.1 404.1 425.9 401.5 426.8 406.8 427.6 418.8 428.4 423.4 429.3 418.0 430.1 424.7 431.0 423.4 431.8 425.2 432.6 412.9 433.5 407.8 434.3 408.0 435.2 415.1 436.0 418.9 436.8 412.1 437.7 410.3 438.5 401.9 439.4 407.3 440.2 417.3 441.0 415.9 441.9 419.5 442.7 425.1 443.6 421.6 444.4 418.2 445.2 415.8 446.1 416.2 446.9 419.4 447.8 418.6 448.6 420.0 449.4 421.0 450.3 414.4 451.1 416.1 452.0 422.3 452.8 426.0 453.6 426.8 454.5 422.2 455.3 412.9 456.2 412.0 457.0 412.9 457.8 412.8 458.7 407.6 459.5 410.4 460.4 418.7 461.2 423.4 462.0 427.4 462.9 424.6 463.7 419.9 464.6 417.5 465.4 411.4 466.2 414.4 467.1 420.3 467.9 411.2 468.8 404.2 469.6 398.7 470.4 400.9 471.3 393.4 472.1 385.0 473.0 393.1 473.8 393.7 474.6 393.7 475.5 389.5 476.3 394.5 477.2 389.5 478.0 389.9 478.8 387.9 479.7 397.6 480.5 390.6 481.4 392.0 482.2 394.8 483.0 393.4 483.9 395.9 484.7 388.1 485.6 391.5 486.4 397.2 487.2 401.8 488.1 408.0 488.9 411.7 489.7 404.9 490.6 398.8 491.4 399.6 492.3 393.7 493.1 389.7 493.9 384.4 494.8 378.3 495.6 372.0 496.5 378.0 497.3 373.0 498.1 375.8 499.0 373.9 499.8 384.0 500.7 385.7 501.5 386.3 502.3 386.1 503.2 378.5 504.0 375.4 504.9 372.0 505.7 372.0 506.5 372.0 507.4 372.0 508.2 377.7 509.1 372.0 509.9 376.2 510.7 382.9 511.6 382.1 512.4 381.3 513.3 381.7 514.1 378.0 514.9 372.0 515.8 372.0 516.6 372.0 517.5 376.9 518.3 383.6 519.1 386.1 520.0 391.1 520.8 387.1 521.7 390.1 522.5 394.2 523.3 387.6 524.2 383.3 525.0 387.4 525.9 382.3 526.7 375.6 527.5 384.1 528.4 383.7 529.2 378.5 530.1 373.2 530.9 374.6 531.7 374.1 532.6 372.1 533.4 372.0 534.3 372.0 535.1 372.0 535.9 375.6 536.8 373.5 537.6 378.3 538.5 377.5 539.3 377.9 540.1 379.2 541.0 379.5 541.8 382.8 542.7 388.3 543.5 387.1 544.3 385.2 545.2 386.8 546.0 383.2 546.9 385.3 547.7 386.9 548.5 391.1 549.4 387.3 550.2 385.5 551.1 376.1 551.9 392.3 552.7 411.9 553.6 431.3 554.4 407.2 555.2 404.1 556.1 404.2 556.9 400.4 557.8 403.7 558.6 404.9 559.4 401.5 560.3 402.1 561.1 403.3 562.0 398.6 562.8 396.3 563.6 383.0 564.5 391.2 565.3 388.8 566.2 388.4 567.0 385.9 567.8 384.8 568.7 384.2 569.5 383.3 570.4 385.4 571.2 383.6 572.0 386.3 572.9 388.3 573.7 380.9 574.6 380.7 575.4 381.6 576.2 379.8 577.1 393.1 577.9 384.6 578.8 387.2 579.6 393.5 580.4 391.9 581.3 396.3 582.1 386.4 583.0 375.2 583.8 374.4 584.6 372.0 585.5 372.0 586.3 372.0 587.2 372.8 588.0 372.3 588.8 372.0 589.7 378.3 590.5 378.2 591.4 379.9 592.2 382.2 593.0 374.5 593.9 375.5 594.7 372.0 595.6 372.0 596.4 372.0 597.2 372.0 598.1 372.0 598.9 377.8 599.8 372.0 600.6 379.3 601.4 376.7 602.3 379.8 603.1 372.0 604.0 372.0 604.8 373.5 605.6 374.7 606.5 372.0 607.3 374.8 608.2 377.7 609.0 380.7 609.8 375.3 610.7 378.7 611.5 392.1 612.4 389.4 613.2 388.5 614.0 391.2 614.9 389.2 615.7 383.2 616.6 404.1 617.4 394.7 618.2 385.7 619.1 388.3 619.9 386.8 620.8 385.6 621.6 387.7 622.4 383.3 623.3 372.0 624.1 372.0 624.9 372.5 625.8 377.7 626.6 381.2 627.5 378.6 628.3 383.4 629.1 398.9 630.0 394.5 630.8 397.1 631.7 390.5 632.5 389.5 633.3 391.2 634.2 388.2 635.0 394.2 635.9 396.2 636.7 390.9 637.5 390.1 638.4 393.9 639.2 395.8 640.1 393.2 640.9 389.7 641.7 377.6 642.6 372.0 643.4 379.0 644.3 372.2 645.1 372.0 645.9 372.0 646.8 376.8 647.6 377.0 648.5 390.1 649.3 389.4 650.1 387.5 651.0 380.6 651.8 375.0 652.7 384.8 653.5 384.5 654.3 386.2 655.2 383.0 656.0 376.2 656.9 377.5 657.7 381.4 658.5 385.3 659.4 380.7 660.2 382.1 661.1 379.7 661.9 378.1 662.7 374.1 663.6 383.4 664.4 392.6 665.3 398.4 666.1 397.8 666.9 390.1 667.8 381.0 668.6 379.4 669.5 374.1 670.3 381.3 671.1 381.3 672.0 387.3 672.8 397.4 673.7 397.5 674.5 398.4 675.3 413.6 676.2 409.9 677.0 409.8 677.9 414.2 678.7 419.1 679.5 409.1 680.4 414.1 681.2 411.3 682.1 406.5 682.9 404.6 683.7 399.5 684.6 405.9 685.4 409.7 686.2 416.6 687.1 411.0 687.9 417.6 688.8 417.6 689.6 418.4 690.4 419.4 691.3 414.2 692.1 410.1 693.0 400.2 693.8 405.2 694.6 406.5 695.5 406.6 696.3 399.0 697.2 394.2 698.0 394.2 698.8 392.0 699.7 404.8 700.5 405.6 701.4 408.2 702.2 403.2 703.0 400.6 703.9 402.6 704.7 398.8 705.6 397.0 706.4 393.8 707.2 389.9 708.1 384.2 708.9 373.6 709.8 375.7 710.6 376.5 711.4 386.8 712.3 382.9 713.1 375.0 714.0 373.9 714.8 376.0 715.6 374.5 716.5 375.4 717.3 383.2 718.2 387.8 719.0 387.5 719.8 391.6 720.7 385.8 721.5 383.4 722.4 375.2 723.2 376.7 724.0 380.8 724.9 372.0 725.7 372.0 726.6 372.0 727.4 376.8 728.2 379.0 729.1 377.6 729.9 372.0 730.8 374.7 731.6 372.0 732.4 372.0 733.3 373.0 734.1 372.0 735.0 377.9 735.8 372.0 736.6 372.0 737.5 372.0 738.3 374.6 739.2 377.5 740.0 374.0 740.8 372.5 741.7 372.0 742.5 372.0 743.4 381.1 744.2 389.2 745.0 407.7 745.9 417.4 746.7 418.6 747.6 415.4 748.4 419.3 749.2 417.7 750.1 422.3 750.9 424.9 751.8 420.6 752.6 412.9 753.4 412.3 754.3 412.2 755.1 408.2 755.9 406.1 756.8 407.3 757.6 401.3 758.5 399.9 759.3 406.5 760.1 408.9 761.0 410.9 761.8 408.8 762.7 399.5 763.5 397.9 764.3 397.3 765.2 397.5 766.0 402.1 766.9 395.4 767.7 398.1 768.5 401.9 769.4 393.0 770.2 397.8 771.1 401.6 771.9 393.2 772.7 385.1 773.6 378.9 774.4 372.0 775.3 382.1 776.1 418.7 776.9 411.9 777.8 404.2 778.6 401.3 779.5 400.8 780.3 399.9 781.1 399.5 782.0 399.2 782.8 398.9 783.7 398.6 784.5 396.3 785.3 400.3 786.2 401.4 787.0 399.1 787.9 395.0 788.7 398.4 789.5 390.6 790.4 395.2 791.2 390.8 792.1 387.2 792.9 389.3 793.7 384.3 794.6 383.0 795.4 382.8 796.3 380.4 797.1 385.0 797.9 372.0 798.8 382.4 799.6 377.6 800.5 375.6 801.3 375.8 802.1 376.1 803.0 372.0 803.8 372.0 804.7 372.0 805.5 372.0 806.3 375.1 807.2 372.0 808.0 372.0 808.9 372.0 809.7 372.0 810.5 372.0 811.4 375.6 812.2 378.0 813.1 376.7 813.9 372.0 814.7 372.0 815.6 373.1 816.4 372.0 817.2 372.0 818.1 381.4 818.9 379.3 819.8 372.0 820.6 372.0 821.4 372.0 822.3 373.4 823.1 374.4 824.0 372.0 824.8 372.0 825.6 372.0 826.5 372.6 827.3 378.6 828.2 382.0 829.0 387.8 829.8 389.3 830.7 379.8 831.5 374.2 832.4 372.0 833.2 378.0 834.0 378.2 834.9 372.3 835.7 372.0 836.6 372.0 837.4 376.2 838.2 377.6 839.1 375.9 839.9 377.0 840.8 385.1 841.6 380.2 842.4 379.8 843.3 375.8 844.1 372.0 845.0 382.1 845.8 383.6 846.6 394.7 847.5 399.3 848.3 392.6 849.2 395.2 850.0 398.8" fill="none" stroke="#c4762a" stroke-width="1.4"/>
+<circle cx="850.0" cy="58.3" r="3.2" fill="#14305a"/>
+<text x="858.0" y="62.3" class="call" fill="#14305a">2P Sticky A1 2.99x</text>
+<circle cx="850.0" cy="159.2" r="3.2" fill="#c4762a"/>
+<text x="858.0" y="163.2" class="call" fill="#c4762a">2P Sticky B2 1.85x</text>
+<text x="64" y="362" class="sub">Drawdown from peak (%)</text>
+<text x="64" y="-6" class="sub">Growth of 1.00 (net 5 bps RT, log scale)</text>
+<line x1="858" x2="880" y1="486" y2="486" stroke="#14305a" stroke-width="2.4"/><text x="886" y="490" class="ax">2P Sticky A1</text>
+<line x1="858" x2="880" y1="504" y2="504" stroke="#c4762a" stroke-width="2.4"/><text x="886" y="508" class="ax">2P Sticky B2</text>
+</svg></div>
+    <p class="cap">Weekly net-of-5-bp equity (log scale) and drawdown from peak for 2-Pair Sticky A1 and B2. Shaded bands mark the four rate eras. End values: A1 2.99x, B2 1.85x (18 Dec 2026). The 2-pair sticky curves match the 4-pair curves to within a few basis points per year, because the currency exposures are identical.</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Full period, in-sample / holdout and four rate eras · net of costs</h3>
+    <p class="swipe">Swipe the table sideways for all metrics.</p>
+    <div class="tblwrap">
+    <table class="bt-tbl">
+      <thead><tr><th class="l">Window</th><th class="l">Sleeve</th><th>Ann. ret. 5 bp</th><th>Ann. ret. 10 bp</th><th>Ann. vol</th><th>Sharpe 5 bp</th><th>Sharpe 10 bp</th><th>Max DD weekly</th><th>Max DD daily</th><th>Calmar</th><th>Ann. turnover</th><th>Min hold</th></tr></thead>
+      <tbody>
+<tr class="grp"><td class="l">Full 2009–2026</td><td class="l"><b>2P Sticky A1</b></td><td>6.28%</td><td>6.23%</td><td>9.69%</td><td>0.677</td><td>0.672</td><td>−16.76%</td><td>−17.39%</td><td>0.375</td><td>94.3%</td><td>30d</td></tr>
+<tr class=""><td class="l"></td><td class="l"><b>2P Sticky B2</b></td><td>3.46%</td><td>3.39%</td><td>6.09%</td><td>0.589</td><td>0.578</td><td>−13.61%</td><td>−14.26%</td><td>0.254</td><td>127.8%</td><td>30d</td></tr>
+<tr class="grp"><td class="l">In-sample 2009–2021</td><td class="l"><b>2P Sticky A1</b></td><td>6.80%</td><td>6.77%</td><td>10.58%</td><td>0.675</td><td>0.673</td><td>−16.76%</td><td>−17.39%</td><td>0.406</td><td>57.4%</td><td>30d</td></tr>
+<tr class=""><td class="l"></td><td class="l"><b>2P Sticky B2</b></td><td>3.25%</td><td>3.21%</td><td>6.17%</td><td>0.550</td><td>0.543</td><td>−13.61%</td><td>−14.26%</td><td>0.239</td><td>91.4%</td><td>30d</td></tr>
+<tr class="grp"><td class="l">Holdout 2022–2026</td><td class="l"><b>2P Sticky A1</b></td><td>4.90%</td><td>4.80%</td><td>6.82%</td><td>0.735</td><td>0.721</td><td>−8.18%</td><td>−9.17%</td><td>0.599</td><td>191.5%</td><td>30d</td></tr>
+<tr class=""><td class="l"></td><td class="l"><b>2P Sticky B2</b></td><td>4.00%</td><td>3.88%</td><td>5.90%</td><td>0.695</td><td>0.676</td><td>−7.14%</td><td>−8.25%</td><td>0.560</td><td>223.6%</td><td>30d</td></tr>
+<tr class="grp"><td class="l">Post-GFC ZIRP 2009–2015</td><td class="l"><b>2P Sticky A1</b></td><td>8.23%</td><td>8.20%</td><td>12.73%</td><td>0.685</td><td>0.683</td><td>−16.76%</td><td>−17.39%</td><td>0.491</td><td>49.9%</td><td>30d</td></tr>
+<tr class=""><td class="l"></td><td class="l"><b>2P Sticky B2</b></td><td>3.16%</td><td>3.11%</td><td>6.44%</td><td>0.516</td><td>0.508</td><td>−13.61%</td><td>−14.26%</td><td>0.232</td><td>97.5%</td><td>30d</td></tr>
+<tr class="grp"><td class="l">Pre-COVID ZIRP/NIRP 2016–Feb 2020</td><td class="l"><b>2P Sticky A1</b></td><td>3.03%</td><td>3.01%</td><td>6.60%</td><td>0.486</td><td>0.483</td><td>−6.39%</td><td>−6.58%</td><td>0.474</td><td>35.8%</td><td>30d</td></tr>
+<tr class=""><td class="l"></td><td class="l"><b>2P Sticky B2</b></td><td>2.36%</td><td>2.33%</td><td>5.46%</td><td>0.454</td><td>0.450</td><td>−5.40%</td><td>−5.69%</td><td>0.437</td><td>45.6%</td><td>30d</td></tr>
+<tr class="grp"><td class="l">COVID + ZIRP 2.0 Mar 2020–Feb 2022</td><td class="l"><b>2P Sticky A1</b></td><td>9.12%</td><td>9.03%</td><td>8.60%</td><td>1.058</td><td>1.049</td><td>−4.86%</td><td>−5.56%</td><td>1.877</td><td>150.0%</td><td>30d</td></tr>
+<tr class=""><td class="l"></td><td class="l"><b>2P Sticky B2</b></td><td>5.08%</td><td>4.98%</td><td>6.47%</td><td>0.798</td><td>0.783</td><td>−4.33%</td><td>−4.60%</td><td>1.173</td><td>191.4%</td><td>30d</td></tr>
+<tr class="grp"><td class="l">Higher-rate era Mar 2022–Dec 2026</td><td class="l"><b>2P Sticky A1</b></td><td>5.16%</td><td>5.06%</td><td>6.86%</td><td>0.768</td><td>0.754</td><td>−8.18%</td><td>−9.17%</td><td>0.631</td><td>187.2%</td><td>30d</td></tr>
+<tr class=""><td class="l"></td><td class="l"><b>2P Sticky B2</b></td><td>4.19%</td><td>4.08%</td><td>5.95%</td><td>0.720</td><td>0.701</td><td>−7.14%</td><td>−8.25%</td><td>0.587</td><td>217.2%</td><td>30d</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Backtest 2 Jan 2009 to 18 Dec 2026, weekly Friday grid, costs on traded notional. Max DD is shown on the weekly grid and on a daily basis. In-sample and rate-era rows are computed with the same verified engine as the full-period and holdout rows. Min hold = shortest gap between position changes, verified at ≥ 30 calendar days. All backtest figures in this section are derived (d) from the public-data backtest.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>2-pair vs 4-pair architecture · full 2009–2026 and holdout 2022–2026 (d)</h3>
+    <p class="swipe">Swipe the table sideways for all columns.</p>
+    <div class="tblwrap">
+    <table class="bt-tbl">
+      <thead><tr><th class="l">Architecture</th><th>Ann. ret. net 10 bp</th><th>Sharpe 5 bp</th><th>Sharpe 10 bp</th><th>Holdout Sharpe 10 bp</th><th>Max DD weekly</th><th>Ann. turnover</th><th>Tickets / yr</th><th class="l">Assessment</th></tr></thead>
+      <tbody>
+<tr class="grp"><td class="l">4-pair CIO-A1 (reference)</td><td>6.23%</td><td>0.677</td><td>0.673</td><td>0.722</td><td>−16.75%</td><td>94.3%</td><td>7.10</td><td class="l">Baseline</td></tr>
+<tr><td class="l"><b>2-Pair Sticky A1</b></td><td>6.23%</td><td>0.677</td><td>0.672</td><td>0.721</td><td>−16.76%</td><td>94.3%</td><td>3.55</td><td class="l">Chosen</td></tr>
+<tr><td class="l">2-pair strict rank-pairing A1</td><td>6.22%</td><td>0.677</td><td>0.672</td><td>0.722</td><td>−16.77%</td><td>94.3%</td><td>7.21</td><td class="l">Rejected</td></tr>
+<tr><td class="l">2-pair strict rank-pairing B (A1)</td><td>6.23%</td><td>0.678</td><td>0.673</td><td>0.722</td><td>−16.72%</td><td>94.3%</td><td>7.21</td><td class="l">Rejected</td></tr>
+<tr><td class="l">2-pair sticky + 50 bp hysteresis A1</td><td>4.36%</td><td>0.503</td><td>0.501</td><td>0.282</td><td>−14.28%</td><td>41.6%</td><td>1.33</td><td class="l">Rejected</td></tr>
+<tr class="grp"><td class="l">4-pair CIO-B2 (reference)</td><td>3.39%</td><td>0.589</td><td>0.578</td><td>0.677</td><td>−13.61%</td><td>127.8%</td><td>16.87</td><td class="l">Baseline</td></tr>
+<tr><td class="l"><b>2-Pair Sticky B2</b></td><td>3.39%</td><td>0.589</td><td>0.578</td><td>0.676</td><td>−13.61%</td><td>127.8%</td><td>8.44</td><td class="l">Chosen</td></tr>
+<tr><td class="l">2-pair strict rank-pairing B2</td><td>3.37%</td><td>0.586</td><td>0.575</td><td>0.669</td><td>−13.62%</td><td>129.3%</td><td>11.32</td><td class="l">Rejected</td></tr>
+<tr><td class="l">2-pair sticky + 50 bp hysteresis B2</td><td>2.18%</td><td>0.419</td><td>0.413</td><td>0.239</td><td>−10.91%</td><td>75.7%</td><td>5.77</td><td class="l">Rejected</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note"><b>Why 2-Pair Sticky wins:</b> both non-overlapping pairings hold the same four currencies at the same net weights as the 4-pair book (Long AUD &amp; NOK, Funded in JPY &amp; CHF), so exposure, P&amp;L, volatility and drawdowns are effectively identical. Trading two pairs instead of four halves the execution tickets: 7.10 → 3.55 per year on A1 and 16.87 → 8.44 on B2. Currency-netted turnover is unchanged (94.3% A1), because it depends on the currencies held, not on how they are paired.</p>
+    <p class="note"><b>Why strict rank-pairing was rejected:</b> it re-pairs the legs whenever the internal rank order of the two long or two funding currencies swaps, even when the currency set is unchanged. That adds trades that net to zero at currency level (pair-level turnover 183.1% vs 91.6% sticky) and lifts tickets to 7.21 per year. <b>Why 50 bp hysteresis was rejected:</b> it cuts tickets but holds stale currencies; the holdout 2022–2026 net 10 bp Sharpe fell from 0.721 to 0.282.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>CHF 10’000 per year target · sizing &amp; drawdown reference (full-period net 10 bp) (d)</h3>
+    <p class="swipe">Swipe the table sideways for all columns.</p>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th class="l">Sleeve</th><th>Required capital</th><th class="l">Notional per leg</th><th>Median calendar-year DD (weekly / daily)</th><th>18-yr max DD (weekly / daily)</th></tr></thead>
+      <tbody>
+<tr><td class="l"><b>2-Pair Sticky A1</b></td><td>CHF 160’514</td><td class="l">CHF 80’257 per leg</td><td>−CHF 11’043 / −CHF 11’541</td><td>−CHF 26’902 / −CHF 27’913</td></tr>
+<tr><td class="l"><b>2-Pair Sticky B2</b></td><td>CHF 294’985</td><td class="l">CHF 147’493 at 100% gross<br>CHF 127’846 at 0.8668x fresh-start launch (d)<br>CHF 135’156 at 0.9164x backtest-continued (d)</td><td>−CHF 14’336 / −CHF 16’342</td><td>−CHF 40’147 / −CHF 42’065</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note"><b>Illustrative historical-return sizing only — Opinion, not investment advice.</b> Capital is scaled so that the full-period net 10 bp annualised return equals CHF 10’000 per year. Drawdowns are historical and can be exceeded.</p>
+  </div>
+  <div class="card assume" style="margin-top:14px">
+    <h3>Backtest assumptions &amp; costs</h3>
+    <ul class="rules">
+      <li><b>Schedule &amp; holding rule.</b> Rolls on the first trading day on or after 30 calendar days from the prior roll; positions and CIO-B2 scale change only on roll dates. Minimum hold verified at ≥ 30 calendar days for both sleeves.</li>
+      <li><b>Evaluation grid.</b> Daily returns are compounded onto a weekly Friday-to-Friday grid; Sharpe (√52), max drawdown and worst week are measured on that weekly grid.</li>
+      <li><b>Costs.</b> 5 bps round trip on traded notional in headline figures, 10 bps as a check. Extra 1M roll bid/offer of roughly 1–2 bps per roll is not separately modelled.</li>
+      <li><b>Returns.</b> Total return = Yahoo Finance spot change + carry from BIS / central-bank policy rates, accrued on calendar days (ACT/360) at rates fixed on the roll date.</li>
+      <li><b>No lookahead.</b> Rankings and volatility use only information available at the roll-date close; the first return day is the next trading day.</li>
+      <li><b>Data &amp; splits.</b> Public data only. In-sample 2009–2021, holdout 2022–2026, and four rate eras: Post-GFC ZIRP 2009–2015, Pre-COVID ZIRP/NIRP 2016–Feb 2020, COVID + ZIRP 2.0 Mar 2020–Feb 2022, higher-rate era Mar 2022–Dec 2026. Past simulated performance is not indicative of future results.</li>
+    </ul>
+  </div>
+  </section>
+
+  <div class="sec-head"><h2>4 · Carry vs momentum</h2><span class="hint">Inline SVG · public data only</span></div>
+  <div class="card" style="margin-top:14px">
+    <h3>Carry vs 1M / 3M momentum · 22 Dec 2026</h3>
+    <p class="swipe">Swipe sideways to see the full chart.</p>
+    <div class="chartwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 466" role="img" aria-labelledby="sv2t sv2d" class="chartsvg">
+<title id="sv2t">Carry differential versus 1M and 3M trailing total-return momentum, 22 Dec 2026</title>
+<desc id="sv2d">Horizontal bars: annualised policy-rate carry differential, and 21-day and 63-day trailing total return, for the two primary 2-Pair Sticky legs, the two alternative carry crosses and four key G10 crosses.</desc>
+<rect x="0" y="0" width="1000" height="466" fill="#ffffff"/>
+<text x="341.0" y="26" text-anchor="middle" class="sub">Carry differential, % p.a. (policy rates)</text>
+<text x="779.0" y="26" text-anchor="middle" class="sub">Trailing total return (spot + carry), %</text>
+<line x1="194.0" x2="194.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="194.0" y="442" text-anchor="middle" class="ax">−6</text>
+<line x1="243.0" x2="243.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="243.0" y="442" text-anchor="middle" class="ax">−4</text>
+<line x1="292.0" x2="292.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="292.0" y="442" text-anchor="middle" class="ax">−2</text>
+<line x1="341.0" x2="341.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="341.0" y="442" text-anchor="middle" class="ax">0</text>
+<line x1="390.0" x2="390.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="390.0" y="442" text-anchor="middle" class="ax">2</text>
+<line x1="439.0" x2="439.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="439.0" y="442" text-anchor="middle" class="ax">4</text>
+<line x1="488.0" x2="488.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="488.0" y="442" text-anchor="middle" class="ax">6</text>
+<line x1="632.0" x2="632.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="632.0" y="442" text-anchor="middle" class="ax">−8</text>
+<line x1="705.5" x2="705.5" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="705.5" y="442" text-anchor="middle" class="ax">−4</text>
+<line x1="779.0" x2="779.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="779.0" y="442" text-anchor="middle" class="ax">0</text>
+<line x1="852.5" x2="852.5" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="852.5" y="442" text-anchor="middle" class="ax">4</text>
+<line x1="926.0" x2="926.0" y1="52" y2="424" stroke="#e3e8f0"/>
+<text x="926.0" y="442" text-anchor="middle" class="ax">8</text>
+<rect x="4" y="60" width="992" height="42" fill="#e6eef9" rx="6" stroke="#14305a" stroke-width="1.2"/>
+<text x="136" y="86" text-anchor="end" class="rowlab" font-weight="700">LONG AUD/JPY</text>
+<rect x="341.0" y="70" width="82.1" height="22" fill="#2f5d9e" rx="2"/>
+<text x="428.1" y="86" text-anchor="start" class="val">+3.35</text>
+<rect x="771.3" y="67" width="7.7" height="12" fill="#c4514c" rx="2"/>
+<text x="767.3" y="77" text-anchor="end" class="valsm">1M −0.42</text>
+<rect x="686.8" y="82" width="92.2" height="12" fill="#e09a97" rx="2"/>
+<text x="682.8" y="92" text-anchor="end" class="valsm">3M −5.02</text>
+<rect x="4" y="106" width="992" height="42" fill="#e6eef9" rx="6" stroke="#14305a" stroke-width="1.2"/>
+<text x="136" y="132" text-anchor="end" class="rowlab" font-weight="700">LONG NOK/CHF</text>
+<rect x="341.0" y="116" width="110.2" height="22" fill="#2f5d9e" rx="2"/>
+<text x="456.2" y="132" text-anchor="start" class="val">+4.50</text>
+<rect x="779.0" y="113" width="21.9" height="12" fill="#2e8b5a" rx="2"/>
+<text x="804.9" y="123" text-anchor="start" class="valsm">1M +1.19</text>
+<rect x="779.0" y="128" width="19.3" height="12" fill="#8fbf9f" rx="2"/>
+<text x="802.3" y="138" text-anchor="start" class="valsm">3M +1.05</text>
+<rect x="4" y="152" width="992" height="42" fill="#f6f7f9" rx="6"/>
+<text x="136" y="178" text-anchor="end" class="rowlab">Alt. AUD/CHF</text>
+<rect x="341.0" y="162" width="118.8" height="22" fill="#2f5d9e" rx="2"/>
+<text x="464.8" y="178" text-anchor="start" class="val">+4.85</text>
+<rect x="779.0" y="159" width="18.4" height="12" fill="#2e8b5a" rx="2"/>
+<text x="801.4" y="169" text-anchor="start" class="valsm">1M +1.00</text>
+<rect x="741.3" y="174" width="37.7" height="12" fill="#e09a97" rx="2"/>
+<text x="737.3" y="184" text-anchor="end" class="valsm">3M −2.05</text>
+<rect x="4" y="198" width="992" height="42" fill="#f6f7f9" rx="6"/>
+<text x="136" y="224" text-anchor="end" class="rowlab">Alt. NOK/JPY</text>
+<rect x="341.0" y="208" width="73.5" height="22" fill="#2f5d9e" rx="2"/>
+<text x="419.5" y="224" text-anchor="start" class="val">+3.00</text>
+<rect x="775.0" y="205" width="4.0" height="12" fill="#c4514c" rx="2"/>
+<text x="771.0" y="215" text-anchor="end" class="valsm">1M −0.22</text>
+<rect x="741.9" y="220" width="37.1" height="12" fill="#e09a97" rx="2"/>
+<text x="737.9" y="230" text-anchor="end" class="valsm">3M −2.02</text>
+<text x="136" y="270" text-anchor="end" class="rowlab">AUD/USD</text>
+<rect x="341.0" y="254" width="14.7" height="22" fill="#2f5d9e" rx="2"/>
+<text x="360.7" y="270" text-anchor="start" class="val">+0.60</text>
+<rect x="737.5" y="251" width="41.5" height="12" fill="#c4514c" rx="2"/>
+<text x="733.5" y="261" text-anchor="end" class="valsm">1M −2.26</text>
+<rect x="645.6" y="266" width="133.4" height="12" fill="#e09a97" rx="2"/>
+<text x="641.6" y="276" text-anchor="end" class="valsm">3M −7.26</text>
+<text x="136" y="316" text-anchor="end" class="rowlab">NOK/USD</text>
+<rect x="341.0" y="300" width="6.1" height="22" fill="#2f5d9e" rx="2"/>
+<text x="352.1" y="316" text-anchor="start" class="val">+0.25</text>
+<rect x="740.8" y="297" width="38.2" height="12" fill="#c4514c" rx="2"/>
+<text x="736.8" y="307" text-anchor="end" class="valsm">1M −2.08</text>
+<rect x="699.4" y="312" width="79.6" height="12" fill="#e09a97" rx="2"/>
+<text x="695.4" y="322" text-anchor="end" class="valsm">3M −4.33</text>
+<text x="136" y="362" text-anchor="end" class="rowlab">USD/JPY</text>
+<rect x="341.0" y="346" width="67.4" height="22" fill="#2f5d9e" rx="2"/>
+<text x="413.4" y="362" text-anchor="start" class="val">+2.75</text>
+<rect x="779.0" y="343" width="34.7" height="12" fill="#2e8b5a" rx="2"/>
+<text x="817.7" y="353" text-anchor="start" class="valsm">1M +1.89</text>
+<rect x="779.0" y="358" width="44.3" height="12" fill="#8fbf9f" rx="2"/>
+<text x="827.3" y="368" text-anchor="start" class="valsm">3M +2.41</text>
+<text x="136" y="408" text-anchor="end" class="rowlab">USD/CHF</text>
+<rect x="341.0" y="392" width="104.1" height="22" fill="#2f5d9e" rx="2"/>
+<text x="450.1" y="408" text-anchor="start" class="val">+4.25</text>
+<rect x="779.0" y="389" width="61.4" height="12" fill="#2e8b5a" rx="2"/>
+<text x="844.4" y="399" text-anchor="start" class="valsm">1M +3.34</text>
+<rect x="779.0" y="404" width="103.3" height="12" fill="#8fbf9f" rx="2"/>
+<text x="886.3" y="414" text-anchor="start" class="valsm">3M +5.62</text>
+</svg></div>
+    <div class="legend"><span><i style="background:#2f5d9e"></i>Carry differential</span><span><i style="background:#2e8b5a"></i>1M total return (positive)</span><span><i style="background:#8fbf9f"></i>3M total return (positive)</span><span><i style="background:#c4514c"></i>1M negative</span><span><i style="background:#e09a97"></i>3M negative</span><span>Outlined rows = primary 2-Pair Sticky legs · light rows = alternative pairing</span></div>
+    <p class="cap">Left: annualised policy-rate differential of the long minus the short currency. Right: trailing total return (spot + CIP carry) over 21 and 63 trading days, in the direction shown.</p>
+  </div>
+
+</main>
+<footer class="wrap">
+  <div class="caveat">
+    <h2>Methodology, data sources &amp; caveats</h2>
+    <ul>
+      <li><b>Data dates.</b> FX closes through 21–22 Dec 2026 (22 Dec 2026 snapshot). Central-bank policy rates and BIS policy-rate data through 22 Dec 2026. Fear &amp; Greed, VIX-curve zone and global breadth as of the 21 Dec 2026 US close. Backtest 2 Jan 2009 to 18 Dec 2026.</li>
+      <li><b>Sources.</b> Public central-bank policy rates, BIS central-bank policy rates, public FRED short-rate data for the Japanese gap period, and public Yahoo Finance FX closes. No licensed or proprietary datasets are used.</li>
+      <li><b>Selection.</b> Top 2 vs bottom 2 G10 policy rates; ties broken alphabetically. Carry differential = policy rate of the long currency minus policy rate of the short currency.</li>
+      <li><b>Forwards (d).</b> 1M forwards are covered-interest-parity proxies from policy rates, not dealer quotes; real forward points differ by the cross-currency basis.</li>
+      <li><b>Costs.</b> 5 bps round trip on traded notional in the headline results, 10 bps as a check. Each 1M roll adds bid/offer and roll cost, roughly 1–2 bps per roll, which is not separately modelled. Retail spreads can be wider.</li>
+      <li><b>Volatility targeting.</b> CIO-B2 uses trailing 60-day realised basket volatility; realised volatility is a proxy and can jump after the scale is set.</li>
+      <li><b>Volatility-curve zone.</b> The VIX / VIX3M term structure is shown only as a derived zone (contango or inverted); index levels and ratios are not shown.</li>
+      <li><b>Backtest limits.</b> Past simulated performance is not indicative of future results. Results depend on the policy-rate ranking and on the sample, which includes long low-rate periods.</li>
+      <li><b>Opinion, not investment advice.</b> Research output only; not a recommendation to buy or sell any currency or instrument.</li>
+    </ul>
+    <p class="fine">(d) = derived from public data. Updated 22 Dec 2026.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('themeBtn');
+  var lbl=document.getElementById('themeLbl');
+  function setT(t){root.setAttribute('data-theme',t);lbl.textContent=t==='dark'?'Light':'Dark';}
+  var t='light';
+  try{t=localStorage.getItem('nowcast-theme')||'light'}catch(e){}
+  setT(t);
+  btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    setT(next);
+    try{localStorage.setItem('nowcast-theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
