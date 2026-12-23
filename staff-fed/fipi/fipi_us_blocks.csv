@@ -1,18 +1,18 @@
 row_type,block,component_id,name,info_date_latest,contribution_latest,info_date_previous,contribution_previous,change_1m
-block,Price surveys,,Price surveys,2026-12-18,0.7414,2026-11-30,0.949396,-0.207996
-component,Price surveys,c01_nfib_price_plans,Small-business price plans (survey),2026-12-18,0.175476,2026-11-30,0.212304,-0.036828
-component,Price surveys,c02_philly_future_prices_recd,Philly Fed future prices,2026-12-18,0.156006,2026-11-30,0.250000,-0.093994
-component,Price surveys,c03_richmond_svc_exp_prices_recd,Richmond Fed services prices,2026-12-18,0.25,2026-11-30,0.250000,0
-component,Price surveys,c05_ism_services_prices,Services prices (purchasing-managers survey),2026-12-18,0.096293,2026-11-30,0.143489,-0.047196
-component,Price surveys,c06_ism_mfg_prices,Manufacturing prices (purchasing-managers survey),2026-12-18,0.063625,2026-11-30,0.093603,-0.029978
-block,"Costs, wages and labour market",,"Costs, wages and labour market",2026-12-18,0.631589,2026-11-30,0.606331,0.025258
-component,"Costs, wages and labour market",c04_atl_bie_unit_cost_1y,Atlanta Fed BIE unit costs,2026-12-18,0.25,2026-11-30,0.250000,0
-component,"Costs, wages and labour market",c07_nfib_comp_plans,Small-business compensation plans (survey),2026-12-18,0.171012,2026-11-30,0.156518,0.014494
-component,"Costs, wages and labour market",c08_vu_ratio,Job openings per unemployed,2026-12-18,0.15708,2026-11-30,0.146316,0.010764
-component,"Costs, wages and labour market",c09_quits_rate,Quits rate,2026-12-18,0.053497,2026-11-30,0.053497,0
-block,Rents,,Rents,2026-12-18,-0.011243,2026-11-30,-0.011243,0
-component,Rents,c10_zori_6m_ann,Rent index (6m annualised),2026-12-18,-0.011243,2026-11-30,-0.011243,0
-block,Supply chain and US dollar,,Supply chain and US dollar,2026-12-18,0.179967,2026-11-30,0.224158,-0.044191
-component,Supply chain and US dollar,c11_gscpi,NY Fed supply chain (GSCPI),2026-12-18,0.228975,2026-11-30,0.250000,-0.021025
-component,Supply chain and US dollar,c12_usd_neg_6m_logchg,"US dollar, inverted 6m change",2026-12-18,-0.049008,2026-11-30,-0.025842,-0.023166
-total,,,FIPI-US composite,2026-12-18,1.541713,2026-11-30,1.768643,-0.22693
+block,Price surveys,,Price surveys,2026-12-20,0.741401,2026-11-30,0.949396,-0.207996
+component,Price surveys,c01_nfib_price_plans,Small-business price plans (survey),2026-12-20,0.175476,2026-11-30,0.212304,-0.036828
+component,Price surveys,c02_philly_future_prices_recd,Philly Fed future prices,2026-12-20,0.156006,2026-11-30,0.250000,-0.093994
+component,Price surveys,c03_richmond_svc_exp_prices_recd,Richmond Fed services prices,2026-12-20,0.250000,2026-11-30,0.250000,0.000000
+component,Price surveys,c05_ism_services_prices,Services prices (purchasing-managers survey),2026-12-20,0.096293,2026-11-30,0.143489,-0.047196
+component,Price surveys,c06_ism_mfg_prices,Manufacturing prices (purchasing-managers survey),2026-12-20,0.063625,2026-11-30,0.093603,-0.029978
+block,"Costs, wages and labour market",,"Costs, wages and labour market",2026-12-20,0.631589,2026-11-30,0.606331,0.025258
+component,"Costs, wages and labour market",c04_atl_bie_unit_cost_1y,Atlanta Fed BIE unit costs,2026-12-20,0.250000,2026-11-30,0.250000,0.000000
+component,"Costs, wages and labour market",c07_nfib_comp_plans,Small-business compensation plans (survey),2026-12-20,0.171012,2026-11-30,0.156518,0.014494
+component,"Costs, wages and labour market",c08_vu_ratio,Job openings per unemployed,2026-12-20,0.157080,2026-11-30,0.146316,0.010764
+component,"Costs, wages and labour market",c09_quits_rate,Quits rate,2026-12-20,0.053497,2026-11-30,0.053497,0.000000
+block,Rents,,Rents,2026-12-20,-0.006063,2026-11-30,-0.017332,0.011269
+component,Rents,c10_zori_6m_ann,Rent index (6m annualised),2026-12-20,-0.006063,2026-11-30,-0.017332,0.011269
+block,Supply chain and US dollar,,Supply chain and US dollar,2026-12-20,0.179967,2026-11-30,0.224158,-0.044191
+component,Supply chain and US dollar,c11_gscpi,NY Fed supply chain (GSCPI),2026-12-20,0.228975,2026-11-30,0.250000,-0.021025
+component,Supply chain and US dollar,c12_usd_neg_6m_logchg,"US dollar, inverted 6m change",2026-12-20,-0.049008,2026-11-30,-0.025842,-0.023166
+total,,,FIPI-US composite,2026-12-20,1.546894,2026-11-30,1.762554,-0.215660
