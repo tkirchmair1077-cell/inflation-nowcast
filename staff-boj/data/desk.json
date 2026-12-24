@@ -7,30 +7,30 @@
     "name": "BoJ Staff Desk",
     "id": "625ed69c-7d10-479a-a8c1-ce3ee8025861"
   },
-  "title": "BoJ Staff Desk — Japan nowcast (update of 22 Dec 2026)",
+  "title": "BoJ Staff Desk — Japan nowcast (update of 24 Dec 2026)",
   "short_title": "BoJ Staff Desk",
   "subtitle": "Japan · staff-style research in the manner of the Bank of Japan · not official Bank of Japan work and not a substitute for the Outlook Report · public sources only · not investment advice",
-  "as_of": "2026-12-22",
-  "as_of_display": "22 Dec 2026",
+  "as_of": "2026-12-24",
+  "as_of_display": "24 Dec 2026",
   "timezone": "Europe/Zurich",
   "source": {
-    "label": "BoJ Staff Desk update of 22 Dec 2026 (on the refresh of 21 Dec 2026 and the refreshes of 15 Dec and 11 Dec and the first run of 1 Nov 2026, boj_nowcast_2026-11-01.json); official data from the Statistics Bureau, Cabinet Office (ESRI), MHLW and the Bank of Japan",
+    "label": "BoJ Staff Desk update of 24 Dec 2026 (builds on the October-minutes comment of 23 Dec 2026, the update of 22 Dec 2026, the refresh of 21 Dec 2026 and the refreshes of 15 Dec and 11 Dec and the first run of 1 Nov 2026, boj_nowcast_2026-11-01.json); official data from the Statistics Bureau, Cabinet Office (ESRI), MHLW and the Bank of Japan",
     "file": "staff_refresh/comments/staff-boj_update_2026-12-22/ (CHANGES.md and _internal/raw/)",
-    "prepared": "New retrievals on 22 Dec 2026 (Europe/Zurich): BoJ research data 'Indicators for Core CPI', November 2026 (cpirev.xlsx and cpirev.pdf; index page dated 22 Dec 2026; read 22 Dec 2026, 07:34 Europe/Zurich), and the BoJ Japanese transcript of Governor Ueda's post-MPM press conference of 18 Dec 2026 (kk261221a.pdf, published 21 Dec 2026). Carried from 21 Dec: BoJ statement on the 17–18 Dec MPM (k261218a.pdf), national CPI November 2026 (released 18 Dec), BoJ real exports and imports November 2026 (17 Dec); December Tankan, SPPI October and CAI October as retrieved on 15 Dec 2026. Only data published up to 22 Dec 2026. Nowcasts of 1 Nov are kept for comparison with outturns and were not re-estimated."
+    "prepared": "New retrievals on 22 Dec 2026 (Europe/Zurich): BoJ research data 'Indicators for Core CPI', November 2026 (cpirev.xlsx and cpirev.pdf; index page dated 22 Dec 2026; read 22 Dec 2026, 07:34 Europe/Zurich), and the BoJ Japanese transcript of Governor Ueda's post-MPM press conference of 18 Dec 2026 (kk261221a.pdf, published 21 Dec 2026). Carried from 21 Dec: BoJ statement on the 17–18 Dec MPM (k261218a.pdf), national CPI November 2026 (released 18 Dec), BoJ real exports and imports November 2026 (17 Dec); December Tankan and CAI October as retrieved on 15 Dec 2026; SPPI October as retrieved on 15 Dec 2026, since replaced by SPPI November. Only data published up to 22 Dec 2026. Nowcasts of 1 Nov are kept for comparison with outturns and were not re-estimated. Added on 24 Dec 2026 (Europe/Zurich): BoJ Services Producer Price Index, November 2026 preliminary (sppi2611.pdf, released 24 Dec 2026, 08:50 JST / 00:50 CET) and the English text of Governor Ueda's speech at the Keidanren councillors' meeting of 24 Dec 2026 (ko261224a1.pdf). No other data was re-retrieved on 24 Dec."
   },
   "freshness": {
     "status": "ok",
     "dot": "green",
-    "label": "Data refreshed 22 Dec 2026, 07:36 Europe/Zurich",
+    "label": "Data refreshed 24 Dec 2026 (Europe/Zurich): SPPI November 2026 and Governor Ueda's Keidanren speech added; other series as of 22 Dec 2026",
     "data_refreshed_at": "2026-12-22T07:36:15",
-    "data_refreshed_display": "22 Dec 2026, 07:36 Europe/Zurich",
+    "data_refreshed_display": "24 Dec 2026 (SPPI Nov, Ueda speech); other data 22 Dec 2026",
     "commentary_older_badge": ""
   },
   "summary": {
-    "heading": "Current state (22 Dec 2026)",
-    "as_of": "2026-12-22",
-    "source": "BoJ Staff Desk, update of 22 Dec 2026",
-    "text": "Update of 22 Dec 2026. New since the 21 Dec refresh (V): BoJ indicators for core CPI, November 2026 (released 22 Dec): trimmed mean 2.88% y/y (Oct 2.63%), weighted median 1.80% (Oct 1.70%), mode 1.8% (Oct 1.8%); 77.3% of items rising (Oct 78.6%); BoJ core CPI ex fresh food, energy and institutional factors 2.5%, unchanged. Carried from the 21 Dec refresh (V): the Bank raised the policy rate by 25 bp to around 1.50% at the 17–18 Dec meeting (7–2; Asada and Sato dissented for holding; effective 21 Dec 2026; k261218a.pdf). National CPI November (18 Dec): all items +2.5% y/y; core (ex fresh food) +2.6% (Oct 2.2%; m/m s.a. +0.7%); core-core (ex fresh food and energy) +2.2%, unchanged (m/m s.a. +0.2%). Real exports November −0.5% m/m and real imports −1.9% m/m (17 Dec; d from BoJ index levels; October revised to +3.9% and +0.4%). Carried from 15 Dec: December Tankan (14 Dec) with business conditions DI +27 for large manufacturers and +36 for large non-manufacturers, employment DI −38; SPPI October +4.2% y/y (25 Nov). Real policy rate vs underlying inflation (d): 1.50 − 2.2 = −0.70 pp. Call for the 21–22 Jan 2027 meeting (own estimate, re-derived 22 Dec): hold at around 1.50% 82%; +25 bp 17%; +50 bp or more 1%; cut 0%. Board barometer +0.8 (d), 5 of 9 members scored, data as of 22 Dec 2026. Staff view, not an official BoJ forecast. Observation, own calculation and judgement are kept apart. No BoJ models."
+    "heading": "Current state (24 Dec 2026)",
+    "as_of": "2026-12-24",
+    "source": "BoJ Staff Desk, update of 24 Dec 2026",
+    "text": "Update of 24 Dec 2026. New on 24 Dec (V): SPPI November 2026 preliminary (released 24 Dec, 08:50 JST): all items +3.7% y/y (Oct +4.2%; m/m −0.1%), excluding international transportation +3.2% (Oct +3.2%; m/m +0.2%); Governor Ueda's speech at the Keidanren councillors' meeting (24 Dec) restated the Bank's basic stance of raising the policy interest rate. Carried from 22 Dec (V): BoJ indicators for core CPI, November 2026 (released 22 Dec): trimmed mean 2.88% y/y (Oct 2.63%), weighted median 1.80% (Oct 1.70%), mode 1.8% (Oct 1.8%); 77.3% of items rising (Oct 78.6%); BoJ core CPI ex fresh food, energy and institutional factors 2.5%, unchanged. Carried from the 21 Dec refresh (V): the Bank raised the policy rate by 25 bp to around 1.50% at the 17–18 Dec meeting (7–2; Asada and Sato dissented for holding; effective 21 Dec 2026; k261218a.pdf). National CPI November (18 Dec): all items +2.5% y/y; core (ex fresh food) +2.6% (Oct 2.2%; m/m s.a. +0.7%); core-core (ex fresh food and energy) +2.2%, unchanged (m/m s.a. +0.2%). Real exports November −0.5% m/m and real imports −1.9% m/m (17 Dec; d from BoJ index levels; October revised to +3.9% and +0.4%). Carried from 15 Dec: December Tankan (14 Dec) with business conditions DI +27 for large manufacturers and +36 for large non-manufacturers, employment DI −38. Real policy rate vs underlying inflation (d): 1.50 − 2.2 = −0.70 pp. Call for the 21–22 Jan 2027 meeting (own estimate, unchanged; re-derived 24 Dec after the speech): hold at around 1.50% 82%; +25 bp 17%; +50 bp or more 1%; cut 0%. Board barometer +0.8 (d), 5 of 9 members scored, data as of 24 Dec 2026, unchanged vs 22 Dec. Staff view, not an official BoJ forecast. Observation, own calculation and judgement are kept apart. No BoJ models."
   },
   "nowcast_hint": "Rows show the official outturn (V) wherever the period has been published since 1 Nov, and keep the 1 Nov nowcast for comparison (judgement, not re-estimated). In the 1 Nov run, empirical 68% bands existed only for CPI (n=11) and the GDP bridge (n=61); the other bands were scenario bands (judgement). No new nowcast was issued in this refresh.",
   "nowcast_note": "Definitions (Statistics Bureau, 2025 base): core CPI = all items less fresh food; core-core CPI = all items less fresh food and energy. Tokyo CPI (ku-area) is a leading signal and is not national CPI. Quality labels: V = primary source opened, (d) = own calculation, judgement = staff view. Previous nowcast: the first run of 1 Nov 2026.",
@@ -220,7 +220,7 @@
       "as_of": "21 Dec 2026 (CPI vintage 18 Dec; Outlook of 30 Oct 2026)"
     }
   ],
-  "recent_hint": "Observed data with vintage as of 22 Dec 2026. Each row gives source, release date and reference period.",
+  "recent_hint": "Observed data with vintage as of 24 Dec 2026 (SPPI November) and 22 Dec 2026 for the other rows. Each row gives source, release date and reference period.",
   "recent_note": "Shuntō final result (U, secondary sources) is as reported on 3 Jul 2026. Private forecast surveys and PMI values are not shown. Core = ex fresh food; core-core = ex fresh food and energy; Tokyo CPI is a leading signal, not national CPI.",
   "recent_data": [
     {
@@ -304,29 +304,17 @@
       "why": "Consumption is roughly flat entering Q4 (GDP private consumption Q3 −0.2% q/q). The BoJ extrapolates components whose October source data are not yet available (release note 2)."
     },
     {
-      "release": "Services producer price index (SPPI), October 2026 preliminary, and real exports and imports, November 2026 — Bank of Japan",
-      "date": "SPPI: released 25 Nov 2026, 08:50 JST · reference period Oct 2026 · vintage 25 Nov 2026 (Sep revised) · Real trade: released 17 Dec 2026 · reference period Nov 2026 · vintage 17 Dec 2026 (Oct revised; read 21 Dec 2026)",
+      "release": "Services producer price index (SPPI), November 2026 preliminary, and real exports and imports, November 2026 — Bank of Japan",
+      "date": "SPPI: released 24 Dec 2026, 08:50 JST (00:50 CET) · reference period Nov 2026 · vintage 24 Dec 2026 preliminary (Aug, Sep and Oct revised) · Real trade: released 17 Dec 2026 · reference period Nov 2026 · vintage 17 Dec 2026 (Oct revised; read 21 Dec 2026)",
       "quality": "V",
-      "actual": "SPPI all items +4.2% y/y (m/m +1.1%); excluding international transportation +3.2% (m/m +1.0%). Real exports November −0.5% m/m s.a. (Oct revised +3.9%); November level +2.7% above the Q3 average; Oct–Nov average +3.0% above Q3 (d, from BoJ index levels). Real imports November −1.9% m/m s.a. (Oct revised +0.4%); November level 1.4% below the Q3 average; Oct–Nov average 0.4% below Q3 (d).",
-      "prior": "SPPI Sep (revised): +3.8% y/y, excluding international transportation +3.0%. Real exports October +4.1% m/m in the 19 Nov release (revised to +3.9%); real exports Q3 +0.8% q/q; real imports Q3 +4.0% q/q (d).",
-      "why": "Services prices are firming, a domestic pressure signal, although the measure excluding international transportation is lower. November SPPI is due 24 Dec. After a strong October, real exports and imports fell in November; the Oct–Nov average of real exports is still above Q3 while real imports are slightly below, which points to a smaller drag from net exports in Q4 than in Q3 (judgement; two months, revision-prone)."
+      "actual": "SPPI all items +3.7% y/y (m/m −0.1%); excluding international transportation +3.2% (m/m +0.2%). Real exports November −0.5% m/m s.a. (Oct revised +3.9%); November level +2.7% above the Q3 average; Oct–Nov average +3.0% above Q3 (d, from BoJ index levels). Real imports November −1.9% m/m s.a. (Oct revised +0.4%); November level 1.4% below the Q3 average; Oct–Nov average 0.4% below Q3 (d).",
+      "prior": "SPPI Oct 2026: +4.2% y/y (revised; m/m +1.0%, revised from +1.1% in the 25 Nov release), excluding international transportation +3.2% (m/m +1.0%). Sep all items revised to +3.9% y/y (from +3.8%). Real exports October +4.1% m/m in the 19 Nov release (revised to +3.9%); real exports Q3 +0.8% q/q; real imports Q3 +4.0% q/q (d).",
+      "why": "The SPPI headline slowed to +3.7% from +4.2% y/y, mainly because transportation and postal activities slowed (yearly change 7.2%, Oct 9.4%; V), while the measure excluding international transportation was unchanged at +3.2%. Services prices outside international transportation therefore did not slow (judgement). SPPI figures are preliminary. After a strong October, real exports and imports fell in November; the Oct–Nov average of real exports is still above Q3 while real imports are slightly below, which points to a smaller drag from net exports in Q4 than in Q3 (judgement; two months, revision-prone)."
     }
   ],
   "calendar_hint": "Dates from the Statistics Bureau release schedule and the BoJ meeting and release schedules, as read on 15 and 18 Dec 2026. Dates can change at short notice.",
   "calendar_note": "Release dates for the November labour data (LFS, jobs-to-applicants) were not verified. Times in Europe/Zurich, JST in brackets.",
   "calendar": [
-    {
-      "date": "23 Dec 2026",
-      "event": "Minutes of the 29–30 Oct meeting (BoJ)",
-      "time": "00:50 (08:50 JST)",
-      "why": "Background on the debate about the pace of rate increases."
-    },
-    {
-      "date": "24 Dec 2026",
-      "event": "Services Producer Price Index, November (BoJ); speech by Governor Ueda at the Keidanren councillors' meeting",
-      "time": "SPPI 00:50 (08:50 JST); speech time undecided",
-      "why": "Services price pressure; first Governor speech after the December hike."
-    },
     {
       "date": "25 Dec 2026",
       "event": "Tokyo ku-area CPI, December flash (Statistics Bureau)",
@@ -351,15 +339,20 @@
     "lead": "Macro (judgement, 22 Dec): (1) The Bank raised the policy rate to around 1.50% on 18 Dec (7–2, V) and says it will continue to raise the rate. (2) National core CPI rose to 2.6% in November while core-core stayed at 2.2% (V); realised inflation is still below the Outlook path (Apr–Nov core average 1.85% vs the 2.5% FY2026 median, d). (3) The December Tankan shows firm business conditions (large manufacturers +27, large non-manufacturers +36), an unchanged labour shortage (employment DI −38) and firms' general-price expectations at 2.5% (V). Activity is soft but not deteriorating (Q3 GDP −0.2% q/q; real exports −0.5% m/m in November after +3.9% in October, V/d).",
     "bullets": [
       "Underlying inflation (BoJ indicators, Nov, released 22 Dec, V): trimmed mean 2.88% (Oct 2.63%), weighted median 1.80% (Oct 1.70%), mode 1.8% (unchanged); 77.3% of items are rising (Oct 78.6%). The BoJ core CPI ex fresh food, energy and institutional factors is 2.5%, unchanged. Breadth stays high and the trimmed mean moved further above 2%, while the weighted median (1.80%) and the mode (1.8%) stay below 2%; the central measures still disagree about whether the 2% target is met sustainably (judgement). The Statistics Bureau estimates that gasoline-tax abolition and policy measures lowered the energy contribution to all-items inflation by 0.97 pp in October (V).",
-      "Cost push is mostly imported and energy-driven (import prices, yen basis, +28.0% y/y in November, V); domestic services prices are firming (SPPI +4.2% y/y in October, excluding international transportation +3.2%, V), and the Tankan output-price DI of large non-manufacturers rose to 42 from 38 (V). Wages as above.",
+      "Cost push is mostly imported and energy-driven (import prices, yen basis, +28.0% y/y in November, V); domestic services prices are still rising firmly, but the SPPI headline slowed in November (all items +3.7% y/y, Oct +4.2%), while the measure excluding international transportation was unchanged at +3.2% (Nov, released 24 Dec, V), and the Tankan output-price DI of large non-manufacturers rose to 42 from 38 (V). Wages as above.",
       "Shuntō 2026: the 3.50% base-pay increase (U) reaches paid wages with a lag (scheduled cash earnings +3.7% in October, V). The same-establishment sample (+3.0%) suggests the headline can be overstated by sample rotation (judgement).",
       "Labour tightness is mostly structural (demographics, services, care): Tankan employment DI −38, unchanged, with firms expecting −42 (V). The cyclical cooling shows only in new openings (new-openings ratio 2.09, −0.10).",
       "Policy rate around 1.50%, raised by 25 bp on 18 Dec 2026 (7–2; effective 21 Dec). The Bank says it will continue to raise the rate and will decide as appropriate at each meeting. In the official transcript of his 18 Dec post-MPM press conference (kk261221a.pdf, published 21 Dec, V), Governor Ueda confirmed that 'each meeting' naturally includes the next meeting. Market pricing from secondary sources is not reproduced on this public page.",
-      "CALL for the 21–22 Jan 2027 meeting (own estimate, re-derived on 22 Dec): hold at around 1.50%: 82% · +25 bp to around 1.75%: 17% · +50 bp or more: 1% · cut: 0%. Most likely outcome: hold. Previous published call: hold 85% · +25 bp 14% · +50 bp or more 1% · cut 0% (18 Dec). The earlier call, +25 bp at the 17–18 Dec meeting (90%), was delivered. Board barometer +0.8 (d), 5 of 9 members scored, data as of 22 Dec 2026 (unchanged vs 21 Dec).",
+      "Governor Ueda's speech at the Keidanren councillors' meeting (delivered 24 Dec 2026, V) — repeats the basic stance of raising the policy interest rate; the speech does not mention the January meeting. The basic stance: the Bank \"will raise the policy interest rate and adjust the degree of monetary accommodation in response to developments in economic activity and prices as well as financial conditions\". The Bank regards developments surrounding AI as \"one of the important factors to monitor in considering the timing and pace of adjustment\" (p. 8). In the short term, rising global AI-related demand has put upward pressure on prices, mainly those of durable consumer goods (p. 8); in the medium to long term, if AI adoption boosts productivity, this could exert downward pressure on inflation (p. 9). The speech gives no timing for the next hike. Our reading (own estimate): it gives no signal of a back-to-back hike in January. Source: Bank of Japan, \"AI and Japan's Economy\", speech by Governor Ueda, 24 Dec 2026 (ko261224a1.pdf, English translation); printed pages.",
+      "Minutes of the 29–30 October 2026 meeting (released 23 Dec 2026, 08:50 JST / 00:50 CET, V) — October background that predates the 18 Dec hike to around 1.50%, not new guidance. October minutes (released 23 Dec): the hold at around 1.25% passed 8–1, with Takata proposing around 1.5%; members expected to keep raising the rate, while some of the many members who wanted more examination saw no need to hike at consecutive meetings. Background from before the December hike, not new guidance.",
+      "The minutes of the 29–30 October 2026 meeting describe October, when the policy rate was around 1.25%. They predate the 18 December hike to around 1.50%; background, not new guidance. Minutes: \"most members\" found it appropriate to keep the rate at around 1.25% (p. 20), and the hold passed 8–1, Takata Hajime proposing around 1.5% (pp. 28, 31). Some of the many members who wanted more examination saw no need to raise the rate \"at two consecutive meetings\" (p. 20). Members shared the recognition that it was appropriate to \"continue to raise the policy interest rate\" (p. 21). Some members said the Bank needed to bring the rate to neutral \"soon\"; one of them said to \"make haste slowly\" (p. 22). Views on the neutral rate differed (pp. 22–23). Members judged risks to prices \"skewed to the upside\" (p. 20).",
+      "Our judgement: the re-derived call for 21–22 January 2027 is hold at around 1.50% 82%, +25 bp 17%, +50 bp or more 1%, cut 0% (own estimate). The October reluctance to hike at consecutive meetings is consistent with the roughly quarterly cadence behind our January pause.",
+      "Source: Bank of Japan, Minutes of the Monetary Policy Meeting on October 29 and 30, 2026 (g261030.pdf), released 23 Dec 2026, 08:50 JST (00:50 CET), approved at the 17–18 Dec meeting; English translation by the Bank's staff. Printed page numbers. Views in the discussion are anonymous except the named votes. The call is our own estimate, not a BoJ forecast.",
+      "CALL for the 21–22 Jan 2027 meeting (own estimate, re-derived on 22 Dec and again on 24 Dec, unchanged): hold at around 1.50%: 82% · +25 bp to around 1.75%: 17% · +50 bp or more: 1% · cut: 0%. Most likely outcome: hold. Previous published call: hold 85% · +25 bp 14% · +50 bp or more 1% · cut 0% (18 Dec). The earlier call, +25 bp at the 17–18 Dec meeting (90%), was delivered. Board barometer +0.8 (d), 5 of 9 members scored, data as of 24 Dec 2026 (unchanged vs 22 Dec).",
       "What changed (judgement): the primary transcript of Governor Ueda's 18 Dec press conference keeps January live within a meeting-by-meeting approach, which lowers the hold probability from 85% to 82% and raises +25 bp from 14% to 17%. A January pause remains the most likely outcome: two members dissented for holding on 18 Dec, the Bank has raised rates roughly once a quarter (June, September, December), and November core-core was steady at 2.2%. The November BoJ underlying indicators are mixed: trimmed mean up to 2.88%, weighted median 1.80%, BoJ core-core ex institutional factors unchanged at 2.5%.",
       "Case for a January hike (17%, judgement): the statement and the Governor's press conference flag the upside risk that medium- to long-term inflation expectations rise; November core CPI jumped to 2.6% (+0.7% m/m s.a.); the Taylor-type diagnostic is above the current rate; and January is an Outlook Report meeting. A back-to-back hike would become more likely if yen weakness or energy and wage pass-through accelerated (judgement).",
       "Divergence check (d): our most likely outcome (hold) equals the market's most likely outcome. The gap between our hold probability and the market's (secondary TONA-based aggregator, U, read 22 Dec; figures internal) is below the 15 pp and 25 pp desk thresholds, so there is no divergence flag.",
-      "Flip triggers towards a January hike (judgement; the November BoJ underlying indicators released on 22 Dec were mixed and did not trigger a flip): Governor Ueda's speech on 24 Dec or the Summary of Opinions on 28 Dec signalling back-to-back tightening; Tokyo December CPI (25 Dec) showing broad core-core acceleration; sharp yen depreciation lifting firms' wage and price setting before 21–22 Jan. Thresholds are judgement (own estimate), not model-calibrated."
+      "Flip triggers towards a January hike (judgement; the November BoJ underlying indicators released on 22 Dec were mixed and did not trigger a flip): Governor Ueda's Keidanren speech of 24 Dec has been delivered: it restated the basic stance of raising the policy interest rate and did not mention the January meeting; in our reading (own estimate) it gave no signal of a back-to-back hike. Still ahead: the Summary of Opinions on 28 Dec signalling back-to-back tightening; Tokyo December CPI (25 Dec) showing broad core-core acceleration; sharp yen depreciation lifting firms' wage and price setting before 21–22 Jan. Thresholds are judgement (own estimate), not model-calibrated."
     ],
     "policy": "Observation: rate hikes to about 1.0% on 16 Jun 2026, to about 1.25% on 18 Sep 2026 (7–2) and to around 1.50% on 18 Dec 2026 (7–2; effective 21 Dec 2026; Asada and Sato dissented for holding). JGB yields are not shown on this refresh: the MOF series was last read to 29 Oct and was not updated. No term-premium decomposition was calculated. No investment advice.",
     "taylor": {
@@ -395,14 +388,17 @@
   ],
   "charts_note": "A nowcast-versus-outturn backtest chart is not available: the first run of 1 Nov 2026 left no stored nowcast-outturn time series, only a small calibration sample already named on this page: for the Tokyo bridge to national CPI only n=11 monthly errors, model R2 RMSE 0.23 pp (core ex fresh food) and 0.20 pp (ex fresh food and energy), as of 1 Nov 2026; the 68% band is rough. The October outturn (core +0.1 pp, core-core 0.0 pp versus the 1 Nov nowcasts) is one additional observation and was not used to recalibrate. No new model was estimated.",
   "caveats": [
-    "Data as of 22 Dec 2026 (Europe/Zurich), published data only. (d) = own calculation; judgement = staff assessment; V = primary source opened in this refresh; U = secondary or unverified. Every outturn row names source, release date, reference period and vintage.",
+    "Data as of 24 Dec 2026 (Europe/Zurich) for SPPI November and 22 Dec 2026 for the other series, published data only. (d) = own calculation; judgement = staff assessment; V = primary source opened in this refresh; U = secondary or unverified. Every outturn row names source, release date, reference period and vintage.",
     "Nowcasts of 1 Nov are shown only for comparison with outturns and were not re-estimated. Their bands were small-sample (CPI, n=11) or weak (the GDP bridge was barely better than a naive mean: out-of-sample RMSE 0.79 pp vs 0.87 pp, n=61). No desk nowcast for November CPI had been issued, so the November outturns are not scored against a nowcast. No new nowcast for December CPI, Q4 GDP or November labour data was issued in this refresh.",
     "Tokyo CPI (ku-area, mid-month flash) is a leading signal for national CPI, not national CPI. Core = all items less fresh food; core-core = all items less fresh food and energy (Statistics Bureau, 2025 base). The Statistics Bureau's trial estimate of the effect of the gasoline provisional-tax abolition and policy measures on the energy contribution to all-items y/y is −0.97 pp (national, Oct) and −0.23 pp (Tokyo, Nov) (V).",
     "MLS October is preliminary. The wage comparison uses the September final (25 Nov) because the 1 Nov nowcast referred to September. 'Scheduled cash earnings' (MHLW) is used as the base-pay measure; it is not identical to the Shuntō base-pay increase.",
     "Real-wage deflator as stated by MHLW (CPI excluding imputed rent). The BoJ output gap is revision-prone and still the 2026Q2 estimate (vintage 5 Oct 2026). The full text of the Outlook Report of 30 Oct is the official column; there has been no newer Outlook.",
-    "Policy call and barometer: all probabilities and the barometer are judgement (own estimate), not model output. The barometer scores 5 of 9 members (no evidence for Himino, Uchida, Koeda, Masu), as of 22 Dec 2026. Market pricing from a secondary TONA-based aggregator (U) is used only for the divergence check; its figures stay internal under the desk's licence rule.",
+    "Policy call and barometer: all probabilities and the barometer are judgement (own estimate), not model output. The barometer scores 5 of 9 members (no evidence for Himino, Uchida, Koeda, Masu), as of 24 Dec 2026. Market pricing from a secondary TONA-based aggregator (U) is used only for the divergence check; its figures stay internal under the desk's licence rule.",
     "Not retrieved: MOF JGB yields after 29 Oct, OIS curve from a primary source, exchange-rate series. Release dates for the November labour data were not re-verified. Real trade for November: m/m changes and comparisons with the Q3 average are computed (d) from the BoJ seasonally adjusted index levels (rs_reri.xlsx, 17 Dec 2026); the October m/m changes were revised in that release. Real policy rate: the November row uses the policy rate in force on 21 Dec 2026 (1.50%, effective 21 Dec), following the section's stated convention that the latest point shows the rate in force today; the November month-end rate was 1.25%, which would give −0.95 pp vs core-core (d). Inflation breadth for November 2026 is computed (d) from the Research Manager snapshot 20261218T052636Z_breadth_jp (Statistics Bureau / e-Stat component data); earlier months are unchanged. The leading-indicator charts are as of 15 Dec (December Tankan); their correlation boxes were not re-estimated. The Tankan medium-sized-enterprise inflation-outlook rows are not shown.",
-    "BoJ indicators for core CPI, November 2026: BoJ research data 'Indicators for Core CPI' (cpirev.xlsx, 2025 base), released 22 Dec 2026 (page dated 22 Dec 2026; scheduled 14:00 JST), read 22 Dec 2026 at 07:34 Europe/Zurich. The server's Last-Modified stamp on the files is 21 Dec 2026, 07:09 Europe/Zurich. Figures are as published, rounded to two decimals (trimmed mean, weighted median) or one decimal; earlier months are unchanged against the October vintage. The Governor's press-conference transcript (kk261221a.pdf) is Japanese only; the wording 'each meeting includes the next meeting' is summarised in English."
+    "BoJ indicators for core CPI, November 2026: BoJ research data 'Indicators for Core CPI' (cpirev.xlsx, 2025 base), released 22 Dec 2026 (page dated 22 Dec 2026; scheduled 14:00 JST), read 22 Dec 2026 at 07:34 Europe/Zurich. The server's Last-Modified stamp on the files is 21 Dec 2026, 07:09 Europe/Zurich. Figures are as published, rounded to two decimals (trimmed mean, weighted median) or one decimal; earlier months are unchanged against the October vintage. The Governor's press-conference transcript (kk261221a.pdf) is Japanese only; the wording 'each meeting includes the next meeting' is summarised in English.",
+    "Minutes of the 29–30 October 2026 Monetary Policy Meeting: Bank of Japan, g261030.pdf (English translation by the Bank's staff), released 23 Dec 2026, 08:50 JST (00:50 CET), approved by the Policy Board at the 17–18 Dec 2026 meeting; read 23 Dec 2026 (Europe/Zurich). The minutes describe the October meeting, when the policy rate was around 1.25%, and predate the 18 Dec hike to around 1.50%; they are background, not new guidance. Views in the discussion are anonymous except the named votes. Page numbers are printed pages. No new macro data was added in this comment update; data vintages remain as of 22 Dec 2026.",
+    "Services Producer Price Index, November 2026 preliminary: Bank of Japan, Monthly Report on the Services Producer Price Index (sppi2611.pdf), released 24 Dec 2026, 08:50 JST (00:50 CET); read 24 Dec 2026 (Europe/Zurich). All items +3.7% y/y (m/m −0.1%); excluding international transportation +3.2% y/y (m/m +0.2%). Revisions in this release: October all items y/y +4.2% marked revised, October all items m/m revised from +1.1% to +1.0%; September all items revised from +3.8% to +3.9% y/y; August also revised. Preliminary figures are revised later.",
+    "Governor Ueda's speech \"AI and Japan's Economy\" at the Meeting of Councillors of Keidanren, 24 Dec 2026: Bank of Japan, ko261224a1.pdf (English translation based on the Japanese original); read 24 Dec 2026 (Europe/Zurich). Page numbers are printed pages. The speech does not mention the January meeting; the statement that it gives no signal of a back-to-back hike is our reading (own estimate). The policy call for 21–22 Jan 2027 was re-derived on 24 Dec and is unchanged. No other data was re-retrieved on 24 Dec."
   ],
   "excluded": [
     {
@@ -425,34 +421,34 @@
   "gaps": [
     "Leading-indicator charts are as refreshed on 15 Dec with the December Tankan (employment DI, general-price outlook), CGPI import prices to November and the jobs-to-applicants ratio to October; the inflation chart still shows the BoJ core-core measure for October (November 2026 released 22 Dec; chart not redrawn in this update); correlation statistics are those of the 12 Nov vintage.",
     "No new nowcast for December CPI, Q4 GDP or November labour data: this refresh updates outturns and rolls the call, not the nowcast models.",
-    "SPPI for November is due 24 Dec; October remains the latest.",
+    "SPPI November 2026 preliminary was released on 24 Dec 2026 and is now on the page; the figures are preliminary and can be revised.",
     "MOF JGB yields were last read to 29 Oct; the section on yields stays removed rather than shown stale.",
-    "Barometer as of 22 Dec 2026: Governor Ueda's 18 Dec post-MPM press conference is scored from the primary BoJ transcript (kk261221a.pdf, published 21 Dec); the secondary report of the same press conference is dropped. Four of nine members are unscored.",
+    "Barometer as of 24 Dec 2026: unchanged at +0.8 (d) vs 22 Dec; Governor Ueda's Keidanren speech of 24 Dec is scored +1 from the primary BoJ English text (ko261224a1.pdf), and his latest scored statement is now dated 24 Dec. Governor Ueda's 18 Dec post-MPM press conference is scored from the primary BoJ transcript (kk261221a.pdf, published 21 Dec). Four of nine members are unscored.",
     "Release dates for November LFS and jobs-to-applicants data are not verified; no backtest chart exists."
   ],
   "data_refresh": {
-    "data_as_of": "2026-12-22",
-    "commentary_as_of": "22 Dec 2026",
-    "stamp": "Data refreshed 2026-12-22, commentary as of 22 Dec 2026",
-    "latest": "BoJ MPM statement 18 Dec (policy rate around 1.50%), national CPI Nov (18 Dec), BoJ real exports/imports Nov (17 Dec), BoJ Tankan December survey (14 Dec), BoJ SPPI Oct (25 Nov), BoJ Consumption Activity Index Oct (7 Dec); unchanged: Tokyo CPI Nov flash (27 Nov), GDP Q3 2nd preliminary (8 Dec), LFS and jobs-to-applicants Oct (1 Dec), MLS Sep final (25 Nov) and Oct preliminary (8 Dec), BoJ CGPI Nov preliminary (10 Dec), BoJ underlying-inflation indicators Nov (22 Dec); charts: leading-indicator charts as refreshed 15 Dec (December Tankan); inflation breadth (d) data 2026-11; real policy rate vs underlying: Nov 2026 CPI / 1.50%"
+    "data_as_of": "2026-12-24",
+    "commentary_as_of": "24 Dec 2026",
+    "stamp": "Data refreshed 2026-12-24 (SPPI November, Ueda speech), commentary as of 24 Dec 2026",
+    "latest": "BoJ SPPI Nov preliminary (24 Dec); BoJ MPM statement 18 Dec (policy rate around 1.50%), national CPI Nov (18 Dec), BoJ real exports/imports Nov (17 Dec), BoJ Tankan December survey (14 Dec), BoJ Consumption Activity Index Oct (7 Dec); unchanged: Tokyo CPI Nov flash (27 Nov), GDP Q3 2nd preliminary (8 Dec), LFS and jobs-to-applicants Oct (1 Dec), MLS Sep final (25 Nov) and Oct preliminary (8 Dec), BoJ CGPI Nov preliminary (10 Dec), BoJ underlying-inflation indicators Nov (22 Dec); charts: leading-indicator charts as refreshed 15 Dec (December Tankan); inflation breadth (d) data 2026-11; real policy rate vs underlying: Nov 2026 CPI / 1.50%; other series as of 22 Dec 2026"
   },
   "hawk_dove_barometer": {
     "title": "BoJ Policy Board · Hawk-Dove Barometer",
     "quality": "d",
     "window_start": "2026-11-10",
-    "window_end": "2026-12-22",
-    "window_display": "10 Nov – 22 Dec 2026",
-    "data_as_of": "2026-12-22",
-    "data_as_of_display": "22 Dec 2026",
-    "commentary_as_of": "2026-12-22",
-    "commentary_as_of_display": "22 Dec 2026",
+    "window_end": "2026-12-24",
+    "window_display": "10 Nov – 24 Dec 2026",
+    "data_as_of": "2026-12-24",
+    "data_as_of_display": "24 Dec 2026",
+    "commentary_as_of": "2026-12-24",
+    "commentary_as_of_display": "24 Dec 2026",
     "value": 0.8,
     "n_scored": 5,
     "n_members": 9,
     "label": "further standard steps",
     "delta_vs_previous": 0.0,
-    "previous_date": "2026-12-21",
-    "delta_note": "vs 21 Dec: 0.0",
+    "previous_date": "2026-12-22",
+    "delta_note": "vs 22 Dec: 0.0",
     "visible_rows": 5,
     "items": [
       {
@@ -532,6 +528,12 @@
         "score": 0,
         "source_type": "MPM dissent",
         "date": "2026-12-18"
+      },
+      {
+        "label": "Ueda (Governor)",
+        "score": 1,
+        "source_type": "Speech",
+        "date": "2026-12-24"
       }
     ],
     "unscored": [
@@ -564,7 +566,7 @@
         "note": "no evidence in window"
       }
     ],
-    "formula": "Method: member = weighted mean of the statements in the window (primary source – speech, press conference, Diet, interview, blog, MPM dissent – 2/3; headline 1/3; a primary source replaces a headline on the same statement). Board = equal-weighted mean of the scored members (d), here 5 of 9; no evidence = n/a, not 0. Governor Ueda's 18 Dec post-MPM press conference is scored from the primary transcript; Ueda stays at +1. Table: one row per scored statement, with that statement's score. Own judgement, not a model. Scale: −2 cut · −1 leaning easier · 0 wait · +1 further standard steps · +2 larger/faster.",
-    "source": "Source: boj.or.jp (speeches, press-conference transcripts, Diet statements, Statement on Monetary Policy of 18 Dec 2026, Governor's post-MPM press conference transcript of 18 Dec 2026, published 21 Dec 2026); public headlines of 9 Dec (wording not shown)."
+    "formula": "Method: member = weighted mean of the statements in the window (primary source – speech, press conference, Diet, interview, blog, MPM dissent – 2/3; headline 1/3; a primary source replaces a headline on the same statement). Board = equal-weighted mean of the scored members (d), here 5 of 9; no evidence = n/a, not 0. Governor Ueda's 18 Dec post-MPM press conference is scored from the primary transcript, and his 24 Dec Keidanren speech from the primary English text (scored +1); Ueda stays at +1. Table: one row per scored statement, with that statement's score. Own judgement, not a model. Scale: −2 cut · −1 leaning easier · 0 wait · +1 further standard steps · +2 larger/faster.",
+    "source": "Source: boj.or.jp (speeches, press-conference transcripts, Diet statements, Statement on Monetary Policy of 18 Dec 2026, Governor's post-MPM press conference transcript of 18 Dec 2026, published 21 Dec 2026, Governor's Keidanren speech of 24 Dec 2026); public headlines of 9 Dec (wording not shown)."
   }
 }
