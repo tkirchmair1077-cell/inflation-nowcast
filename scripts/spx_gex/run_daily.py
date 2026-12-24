@@ -39,6 +39,11 @@ from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
+
+sys.path.insert(0, str(HERE))
+import gamma_box  # noqa: E402  (gamma comparison box, variant A)
+import cone_gamma  # noqa: E402  (SPX probability cone)
+
 ET = ZoneInfo("America/New_York")
 CET = ZoneInfo("Europe/Zurich")
 UTC = dt.timezone.utc
@@ -739,6 +744,59 @@ def build_all(work: Path):
     qqq_b["premarket"] = qqq_pm
     res["ndx"], res["qqq"] = ndx_b, qqq_b
 
+    # ---------------- gamma history comparison box (variant A, 23 Dec 2026) ----------------
+    try:
+        gh_cache = [HERE / ".spx_gex_sqm_last_good.json"]
+        res["gamma_history"] = gamma_box.load_gamma_history(
+            http_get, UA, val_date, gh_cache + [REPO_ROOT / "spx-gex" / "spx_gex_summary.json"])
+    except Exception as e:  # never block the page build
+        res["gamma_history"] = {"unavailable": True, "error": str(e), "val_date": val_date.isoformat()}
+    ghs = res["gamma_history"]
+    print("gamma history:", {k: ghs.get(k) for k in ("data_date", "pct_1y", "mult_1y_median", "fallback", "unavailable", "error")})
+
+    # ---------------- SPX probability cone (23 Dec 2026) ----------------
+    # Never blocks the page. On failure the last good cone stored in the published
+    # spx-gex/spx_gex_summary.json (committed by the workflow) is shown with its date; if none is
+    # stored, a dated "unavailable" note is shown.
+    cone_levels = []
+    spx_blk = res["spx"]
+    if spx_blk.get("flip_all") is not None:
+        cone_levels.append([float(spx_blk["flip_all"]), "Gamma flip", "#a9741a"])
+    if spx_blk.get("call_walls_above"):
+        cone_levels.append([float(spx_blk["call_walls_above"][0]), "Call wall", "#2e8b5a"])
+    if (spx_blk.get("walls_0dte") or {}).get("put_wall") is not None:
+        cone_levels.append([float(spx_blk["walls_0dte"]["put_wall"]), "Put wall", "#c4514c"])
+    try:
+        cone = cone_gamma.build_cone(spx_df, daily["spx"][0], S0, val_date, r, q,
+                                     trading_days_between, is_trading_day)
+        cone["status"] = "current"
+        cone["levels"] = cone_levels
+        res["cone"] = cone
+        res["cone_last_good"] = cone
+    except Exception as e:
+        reason = f"{type(e).__name__}: {e}" if not isinstance(e, RuntimeError) else str(e)
+        print("cone failed:", reason)
+        prev = None
+        try:
+            p = REPO_ROOT / "spx-gex" / "spx_gex_summary.json"
+            if p.exists():
+                j = json.loads(p.read_text(encoding="utf-8"))
+                cand = j.get("cone_last_good")
+                if cand and cand.get("nodes") and cand.get("val_date"):
+                    prev = cand
+        except Exception as e2:
+            print("cone fallback read failed:", e2)
+        if prev is not None:
+            prev = dict(prev)
+            prev["status"] = "fallback"
+            prev["reason"] = reason
+            prev["run_val_date"] = val_date.isoformat()
+            res["cone"] = prev
+            res["cone_last_good"] = {k: v for k, v in prev.items() if k not in ("status", "reason", "run_val_date")}
+        else:
+            res["cone"] = {"status": "unavailable", "reason": reason, "run_val_date": val_date.isoformat()}
+    print("cone:", res["cone"].get("status"), res["cone"].get("val_date"), res["cone"].get("reason"))
+
     frames = {"spx": spx_df, "ndx": ndx_d, "qqq": qqq_d}
     return res, frames
 
@@ -1215,7 +1273,7 @@ def render_page(res, frames):
     odds_html = ""
     if od:
         odds_html = f"""
-    <h3 style="font-size:14px;margin:14px 0 4px">{zero_lbl} IV-implied switch odds <span class="legend-d">(abgeleitet / IV-implied, not proprietary flow)</span></h3>
+    <h3 style="font-size:14px;margin:14px 0 4px">{zero_lbl} IV-implied switch odds <span class="legend-d">(derived / IV-implied, not proprietary flow)</span></h3>
     <div class="odds"><div style="width:{od["below_lower_switch"]*100:.2f}%;background:#c4514c">{od["below_lower_switch"]*100:.1f}%</div><div style="width:{od["between_switches"]*100:.2f}%;background:#d97706">{od["between_switches"]*100:.1f}%</div><div style="width:{od["above_upper_switch"]*100:.2f}%;background:#2e8b5a">{od["above_upper_switch"]*100:.1f}%</div></div>
     <div class="tblwrap"><table><tr><th class="l">Zone (close {fmt_date(res["session_date"])})</th><th>Lognormal</th><th>Normal check</th></tr>
       <tr><td class="l">Below {f(od["lower_switch"])} ({od["lower_is"]})</td><td>{od["below_lower_switch"]*100:.1f}%</td><td>{od["normal"]["below_lower_switch"]*100:.1f}%</td></tr>
@@ -1241,6 +1299,32 @@ def render_page(res, frames):
     oi_note = ("prior session" if mode in ("premarket", "intraday") else "latest session")
 
     jan = ""
+    # ---- SPX probability cone (23 Dec 2026)
+    try:
+        cone = res.get("cone") or {"status": "unavailable", "reason": "not computed", "run_val_date": spx.get("close_date", "")}
+        if cone.get("status") == "fallback" and cone.get("levels") is not None:
+            lv = [tuple(x) for x in cone["levels"]]
+        else:
+            lv = []
+            if spx.get("flip_all") is not None:
+                lv.append((float(spx["flip_all"]), "Gamma flip", "#a9741a"))
+            if spx.get("call_walls_above"):
+                lv.append((float(spx["call_walls_above"][0]), "Call wall", "#2e8b5a"))
+            if spx["walls_0dte"].get("put_wall") is not None:
+                lv.append((float(spx["walls_0dte"]["put_wall"]), "Put wall", "#c4514c"))
+        cone_html = cone_gamma.cone_section(cone, lv)
+    except Exception as e:  # never block the page build
+        cone_html = ('<div class="sec-head" id="cone"><h2>SPX Probability Cone</h2></div>'
+                     f'<div class="cone-card"><p>SPX probability cone unavailable for the valuation close '
+                     f'{esc(spx.get("close_date", ""))} ({esc(type(e).__name__)}).</p></div>')
+
+    # ---- gamma comparison box (variant A, 23 Dec 2026)
+    try:
+        gamma_html = gamma_box.gamma_section(res.get("gamma_history"), spx)
+    except Exception as e:  # never block the page build
+        gamma_html = ('<div class="sec-head" id="gamma-box"><h2>How long or short gamma is the market?</h2></div>'
+                      f'<div class="gamma-card"><p>The gamma comparison is unavailable for the valuation close '
+                      f'{esc(spx.get("close_date", ""))} ({esc(type(e).__name__)}).</p></div>')
     callout_cls = {"long": "green", "short": "red", "mixed": "amber"}[spx_cls]
     H = f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -1250,7 +1334,7 @@ def render_page(res, frames):
 <title>SPX Dealer GEX · public options snapshot</title>
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Public-data SPX dealer gamma exposure map with 0DTE and Nasdaq-100 add-ons, from public options data and FRED DTB3. Research only.">
-<style>{BASE_CSS}{EXTRA_CSS}</style>
+<style>{BASE_CSS}{EXTRA_CSS}{gamma_box.GAMMA_CSS}{cone_gamma.CONE_CSS}</style>
 <style>{NAV_CSS}</style>
 </head>
 <body>
@@ -1271,7 +1355,7 @@ def render_page(res, frames):
 <main class="wrap">
   <a class="back" href="../index.html">&larr; Back to the main hub</a>
 
-  <div class="sec-head"><h2>Core Judgement</h2><span class="hint">Derived metrics (d) · commentary: Meinung, keine Empfehlung</span></div>
+  <div class="sec-head"><h2>Core Judgement</h2><span class="hint">Derived metrics (d) · commentary: Opinion, not a recommendation</span></div>
   <div class="cj">
     <div class="cjgrid">
       <div class="verdict {spx_cls}"><div class="vh">{spx_title}</div>{"".join(spx_lines)}</div>
@@ -1279,8 +1363,11 @@ def render_page(res, frames):
     </div>
     <h3 style="font-size:14px;margin:6px 0 6px">Most Important Levels at a glance</h3>
     {levels_tbl}
-    <p class="legend-d">Levels (d) derived from the public option chain (naive OI dealer-sign). Trigger lines are rule-of-thumb readings of those levels — Meinung, keine Empfehlung.</p>
+    <p class="legend-d">Levels (d) derived from the public option chain (naive OI dealer-sign). Trigger lines are rule-of-thumb readings of those levels — Opinion, not a recommendation.</p>
   </div>
+{cone_html}
+
+{gamma_html}
 
   <div class="sec-head"><h2>Regime Overview</h2><span class="hint">Session range {f(spx["session_low"])} – {f(spx["session_high"])}</span></div>
   <div class="kpis">
@@ -1372,7 +1459,7 @@ def render_page(res, frames):
     <li><b>Automation.</b> A weekday GitHub Actions job runs after the US cash close and again at 14:00 CET pre-market (Mon–Fri), rebuilds the published files in this folder, and commits only when <code>spx-gex/</code> changed. Research output, not investment advice.</li>
   </ul></div>
 
-  <div class="sec-head"><h2>⚠️ Datenlage und Quellen – Vorbehalte</h2></div>
+  <div class="sec-head"><h2>⚠️ Data status and sources: caveats</h2></div>
   <div class="caveat callout amber">
     <ul>
       <li><b>Options sources:</b> SPX {spx["chain"]["source"]}; NDX {ndx["chain"]["source"]}; QQQ {qqq["chain"]["source"]}. CBOE delayed quotes are tried first, with Yahoo Finance v7 as fallback. Generated {gen_cet.strftime("%d %b %Y %H:%M")} CET ({mode_lbl}).</li>
@@ -1381,7 +1468,9 @@ def render_page(res, frames):
       <li><b>Pre-market indication:</b> {ind_desc}. Futures quotes can be delayed.</li>
       <li><b>Assumptions:</b> dividend yield q = 1.25% SPX, 0.70% NDX, 0.55% QQQ. T = trading days from the valuation close / 252. Liquidity scaling uses SPY / QQQ 20d dollar ADV only.</li>
       <li><b>Naive OI dealer-sign</b> does not net spreads or boxes; magnitudes are not comparable to flow-based vendor GEX. NDX open interest is thin.</li>
-      <li>Derived metrics are <i>abgeleitet</i> (d); switch odds are IV-implied; regime verdicts and trigger lines are <i>Meinung, keine Empfehlung</i>. Public data only.</li>
+      <li>Derived metrics are marked (d); switch odds are IV-implied; regime verdicts and trigger lines are opinion, not a recommendation. Public data only.</li>
+      <li><b>Gamma history comparison:</b> SqueezeMetrics free daily DIX/GEX file (<a href="https://squeezemetrics.com/monitor/dix">squeezemetrics.com/monitor/dix</a>); only derived values (percentiles, multiple of the one-year median, next-day move statistics) are shown. If the file cannot be fetched, the last good reading is shown with its date.</li>
+      <li><b>Probability cone:</b> risk-neutral, skew-adjusted ranges from each listed expiry: parity forward, out-of-the-money mid-price implied vols, one smooth SVI curve per expiry, Breeden-Litzenberger density; interpolated between expiries in total variance. Expiries failing the quality checks are left out. If the cone cannot be built, the last good cone is shown with its date. Option-implied, not a forecast.</li>
     </ul>
   </div>
 </main>
@@ -1464,19 +1553,20 @@ def sanity_checks(out_dir: Path, res):
             raise SystemExit(f"Sanity check failed: {k} {v}")
     h = (out_dir / "index.html").read_text(encoding="utf-8")
     for needle in ('id="sitenav"', "Core Judgement", "Regime Overview", "Daily Interpretation", "Levels to Watch",
-                   "Expiry Roll-Off", "Most Important Levels", "Datenlage und Quellen"):
+                   "Expiry Roll-Off", "Most Important Levels", "Data status and sources: caveats", "How long or short gamma is the market?", "SPX Probability Cone"):
         if needle not in h:
             raise SystemExit(f"Sanity check failed: index.html missing {needle!r}")
     nav = re.search(r'<nav id="sitenav".*?</nav>', h, re.S).group(0)
     if len(re.findall(r"<a ", nav)) != 11:
         raise SystemExit("Sanity check failed: sitenav link count")
-    if len(re.findall(r"<svg", h)) != 7:
+    if len(re.findall(r"<svg", h)) != 7 + h.count('class="cg-svg'):
         raise SystemExit("Sanity check failed: expected 7 inline SVGs")
     txt = re.sub(r"<[^>]+>", " ", h)
     for bad in ("NaN", "None", "undefined"):
         if re.search(r"\b" + bad + r"\b", txt):
             raise SystemExit(f"Sanity check failed: {bad} in rendered HTML")
-    if re.search(r'(?:src|href)\s*=\s*["\']\s*(?:https?:)?//', h, re.I) or re.search(r"<(?:link|img)\b", h, re.I):
+    h_ext = h.replace('href="https://squeezemetrics.com/monitor/dix"', 'href="#sqm"')  # attribution link allowed
+    if re.search(r'(?:src|href)\s*=\s*["\']\s*(?:https?:)?//', h_ext, re.I) or re.search(r"<(?:link|img)\b", h, re.I):
         raise SystemExit("Sanity check failed: external resource reference")
     print("Sanity checks passed.")
 
