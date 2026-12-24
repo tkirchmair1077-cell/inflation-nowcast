@@ -1,41 +1,41 @@
 {
- "as_of": "2026-12-23T06:29+01:00",
+ "as_of": "2026-12-24T06:36+01:00",
  "source": "https://api.hyperliquid.xyz/info",
  "markets": [
   {
    "coin": "xyz:ANT",
    "issuer": "Anthropic PBC",
    "unit": "USD per share (perp mark)",
-   "mark": 137.61,
-   "chg_24h_pct": -5.74,
-   "volume_24h_usd": 458341407,
+   "mark": 154.42,
+   "chg_24h_pct": 12.54,
+   "volume_24h_usd": 524957579,
    "thin": false
   },
   {
    "coin": "io:ANTH",
    "issuer": "Anthropic PBC",
    "unit": "implied FD valuation, USD bn (d)",
-   "mark": 2423.7,
-   "chg_24h_pct": -5.72,
-   "volume_24h_usd": 13673310,
+   "mark": 2720.8,
+   "chg_24h_pct": 12.54,
+   "volume_24h_usd": 8551148,
    "thin": false
   },
   {
    "coin": "io:OAI",
    "issuer": "OpenAI Group PBC",
    "unit": "implied FD valuation, USD bn (d)",
-   "mark": 1489.4,
-   "chg_24h_pct": -1.29,
-   "volume_24h_usd": 1624265,
+   "mark": 1539.5,
+   "chg_24h_pct": 3.43,
+   "volume_24h_usd": 1836719,
    "thin": false
   },
   {
    "coin": "para:ANTH",
    "issuer": "Anthropic PBC",
    "unit": "USD per share (perp mark)",
-   "mark": 137.62,
-   "chg_24h_pct": -5.74,
-   "volume_24h_usd": 1008422,
+   "mark": 154.4,
+   "chg_24h_pct": 12.23,
+   "volume_24h_usd": 2024000,
    "thin": false
   }
  ],
@@ -275,7 +275,11 @@
    ],
    [
     "2026-12-23",
-    137.6
+    154.38
+   ],
+   [
+    "2026-12-24",
+    154.44
    ]
   ],
   "io:ANTH": [
@@ -785,7 +789,11 @@
    ],
    [
     "2026-12-23",
-    2422.2
+    2715.2
+   ],
+   [
+    "2026-12-24",
+    2721.8
    ]
   ],
   "io:OAI": [
@@ -1239,7 +1247,11 @@
    ],
    [
     "2026-12-23",
-    1488.9
+    1542.9
+   ],
+   [
+    "2026-12-24",
+    1540.7
    ]
   ],
   "para:ANTH": [
@@ -1473,7 +1485,11 @@
    ],
    [
     "2026-12-23",
-    137.57
+    154.32
+   ],
+   [
+    "2026-12-24",
+    154.37
    ]
   ]
  },
