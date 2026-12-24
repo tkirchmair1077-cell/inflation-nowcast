@@ -1,0 +1,112 @@
+name: FX 1M track record daily mark
+
+# Appends one daily mark (ECB euro reference rates) to fx-1m/track/ on FX days, then refreshes the
+# regime flag (fx-1m/track/regime.jsonl) and commits both with commit_push.sh.
+# ECB reference rates are published around 16:00 CET/CEST (15:00 UTC in winter, 14:00 UTC in summer).
+#
+# Start times (GitHub has started these jobs up to about 7-8 hours late: a 06:00 UTC job ran at
+# 13:13 and 13:53 UTC):
+# 15:20 UTC Mon-Fri = 16:20 CET (winter) / 17:20 CEST (summer): first attempt after the fixing.
+# 18:00 UTC Mon-Fri = 19:00 CET (winter) / 20:00 CEST (summer): second attempt the same evening.
+# 20:17 UTC Sun-Fri = 21:17 CET / 22:17 CEST: overnight attempt 1 for the next morning.
+# 21:19 UTC Sun-Fri = 22:19 CET / 23:19 CEST: overnight attempt 2.
+# 21:47 UTC Sun-Fri = 22:47 CET / 23:47 CEST: overnight attempt 3.
+#   With about 7 hours of delay the three overnight starts run at about 04:17-05:47 CET (winter) and
+#   05:17-06:47 CEST (summer), so the morning refresh is normally done before 07:00 Zurich time.
+#   Monday morning uses Sunday evening starts; Friday evening starts cover Saturday morning; Friday's fixing is picked up by the Sunday evening
+#   starts and by the Saturday 04:30 UTC attempt.
+# 04:30 UTC Tue-Sat = 05:30 CET / 06:30 CEST: morning retry, including Saturday for Friday's fixing.
+# Each mark is keyed on the fixing date in the ECB daily file, not on the run date, so a late run
+# after midnight Zurich time, or on Saturday with Friday's fixing, records the latest official
+# fixing once and does nothing if it is already recorded. The regime line is keyed on --date
+# (today in Zurich) and uses only ECB days dated before that day; it is appended only when the
+# regime data or status changed, so repeat runs add nothing.
+# The job never opens or closes trades and never sets sizes. No token beyond GITHUB_TOKEN.
+#
+# Regime on/off switch: the line REGIME_DEFAULT below ("on" or "off") is the default. The manual-run
+# input "regime" wins over the repository variable FX1M_REGIME, which wins over REGIME_DEFAULT.
+# Only the value "on" runs the regime step; anything else skips it. The mark and the commit do not
+# depend on the regime step. The page switch "var REGIME_AUTO_REFRESH" in fx-1m/index.html must be
+# true exactly when the regime step is switched on.
+on:
+  schedule:
+    - cron: "20 15 * * 1-5"
+    - cron: "0 18 * * 1-5"
+    - cron: "17 20 * * 0-5"
+    - cron: "19 21 * * 0-5"
+    - cron: "47 21 * * 0-5"
+    - cron: "30 4 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: "Today's date YYYY-MM-DD in Europe/Zurich, used only to reject a future-dated fixing. Empty uses today."
+        required: false
+        type: string
+      regime:
+        description: "Regime refresh: 'on' or 'off'. Empty follows FX1M_REGIME, then REGIME_DEFAULT."
+        required: false
+        type: string
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  REGIME_DEFAULT: "on"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fx-1m-track
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Append the latest ECB fixing (keyed on its fixing date)
+        id: mark
+        run: |
+          set +e
+          python3 scripts/fx_track/fx_track.py --track-dir fx-1m/track --date "${{ inputs.as_of }}"
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Refresh the regime flag (append-only, never blocks the mark)
+        id: regime
+        env:
+          REGIME_SWITCH: "${{ inputs.regime || vars.FX1M_REGIME || env.REGIME_DEFAULT }}"
+        run: |
+          set +e
+          sw="$(echo "${REGIME_SWITCH:-off}" | tr '[:upper:]' '[:lower:]' | tr -d ' ')"
+          if [ "$sw" != "on" ]; then
+            echo "Regime refresh switched off (switch value: ${REGIME_SWITCH:-empty}). Skipped."
+            echo "rc=skipped" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          timeout 600 python3 scripts/fx_track/regime.py --track-dir fx-1m/track --date "${{ inputs.as_of }}"
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Commit only when a mark or regime line was appended, rebase and push
+        id: push
+        if: ${{ always() }}
+        run: bash scripts/fx_track/commit_push.sh
+
+      - name: Fail the run if the mark step failed (after the mark was committed)
+        if: ${{ always() && steps.mark.outputs.rc != '0' }}
+        run: |
+          echo "ERROR: fx_track.py exited with ${{ steps.mark.outputs.rc }}"
+          exit ${{ steps.mark.outputs.rc }}
+
+      - name: Fail the run if the regime step failed or a part is stale (after the commit)
+        if: ${{ always() && steps.regime.outputs.rc != '0' && steps.regime.outputs.rc != 'skipped' }}
+        run: |
+          echo "ERROR: regime.py exited with ${{ steps.regime.outputs.rc }} (3 = a part is stale, 2 = error)"
+          exit 1
