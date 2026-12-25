@@ -1,12 +1,12 @@
 {
- "built": "2026-12-24T06:37+01:00",
- "fetched": "2026-12-24T05:49+01:00",
+ "built": "2026-12-25T06:31+01:00",
+ "fetched": "2026-12-25T05:44+01:00",
  "series": {
   "portkey_weekly": {
    "title": "Portkey AI Gateway weekly tokens and cost",
    "quality": "(d)",
    "source_url": "https://portkey.ai/rankings/weekly",
-   "retrieved": "2026-12-24",
+   "retrieved": "2026-12-25",
    "points": [
     {
      "week_start": "2026-08-16",
@@ -105,7 +105,7 @@
    "title": "Ramp AI Index: share of US businesses paying for AI",
    "quality": "V",
    "source_url": "https://ramp.com/data/ai-index",
-   "retrieved": "2026-12-24",
+   "retrieved": "2026-12-25",
    "points": [
     {
      "month": "2025-01",
@@ -274,7 +274,7 @@
    "title": "Ramp AI spend per employee per month",
    "quality": "V",
    "source_url": "https://ramp.com/data/ai-index",
-   "retrieved": "2026-12-24",
+   "retrieved": "2026-12-25",
    "p90_published": false,
    "points": [
     {
@@ -549,7 +549,7 @@
    "title": "Vercel team preference: open-weight as primary model",
    "quality": "V",
    "source_url": "https://vercel.com/ai-gateway/leaderboards/models",
-   "retrieved": "2026-12-24",
+   "retrieved": "2026-12-25",
    "points": [
     {
      "date": "2026-04-23",
@@ -1765,6 +1765,11 @@
      "date": "2026-12-22",
      "share_pct": 17.13,
      "share_7d": 14.87
+    },
+    {
+     "date": "2026-12-23",
+     "share_pct": 17.88,
+     "share_7d": 15.6
     }
    ]
   },
@@ -1772,8 +1777,8 @@
    "title": "OpenRouter weekly token share by author",
    "quality": "V",
    "source_url": "https://openrouter.ai/rankings",
-   "retrieved": "2026-12-24T05:49+01:00",
-   "cachedAt": 1798087649298,
+   "retrieved": "2026-12-25T05:44+01:00",
+   "cachedAt": 1798172851934,
    "significant_byok": [
     "tencent/hy3-20260706",
     "tencent/hy4-flash-20261116",
@@ -2046,20 +2051,20 @@
     {
      "week_start": "2026-12-21",
      "complete": true,
-     "total_tn": 129.298,
+     "total_tn": 167.925,
      "shares_pct": {
-      "deepseek": 56.289,
-      "z-ai": 2.607,
-      "openai": 2.98,
-      "anthropic": 2.342,
+      "deepseek": 55.922,
+      "z-ai": 2.532,
+      "openai": 2.88,
+      "anthropic": 2.141,
       "stealth": 0.0,
-      "tencent": 2.424,
+      "tencent": 1.98,
       "minimax": 0.0,
       "nvidia": 0.0,
-      "moonshotai": 1.741,
+      "moonshotai": 1.864,
       "xiaomi": 0.0,
-      "meta": 2.355,
-      "Others": 29.263
+      "meta": 2.367,
+      "Others": 30.315
      }
     }
    ]
@@ -2068,69 +2073,69 @@
    "title": "OpenRouter 7-day token share by author",
    "quality": "V",
    "source_url": "https://openrouter.ai/rankings",
-   "retrieved": "2026-12-24T05:49+01:00",
-   "window_end": "2026-12-23",
+   "retrieved": "2026-12-25T05:44+01:00",
+   "window_end": "2026-12-24",
    "prior_window_end": "2026-12-12",
    "points": [
     {
      "author": "deepseek",
-     "token_share_pct": 60.5,
+     "token_share_pct": 58.57,
      "prior_token_share_pct": 39.94
     },
     {
      "author": "openai",
-     "token_share_pct": 6.26,
+     "token_share_pct": 6.32,
      "prior_token_share_pct": 7.64
     },
     {
      "author": "anthropic",
-     "token_share_pct": 5.61,
+     "token_share_pct": 5.67,
      "prior_token_share_pct": 9.02
     },
     {
      "author": "z-ai",
-     "token_share_pct": 4.5,
+     "token_share_pct": 4.31,
      "prior_token_share_pct": 8.43
     },
     {
      "author": "google",
-     "token_share_pct": 3.38,
+     "token_share_pct": 3.57,
      "prior_token_share_pct": 4.53
     },
     {
+     "author": "tencent",
+     "token_share_pct": 3.01,
+     "prior_token_share_pct": 3.53
+    },
+    {
      "author": "typesafe",
-     "token_share_pct": 2.56,
+     "token_share_pct": 2.69,
      "prior_token_share_pct": 2.44
     },
     {
      "author": "meta",
-     "token_share_pct": 2.49,
+     "token_share_pct": 2.68,
      "prior_token_share_pct": 6.75
     },
     {
      "author": "nvidia",
-     "token_share_pct": 2.44,
+     "token_share_pct": 2.37,
      "prior_token_share_pct": 2.93
     },
     {
-     "author": "tencent",
-     "token_share_pct": 2.39,
-     "prior_token_share_pct": 3.53
-    },
-    {
      "author": "moonshotai",
-     "token_share_pct": 1.84,
+     "token_share_pct": 2.03,
      "prior_token_share_pct": 3.8
     },
     {
      "author": "minimax",
-     "token_share_pct": 1.73,
+     "token_share_pct": 1.94,
      "prior_token_share_pct": 2.25
     },
     {
-     "author": "qwen",
-     "token_share_pct": 1.62,
-     "prior_token_share_pct": 2.02
+     "author": "mistralai",
+     "token_share_pct": 1.81,
+     "prior_token_share_pct": 0.26
     }
    ]
   },
@@ -2141,7 +2146,7 @@
    "source_url": "https://ramp.com/data/ai-index",
    "retrieved": "2026-12-22",
    "history_from": "2026-10-25",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "points": [
     {
      "week_ending": "2026-09-13",
@@ -2368,7 +2373,7 @@
    "quality": "(d)",
    "proxy": true,
    "source_url": "https://vercel.com/ai-gateway/leaderboards/models",
-   "retrieved": "2026-12-24",
+   "retrieved": "2026-12-25",
    "validation": {
     "overlap_days": 47,
     "from": "2026-09-01",
@@ -3316,99 +3321,108 @@
      "cost_open": 14.84,
      "cost_open_7d": 17.42,
      "cost_covered": 65.7,
-     "tokens_open": 29.87,
-     "tokens_open_plus_unknown": 62.48,
-     "tokens_covered": 74.9
+     "tokens_open": 31.79,
+     "tokens_open_plus_unknown": 64.4,
+     "tokens_covered": 76.8
     },
     {
      "date": "2026-12-14",
      "cost_open": 7.0,
      "cost_open_7d": 15.12,
      "cost_covered": 71.5,
-     "tokens_open": 26.76,
-     "tokens_open_plus_unknown": 53.73,
-     "tokens_covered": 73.8
+     "tokens_open": 29.2,
+     "tokens_open_plus_unknown": 56.17,
+     "tokens_covered": 76.3
     },
     {
      "date": "2026-12-15",
      "cost_open": 9.18,
      "cost_open_7d": 13.84,
      "cost_covered": 76.0,
-     "tokens_open": 31.76,
-     "tokens_open_plus_unknown": 47.86,
-     "tokens_covered": 71.3
+     "tokens_open": 34.67,
+     "tokens_open_plus_unknown": 50.78,
+     "tokens_covered": 74.2
     },
     {
      "date": "2026-12-16",
      "cost_open": 9.71,
      "cost_open_7d": 12.89,
      "cost_covered": 71.3,
-     "tokens_open": 36.35,
-     "tokens_open_plus_unknown": 55.32,
-     "tokens_covered": 73.5
+     "tokens_open": 39.05,
+     "tokens_open_plus_unknown": 58.03,
+     "tokens_covered": 76.2
     },
     {
      "date": "2026-12-17",
      "cost_open": 9.71,
      "cost_open_7d": 11.97,
      "cost_covered": 67.5,
-     "tokens_open": 34.91,
-     "tokens_open_plus_unknown": 61.16,
-     "tokens_covered": 76.2
+     "tokens_open": 37.54,
+     "tokens_open_plus_unknown": 63.79,
+     "tokens_covered": 78.9
     },
     {
      "date": "2026-12-18",
      "cost_open": 8.69,
      "cost_open_7d": 10.86,
      "cost_covered": 68.3,
-     "tokens_open": 34.87,
-     "tokens_open_plus_unknown": 57.38,
-     "tokens_covered": 72.4
+     "tokens_open": 37.26,
+     "tokens_open_plus_unknown": 59.77,
+     "tokens_covered": 74.8
     },
     {
      "date": "2026-12-19",
      "cost_open": 10.81,
      "cost_open_7d": 9.99,
      "cost_covered": 67.7,
-     "tokens_open": 38.59,
-     "tokens_open_plus_unknown": 64.37,
-     "tokens_covered": 75.7
+     "tokens_open": 41.11,
+     "tokens_open_plus_unknown": 66.88,
+     "tokens_covered": 78.2
     },
     {
      "date": "2026-12-20",
      "cost_open": 5.88,
      "cost_open_7d": 8.71,
      "cost_covered": 56.8,
-     "tokens_open": 39.64,
-     "tokens_open_plus_unknown": 63.47,
-     "tokens_covered": 75.0
+     "tokens_open": 42.18,
+     "tokens_open_plus_unknown": 66.01,
+     "tokens_covered": 74.6
     },
     {
      "date": "2026-12-21",
      "cost_open": 6.62,
      "cost_open_7d": 8.66,
      "cost_covered": 59.0,
-     "tokens_open": 35.58,
-     "tokens_open_plus_unknown": 57.03,
-     "tokens_covered": 72.0
+     "tokens_open": 38.34,
+     "tokens_open_plus_unknown": 59.79,
+     "tokens_covered": 71.4
     },
     {
      "date": "2026-12-22",
      "cost_open": 11.18,
      "cost_open_7d": 8.94,
      "cost_covered": 63.1,
-     "tokens_open": 38.85,
-     "tokens_open_plus_unknown": 57.2,
-     "tokens_covered": 71.0
+     "tokens_open": 41.54,
+     "tokens_open_plus_unknown": 59.89,
+     "tokens_covered": 70.0
     },
     {
      "date": "2026-12-23",
      "cost_open": 14.14,
      "cost_open_7d": 9.58,
      "cost_covered": 65.2,
-     "tokens_open": 33.88,
-     "tokens_open_plus_unknown": 53.92,
-     "tokens_covered": 67.2
+     "tokens_open": 37.17,
+     "tokens_open_plus_unknown": 57.21,
+     "tokens_covered": 67.1
+    },
+    {
+     "date": "2026-12-24",
+     "cost_open": 19.39,
+     "cost_open_7d": 10.96,
+     "cost_covered": 64.5,
+     "tokens_open": 43.97,
+     "tokens_open_plus_unknown": 66.52,
+     "tokens_covered": 73.9
     }
    ]
   }
