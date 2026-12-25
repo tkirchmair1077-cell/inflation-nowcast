@@ -16,17 +16,17 @@
   "source": {
     "label": "SNB Staff Desk commentary, 10 December 2026 (post-decision)",
     "file": "SNB Staff Desk commentary, 10 December 2026 (post-decision)",
-    "prepared": "Data refreshed 21 Dec 2026, 06:52 Europe/Zurich; latest data point 18 Dec 2026 (10-year yield); SARON 17 Dec (18 Dec not yet in the SNB file); sight deposits 11 Dec; commentary 10 Dec 2026 ~11:45 Europe/Zurich"
+    "prepared": "Data refreshed 23 Dec 2026, 08:18 Europe/Zurich; latest data point 22 Dec 2026 (10-year yield); SARON 21 Dec (22 Dec not yet in the SNB file); sight deposits 18 Dec; commentary 10 Dec 2026 ~11:45 Europe/Zurich"
   },
   "freshness": {
     "status": "partly current",
     "dot": "amber",
-    "label": "Data refreshed 21 Dec 2026, 06:52 Europe/Zurich (not all items; see banner)",
-    "banner": "<b>Data refreshed 21 Dec 2026, 06:52 Europe/Zurich.</b> <span class=\"data-as-of\">Latest data points: BFS LIK and official FX to November 2026, SARON 17 Dec, 10-year yield 18 Dec, sight deposits 11 Dec, SNB business-cycle signals 2026 Q4.</span> <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026 ~11:45.</span> <span class=\"commentary-older\">Not refreshed: GDP nowcast tile (vintage 1 Dec 2026); prose and staff view (10 Dec).</span> <span class=\"commentary-older\">Commentary older than data – as of 10 Dec</span>",
-    "data_refreshed_at": "2026-12-21T06:52:00",
-    "data_refreshed_display": "21 Dec 2026, 06:52 Europe/Zurich",
+    "label": "Data refreshed 23 Dec 2026, 08:18 Europe/Zurich (not all items; see banner)",
+    "banner": "<b>Data refreshed 23 Dec 2026, 08:18 Europe/Zurich.</b> <span class=\"data-as-of\">Latest data points: BFS LIK and official FX to November 2026, SARON 21 Dec, 10-year yield 22 Dec, sight deposits 18 Dec, SNB business-cycle signals 2026 Q4.</span> <span class=\"commentary-as-of\">Commentary as of 10 Dec 2026 ~11:45.</span> <span class=\"commentary-older\">Not refreshed: GDP nowcast tile (vintage 1 Dec 2026); prose and staff view (10 Dec).</span> <span class=\"commentary-older\">Commentary older than data – as of 10 Dec</span>",
+    "data_refreshed_at": "2026-12-23T08:18:45",
+    "data_refreshed_display": "23 Dec 2026, 08:18 Europe/Zurich",
     "commentary_older_badge": "Commentary older than data – as of 10 Dec",
-    "obs_as_of": "2026-12-18"
+    "obs_as_of": "2026-12-22"
   },
   "summary": {
     "heading": "Current state",
@@ -97,27 +97,27 @@
       "unit": "%",
       "quality": "V",
       "status": "latest SNB republication",
-      "period": "Close of trading 17 Dec 2026",
+      "period": "Close of trading 21 Dec 2026",
       "interval": "–",
-      "prior": "−0.04% (Close of trading 16 Dec 2026)",
-      "source": "SNB current-rates Excel interestRates.xlsx (file date 18 Dec 2026, pulled 21 Dec 2026 06:09), column SARH (two-decimal republication of SIX)",
-      "as_of": "17 Dec 2026",
-      "rationale": "SIX is the benchmark administrator and publishes six decimals; the six-decimal SIX print was not fetched. The SNB republishes SARON at two decimals for information only. SARON −0.04% on 17 December 2026 (V). The 21 Dec 2026 Excel (file date 18 Dec 2026) has no SARH value yet for 18 Dec 2026 (not imputed), so the tile shows the latest verified print, 17 Dec 2026. SARON has stayed slightly below the 0% policy rate (V: same file)."
+      "prior": "−0.04% (Close of trading 18 Dec 2026)",
+      "source": "SNB current-rates Excel interestRates.xlsx (file date 22 Dec 2026, pulled 23 Dec 2026 06:26), column SARH (two-decimal republication of SIX)",
+      "as_of": "21 Dec 2026",
+      "rationale": "SIX is the benchmark administrator and publishes six decimals; the six-decimal SIX print was not fetched. The SNB republishes SARON at two decimals for information only. SARON −0.04% on 21 December 2026 (V); −0.04% on 18 December 2026 (V). The 23 Dec 2026 Excel (file date 22 Dec 2026) has no SARH value yet for 22 Dec 2026 (not imputed), so the tile shows the latest published print, 21 Dec 2026. SARON has stayed slightly below the 0% policy rate (V: same file)."
     },
     {
       "id": "conf-10y",
       "category": "policy",
       "variable": "Ten-year Confederation spot yield",
-      "value": "0.525",
+      "value": "0.599",
       "unit": "%",
       "quality": "V",
       "status": "official SNB print",
-      "period": "18 Dec 2026",
+      "period": "22 Dec 2026",
       "interval": "–",
-      "prior": "0.510% on 17 Dec 2026",
-      "source": "SNB current-rates Excel, file date 18 Dec 2026, pulled 21 Dec 2026 06:09 (interestRates.xlsx, column R10)",
-      "as_of": "18 Dec 2026",
-      "rationale": "Up 1.5 bp (d) from 0.510% on 17 Dec 2026 and up 3.3 bp (d) from 0.492% on 11 Dec 2026; down 4.0 bp (d) from 0.565% on 10 Dec 2026, 0.1 bp (d) above 0.524% on 12 Nov 2026 and 6.4 bp (d) below 0.589% on 27 Nov 2026 (V: same file). Market pricing was checked internally from a licensed source; levels are not shown."
+      "prior": "0.570% on 21 Dec 2026",
+      "source": "SNB current-rates Excel, file date 22 Dec 2026, pulled 23 Dec 2026 06:26 (interestRates.xlsx, column R10)",
+      "as_of": "22 Dec 2026",
+      "rationale": "Up 2.9 bp (d) from 0.570% on 21 Dec 2026 and up 7.4 bp (d) from 0.525% on 18 Dec 2026; up 10.7 bp (d) from 0.492% on 11 Dec 2026; up 3.4 bp (d) from 0.565% on 10 Dec 2026, 7.5 bp (d) above 0.524% on 12 Nov 2026 and 1.0 bp (d) above 0.589% on 27 Nov 2026 (V: same file). Market pricing was checked internally from a licensed source; levels are not shown."
     },
     {
       "id": "cpi-nov",
@@ -331,7 +331,7 @@
     }
   ],
   "recent_hint": "Official releases and official SNB series since the 24 September 2026 assessment that are in the 12 November baseline note. Daily exchange rates computed from Bloomberg BFIX are omitted.",
-  "recent_note": "New since the last commentary (12 Nov): SECO Q3 GDP and Q2 revision (30 Nov), a third-party Q4 GDP model nowcast (vintage 30 Nov), BFS employment outlook Q3 (26 Nov), BFS industrial production September (19 Nov), SNB balance sheet end-October (30 Nov), sight deposits to 11 Dec (cube published 14 Dec), SARON to 17 Dec and the 10-year Confederation yield to 18 Dec (SNB current-rates Excel), BFS LIK November (2 Dec), official monthly FX to November (1 Dec), and Vice Chairman Martin's interview (22 Nov). Sight-deposit and FX-reserve stock moves are not intervention figures.",
+  "recent_note": "New since the last commentary (12 Nov): SECO Q3 GDP and Q2 revision (30 Nov), a third-party Q4 GDP model nowcast (vintage 30 Nov), BFS employment outlook Q3 (26 Nov), BFS industrial production September (19 Nov), SNB balance sheet end-October (30 Nov), sight deposits to 18 Dec (cube published 21 Dec), SARON to 21 Dec and the 10-year Confederation yield to 22 Dec (SNB current-rates Excel), BFS LIK November (2 Dec), official monthly FX to November (1 Dec), and Vice Chairman Martin's interview (22 Nov). Sight-deposit and FX-reserve stock moves are not intervention figures.",
   "recent_data": [
     {
       "release": "LIK, September — BFS",
@@ -375,12 +375,12 @@
     },
     {
       "release": "Sight deposits at the SNB in CHF — weekly Friday snapshots",
-      "date": "Latest Friday 11 Dec 2026 (cube published 2026-12-14 10:00)",
+      "date": "Latest Friday 18 Dec 2026 (cube published 2026-12-21 10:00)",
       "quality": "V",
-      "actual": "Total (TG) CHF 459,299 mn (459.3 bn, d). Domestic banks (GI) 437,916 mn; other sight (UEB) 21,383 mn.",
-      "prior": "4 December 460.0 bn; 27 November 449.2 bn; 12 June 468.5 bn; 11 September 451.6 bn; 20 November 444.3 bn (V / (d))",
-      "why": "Down about CHF 0.7 bn from 4 December (d). Up about CHF 10.1 bn from 27 November (d). Down about CHF 9.2 bn since the June assessment week (d). The week ended 18 Dec 2026 is due on 21 Dec 2026 at 10:00 and is not yet published. Weekly moves of several billions are common and are evidence, not proof, of FX intervention.",
-      "obs_date": "2026-12-11"
+      "actual": "Total (TG) CHF 456,056 mn (456.1 bn, d). Domestic banks (GI) 433,755 mn; other sight (UEB) 22,301 mn.",
+      "prior": "11 December 459.3 bn; 4 December 460.0 bn; 27 November 449.2 bn; 12 June 468.5 bn (V / (d))",
+      "why": "Down about CHF 3.2 bn from 11 December (d). Up about CHF 6.9 bn from 27 November (d). Down about CHF 12.4 bn since the June assessment week (d). Weekly moves of several billions are common and are evidence, not proof, of FX intervention.",
+      "obs_date": "2026-12-18"
     },
     {
       "release": "Official monthly EUR/CHF and USD/CHF — SNB cube devkum",
@@ -580,11 +580,11 @@
       "caption": "Source: SNB Monetary policy assessment, 10 December 2026, official table (December 2026 vintage: 2026Q4 1.3 · 2027Q1 1.3 · Q2 0.9 · Q3 0.8 · Q4 0.8 · 2028Q1 0.8 · Q2 0.9 · Q3 0.9 · Q4 0.9 · 2029Q1 1.0 · Q2 1.0 · Q3 1.1; annual averages 0.7 / 0.9 / 0.9 for 2026 / 2027 / 2028; policy-rate assumption 0%). September 2026 vintage as printed in the same table: 2026Q3 0.7 · Q4 1.2 · 2027Q1 1.2 · Q2 0.9 · Q3 0.7 · Q4 0.7 · 2028Q1 0.7 · Q2 0.8 · Q3 0.8 · Q4 0.8 · 2029Q1 0.9 · Q2 0.9; annual averages 0.7 / 0.8 / 0.8. Observed quarterly inflation, SNB table of 10 December 2026: 2026Q1 0.2, Q2 0.6, Q3 0.7 (V). BFS LIK25B25 (su-d-05.02.66), November 2026 data released 2 December 2026: headline 1.5% y/y in October and 1.4% in November (V). 2026 Q4 is incomplete: the Oct–Nov average of the monthly indices is 1.43% y/y (d) (simple average of the two y/y prints 1.45%, d); December CPI is due 5 January 2027. Quality of official forecast and observed values: V; quality of the Q4 partial average: (d)."
     },
     {
-      "file": "charts/snb_sight_deposits_2026-12-11.png",
+      "file": "charts/snb_sight_deposits_2026-12-18.png",
       "wide": false,
       "title": "Sight deposits at the SNB in Swiss francs",
       "subtitle": "Friday snapshots, official SNB cube snbgwdchfsgw. Totals in CHF billion (divided by 1,000 from the official CHF million series). Other sight deposits are stated in the box, not plotted, so the variation in the total is readable. Weekly moves are evidence, not proof, of FX intervention.",
-      "caption": "Source: SNB data portal cube snbgwdchfsgw, PublishingDate 2026-12-14 10:00, retrieved 21 December 2026, 06:27 Europe/Zurich; Fridays from 15 May to 11 December 2026. Latest, 11 December: total 459.3 bn, domestic banks 437.9 bn, other sight deposits 21.4 bn (V / (d) for the billion rounding). Down about CHF 0.7 bn from 4 December (d); up about CHF 10.1 bn from 27 November (d); change since the June assessment week (12 June 468.5 bn): −9.2 bn (d). The week ended 18 December is due on 21 December 2026 at 10:00. Weekly moves are evidence, not proof, of FX intervention. Quality: V."
+      "caption": "Source: SNB data portal cube snbgwdchfsgw, PublishingDate 2026-12-21 10:00, retrieved 22 December 2026, 06:13 Europe/Zurich; Fridays from 15 May to 18 December 2026. Latest, 18 December: total 456.1 bn, domestic banks 433.8 bn, other sight deposits 22.3 bn (V / (d) for the billion rounding). Down about CHF 3.2 bn from 11 December (d); up about CHF 6.9 bn from 27 November (d); change since the June assessment week (12 June 468.5 bn): −12.4 bn (d). Weekly moves are evidence, not proof, of FX intervention. Quality: V."
     },
     {
       "file": "charts/snb_fx_monthly_2026-11.png",
@@ -609,7 +609,7 @@
     "- Q&A: no official transcript; press reports and one Reuters quote are U. No captions available.",
     "- No post-decision market settlement is on the box. Market pricing is internal only and not shown here.",
     "- Taylor (d) uses an assumed r* and output gap. Core 1 for November is from the desk's 10 Dec morning record (BFS 2 Dec).",
-    "- Sight deposits: latest observation CHF 459,299 mn on 11 Dec 2026 (V, SNB data portal cube snbgwdchfsgw, published 14 Dec 2026 10:00); the week ended 18 Dec 2026 is due on 21 Dec 2026 at 10:00. Weekly changes are not on their own evidence of FX intervention.",
+    "- Sight deposits: latest observation CHF 456,056 mn on 18 Dec 2026 (V, SNB data portal cube snbgwdchfsgw, published 21 Dec 2026 10:00). Weekly changes are not on their own evidence of FX intervention.",
     "The GDP nowcast tile is unchanged at its 1 Dec 2026 vintage (+0.72)."
   ],
   "excluded": [
@@ -645,19 +645,19 @@
   "gaps": [
     "Market-implied SNB path (SARON OIS, futures, hike probabilities): Market pricing was checked internally from a licensed source; levels are not shown. Hard public-page gap.",
     "Official quarterly FX-intervention purchase/sale figures for 2026 Q3 were not located.",
-    "SIX official six-decimal SARON was not fetched. Latest SNB two-decimal print is 17 December 2026 (−0.04%, V); the SNB current-rates Excel pulled 21 Dec 2026 has no SARH value for 18 December 2026 yet (not imputed).",
+    "SIX official six-decimal SARON was not fetched. Latest SNB two-decimal print is 21 December 2026 (−0.04%, V); the SNB current-rates Excel pulled 23 Dec 2026 has no SARH value for 22 December 2026 yet (not imputed).",
     "Official SNB or SECO output-gap / r* series were not fetched. The Taylor comparison is illustrative (d).",
     "November 2026 CPI was published on 2 December 2026, 08:30 (V, BFS): headline 1.4% y/y, core 1 0.6% y/y. A staff LIK component nowcast is not shown.",
-    "Sight deposits: latest weekly observation in the SNB cube snbgwdchfsgw (published 2026-12-14 10:00) is Friday 11 December 2026, total CHF 459,299 mn (V). The week ended 18 December 2026 is due on Monday 21 December 2026 at 10:00 and was not yet published at staging.",
+    "Sight deposits: latest weekly observation in the SNB cube snbgwdchfsgw (published 2026-12-21 10:00) is Friday 18 December 2026, total CHF 456,056 mn (V). The chart on this page shows the series to 18 December 2026.",
     "No later official trade-weighted CHF index was fetched after the SNB’s September “around 3%” TWI figure.",
     "The June 2026 SNB growth figure that was later raised to 1.5–2% was not re-fetched."
   ],
   "data_refresh": {
-    "data_as_of": "2026-12-18",
+    "data_as_of": "2026-12-22",
     "commentary_as_of": "10 Dec 2026 ~11:45",
-    "stamp": "Data refreshed 21 Dec 2026, 06:52 Europe/Zurich; latest data point 18 Dec 2026 (10-year yield); SARON 17 Dec (18 Dec not yet in the SNB file); sight deposits 11 Dec; commentary 10 Dec 2026 ~11:45 Europe/Zurich",
-    "latest": "R10 0.525 on 2026-12-18 (V); SARON -0.04 on 2026-12-17 (V; 18 Dec SARH empty in the SNB file); LIK Nov 2026 headline 1.4% y/y, core 1 0.6% (V); EUR/CHF Nov 2026 average 0.91978 (V); sight deposits CHF 459,299 mn (459.3 bn) on 2026-12-11 (V); SNB business-cycle signals 2026 Q4: UVJQ 0.65, UERW 0.79 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
-    "obs_as_of": "2026-12-18",
-    "refreshed": "2026-12-21T06:52:00+01:00"
+    "stamp": "Data refreshed 23 Dec 2026, 08:18 Europe/Zurich; latest data point 22 Dec 2026 (10-year yield); SARON 21 Dec (22 Dec not yet in the SNB file); sight deposits 18 Dec; commentary 10 Dec 2026 ~11:45 Europe/Zurich",
+    "latest": "R10 0.599 on 2026-12-22 (V); SARON -0.04 on 2026-12-21 (V; 22 Dec SARH empty in the SNB file); LIK Nov 2026 headline 1.4% y/y, core 1 0.6% (V); EUR/CHF Nov 2026 average 0.91978 (V); sight deposits CHF 456,056 mn (456.1 bn) on 2026-12-18 (V); SNB business-cycle signals 2026 Q4: UVJQ 0.65, UERW 0.79 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
+    "obs_as_of": "2026-12-22",
+    "refreshed": "2026-12-23T08:18:45+01:00"
   }
 }
