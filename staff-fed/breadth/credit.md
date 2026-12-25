@@ -4,7 +4,7 @@
 
 Source: U.S. Bureau of Labor Statistics, Consumer Price Index (CPI-U, U.S. city average) and CPI-U Relative Importance, Table 1.
 
-Licence note: The Research Manager snapshots used here (`pce_cpi_items`, `pce_cpi_relative_importance`) contain no licence file. U.S. federal government works are generally in the public domain; that public-domain status was not verified from a licence file in those snapshots (U).
+Licence note: The source snapshots used here (`pce_cpi_items`, `pce_cpi_relative_importance`) contain no licence file. U.S. federal government works are generally in the public domain; that public-domain status was not verified from a licence file in those snapshots (U).
 
 ## Australia (comparison panel)
 

@@ -8,7 +8,7 @@ US series notes: official NSA 12-month rates for October 2025 and October 2026 a
 
 The comparison panel on this desk (Australia, New Zealand, Canada) uses official quarterly (AU, NZ) or monthly (CA) CPI series; see `comparison_caption.md` and `credit.md` for those sources and the country-specific caveats.
 
-Licence: BLS public-domain status was not verified from a licence file in the Research Manager snapshots (U). Credits for Australia, New Zealand and Canada were verified against the licence files in those snapshots.
+Licence: BLS public-domain status was not verified from a licence file in the source snapshots (U). Credits for Australia, New Zealand and Canada were verified against the licence files in those snapshots.
 
 # Data and sources – caveats
 
