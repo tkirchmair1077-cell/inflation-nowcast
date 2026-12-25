@@ -307,11 +307,18 @@ def intraday_5m(ysym):
 
 
 def fetch_dtb3():
+    """FRED DTB3 as before; if FRED fails, US Treasury 13-week bill backup, then last published rate.
+
+    Fallbacks (approved by Thomas, 25 Dec 2026): see _dtb3_treasury_backup and _dtb3_last_published.
+    When FRED works the returned dict is unchanged: {"date", "pct", "source": "FRED DTB3"}.
+    """
+    fred_errors = []
     for url in ("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
                 "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTB3"):
         try:
             txt = http_get(url, headers=UA, tries=3).text
             if "<html" in txt[:200].lower():
+                fred_errors.append(f"{url}: HTML instead of CSV")
                 continue
             lines = [ln for ln in txt.strip().splitlines()[1:] if ln]
             for ln in reversed(lines):
@@ -320,9 +327,159 @@ def fetch_dtb3():
                     return {"date": d, "pct": float(v), "source": "FRED DTB3"}
                 except ValueError:
                     continue
-        except Exception:
+            fred_errors.append(f"{url}: no numeric DTB3 row")
+        except Exception as e:
+            fred_errors.append(f"{url}: {type(e).__name__}: {e}")
             continue
+    why_fred = "; ".join(fred_errors) or "unknown"
+    print(f"DTB3 step 1 (FRED) failed: {why_fred}")
+    run_date = dt.datetime.now(ET).date()
+
+    tsy, why_tsy = _dtb3_treasury_backup(run_date)
+    if tsy is not None:
+        print(f"DTB3 step 2 used: US Treasury 13-week bill {tsy['pct']}% observed {tsy['date']} "
+              f"(FRED failed: {why_fred})")
+        return tsy
+    print(f"DTB3 step 2 (US Treasury backup) failed: {why_tsy}")
+
+    prev, why_prev = _dtb3_last_published(run_date)
+    if prev is not None:
+        print(f"DTB3 step 3 used: last published rate {prev['pct']}% observed {prev['date']} "
+              f"(FRED failed: {why_fred}; Treasury failed: {why_tsy})")
+        return prev
+    print(f"DTB3 step 3 (last published rate) failed: {why_prev}")
     raise RuntimeError("FRED DTB3 unavailable")
+
+
+# ---- DTB3 fallbacks (approved by Thomas, 25 Dec 2026) ----
+# Plausible range for the 3-month bill rate, in percent.
+DTB3_MIN_PCT, DTB3_MAX_PCT = -1.0, 20.0
+# Staleness limit for both fallbacks: the observation must be at most 10 calendar days before the
+# run date (US Eastern). The existing FRED path has no staleness check; 10 days covers a long
+# holiday stretch (e.g. 24 Dec -> 4 Jan is 11 days only across two holiday weekends) while refusing
+# a rate that is weeks old. An older fallback is rejected and the job fails as before.
+DTB3_FALLBACK_MAX_AGE_DAYS = 10
+TREASURY_BILL_CSV = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+                     "daily-treasury-rates.csv/{year}/all?type=daily_treasury_bill_rates"
+                     "&field_tdr_date_value={year}&_format=csv")
+TREASURY_13W_COL = "13 WEEKS BANK DISCOUNT"
+
+
+def _dtb3_check(d: dt.date, pct: float, run_date: dt.date):
+    """None if usable, else a short reason."""
+    if not (DTB3_MIN_PCT <= pct <= DTB3_MAX_PCT):
+        return f"rate {pct} outside {DTB3_MIN_PCT}..{DTB3_MAX_PCT}%"
+    if d > run_date:
+        return f"observation date {d} is after the run date {run_date}"
+    age = (run_date - d).days
+    if age > DTB3_FALLBACK_MAX_AGE_DAYS:
+        return f"observation {d} is {age} days old (limit {DTB3_FALLBACK_MAX_AGE_DAYS})"
+    return None
+
+
+def _dtb3_parse_treasury(txt: str):
+    """Rows [(date, pct)] from the Treasury bill CSV, parsed by header name. Raises on bad format."""
+    import csv
+    import io
+    rows = list(csv.reader(io.StringIO(txt.lstrip("\ufeff"))))
+    if not rows:
+        raise ValueError("empty CSV")
+    hdr = [h.strip().strip('"').upper() for h in rows[0]]
+    if "DATE" not in hdr or TREASURY_13W_COL not in hdr:
+        raise ValueError(f"header lacks Date or {TREASURY_13W_COL!r}")
+    i_d, i_v = hdr.index("DATE"), hdr.index(TREASURY_13W_COL)
+    out = []
+    for row in rows[1:]:
+        if len(row) <= max(i_d, i_v):
+            continue
+        try:
+            d = dt.datetime.strptime(row[i_d].strip(), "%m/%d/%Y").date()
+            v = float(row[i_v].strip())
+        except ValueError:
+            continue
+        if math.isfinite(v):
+            out.append((d, v))
+    return out
+
+
+def _dtb3_treasury_backup(run_date: dt.date):
+    """Latest valid 13-week bank discount rate from the Treasury daily bill rates CSV.
+
+    Year = run year; in January, if that file is missing, empty or has no usable row, the prior
+    year's file is tried. Short timeout (15 s) and 2 tries per file.
+    """
+    years = [run_date.year] + ([run_date.year - 1] if run_date.month == 1 else [])
+    reasons = []
+    for year in years:
+        url = TREASURY_BILL_CSV.format(year=year)
+        try:
+            txt = http_get(url, headers=UA, tries=2, timeout=15).text
+        except Exception as e:
+            reasons.append(f"{year}: {type(e).__name__}: {e}")
+            continue
+        if "<html" in txt[:300].lower():
+            reasons.append(f"{year}: HTML instead of CSV")
+            continue
+        try:
+            rows = _dtb3_parse_treasury(txt)
+        except Exception as e:
+            reasons.append(f"{year}: {e}")
+            continue
+        if not rows:
+            reasons.append(f"{year}: no valid rows")
+            continue
+        bad = None
+        pick = None
+        for d, v in sorted(rows, key=lambda x: x[0], reverse=True):  # latest valid row
+            bad = _dtb3_check(d, v, run_date)
+            if bad is None:
+                pick = (d, v)
+                break
+            if d <= run_date:
+                break  # older rows would be older still
+        if pick is None:
+            reasons.append(f"{year}: latest row rejected: {bad}")
+            continue
+        d, v = pick
+        return {"date": d.isoformat(), "pct": float(v),
+                "source": "US Treasury daily bill rates, 13 weeks bank discount (FRED DTB3 backup)",
+                "fallback": "treasury"}, None
+    return None, "; ".join(reasons)
+
+
+def _dtb3_last_published(run_date: dt.date):
+    """The rate in the page's own committed spx-gex/spx_gex_summary.json, with its original date."""
+    p = REPO_ROOT / "spx-gex" / "spx_gex_summary.json"
+    try:
+        prev = json.loads(p.read_text(encoding="utf-8")).get("dtb3") or {}
+    except Exception as e:
+        return None, f"cannot read {p.name}: {type(e).__name__}: {e}"
+    try:
+        d = dt.date.fromisoformat(str(prev["date"]))
+        v = float(prev["pct"])
+    except Exception:
+        return None, "no usable dtb3 date/rate in the published summary"
+    if not math.isfinite(v):
+        return None, "published dtb3 rate is not finite"
+    bad = _dtb3_check(d, v, run_date)
+    if bad:
+        return None, f"published rate rejected: {bad}"
+    orig = prev.get("original_source") or prev.get("source") or "unknown"
+    return {"date": d.isoformat(), "pct": v,
+            "source": f"last published rate (originally {orig}); FRED and Treasury unavailable",
+            "fallback": "last_published", "original_source": orig}, None
+
+
+def dtb3_rate_text(dtb3):
+    """Risk-free-rate text for the sources list; unchanged when FRED worked."""
+    fb = dtb3.get("fallback")
+    if fb == "treasury":
+        return (f'US Treasury 13-week bill rate {dtb3["pct"]:.2f}% (observation {dtb3["date"]}); '
+                f'FRED DTB3 was unavailable at run time, Treasury backup used')
+    if fb == "last_published":
+        return (f'last published rate {dtb3["pct"]:.2f}% (observation {dtb3["date"]}, carried forward); '
+                f'FRED DTB3 and the Treasury backup were unavailable at run time')
+    return f'FRED DTB3 {dtb3["pct"]:.2f}% (as of {dtb3["date"]})'
 
 
 # ------------------------------------------------------------------ Black-Scholes
@@ -553,8 +710,11 @@ def build_all(work: Path):
 
     dtb3 = fetch_dtb3()
     r = dtb3["pct"] / 100.0
-    log_fetch(quelle="FRED", seriencode="DTB3", einheit="percent", frequenz="daily", referenzperiode=dtb3["date"],
-              url="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3")
+    if not dtb3.get("fallback"):
+        log_fetch(quelle="FRED", seriencode="DTB3", einheit="percent", frequenz="daily", referenzperiode=dtb3["date"],
+                  url="https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3")
+    else:
+        print(f"DTB3 in use: {dtb3_rate_text(dtb3)}")
 
     daily = {}
     for tag, ys, cs in (("spx", "%5ESPX", "_SPX"), ("ndx", "%5ENDX", "_NDX"), ("spy", "SPY", "SPY"), ("qqq", "QQQ", "QQQ")):
@@ -1464,7 +1624,7 @@ def render_page(res, frames):
     <ul>
       <li><b>Options sources:</b> SPX {spx["chain"]["source"]}; NDX {ndx["chain"]["source"]}; QQQ {qqq["chain"]["source"]}. CBOE delayed quotes are tried first, with Yahoo Finance v7 as fallback. Generated {gen_cet.strftime("%d %b %Y %H:%M")} CET ({mode_lbl}).</li>
       <li><b>Open interest</b> reflects the {oi_note}'s OI. Delayed quotes can be stale outside US trading hours; NDX/QQQ quotes may lack bid/ask, in which case IV comes from last prices.</li>
-      <li><b>Daily prices:</b> {res["daily_sources"]["spx"]}; SPY/QQQ volumes for the 20d dollar ADV. <b>Risk-free rate:</b> FRED DTB3 {res["dtb3"]["pct"]:.2f}% (as of {res["dtb3"]["date"]}).</li>
+      <li><b>Daily prices:</b> {res["daily_sources"]["spx"]}; SPY/QQQ volumes for the 20d dollar ADV. <b>Risk-free rate:</b> {dtb3_rate_text(res["dtb3"])}.</li>
       <li><b>Pre-market indication:</b> {ind_desc}. Futures quotes can be delayed.</li>
       <li><b>Assumptions:</b> dividend yield q = 1.25% SPX, 0.70% NDX, 0.55% QQQ. T = trading days from the valuation close / 252. Liquidity scaling uses SPY / QQQ 20d dollar ADV only.</li>
       <li><b>Naive OI dealer-sign</b> does not net spreads or boxes; magnitudes are not comparable to flow-based vendor GEX. NDX open interest is thin.</li>
