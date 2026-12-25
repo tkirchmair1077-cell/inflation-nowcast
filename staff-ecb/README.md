@@ -7,7 +7,7 @@ Publish set for GitHub Pages (`inflation-nowcast/`).
 - `charts/` — ECB wage tracker (ECB Data Portal series, fetched 23 Dec 2026; press release 18 Dec 2026) and euro-area HICP nowcast-versus-actual backtest (inflation-nowcast model backtest of 6 Nov 2026, extended to the November 2026 final on 23 Dec 2026; no new model is estimated); and 12 leading-indicator charts (inflation, labour, growth), as of 21 Dec 2026, 06:27 Europe/Zurich.
 - `README.md` — this file.
 
-**As of:** 23 Dec 2026, 06:40 Europe/Zurich (page commentary); data refreshed 23 Dec 2026, 07:30 Europe/Zurich. Own baseline as of 14 Dec 2026. Leading-indicator section: 21 Dec 2026, 06:27 Europe/Zurich.
+**As of:** 25 Dec 2026, 06:40 Europe/Zurich (page commentary); data refreshed 25 Dec 2026. Own baseline as of 14 Dec 2026. Leading-indicator section: 21 Dec 2026, 06:27 Europe/Zurich.
 **Source:** ECB Staff Desk commentary and public data releases (Eurostat, ECB) to 23 Dec 2026; leading-indicator charts and staff reads from the public leading-indicator panel of 21 Dec 2026.
 
 Page section order: 1 Current state (followed by the Governing Council hawk-dove barometer, FIPI-EA, inflation breadth, real policy rate and base effects); 2 Staff view; 3 Leading indicators (three blocks: Inflation, Labour, Growth); 4 10Y Treasury: where the move comes from; 5 Nowcasts; 6 Baseline; 7 Key data since last update; 8 Upcoming calendar; 9 Charts (wage tracker and HICP backtest); then data and sources – caveats.
