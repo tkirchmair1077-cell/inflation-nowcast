@@ -510,6 +510,109 @@ footer{margin:10px 0 48px}
     </div>
   </section>
 
+<section id="outlook-12m" aria-labelledby="hOutlook12m" style="scroll-margin-top:56px">
+<style>
+  #outlook-12m .o12-intro{margin:0 0 14px;font-size:13px;color:var(--text-2);line-height:1.55;max-width:1100px}
+  #outlook-12m .o12-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 16px}
+  #outlook-12m .o12-kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0}
+  #outlook-12m .o12-kpi.main{border-color:var(--accent);background:var(--surface)}
+  #outlook-12m .o12-kpi .l{display:block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+  #outlook-12m .o12-kpi .v{display:block;font-size:26px;font-weight:650;letter-spacing:-.02em;line-height:1.15;margin-top:3px;color:var(--text)}
+  #outlook-12m .o12-kpi .s{display:block;font-size:11.5px;color:var(--text-2);margin-top:3px;line-height:1.4}
+  #outlook-12m .o12-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #outlook-12m .o12-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  #outlook-12m .o12-tbl th,#outlook-12m .o12-tbl td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:top;white-space:normal}
+  #outlook-12m .o12-tbl th:first-child,#outlook-12m .o12-tbl td:first-child{text-align:left}
+  #outlook-12m .o12-tbl th{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);font-weight:600;border-bottom:1px solid var(--border-strong)}
+  #outlook-12m .o12-tbl td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  #outlook-12m .o12-tbl td:last-child,#outlook-12m .o12-tbl th:last-child{text-align:left}
+  #outlook-12m .o12-path td:last-child,#outlook-12m .o12-path th:last-child{text-align:right}
+  #outlook-12m .o12-path th{white-space:normal}
+  #outlook-12m .o12-note{font-size:12.5px;line-height:1.55;color:var(--text);margin:0 0 8px}
+  #outlook-12m .o12-foot{font-size:11.5px;color:var(--text-3);line-height:1.5;margin:8px 0 0}
+  #outlook-12m h3.o12-sub{margin:18px 0 6px;font-size:14px;font-weight:650}
+  #outlook-12m .o12-text{font-size:13px;line-height:1.6;color:var(--text);margin:0 0 8px;max-width:1100px}
+  #outlook-12m .o12-credit{font-size:11.5px;color:var(--text-3);line-height:1.5;margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+  #outlook-12m .o12-cav{margin-top:14px;border:1px solid var(--amber);background:var(--amber-bg);border-radius:10px;padding:12px 16px}
+  #outlook-12m .o12-cav b.t{display:block;font-size:13px;color:var(--amber);margin-bottom:6px}
+  #outlook-12m .o12-cav ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6}
+  #outlook-12m .o12-tag{display:inline-block;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--text-3);border:1px solid var(--border);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+  @media (max-width:1100px){#outlook-12m .o12-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){#outlook-12m .o12-kpis{grid-template-columns:minmax(0,1fr)}#outlook-12m .o12-kpi .v{font-size:24px}
+    #outlook-12m .o12-tbl th,#outlook-12m .o12-tbl td{padding:6px 5px;font-size:12px;white-space:normal}
+    #outlook-12m .o12-path{table-layout:fixed;width:100%}
+    #outlook-12m .o12-path th,#outlook-12m .o12-path td{padding:5px 1px;font-size:10.5px;overflow-wrap:normal}
+    #outlook-12m .o12-path th{font-size:9px;letter-spacing:0}
+    #outlook-12m .o12-path td.num{white-space:nowrap}}
+</style>
+  <h2 id="hOutlook12m">12-Month US Inflation Outlook<span class="o12-tag">standalone · not a monthly nowcast</span></h2>
+  <div class="card">
+    <p class="o12-intro"><b>This block does not feed the monthly CPI, PCE or PPI nowcasts.</b> It is a separate 12-month view of US CPI-U inflation (not seasonally adjusted) built only from free public data: the 1-year inflation swap, the Philadelphia Fed Survey of Professional Forecasters (SPF) and published CPI. Target window: CPI-U NSA reference window Sep 2026/Oct 2026 (interpolated) to Sep 2027/Oct 2027 (interpolated), for the 1Y swap quoted 2026-12-24.</p>
+    <div class="o12-kpis">
+      <div class="o12-kpi main"><span class="l">50/50 blend</span><span class="v">2.04%</span><span class="s">1Y swap + SPF next 4 quarters (d)</span></div>
+      <div class="o12-kpi"><span class="l">1Y inflation swap</span><span class="v">1.64%</span><span class="s">24 Dec 2026 · 14 trades (e) · remaining months implied 2.28% (d)</span></div>
+      <div class="o12-kpi"><span class="l">SPF next 4 quarters</span><span class="v">2.44%</span><span class="s">2026Q4 survey · Q3/Q3 2027 2.84% (d)</span></div>
+      <div class="o12-kpi"><span class="l">Benchmarks</span><span class="v">3.68%</span><span class="s">last CPI y/y NSA, Nov 2026 (d) · flat benchmark 2.3% (j)</span></div>
+    </div>
+    <div class="o12-tblwrap">
+      <table class="o12-tbl">
+        <thead><tr><th>Measure</th><th>Value</th><th>Label</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>1Y US inflation swap (zero-coupon, CPI-U NSA)</td><td class="num">1.6382%</td><td class="num">(e)</td><td>Quoted 24 Dec 2026; median of 14 DTCC-reported 1Y trades that day</td></tr>
+          <tr><td>Swap-implied annualised NSA rate over the remaining months</td><td class="num">2.28%</td><td class="num">(d)</td><td>From the last published CPI (Nov 2026) to the end reference (Sep 2027/Oct 2027), 10.74 months</td></tr>
+          <tr><td>Already-known part of the swap window</td><td class="num">−0.39%</td><td class="num">(d)</td><td>Published CPI change from the start reference to Nov 2026: 1.26 of 12 months (10.5% of the window)</td></tr>
+          <tr><td>Philadelphia Fed SPF, next 4 quarters average (2026Q4 survey)</td><td class="num">2.44%</td><td class="num">(d)</td><td>Arithmetic mean (d) of the published median responses 2027Q1 2.6000%, 2027Q2 2.3755%, 2027Q3 2.3744%, 2027Q4 2.3947% (quarter-on-quarter, annualised)</td></tr>
+          <tr><td>Philadelphia Fed SPF, Q3/Q3 2027</td><td class="num">2.84%</td><td class="num">(d)</td><td>Compounded from the SPF quarterly medians for 2026Q4 to 2027Q3</td></tr>
+          <tr><td>50/50 blend (1Y swap + SPF next 4 quarters)</td><td class="num">2.04%</td><td class="num">(d)</td><td>0.5 × 1.6382% + 0.5 × 2.43615%</td></tr>
+          <tr><td>Benchmark: last published CPI y/y (NSA, Nov 2026)</td><td class="num">3.68%</td><td class="num">(d)</td><td>Derived from FRED CPIAUCNS index levels</td></tr>
+          <tr><td>Benchmark: 2.3% flat</td><td class="num">2.3%</td><td class="num">(j)</td><td>Fixed benchmark used in the 23/24 Dec 2026 research evaluation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="o12-sub">Why the 1Y swap (1.64%) is below the rate implied for the remaining months (2.28%)</h3>
+    <p class="o12-text">A US inflation swap is tied to CPI-U NSA with a 3-month indexation lag, and the reference index is interpolated day by day between two monthly CPI levels. The 1Y swap quoted on 24 Dec 2026 therefore pays the CPI change from a reference between <b>Sep 2026 and Oct 2026</b> (index 337.364) (d) to a reference between <b>Sep 2027 and Oct 2027</b>. The start of that window is already published: CPI moved −0.39% from the start reference to Nov 2026 (336.040), about 1.26 months of the 12-month window. For the swap's 1.64% over the full window to hold, CPI has to rise faster over the remaining 10.74 months, at an annualised NSA rate of 2.28% (d). This is arithmetic from published CPI, not a new forecast model.</p>
+    <h3 class="o12-sub">How the blend is built</h3>
+    <p class="o12-text">The 50/50 blend averages the raw 1Y swap (1.64%) and the SPF median forecast for the four quarters after the survey quarter (2.44%). Equal weighting follows the finding of Diercks, Campbell, Sharpe and Soques, <i>The Swaps Strike Back: Evaluating Expectations of One-Year Inflation</i> (Federal Reserve FEDS 2023-061): overall, inflation swaps more often forecast one-year inflation better than surveys, and the optimal static combination is roughly an equal weighting of swaps and surveys. The SPF next-4-quarters average here is an arithmetic mean of quarterly annualised median rates, as in the 23/24 Dec 2026 research; the Philadelphia Fed's own one-year SPF series uses a geometric average.</p>
+    <p class="o12-credit">Sources: DTCC public swap data via Open-Sourced Rates Observatory (irates.today), 24 Dec 2026 (file built 2026-12-26T07:32:21 UTC); Philadelphia Fed SPF, median forecasts (medianLevel.xlsx, sheet CPI), 2026Q4 survey; FRED CPIAUCNS (CPI-U, all items, NSA), last observation Nov 2026. Inputs pulled 2026-12-27T14:00:40Z (swap live, SPF live, CPI live). Labels: (d) own calculation, (e) external source, (j) judgement.</p>
+    <h3 class="o12-sub">Implied monthly path, Dec 2026 – Nov 2027</h3>
+    <p class="o12-note"><b>Mechanical base-effect and seasonal decomposition of the 50/50 blend (d), not an independent monthly forecast.</b></p>
+    <div class="o12-tblwrap">
+      <table class="o12-tbl o12-path">
+        <thead><tr><th>Month</th><th>Base CPI<br>NSA (t−12)</th><th>Implied<br>m/m SA %</th><th>Seasonal<br>(pp)</th><th>Implied<br>m/m NSA %</th><th>Implied<br>y/y NSA %</th></tr></thead>
+        <tbody>
+          <tr><td class="num">Dec<br>2026</td><td class="num">324.054</td><td class="num">+0.17%</td><td class="num">−0.31</td><td class="num">−0.14%</td><td class="num">3.55%</td></tr>
+          <tr><td class="num">Jan<br>2027</td><td class="num">325.252</td><td class="num">+0.17%</td><td class="num">+0.21</td><td class="num">+0.38%</td><td class="num">3.56%</td></tr>
+          <tr><td class="num">Feb<br>2027</td><td class="num">326.785</td><td class="num">+0.17%</td><td class="num">+0.19</td><td class="num">+0.36%</td><td class="num">3.45%</td></tr>
+          <tr><td class="num">Mar<br>2027</td><td class="num">330.213</td><td class="num">+0.17%</td><td class="num">+0.20</td><td class="num">+0.37%</td><td class="num">2.75%</td></tr>
+          <tr><td class="num">Apr<br>2027</td><td class="num">333.020</td><td class="num">+0.17%</td><td class="num">+0.16</td><td class="num">+0.33%</td><td class="num">2.21%</td></tr>
+          <tr><td class="num">May<br>2027</td><td class="num">335.123</td><td class="num">+0.17%</td><td class="num">+0.15</td><td class="num">+0.32%</td><td class="num">1.89%</td></tr>
+          <tr><td class="num">Jun<br>2027</td><td class="num">333.952</td><td class="num">+0.17%</td><td class="num">+0.07</td><td class="num">+0.24%</td><td class="num">2.50%</td></tr>
+          <tr><td class="num">Jul<br>2027</td><td class="num">333.918</td><td class="num">+0.17%</td><td class="num">−0.06</td><td class="num">+0.11%</td><td class="num">2.62%</td></tr>
+          <tr><td class="num">Aug<br>2027</td><td class="num">334.980</td><td class="num">+0.17%</td><td class="num">−0.09</td><td class="num">+0.08%</td><td class="num">2.37%</td></tr>
+          <tr><td class="num">Sep<br>2027</td><td class="num">336.940</td><td class="num">+0.17%</td><td class="num">−0.07</td><td class="num">+0.10%</td><td class="num">1.88%</td></tr>
+          <tr><td class="num">Oct<br>2027</td><td class="num">337.511</td><td class="num">+0.17%</td><td class="num">−0.13</td><td class="num">+0.04%</td><td class="num">1.75%</td></tr>
+          <tr><td class="num">Nov<br>2027</td><td class="num">336.040</td><td class="num">+0.17%</td><td class="num">−0.32</td><td class="num">−0.15%</td><td class="num">2.04%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="o12-foot">Method (d): constant implied SA m/m pace = (1 + 50/50 blend 2.0372%)^(1/12) − 1 = 0.1682%. Seasonal (pp) = average of (CPIAUCNS m/m − CPIAUCSL m/m) by calendar month over 2015-01 – 2025-12, excluding 2020 and excluding Oct 2025, Nov 2025 (Oct 2025 CPI never published; no interpolation); 9–10 observations per calendar month. The 12 calendar-month means are centred (minus 0.000016 pp) so they sum to 0.00 pp. Implied m/m NSA = SA pace + seasonal. Levels are chained from CPIAUCNS Nov 2026 = 336.040; implied y/y compares with the published CPI NSA of the same month a year earlier. Check: implied Nov 2027 / Nov 2026 − 1 = 2.035%, vs blend 2.037% (difference −0.21 bp, from compounding). Sources: FRED CPIAUCNS and CPIAUCSL.</p>
+    <div class="o12-cav">
+      <b class="t">Data and sources – caveats (12-month outlook)</b>
+      <ul>
+        <li>Standalone outlook. It does not feed, and is not comparable one-for-one with, the sealed monthly CPI, PCE and PPI nowcasts on this page.</li>
+        <li>Swap quotes are medians of DTCC-reported trades on irates.today and can be revised as late trades are added: the 23 Dec 2026 quote was 1.6427% in the 23 Dec file and 1.6625% in the file built 26 Dec 2026. The latest usable quote is 24 Dec 2026 (14 trades of the 1Y tenor); 25 Dec 2026 had no CPI swap trades.</li>
+        <li>Inflation swaps include an inflation risk premium and liquidity effects, so the swap rate is not a pure expectation. The SPF is a survey of professional forecasters (median), released in the middle month of each quarter; the 2026Q4 survey is the latest available.</li>
+        <li>October 2025 CPI was never published. The research scripts fill it with the geometric midpoint of September and November 2025; that fill is not needed for any figure in this block (the current window starts in Sep/Oct 2026 and the last y/y compares Nov 2026 with Nov 2025).</li>
+        <li>The remaining-months rate uses the published CPI through Nov 2026 and the swap's interpolated end reference; it is sensitive to the swap quote and to CPI revisions.</li>
+        <li><b>Blend mismatch.</b> The 50/50 blend mixes two different measures and horizons: the 1Y swap (1.64%) is a CPI-U NSA rate over a lagged reference window (Sep 2026/Oct 2026 to Sep 2027/Oct 2027), while the SPF input (2.44%) is the arithmetic mean of the 2026Q4 survey's quarterly annualised, seasonally adjusted CPI rates for 2027Q1–2027Q4. The blend is therefore a simple combination, not a like-for-like average.</li>
+        <li><b>Seasonality.</b> The remaining-months rate (2.28%, 10.74 months, NSA) is subject to within-year seasonality: the remaining window omits the seasonal pattern of the already-elapsed portion of the swap window, so it is not a seasonally adjusted pace.</li>
+        <li>Kill rule for the later licensed USSWIT1 data long backtest (COS-146, after Lech): if the 50/50 blend fails to beat both benchmarks (last CPI y/y and 2.3% flat), show swap and survey as context only.</li>
+        <li>The December 2026 outlook is recorded in an append-only sealed log and will be scored about 12 months later, after the CPI for Oct 2027 is published.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
   <footer>
     <div class="caveat" id="caveat">
       <h2>Datenlage und Quellen – Vorbehalte</h2>
