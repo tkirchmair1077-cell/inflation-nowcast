@@ -203,11 +203,16 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 .pvlegend i.weak{border-top:2px solid #d97706;opacity:.7}
 .pvlegend i.strong{border-top:2px solid #0d9488;opacity:.7}
 .pvlegend i.zone{height:10px;width:14px;border:0;background:rgba(220,38,38,.16);border-radius:2px}
+.pvlegend i.ens90{height:10px;width:14px;border:0;background:rgba(37,99,235,.16);border-radius:2px}
+.pvlegend i.ens75{height:10px;width:14px;border:0;background:rgba(37,99,235,.34);border-radius:2px}
+.pvlegend i.ensmed{border-top:2px dashed #2563eb}
+.pvstat.ens{border-left:4px solid #2563eb}
 #pvChartWrap{position:relative;width:100%;max-width:100%}
 #pvChart{width:100%;max-width:100%;display:block;touch-action:pan-y}
 #pvChart text{font-family:inherit;fill:var(--muted)}
 #pvTip{position:absolute;pointer-events:none;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap;z-index:2}
 #pvTip[hidden]{display:none}
+#pvTip{white-space:normal;max-width:min(420px,calc(100% - 8px))} /* ensemble tooltip wraps on narrow screens */
 .pvread{font-size:12px;color:var(--muted);min-height:1.3em;margin-top:2px;font-variant-numeric:tabular-nums}
 .pvinterp{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px}
 .pvinterp p{margin:4px 0}
@@ -390,12 +395,12 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 <div id="pvBody" hidden>
 <div class="pvhead"><span class="pvbadge" id="pvBadge"></span><span class="note" id="pvBadgeNote"></span></div>
 <div class="pvstats" id="pvStats"></div>
-<div class="pvlegend" aria-hidden="true"><span><i></i>ECMWF</span><span><i class="gfs"></i>GFS</span><span><i class="zero"></i>SSW-Schwelle (0 m/s)</span><span><i class="weak"></i>Schwach (&lt;15)</span><span><i class="strong"></i>Stark (&gt;30)</span><span><i class="zone"></i>SSW-Umkehrzone</span></div>
+<div class="pvlegend" aria-hidden="true"><span><i></i>ECMWF</span><span><i class="gfs"></i>GFS</span><span><i class="zero"></i>SSW-Schwelle (0 m/s)</span><span><i class="weak"></i>Schwach (&lt;15)</span><span><i class="strong"></i>Stark (&gt;30)</span><span><i class="zone"></i>SSW-Umkehrzone</span><span><i class="ens75"></i>ECMWF ENS p25–p75</span><span><i class="ens90"></i>p10–p90 (51 Member, d)</span><span><i class="ensmed"></i>ENS Median</span></div>
 <div id="pvChartWrap"><svg id="pvChart" role="img" aria-label="Zonales Mittel des Westwinds auf 10 hPa und 60°N, ECMWF und GFS, nächste 16 Tage"></svg><div id="pvTip" hidden></div></div>
 <div class="pvread" id="pvRead">Chart antippen oder mit der Maus überfahren für Tageswerte.</div>
 <div class="pvinterp" id="pvInterp"></div>
 </div>
-<div class="pvfoot">Open-Meteo (GFS &amp; ECMWF 10 hPa, CC BY 4.0) · zonales Mittel aus 36 Punkten auf 60°N (d) · CET/CEST. Nur stratosphärischer Hintergrund; ersetzt weder die 1–7-Tage-Alpenprognose oben noch die amtlichen Warnungen von <a href="https://www.meteoswiss.admin.ch" rel="noopener">MeteoSchweiz</a>, <a href="https://www.geosphere.at" rel="noopener">GeoSphere Austria</a> und <a href="https://www.slf.ch" rel="noopener">SLF</a>. Die Texte dieser Kachel werden vom geprüften Live-Skript auf Englisch erzeugt.</div>
+<div class="pvfoot">Open-Meteo (GFS &amp; ECMWF 10 hPa, CC BY 4.0) · zonales Mittel aus 36 Punkten auf 60°N (d) · ECMWF IFS Ensemble (51 Member, 18 Punkte auf 60°N, p10–p90 / p25–p75 / SSW-Wahrscheinlichkeit &lt; 0 m/s, d) via Open-Meteo (CC BY 4.0) · CET/CEST. Nur stratosphärischer Hintergrund; ersetzt weder die 1–7-Tage-Alpenprognose oben noch die amtlichen Warnungen von <a href="https://www.meteoswiss.admin.ch" rel="noopener">MeteoSchweiz</a>, <a href="https://www.geosphere.at" rel="noopener">GeoSphere Austria</a> und <a href="https://www.slf.ch" rel="noopener">SLF</a>. Die Texte dieser Kachel werden vom geprüften Live-Skript auf Englisch erzeugt.</div>
 </div>
 </section>
 
@@ -1885,7 +1890,8 @@ if ("serviceWorker" in navigator) {
   "use strict";
   const PV_AUTO_MS = 2 * 60 * 60 * 1000;
   const PV_MODELS = [{id:"ecmwf", label:"ECMWF"}, {id:"gfs", label:"GFS"}];
-  const PV = {data: {}, fetchedAt: null, errors: {}, seq: 0, timer: null, sel: null, busy: false};
+  const PV = {data: {}, fetchedAt: null, errors: {}, seq: 0, timer: null, sel: null, busy: false, ens: null, ensError: null, ensStale: false};
+  const PV_ENS_NLON = 18; /* ensemble ring: every 20° at 60°N (deterministic ring uses 36 points every 10°) */
   const el = id => document.getElementById(id);
   const escH = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const f1 = v => (v === null || v === undefined || !isFinite(v)) ? "n/v" : v.toFixed(1);
@@ -1940,6 +1946,75 @@ if ("serviceWorker" in navigator) {
     } finally { if(to) clearTimeout(to); }
   }
 
+  function pvEnsURL(){
+    const lats = [], lons = [];
+    for(let lon = -180; lon < 180; lon += 360 / PV_ENS_NLON){ lats.push("60"); lons.push(String(lon)); }
+    return "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=" + lats.join(",") + "&longitude=" + lons.join(",") +
+      "&models=ecmwf_ifs025&hourly=wind_speed_10hPa,wind_direction_10hPa&wind_speed_unit=ms&forecast_days=15";
+  }
+
+  function pvQuantile(sorted, q){
+    /* linear interpolation on sorted member values (same as numpy default) */
+    const n = sorted.length;
+    if(!n) return null;
+    const pos = (n - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+  }
+
+  function pvEnsDaily(json){
+    const pts = Array.isArray(json) ? json : [json];
+    if(pts.length !== PV_ENS_NLON) throw new Error("expected " + PV_ENS_NLON + " points, got " + pts.length);
+    const time = pts[0] && pts[0].hourly && pts[0].hourly.time;
+    if(!Array.isArray(time) || !time.length) throw new Error("no hourly time axis");
+    /* every member: control "wind_speed_10hPa" + "wind_speed_10hPa_memberNN" */
+    const suffixes = Object.keys(pts[0].hourly).filter(k => /^wind_speed_10hPa(_member\d+)?$/.test(k)).map(k => k.slice("wind_speed_10hPa".length));
+    if(suffixes.length < 2) throw new Error("no ensemble members");
+    const byDay = new Map(); /* day -> member suffix -> hourly zonal means */
+    for(const suf of suffixes){
+      const sk = "wind_speed_10hPa" + suf, dk = "wind_direction_10hPa" + suf;
+      for(let i = 0; i < time.length; i++){
+        let su = 0, nu = 0;
+        for(const p of pts){
+          const h = p.hourly || {};
+          const sp = h[sk] ? h[sk][i] : null;
+          const dr = h[dk] ? h[dk][i] : null;
+          if(typeof sp === "number" && typeof dr === "number" && isFinite(sp) && isFinite(dr)){ su += -sp * Math.sin(dr * Math.PI / 180); nu++; }
+        }
+        if(nu !== PV_ENS_NLON) continue; /* hour without full ring coverage is skipped (same as pvDaily) */
+        const day = String(time[i]).slice(0, 10);
+        if(!byDay.has(day)) byDay.set(day, new Map());
+        const dm = byDay.get(day);
+        if(!dm.has(suf)) dm.set(suf, []);
+        dm.get(suf).push(su / PV_ENS_NLON);
+      }
+    }
+    const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+    const out = [];
+    for(const [day, dm] of byDay){
+      const vals = [], hours = [];
+      for(const arr of dm.values()){ if(arr.length){ vals.push(mean(arr)); hours.push(arr.length); } }
+      if(!vals.length) continue;
+      vals.sort((a, b) => a - b);
+      const nM = vals.length;
+      out.push({d: day, nMembers: nM, n: Math.min.apply(null, hours), partial: Math.min.apply(null, hours) < 18,
+        p10: pvQuantile(vals, 0.10), p25: pvQuantile(vals, 0.25), p50: pvQuantile(vals, 0.50), p75: pvQuantile(vals, 0.75), p90: pvQuantile(vals, 0.90),
+        pSSW: 100 * vals.filter(v => v < 0).length / nM, pWeak: 100 * vals.filter(v => v < 10).length / nM});
+    }
+    out.sort((a, b) => a.d < b.d ? -1 : 1);
+    if(!out.length) throw new Error("no valid ensemble 10 hPa hours");
+    return out;
+  }
+
+  async function pvFetchEns(){
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const to = ctl ? setTimeout(() => ctl.abort(), 30000) : null;
+    try{
+      const r = await fetch(pvEnsURL(), ctl ? {signal: ctl.signal, cache: "no-store"} : {cache: "no-store"});
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return pvEnsDaily(await r.json());
+    } finally { if(to) clearTimeout(to); }
+  }
+
   function pvState(u){
     if(u === null || u === undefined || !isFinite(u)) return {key:"na", label:"n/v"};
     if(u < 0) return {key:"ssw", label:"SSW Reversal (<0 m/s)"};
@@ -1956,6 +2031,7 @@ if ("serviceWorker" in navigator) {
     return ds.map(d => {
       const row = {d};
       for(const m of PV_MODELS){ const x = (PV.data[m.id] || []).find(y => y.d === d); row[m.id] = x || null; }
+      row.ens = (PV.ens || []).find(y => y.d === d) || null;
       return row;
     });
   }
@@ -1991,6 +2067,19 @@ if ("serviceWorker" in navigator) {
         '<div class="pv">' + f1(c.v) + ' m/s <span style="font-size:12px;font-weight:600;color:var(--muted)">(d)</span></div>' +
         '<div class="ps">7-day ' + f1(s.min7.u) + ' to ' + f1(s.max7.u) + ' · forecast ' + f1(s.min.u) + ' to ' + f1(s.max.u) + ' m/s<br>10 hPa 60°N mean temp ' + f1(c.t) + ' °C (d) · ' + s.n + ' days</div></div>';
     }
+    const ens = (PV.ens || []).filter(e => !e.partial);
+    if(ens.length){
+      const pk = key => ens.reduce((b, e) => e[key] > b[key] ? e : b, ens[0]);
+      const ps = pk("pSSW"), pw = pk("pWeak");
+      const nM = Math.max.apply(null, ens.map(e => e.nMembers));
+      const fp = v => (Math.round(v * 10) / 10).toFixed(v % 1 === 0 ? 0 : 1);
+      h += '<div class="pvstat ens"><div class="pn">ECMWF ENS (' + nM + ' M) · ' + ens.length + '-day probabilities</div>' +
+        '<div class="pv" style="font-size:17px">SSW &lt;0: ' + fp(ps.pSSW) + '% <span style="font-size:12px;font-weight:600;color:var(--muted)">(d)</span></div>' +
+        '<div class="ps">Peak ' + ens.length + '-day SSW probability ' + (ps.pSSW > 0 ? fp(ps.pSSW) + '% on ' + escH(dLabel(ps.d)) : '0% (no member &lt; 0 m/s on any day)') + '<br>Peak weak-vortex (&lt;10 m/s) probability ' + (pw.pWeak > 0 ? fp(pw.pWeak) + '% on ' + escH(dLabel(pw.d)) : '0% (no member &lt; 10 m/s on any day)') + ' (d)' +
+        (PV.ensStale ? '<br>ensemble not refreshed (' + escH(PV.ensError || "error") + '), showing previous' : '') + '</div></div>';
+    } else {
+      h += '<div class="pvstat ens"><div class="pn">ECMWF ENS (51 M) · probabilities</div><div class="pv" style="font-size:17px">n/v</div><div class="ps">Ensemble cone temporarily unavailable' + (PV.ensError ? " (" + escH(PV.ensError) + ")" : "") + '; deterministic ECMWF &amp; GFS unaffected</div></div>';
+    }
     el("pvStats").innerHTML = h;
     const badge = el("pvBadge"), bn = el("pvBadgeNote");
     if(!curs.length){ badge.className = "pvbadge"; badge.textContent = "n/v"; bn.textContent = ""; return; }
@@ -2016,7 +2105,10 @@ if ("serviceWorker" in navigator) {
     const n = rows.length;
     if(!n){ svg.innerHTML = ""; return; }
     let lo = 0, hi = 30;
-    for(const r of rows) for(const m of PV_MODELS) if(r[m.id]){ lo = Math.min(lo, r[m.id].u); hi = Math.max(hi, r[m.id].u); }
+    for(const r of rows){
+      for(const m of PV_MODELS) if(r[m.id]){ lo = Math.min(lo, r[m.id].u); hi = Math.max(hi, r[m.id].u); }
+      if(r.ens){ lo = Math.min(lo, r.ens.p10); hi = Math.max(hi, r.ens.p90); }
+    }
     const yMin = lo < 0 ? Math.floor((lo - 3) / 5) * 5 : -6;
     const yMax = Math.ceil((hi + 4) / 5) * 5;
     const x = i => ml + (n === 1 ? pw / 2 : (i + 0.5) * pw / n);
@@ -2055,6 +2147,35 @@ if ("serviceWorker" in navigator) {
       }
     });
     g += '<text x="' + (ml + pw / 2) + '" y="' + (H - 6) + '" font-size="10" text-anchor="middle">daily mean by UTC day · ' + escH(rows[0].d.slice(0, 4)) + '</text>';
+    /* ensemble cone (behind deterministic lines): p10–p90 outer, p25–p75 inner, median dashed */
+    const ensBand = (loK, hiK, fill, cls) => {
+      let seg = [], out = "";
+      const flush = () => {
+        if(seg.length >= 2){
+          let d = seg.map((i, k) => (k ? " L" : "M") + x(i).toFixed(1) + " " + y(rows[i].ens[hiK]).toFixed(1)).join("");
+          for(let k = seg.length - 1; k >= 0; k--) d += " L" + x(seg[k]).toFixed(1) + " " + y(rows[seg[k]].ens[loK]).toFixed(1);
+          out += '<path class="' + cls + '" d="' + d + ' Z" fill="' + fill + '" stroke="none"/>';
+        } else if(seg.length === 1){
+          const i = seg[0];
+          out += '<rect class="' + cls + '" x="' + (x(i) - 3).toFixed(1) + '" y="' + y(rows[i].ens[hiK]).toFixed(1) + '" width="6" height="' + Math.max(1, y(rows[i].ens[loK]) - y(rows[i].ens[hiK])).toFixed(1) + '" fill="' + fill + '"/>';
+        }
+        seg = [];
+      };
+      rows.forEach((r, i) => { if(r.ens) seg.push(i); else flush(); });
+      flush();
+      return out;
+    };
+    g += ensBand("p10", "p90", "rgba(37, 99, 235, 0.13)", "pvcone pvcone-outer");
+    g += ensBand("p25", "p75", "rgba(37, 99, 235, 0.24)", "pvcone pvcone-inner");
+    {
+      let dpath = "", pen = false;
+      rows.forEach((r, i) => {
+        if(!r.ens){ pen = false; return; }
+        dpath += (pen ? " L" : " M") + x(i).toFixed(1) + " " + y(r.ens.p50).toFixed(1);
+        pen = true;
+      });
+      if(dpath) g += '<path class="pvline pv-ensmed" d="' + dpath.trim() + '" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.85" stroke-linejoin="round"/>';
+    }
     /* model lines */
     const style = {ecmwf: {col: "var(--sel)", dash: "", w: 2.6}, gfs: {col: "#d97706", dash: ' stroke-dasharray="6 4"', w: 2.2}};
     for(const m of PV_MODELS){
@@ -2100,7 +2221,14 @@ if ("serviceWorker" in navigator) {
     PV.sel = i;
     const r = meta.rows[i];
     const parts = PV_MODELS.map(m => m.label + " " + (r[m.id] ? f1(r[m.id].u) + " m/s" + (r[m.id].partial ? " (partial day, " + r[m.id].n + " h)" : "") : "n/v"));
-    const txt = dLabel(r.d) + (r.d === utcToday() ? " (today)" : "") + " · " + parts.join(" · ");
+    let txt = dLabel(r.d) + (r.d === utcToday() ? " (today)" : "") + " · " + parts.join(" · ");
+    if(r.ens){
+      const fp = v => (Math.round(v * 10) / 10).toFixed(v % 1 === 0 ? 0 : 1);
+      txt += " · ECMWF ENS (" + r.ens.nMembers + " M): p50 " + f1(r.ens.p50) + " m/s (p10–p90: " + f1(r.ens.p10) + ".." + f1(r.ens.p90) + " m/s) · SSW (<0): " + fp(r.ens.pSSW) + "% · Weak (<10): " + fp(r.ens.pWeak) + "% (d)" +
+        (r.ens.partial ? " (partial day, " + r.ens.n + " h)" : "");
+    } else if(PV.ensError && !(PV.ens || []).length){
+      txt += " · ECMWF ENS cone temporarily unavailable";
+    }
     read.textContent = txt;
     tip.hidden = false;
     tip.textContent = txt;
@@ -2203,8 +2331,15 @@ if ("serviceWorker" in navigator) {
     PV.busy = true;
     const my = ++PV.seq;
     try{
+      const ensP = pvFetchEns().then(d => ({d}), e => ({e}));
       const res = await Promise.all(PV_MODELS.map(m => pvFetchModel(m).then(d => ({m, d}), e => ({m, e}))));
+      const er = await ensP;
       if(my !== PV.seq) return;
+      if(er.d){ PV.ens = er.d; PV.ensError = null; PV.ensStale = false; }
+      else {
+        PV.ensError = (er.e && er.e.name === "AbortError") ? "timeout" : String((er.e && er.e.message) || "error");
+        PV.ensStale = !!(PV.ens && PV.ens.length);
+      }
       for(const r of res){
         if(r.d){ PV.data[r.m.id] = r.d; delete PV.errors[r.m.id]; }
         else PV.errors[r.m.id] = (r.e && r.e.name === "AbortError") ? "timeout" : String((r.e && r.e.message) || "error");
