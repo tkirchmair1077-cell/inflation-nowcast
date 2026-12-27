@@ -36,7 +36,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No data changes."
           else
-            git commit -m "weather: refresh forecast data [skip ci]"
+            git commit -m "weather: refresh forecast data"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi

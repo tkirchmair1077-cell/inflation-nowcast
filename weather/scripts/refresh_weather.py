@@ -84,6 +84,13 @@ G_LATS = list(range(12, 81, 4))
 G_LONS = list(range(-56, 69, 4))
 C_LATS = list(range(-90, 91, 30))
 C_LONS = list(range(-180, 180, 30))
+# 2-degree Alps/Europe core, nested inside the 4-degree grid. Only 850 hPa temperature and wind
+# are stored, so the 3-hourly loop stays under the mobile size limit.
+H_LATS = list(range(36, 61, 2))
+H_LONS = list(range(-10, 29, 2))
+H_VARS = "temperature_850hPa,wind_speed_850hPa,wind_direction_850hPa"
+GLOBE_STEP_H = 3
+GLOBE_FRAMES = 41  # 5 days, every 3 hours, inclusive of the end
 GLOBE_BATCH = 96
 G_MODEL = "ecmwf_ifs025"
 G_VARS = ("temperature_850hPa,wind_speed_850hPa,wind_direction_850hPa,geopotential_height_500hPa,"
@@ -546,8 +553,161 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
     }
 
 
+
+# ---------------------------------------------------------------- 7/14-day extended outlook
+EXT_MODELS = [
+    {"id": "ecmwf_aifs025_single", "label": "ECMWF AIFS", "kind": "AI", "note": "ECMWF AI model"},
+    {"id": "ecmwf_ifs025", "label": "ECMWF IFS", "kind": "physics", "note": "ECMWF physics model"},
+    {"id": "gfs_seamless", "label": "GFS", "kind": "physics", "note": "NOAA physics model"},
+    {"id": "icon_global", "label": "ICON global", "kind": "physics", "note": "DWD, about 7 days"},
+    {"id": "gem_global", "label": "GEM", "kind": "physics", "note": "ECCC, about 10 days"},
+]
+EXT_DAILY = ("temperature_2m_min,temperature_2m_max,precipitation_sum,snowfall_sum,rain_sum,"
+             "wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,weather_code,sunshine_duration")
+EXT_DAYS = 14
+
+
+def _daily_list(row, key, n):
+    d = (row or {}).get("daily") or {}
+    arr = d.get(key)
+    out = []
+    for i in range(n):
+        v = None if not arr or i >= len(arr) else arr[i]
+        out.append(None if v is None else round(float(v), 1))
+    return out
+
+
+def _pct(vals, q):
+    vals = sorted(v for v in vals if v is not None)
+    if not vals:
+        return None
+    if len(vals) == 1:
+        return round(vals[0], 1)
+    pos = (len(vals) - 1) * q
+    lo = int(math.floor(pos))
+    hi = int(math.ceil(pos))
+    if lo == hi:
+        return round(vals[lo], 1)
+    return round(vals[lo] * (hi - pos) + vals[hi] * (pos - lo), 1)
+
+
+def fetch_extended(start_date):
+    """14-day daily multi-model outlook, including the ECMWF AIFS AI model, plus AIFS ensemble spread."""
+    flat = [p for loc in LOCATIONS for p in loc["points"]]
+    lats = ",".join(str(p["lat"]) for p in flat)
+    lons = ",".join(str(p["lon"]) for p in flat)
+    elevs = ",".join(str(p["elev"]) for p in flat)
+    end = start_date + dt.timedelta(days=EXT_DAYS - 1)
+    sd, ed = start_date.isoformat(), end.isoformat()
+    by_model = {}
+    for m in EXT_MODELS:
+        J = get(API, "ext:" + m["id"], dict(
+            latitude=lats, longitude=lons, elevation=elevs, daily=EXT_DAILY, models=m["id"],
+            timezone="Europe/Zurich", start_date=sd, end_date=ed, wind_speed_unit="kmh"))
+        if J and len(J) >= len(flat):
+            by_model[m["id"]] = J
+        else:
+            print("WARN extended model failed:", m["id"], file=sys.stderr)
+    FL = get(API, "ext:gfs_freezing", dict(
+        latitude=lats, longitude=lons, elevation=elevs, hourly="freezing_level_height",
+        models="gfs_seamless", timezone="Europe/Zurich", start_date=sd, end_date=ed))
+    anchors = [loc["points"][loc["anchor"]] for loc in LOCATIONS]
+    ENS = get(ENS_API, "ext:ens_aifs", dict(
+        latitude=",".join(str(p["lat"]) for p in anchors),
+        longitude=",".join(str(p["lon"]) for p in anchors),
+        elevation=",".join(str(p["elev"]) for p in anchors),
+        daily="temperature_2m_min,temperature_2m_max,precipitation_sum,snowfall_sum",
+        models="ecmwf_aifs025", timezone="Europe/Zurich", start_date=sd, end_date=ed))
+    days = [start_date + dt.timedelta(days=i) for i in range(EXT_DAYS)]
+    day_meta = [{"date": d.isoformat(), "label": d.strftime("%a ") + str(d.day) + d.strftime(" %b"),
+                 "short": d.strftime("%a ") + str(d.day)} for d in days]
+
+    def fl_day(row, di):
+        h = (row or {}).get("hourly") or {}
+        times = h.get("time") or []
+        arr = h.get("freezing_level_height") or []
+        vals = []
+        prefix = days[di].isoformat()
+        for t, v in zip(times, arr):
+            if t.startswith(prefix) and v is not None:
+                vals.append(float(v))
+        if not vals:
+            return None, None
+        return round(min(vals)), round(max(vals))
+
+    def ens_spread(row):
+        d = (row or {}).get("daily") or {}
+        members = sorted({k.split("_member")[0] for k in d if "_member" in k})
+        out = {}
+        for base, name in (("temperature_2m_min", "tmin"), ("temperature_2m_max", "tmax"),
+                           ("precipitation_sum", "precip"), ("snowfall_sum", "snow")):
+            keys = [k for k in d if k.startswith(base + "_member")]
+            p10, p50, p90 = [], [], []
+            for di in range(EXT_DAYS):
+                vals = []
+                for k in keys:
+                    arr = d[k]
+                    if di < len(arr) and arr[di] is not None:
+                        vals.append(float(arr[di]))
+                p10.append(_pct(vals, 0.10))
+                p50.append(_pct(vals, 0.50))
+                p90.append(_pct(vals, 0.90))
+            out[name + "_p10"] = p10
+            out[name + "_p50"] = p50
+            out[name + "_p90"] = p90
+            out[name + "_members"] = len(keys)
+        return out
+
+    result = {}
+    offset = 0
+    for li, loc in enumerate(LOCATIONS):
+        n = len(loc["points"])
+        elev = {}
+        for pi, p in enumerate(loc["points"]):
+            models = {}
+            for m in EXT_MODELS:
+                rows = by_model.get(m["id"])
+                if not rows:
+                    continue
+                row = rows[offset + pi]
+                models[m["id"]] = {
+                    "tmin": _daily_list(row, "temperature_2m_min", EXT_DAYS),
+                    "tmax": _daily_list(row, "temperature_2m_max", EXT_DAYS),
+                    "snow_cm": _daily_list(row, "snowfall_sum", EXT_DAYS),
+                    "rain_mm": _daily_list(row, "rain_sum", EXT_DAYS),
+                    "precip_mm": _daily_list(row, "precipitation_sum", EXT_DAYS),
+                    "wind_kmh": _daily_list(row, "wind_speed_10m_max", EXT_DAYS),
+                    "gust_kmh": _daily_list(row, "wind_gusts_10m_max", EXT_DAYS),
+                    "wdir": _daily_list(row, "wind_direction_10m_dominant", EXT_DAYS),
+                    "code": _daily_list(row, "weather_code", EXT_DAYS),
+                    "sun_h": [None if v is None else round(v / 3600, 1) for v in _daily_list(row, "sunshine_duration", EXT_DAYS)],
+                }
+            flmin, flmax = [], []
+            if FL and len(FL) > offset + pi:
+                for di in range(EXT_DAYS):
+                    a, b = fl_day(FL[offset + pi], di)
+                    flmin.append(a)
+                    flmax.append(b)
+            elev[p["id"]] = {"models": models, "fl_min": flmin, "fl_max": flmax,
+                             "fl_source": "GFS hourly freezing level, daily min–max"}
+        spread = None
+        if ENS and len(ENS) > li:
+            spread = ens_spread(ENS[li])
+        result[loc["id"]] = {
+            "days": day_meta,
+            "models": [dict(m, available=m["id"] in by_model) for m in EXT_MODELS],
+            "elev": elev,
+            "spread": spread,
+            "spread_model": "ECMWF AIFS ensemble",
+            "spread_anchor": loc["points"][loc["anchor"]]["label"],
+            "note": "Days 1–14 from daily model output. AI = ECMWF AIFS. ICON global reaches about 7 days and GEM about 10 days; later days are empty for those models. Freezing level is from GFS. Spread is the AIFS ensemble p10–p90 at the anchor elevation.",
+        }
+        offset += n
+    return result
+
+
 # ---------------------------------------------------------------- globe
-def fetch_grid(lats, lons, tag, sd, ed):
+def fetch_grid(lats, lons, tag, sd, ed, variables=None):
     """Fetch one regular grid, batched so URLs stay short. Returns list of location responses in lat-outer, lon-inner order."""
     pts = [(la, lo) for la in lats for lo in lons]
     out = []
@@ -556,7 +716,7 @@ def fetch_grid(lats, lons, tag, sd, ed):
         J = get(API, f"{tag}:{b // GLOBE_BATCH}", dict(
             latitude=",".join(str(la) for la, lo in chunk),
             longitude=",".join(str(lo) for la, lo in chunk),
-            hourly=G_VARS, models=G_MODEL, timezone="Europe/Zurich", start_date=sd, end_date=ed,
+            hourly=(variables or G_VARS), models=G_MODEL, timezone="Europe/Zurich", start_date=sd, end_date=ed,
             wind_speed_unit="kmh", cell_selection="nearest"))
         if not J or len(J) < len(chunk):
             return None
@@ -564,7 +724,7 @@ def fetch_grid(lats, lons, tag, sd, ed):
     return out
 
 
-def grid_frames(J, lats, lons, start_date):
+def grid_frames(J, lats, lons, start_date, step_h=6, nframes=21, keys=None):
     npts = len(lats) * len(lons)
     times = J[0]["hourly"]["time"]
     idx_of = {t: i for i, t in enumerate(times)}
@@ -577,8 +737,8 @@ def grid_frames(J, lats, lons, start_date):
         return arr[i]
 
     frames = []
-    for k in range(21):
-        t = dt.datetime.combine(start_date, dt.time(0)) + dt.timedelta(hours=6 * k)
+    for k in range(nframes):
+        t = dt.datetime.combine(start_date, dt.time(0)) + dt.timedelta(hours=step_h * k)
         i = idx_of.get(t.strftime("%Y-%m-%dT%H:%M"))
         fr = {"t": t.replace(tzinfo=TZ).isoformat(timespec="minutes"),
               "label": t.strftime("%a ") + str(t.day) + t.strftime(" %b %H:%M")}
@@ -615,6 +775,8 @@ def grid_frames(J, lats, lons, start_date):
             s6.append(round(ss, 1) if cnt else None)
         fr.update({"t850": t850, "u850": u850, "v850": v850, "z500": z500, "u500": u500, "v500": v500,
                    "mslp": msl, "p6": p6, "s6": s6})
+        if keys:
+            fr = {k: fr[k] for k in ("t", "label", *keys)}
         frames.append(fr)
     return frames
 
@@ -623,19 +785,25 @@ def coverage(frames, keys=("t850", "z500", "mslp", "p6", "u850", "s6")):
     return {k: sum(1 for fr in frames for v in fr[k] if v is not None) for k in keys}
 
 
-def build_globe(JF, JC, start_date, now_local, run):
+def build_globe(JF, JC, start_date, now_local, run, JH=None):
     if not JF or len(JF) < len(G_LATS) * len(G_LONS):
         return None
     if not JC or len(JC) < len(C_LATS) * len(C_LONS):
         return None
-    fine = grid_frames(JF, G_LATS, G_LONS, start_date)
-    coarse = grid_frames(JC, C_LATS, C_LONS, start_date)
+    fine = grid_frames(JF, G_LATS, G_LONS, start_date, GLOBE_STEP_H, GLOBE_FRAMES)
+    coarse = grid_frames(JC, C_LATS, C_LONS, start_date, GLOBE_STEP_H, GLOBE_FRAMES)
+    core = None
+    if JH and len(JH) >= len(H_LATS) * len(H_LONS):
+        core = grid_frames(JH, H_LATS, H_LONS, start_date, GLOBE_STEP_H, GLOBE_FRAMES, keys=("t850", "u850", "v850"))
     # merge time labels into fine frames, coarse arrays alongside
     frames = []
-    for a, b in zip(fine, coarse):
+    for i, (a, b) in enumerate(zip(fine, coarse)):
         fr = dict(a)
         for k in ("t850", "u850", "v850", "z500", "u500", "v500", "mslp", "p6", "s6"):
             fr["c_" + k] = b[k]
+        if core:
+            for k in ("t850", "u850", "v850"):
+                fr["h_" + k] = core[i][k]
         frames.append(fr)
     nf = len(G_LATS) * len(G_LONS)
     nc = len(C_LATS) * len(C_LONS)
@@ -644,6 +812,11 @@ def build_globe(JF, JC, start_date, now_local, run):
         "generated_at": now_local.isoformat(timespec="minutes"),
         "grid": {"lats": G_LATS, "lons": G_LONS, "nlat": len(G_LATS), "nlon": len(G_LONS),
                   "step_deg": 4, "order": "lat outer, lon inner", "points": nf},
+        "step_hours": GLOBE_STEP_H,
+        "core": None if not core else {"lats": H_LATS, "lons": H_LONS, "nlat": len(H_LATS), "nlon": len(H_LONS),
+                  "step_deg": 2, "prefix": "h_", "points": len(H_LATS) * len(H_LONS),
+                  "fields": ["t850", "u850", "v850"],
+                  "note": "2-degree Europe/Alps core for 850 hPa temperature and wind; blended into the 4-degree grid"},
         "coarse": {"lats": C_LATS, "lons": C_LONS, "nlat": len(C_LATS), "nlon": len(C_LONS),
                     "step_deg": 30, "periodic_lon": True, "prefix": "c_", "points": nc,
                     "note": "global background; arrays stored in each frame as c_<field>"},
@@ -654,6 +827,8 @@ def build_globe(JF, JC, start_date, now_local, run):
         "coverage_total": len(fine) * nf,
         "coarse_coverage_non_null": coverage(coarse),
         "coarse_coverage_total": len(coarse) * nc,
+        "core_coverage_non_null": None if not core else coverage(core, ("t850", "u850", "v850")),
+        "core_coverage_total": None if not core else len(core) * len(H_LATS) * len(H_LONS),
         "pins": [{"id": l["id"], "name": l["short"], "lat": l["lat"], "lon": l["lon"]} for l in LOCATIONS],
     }
 
@@ -728,6 +903,8 @@ def main():
     except Exception:
         pass
 
+    extended = fetch_extended(start_date)
+
     sizes = {}
     ok_locs = []
     for li, loc in enumerate(LOCATIONS):
@@ -738,14 +915,17 @@ def main():
         if E and len(E) > li:
             ens = [E[li]] * len(loc["points"])
         obj = build_location(loc, raw_by_loc[loc["id"]], ens, start_date, now_local, runs)
+        if extended and loc["id"] in extended:
+            obj["extended"] = extended[loc["id"]]
         sizes[loc["id"] + ".json"] = write_json(loc["id"] + ".json", obj)
         ok_locs.append(loc["id"])
 
     # globe
     JF = fetch_grid(G_LATS, G_LONS, "globe-fine:" + G_MODEL, sd, ed)
     JC = fetch_grid(C_LATS, C_LONS, "globe-coarse:" + G_MODEL, sd, ed)
+    JH = fetch_grid(H_LATS, H_LONS, "globe-core:" + G_MODEL, sd, ed, H_VARS)
     grun = meta(META_DET[G_MODEL])
-    globe = build_globe(JF, JC, start_date, now_local, grun)
+    globe = build_globe(JF, JC, start_date, now_local, grun, JH)
     if globe:
         sizes["europe_globe.json"] = write_json("europe_globe.json", globe)
     else:
