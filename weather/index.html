@@ -2221,11 +2221,11 @@ if ("serviceWorker" in navigator) {
   function pvInit(){
     try{
       if(!el("pvSec")) return;
-      const btn = el("refreshBtn");
-      if(btn) btn.addEventListener("click", () => { pvRefresh(); });
+      /* Klick auf „⟳ Aktualisieren“ läuft über gsRefreshAll (Kompakt-Skript), das PV.reload() aufruft – kein zweiter Listener, damit der Polarvortex nicht doppelt geladen wird. */
       PV.timer = setInterval(() => { if(!document.hidden) pvRefresh(); }, PV_AUTO_MS);
       let rt = null;
       window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { try{ if(PV_MODELS.some(m => (PV.data[m.id] || []).length)) pvChart(pvSeries()); }catch(e){} }, 150); });
+      PV.reload = pvRefresh;   /* manueller Refresh (gsRefreshAll) lädt den Polarvortex über dieselbe Funktion neu */
       window.PV = PV;
       pvRefresh();
     }catch(e){ /* never disturb the rest of the page */ }
@@ -2258,6 +2258,37 @@ function dLong(d){ const p = dparts(d); return p.wd + " " + p.d + ". " + MON[p.m
 function addDays(d, n){ const p = d.split("-").map(Number); const x = new Date(Date.UTC(p[0], p[1]-1, p[2] + n)); return x.toISOString().slice(0,10); }
 function gsDayDe(iso){ try{ return new Intl.DateTimeFormat("de-AT", {timeZone:"Europe/Zurich", weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false}).format(new Date(iso)).replace(",", ""); }catch(e){ return "–"; } }
 function elevLabel(){ return ELEV_DE[elev] || (elevObj() && elevObj().label) || ""; }
+/* Zeitzonenkürzel Europe/Zurich für den angezeigten Zeitpunkt: MEZ (Winter) bzw. MESZ (Sommerzeit) */
+function gsTz(dt){
+  try{
+    const p = new Intl.DateTimeFormat("de-AT", {timeZone: "Europe/Zurich", timeZoneName: "short"}).formatToParts(dt instanceof Date ? dt : new Date(dt));
+    const z = (p.find(x => x.type === "timeZoneName") || {}).value || "";
+    if(/MESZ|CEST|GMT\+2/.test(z)) return "MESZ";
+    if(/MEZ|CET|GMT\+1/.test(z)) return "MEZ";
+    return z || "MEZ";
+  }catch(e){ return "MEZ"; }
+}
+/* GeoSphere 1 km wird immer für den Talpunkt (D.lat, D.lon = D.elevations[0]) abgefragt; die API liefert keine Höhe
+   und keinen Höhenparameter. Für höhere Höhenstufen wird nur die Temperatur (2t) mit dem Standardgradienten der
+   internationalen Normalatmosphäre (−0,65 °C / 100 m) auf die gewählte Höhe umgerechnet (d). */
+const GS_LAPSE = 0.65; /* °C pro 100 m */
+function gsElevAdj(){
+  const base = D && D.elevations && D.elevations[0], tgt = elevObj();
+  if(!base || !tgt || typeof base.elev !== "number" || typeof tgt.elev !== "number") return {on: false, dt: 0};
+  const dt = -GS_LAPSE * (tgt.elev - base.elev) / 100;
+  return {on: Math.abs(tgt.elev - base.elev) >= 1, dt, base: base.elev, target: tgt.elev};
+}
+function gsAdjT(t){ const a = gsElevAdj(); return ok(t) && a.on ? t + a.dt : t; }
+function gsSigned(x){ return (x < 0 ? "−" : "+") + f1(Math.abs(x)); }
+function gsRowLabel(){
+  const a = gsElevAdj();
+  return a.on ? "GeoSphere 1 km (auf " + f0(a.target) + " m, " + gsSigned(a.dt) + " °C, d)" : "GeoSphere 1 km";
+}
+function gsElevNote(){
+  const a = gsElevAdj();
+  if(!a.on) return "GeoSphere 1 km: Rohwert der Temperatur der 1-km-Gitterzelle am Talpunkt (" + f0(a.base) + " m, eigene Modellhöhe der Gitterzelle), ohne Höhenkorrektur";
+  return "GeoSphere 1 km: Temperatur der 1-km-Gitterzelle am Talpunkt (" + f0(a.base) + " m), mit Standardgradient −0,65 °C / 100 m auf " + f0(a.target) + " m umgerechnet (" + gsSigned(a.dt) + " °C, d); nur die Temperatur ist höhenkorrigiert, Schneefallgrenze, Wind und Niederschlag bleiben unverändert; echte Inversionen können vom Standardgradienten abweichen";
+}
 function mean(a){ a = a.filter(ok); return a.length ? a.reduce((x,y)=>x+y,0)/a.length : null; }
 function sum(a){ a = a.filter(ok); return a.length ? a.reduce((x,y)=>x+y,0) : null; }
 function max(a){ a = a.filter(ok); return a.length ? Math.max(...a) : null; }
@@ -2437,7 +2468,7 @@ function gsStandDe(){
   const el = $("standTs"); if(!el) return;
   const t = GS.fetchedAt || GS.baseAt;
   if(UX.refreshing){ el.textContent = "Aktualisiere…"; return; }
-  el.textContent = t ? "Aktualisiert: " + gsHM(t.toISOString()) + " MEZ" : "Aktualisiert: –";
+  el.textContent = t ? "Aktualisiert: " + gsHM(t.toISOString()) + " " + gsTz(t) : "Aktualisiert: –";
   el.title = "Zeitpunkt des letzten Ladens der Live-Daten (Europe/Zurich) · automatische Aktualisierung alle 2 h";
 }
 
@@ -2517,7 +2548,7 @@ function renderLive(){
   }
   if(rows.length){
     const latest = rows.map(r=>r.time).filter(Boolean).sort().pop();
-    h += '<span class="lchip"><b>'+rows.length+' TAWES-Stationen</b><span class="sm">'+(latest ? 'neueste Messung '+escK(gsHM(latest))+' MEZ · ' : '')+'Details im Dropdown „Wetterstationen (Übersicht)“ darunter</span></span>';
+    h += '<span class="lchip"><b>'+rows.length+' TAWES-Stationen</b><span class="sm">'+(latest ? 'neueste Messung '+escK(gsHM(latest))+' '+gsTz(latest)+' · ' : '')+'Details im Dropdown „Wetterstationen (Übersicht)“ darunter</span></span>';
   }
   if(!h){
     h = '<span class="lchip">'+(GS.status === "loading" ? 'Lade Live-Stationen…' : 'Live-Stationen derzeit nicht verfügbar')+'</span>';
@@ -2541,7 +2572,7 @@ function renderStations(){
     return;
   }
   badge.textContent = String(rows.length);
-  let h = '<table class="stntbl"><thead><tr><th>Station</th><th>Höhe</th><th>Temp.</th><th>Wind / Böen</th><th>Schneehöhe</th><th>Messzeit</th><th>Quelle</th></tr></thead><tbody>';
+  let h = '<table class="stntbl"><thead><tr><th>Station</th><th>Höhe</th><th>Temp.</th><th>Wind / Böen km/h (d)</th><th>Schneehöhe</th><th>Messzeit</th><th>Quelle</th></tr></thead><tbody>';
   rows.forEach(r => {
     const s = r.s;
     h += '<tr><td data-l="Station">'+escK(gsTitle(s.name))+' <small>· '+f1(s.km)+' km</small></td>'+
@@ -2549,11 +2580,11 @@ function renderStations(){
       '<td data-l="Temp.">'+t1(r.tl)+'</td>'+
       '<td data-l="Wind / Böen">'+f0(ok(r.ff)?r.ff*3.6:null)+' / '+f0(ok(r.ffx)?r.ffx*3.6:null)+' km/h</td>'+
       '<td data-l="Schneehöhe">'+(ok(r.schnee) ? f0(r.schnee)+' cm' : '–')+'</td>'+
-      '<td data-l="Messzeit">'+(r.time ? escK(gsHM(r.time))+' MEZ' : '–')+'</td>'+
+      '<td data-l="Messzeit">'+(r.time ? escK(gsHM(r.time))+' '+gsTz(r.time) : '–')+'</td>'+
       '<td data-l="Quelle">GeoSphere TAWES</td></tr>';
   });
   h += '</tbody></table>';
-  h += '<p class="stnnote">Nächste aktive TAWES-Stationen im Umkreis von '+GS_TAWES_RADIUS_KM+' km, 10-Minuten-Rohwerte (V). „–“ = von der Station nicht gemeldet. Schneehöhe = vorhandene Schneedecke, getrennt vom Neuschnee. Datenquelle: GeoSphere Austria (CC BY 4.0).</p>';
+  h += '<p class="stnnote">Nächste aktive TAWES-Stationen im Umkreis von '+GS_TAWES_RADIUS_KM+' km, 10-Minuten-Rohwerte (V). „–“ = von der Station nicht gemeldet. Wind/Böen: von m/s in km/h umgerechnet (× 3,6, d). Schneehöhe = vorhandene Schneedecke, getrennt vom Neuschnee. Datenquelle: GeoSphere Austria (CC BY 4.0).</p>';
   body.innerHTML = h;
 }
 
@@ -2589,7 +2620,7 @@ function gsNoteText(){
   const gridTxt = (Array.isArray(gridPt) && gridPt.length >= 2 && isFinite(gridPt[0]) && isFinite(gridPt[1])) ? " Nächste 1-km-Gitterzelle: " + Number(gridPt[1]).toFixed(4) + "°N, " + Number(gridPt[0]).toFixed(4) + "°E." : "";
   const qElev = (D.elevations || []).find(e => typeof e.lat === "number" && typeof e.lon === "number" && Math.abs(e.lat - D.lat) < 1e-3 && Math.abs(e.lon - D.lon) < 1e-3);
   return "<b>GeoSphere Austria 1 km (0–55 h)</b> · Modelllauf " + (N.ref ? escK(gsDayDe(N.ref)) : "n/v") + " CET/CEST · abgefragt für " + escK(D.name) + " (" + Number(D.lat).toFixed(4) + "°N, " + Number(D.lon).toFixed(4) + "°E" + (qElev ? ", " + escK(ELEV_DE[qElev.id] || qElev.label) : "") + ")." + gridTxt +
-    " Die Werte gelten für die Modellhöhe dieser Gitterzelle und werden nicht auf die gewählte Höhe (" + escK(elevLabel()) + ") umgerechnet – z. B. Kufstein Stadt ca. 500 m gegenüber SkiWelt 1.650 m. Stundenwerte zu 2-h-Blöcken zusammengefasst: Schnee, Niederschlag, Böen = Intervall [t−1 h, t], daher nach t − 1 h zugeordnet. Im Modellvergleich je Box enthalten. Datenquelle: GeoSphere Austria (CC BY 4.0).";
+    " " + escK(gsElevNote()) + ". Stundenwerte zu 2-h-Blöcken zusammengefasst: Schnee, Niederschlag, Böen = Intervall [t−1 h, t], daher nach t − 1 h zugeordnet. Im Modellvergleich je Box enthalten. Datenquelle: GeoSphere Austria (CC BY 4.0).";
 }
 function detailHTML(a, w, dlabel){
   let h = '<div class="detail"><h4>'+escK(dlabel)+' · '+escK(w.label)+' Uhr · '+escK(elevLabel())+' · Modellvergleich</h4><table><tr><th>Modell</th><th>Temp.</th><th>Neuschnee</th><th>Regen</th><th>Böen</th></tr>';
@@ -2603,12 +2634,13 @@ function detailHTML(a, w, dlabel){
   const g = gsWindow(w.wins);
   if(g){
     const rain = ok(g.prec) && ok(g.snow) ? Math.max(0, g.prec - g.snow) : null;
-    h += '<tr class="gs"><td>GeoSphere 1 km'+(g.complete ? '' : ' *')+'</td><td>'+t1(g.t)+'</td><td>'+f1(g.snow)+' cm (d)</td><td>'+(rain===null ? 'Nied. '+f1(g.prec)+' mm' : f1(rain)+' mm (d)')+'</td><td>'+f0(g.gust)+' km/h</td></tr>';
+    const ga = gsElevAdj();
+    h += '<tr class="gs"><td>'+escK(gsRowLabel())+(g.complete ? '' : ' *')+'</td><td>'+t1(gsAdjT(g.t))+(ga.on && ok(g.t) ? ' (d)' : '')+'</td><td>'+f1(g.snow)+' cm (d)</td><td>'+(rain===null ? 'Nied. '+f1(g.prec)+' mm' : f1(rain)+' mm (d)')+'</td><td>'+f0(g.gust)+' km/h</td></tr>';
   }
   h += '<tr><td><b>Blend</b></td><td><b>'+t1(a.t)+'</b></td><td><b>'+f1(a.snow)+' cm</b></td><td><b>'+f1(a.rain)+' mm</b></td><td><b>'+f0(a.gust)+' km/h</b></td></tr></table>';
   h += '<p class="note">● lokale Bergmodelle (grün). Temperatur = Mittel, Neuschnee/Regen = Summe, Böen = Maximum der 2-h-Blöcke (d). Frostgrenze Blend '+f0(a.fl)+' m (Modellspanne '+f0(a.flmin)+'–'+f0(a.flmax)+' m). '+names.length+' Modelle verfügbar.';
   if(g){
-    h += ' GeoSphere 1 km: eigene Modellhöhe der Gitterzelle, nicht auf '+escK(elevLabel())+' umgerechnet; Schnee cm ≈ mm Wasseräquivalent (1 kg/m² ≈ 1 cm, d); Regen (d) = Niederschlag − Schneefall-Wasseräquivalent; Schneefallgrenze '+f0(g.sl)+' m.' + (g.complete ? '' : ' * = mindestens ein 2-h-Block unvollständig.');
+    h += ' '+escK(gsElevNote())+'; Schnee cm ≈ mm Wasseräquivalent (1 kg/m² ≈ 1 cm, d); Regen (d) = Niederschlag − Schneefall-Wasseräquivalent; Schneefallgrenze '+f0(g.sl)+' m.' + (g.complete ? '' : ' * = mindestens ein 2-h-Block unvollständig.');
   } else if(gsTwoHour().length){
     h += ' GeoSphere 1 km: für dieses Fenster keine Stundenwerte (vor Beginn der GeoSphere-Vorhersage oder nach deren Ende bei ca. 55 h).';
   }
@@ -2779,7 +2811,7 @@ function renderKCaveats(){
     '<li><b>Abschnitte 1–3 (5 Tage):</b> Blend aus ' + escK(D.models_used.join(", ")) + ' aus der Prognosedatei vom ' + escK(String(D.generated_at).slice(0,16).replace("T"," ")) + ' CET/CEST (V), im Browser bei jedem Refresh neu geladen. Hochauflösende Modelle zählen an Tag 1–2 mehr; Gewichte sind eine Heuristik, keine Bias-Korrektur (U). Modellläufe (Ortszeit, V): ' + escK(runs || "n/v") + '.</li>' +
     '<li><b>4-h-Raster (d):</b> aus den 2-h-Blöcken zusammengefasst: Temperatur/gefühlte Temperatur/Frostgrenze = Mittel, Neuschnee/Regen/Sonne = Summe, Böen = Maximum. „Nacht 20–08“ umfasst 20–24 Uhr und 00–08 Uhr des Folgetags; am letzten Tag nur 20–24 Uhr.</li>' +
     '<li><b>7/14 Tage:</b> Tageswerte aus der erweiterten Prognose (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), Mittel der verfügbaren Modelle (d). ICON global reicht ca. 7 Tage, GEM ca. 10 Tage.</li>' +
-    '<li><b>GeoSphere Austria 1 km (live):</b> nwp-v2-1h-1km, INCA-Analyse und TAWES-10-Minuten-Stationen, direkt im Browser geladen. GeoSphere-Werte gelten für die Modellhöhe der Gitterzelle. Schnee cm ≈ mm Wasseräquivalent des Schneefalls (1 kg/m² ≈ 1 cm, d).</li>' +
+    '<li><b>GeoSphere Austria 1 km (live):</b> nwp-v2-1h-1km, INCA-Analyse und TAWES-10-Minuten-Stationen, direkt im Browser geladen. GeoSphere wird immer für den Talpunkt abgefragt (die API liefert keine Höhe und keinen Höhenparameter). Auf der Talhöhe zeigt GeoSphere die Roh-Temperatur der 1-km-Gitterzelle; auf höheren Höhenstufen wird nur die Temperatur mit dem Standardgradienten −0,65 °C / 100 m von der Tal-Gitterzelle auf die gewählte Höhe umgerechnet (d) – echte Inversionen können davon abweichen. Schneefallgrenze, Wind und Niederschlag von GeoSphere werden nicht höhenkorrigiert. Schnee cm ≈ mm Wasseräquivalent des Schneefalls (1 kg/m² ≈ 1 cm, d).</li>' +
     '<li><b>Neuschnee vs. Schneehöhe:</b> Neuschnee ist nur der neu gefallene Schnee; Schneehöhen (TAWES, Open-Meteo) sind die vorhandene Schneedecke und werden getrennt ausgewiesen.</li>' +
     '<li><b>Höhen:</b> Werte auf die gewählte Höhe bezogen (Open-Meteo). Kufstein SkiWelt 1.650 m liegt bei 47,48°N/12,22°E.</li>' +
     '<li><b>Weltkugel:</b> ECMWF IFS 0,25°, großräumiges Muster, keine Lokalprognose. <b>Polarvortex:</b> stratosphärischer Hintergrund (10 hPa), getrennt von der Troposphären-Prognose zu lesen.</li>' +
@@ -2812,6 +2844,7 @@ gsRefreshAll = async function(manual){
     await _gsRefreshAll.apply(this, arguments);
     if(locId === "thalwil") await omCurrent(true);
     if(manual && window.Globe && typeof Globe.reload === "function"){ try{ await Globe.reload(); }catch(e){ /* Weltkugel behält den bisherigen Stand */ } }
+    if(manual && window.PV && typeof PV.reload === "function"){ try{ await PV.reload(); }catch(e){ /* Polarvortex behält den bisherigen Stand */ } }
   } finally {
     UX.refreshing = false;
     UX.doneAt = new Date();
