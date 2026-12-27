@@ -716,7 +716,7 @@ function paintOutlookAvatar(){
   $("outavatar").innerHTML = avatar(sym, 68);
   $("outcap").textContent = (SYMNAME[sym] || sym) + " · " + elevObj().short;
 }
-function wmoSym(code, snow, rain, wind){
+function wmoSym(code, snow, rain, wind, tempC, tmaxC){
   snow = snow||0; rain = rain||0;
   if(snow >= 0.3 && rain >= 0.3 && snow < rain*1.5 && rain < snow*1.5) return "rain_mix";
   if(snow >= 0.3 && snow >= rain) return snow >= 8 ? "heavy_snow" : "light_snow";
@@ -738,6 +738,14 @@ function wmoSym(code, snow, rain, wind){
   if(c===0) return "sun";
   if((wind||0) >= 55) return "windy";
   return "cloudy";
+}
+/* Temperatur-Sperre für wmoSym (optional): nur wenn eine Temperatur übergeben wird (Schneeregen-Fix 27.12.2026). */
+function wmoSymT(code, snow, rain, wind, tempC, tmaxC){
+  const sym = wmoSym(code, snow, rain, wind);
+  if((tempC === undefined || tempC === null) && (tmaxC === undefined || tmaxC === null)) return sym;
+  if(sym === "storm") return sym;
+  /* precipPhase liegt im Kompakt-Skript (eigener Scope) und wird dort als window.wxPrecipPhase bereitgestellt. */
+  return (typeof window.wxPrecipPhase === "function") ? window.wxPrecipPhase(sym, snow, rain, tempC, tmaxC) : sym;
 }
 function blendDay(ev, di){
   const ids = ["ecmwf_aifs025_single","ecmwf_ifs025","gfs_seamless","icon_global","gem_global"];
@@ -777,7 +785,7 @@ function renderExtended(){
   let cards = "";
   for(let di=0; di<n; di++){
     const b = blendDay(ev, di);
-    const sym = wmoSym(b.code, b.snow_cm, b.rain_mm, b.wind_kmh);
+    const sym = wmoSymT(b.code, b.snow_cm, b.rain_mm, b.wind_kmh, (b.tmin!==null && b.tmax!==null && b.tmin!==undefined && b.tmax!==undefined) ? (b.tmin + b.tmax)/2 : null, b.tmax);
     const fl = (ev.fl_min && ev.fl_min[di]!==null) ? fmt(ev.fl_min[di],0) + "–" + fmt(ev.fl_max[di],0) + " m" : "n/a";
     cards += '<div class="xcard"><div class="dl">' + X.days[di].label + (di>=7 ? ' <span class="badge-ai">AI range</span>' : '') + '</div>' +
       '<div>' + avatar(sym, 42) + '</div>' +
@@ -2257,7 +2265,43 @@ function ksym(kind){
   }
   return s+'</svg>';
 }
-function pickSym(bs, snow, rain, gust, night){
+/* Niederschlagsphase nach Temperatur (Schneeregen-Fix 27.12.2026):
+   Das Regen-Feld (rn) der Modelle ist auf Berghöhen nicht höhenkorrigiert und meldet auch bei −7…−12 °C "Regen".
+   cold  = Fenster durchgehend unter/um 0 °C (tmax <= 0, t <= −1 oder t <= 0 bei tmax <= 0,5) → nie Regen/Schneeregen.
+   warm  = t >= 3 °C und kaum Schnee (< 0,5 cm) → Regen statt Schneeregen.
+   sonst = Mischbereich: Schneeregen nur, wenn Schnee UND Regen >= 0,3 und keines das andere um Faktor 3 überwiegt. */
+function precipPhase(sym, snow, rain, t, tmax){
+  snow = snow || 0; rain = rain || 0;
+  const hasT = ok(t), hasX = ok(tmax);
+  /* t <= −1 zählt nur als Frost, wenn das Fenster nicht über +0,5 °C steigt (Tageswerte der 10-Tage-Sicht: Mittel aus min/max). */
+  const cold = (hasX && tmax <= 0) || (hasT && t <= -1.0 && (!hasX || tmax <= 0.5)) || (hasT && t <= 0 && (!hasX || tmax <= 0.5));
+  const wet = sym === "rain" || sym === "rain_mix";
+  const dry = ["fog","cloudy","sun","partly_cloudy","clear_night","partly_night","windy"].includes(sym);
+  const snowSym = () => (snow >= 8 || sym === "heavy_snow") ? "heavy_snow" : "light_snow";
+  if(cold){
+    if(snow >= 0.3 || (snow > 0 && snow + rain >= 0.3 && !dry)) return snowSym();   /* Nebel/Wolken bei Spuren (< 0,3 cm) bleiben */
+    if(wet && rain >= 0.3) return "light_snow";   /* Frost ohne Schneeanteil im Modell: Niederschlag fällt als Schnee */
+    return sym;
+  }
+  if(hasT && t >= 3.0 && snow < 0.5){
+    if(sym === "rain_mix" || (snow >= 0.3 && rain >= 0.3)) return rain >= 0.3 ? "rain" : sym;
+    return sym;
+  }
+  const both = snow >= 0.3 && rain >= 0.3;
+  if(both){
+    if(snow >= rain * 3) return snowSym();                                   /* Schnee dominiert klar */
+    if(rain >= snow * 3) return (hasT && t >= 1.5) ? "rain" : "rain_mix";    /* Regen dominiert klar */
+    return "rain_mix";
+  }
+  if(sym === "rain_mix"){                                                    /* Block-Mehrheit Schneeregen, Summen stützen das nicht */
+    if(snow >= 0.3 && snow >= rain) return snowSym();
+    if(rain >= 0.3) return (snow > 0 && !(hasT && t >= 1.5)) ? "rain_mix" : "rain";
+  }
+  if(sym === "rain" && snow >= 0.3 && snow >= rain) return snowSym();
+  return sym;
+}
+window.wxPrecipPhase = precipPhase;
+function pickSym(bs, snow, rain, gust, night, t, tmax){
   const counts = {};
   bs.forEach(b => { counts[b.sym] = (counts[b.sym]||0) + 1; });
   let best = "cloudy", n = -1;
@@ -2265,6 +2309,7 @@ function pickSym(bs, snow, rain, gust, night){
   if((snow||0) >= 0.3 && (rain||0) >= 0.3) best = "rain_mix";
   else if((snow||0) >= 0.3) best = (snow >= 8 || best === "heavy_snow") ? "heavy_snow" : "light_snow";
   else if((rain||0) >= 0.3) best = best === "storm" ? "storm" : "rain";
+  best = precipPhase(best, snow, rain, t, tmax);
   if((gust||0) >= 55 && (snow||0) >= 0.3) best = "wind_snow";
   if(night && (best === "sun" || best === "partly_cloudy")) best = best === "sun" ? "clear_night" : "partly_night";
   return best;
@@ -2294,7 +2339,7 @@ function aggIdx(idxs){
     n: bs.length, t: mean(bs.map(b => b.t)), feels: mean(bs.map(b => b.feels)), tmin: Math.min(...bs.map(b => b.t).filter(ok)), tmax: Math.max(...bs.map(b => b.t).filter(ok)),
     snow, rain, gust, ridge: !!ridge, sun: sum(bs.map(b => b.sun)), wind: mean(bs.map(b => b.g)),
     fl: mean(fl), flmin: flmin.filter(ok).length ? Math.min(...flmin.filter(ok)) : null, flmax: flmax.filter(ok).length ? Math.max(...flmax.filter(ok)) : null,
-    sym: pickSym(bs, snow, rain, gust, night), models, past: bs.every(b => b.past), nm: max(bs.map(b => b.nm))
+    sym: pickSym(bs, snow, rain, gust, night, mean(bs.map(b => b.t)), Math.max(...bs.map(b => b.t).filter(ok))), models, past: bs.every(b => b.past), nm: max(bs.map(b => b.nm))
   };
 }
 
@@ -2383,7 +2428,7 @@ function renderLive(){
     const o = K.om.thalwil;
     if(!o){ chips.innerHTML = '<span class="lchip">'+(K.omErr.thalwil ? 'Open-Meteo aktuell nicht verfügbar ('+escK(K.omErr.thalwil)+')' : 'Lade Open-Meteo aktuell…')+'</span>'; src.textContent = ""; return; }
     const c = o.cur;
-    const sym = wmoSym(c.weather_code, c.snowfall, c.rain, c.wind_gusts_10m);
+    const sym = wmoSymT(c.weather_code, c.snowfall, c.rain, c.wind_gusts_10m, c.temperature_2m, c.temperature_2m);
     let h = '<span class="lchip"><b>'+escK(COND[sym] || sym)+'</b><span class="sm">'+escK(String(c.time||"").slice(11,16))+' CET/CEST · Modellhöhe '+f0(o.elev)+' m</span></span>';
     h += '<span class="lchip">Temperatur <b>'+t1(c.temperature_2m)+'</b><span class="sm">gefühlt '+t1(c.apparent_temperature)+'</span></span>';
     h += '<span class="lchip">Niederschlag <b>'+f1(c.precipitation)+' mm</b><span class="sm">Schnee '+f1(c.snowfall)+' cm (d) · letzte 15 min</span></span>';
