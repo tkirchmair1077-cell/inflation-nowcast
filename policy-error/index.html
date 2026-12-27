@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fed Policy Error Gauge</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}
+#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}
+#sitenav a:hover{background:#1e293b}
+#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:26px;margin:8px 0 4px}
+h2{font-size:18px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.kpi .lbl{font-size:12px;color:var(--muted);font-weight:650}
+.kpi .val{font-size:24px;font-weight:750;margin-top:4px}
+.kpi .note{font-size:12px;color:var(--muted);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.toggles label{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;background:#f8fafc}
+#chart{width:100%;height:auto;display:block}
+.tip{position:fixed;pointer-events:none;background:#0f172a;color:#fff;padding:6px 8px;border-radius:8px;font-size:12px;display:none;z-index:20;max-width:240px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:800px){ .tblwrap table{min-width:720px} }
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th.l,td.l{text-align:left}
+.pos{color:#9a3412;font-weight:700}
+.neg{color:#166534;font-weight:700}
+.honesty li{margin:4px 0}
+@media (max-width:800px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a><a href="/inflation-nowcast/spx-gex/">SPX GEX</a><a href="/inflation-nowcast/fx-1m/">FX 1M Setup</a><a href="/inflation-nowcast/regimes/">Regimes</a><a href="/inflation-nowcast/policy-error/" class="active" aria-current="page">Policy Error</a></nav>
+<main>
+  <h1>Fed Policy Error Gauge</h1>
+  <p class="sub">Faithful rebuild of the Lebowitz / RIA market-based gauge, plus the desk enhancement test. Research only. Derived values are marked (d).</p>
+  <section class="kpis" aria-label="Headline readings">
+    <div class="kpi"><div class="lbl">Status (d)</div><div class="val" id="kStatus"></div><div class="note">Core gauge rules, Dec 2026</div></div>
+    <div class="kpi"><div class="lbl">Lebowitz Core rebuild (d)</div><div class="val" id="kCore"></div><div class="note">RIA published +0.48</div></div>
+    <div class="kpi"><div class="lbl">Lebowitz Full rebuild (d)</div><div class="val" id="kFull"></div><div class="note">RIA published +0.59</div></div>
+    <div class="kpi"><div class="lbl">Desk Enhanced v2 (d)</div><div class="val" style="font-size:20px">Not adopted</div><div class="note">Tested additions did not improve the historical check</div></div>
+    <div class="kpi"><div class="lbl">Data cutoff</div><div class="val" style="font-size:20px">10 Dec 2026</div><div class="note">December is month-to-date</div></div>
+  </section>
+
+  <section class="card">
+    <h2>History, Nov 2004 – Dec 2026</h2>
+    <p class="sub">The rebuild cannot start in 2000: public breakeven history begins in January 1999, and the ex-oil residual plus its 36-month z-score needs more history. Exact full gauge starts March 2010. Grey bands are NBER recessions.</p>
+    <div class="toggles">
+      <label><input type="checkbox" id="tCore" checked> Lebowitz Core</label>
+      <label><input type="checkbox" id="tFull" checked> Lebowitz Full, exact</label>
+      <label><input type="checkbox" id="tProxy" checked> Lebowitz Full, proxy extension</label>
+      <label><input type="checkbox" id="tDesk" disabled> Desk Enhanced v2 — not adopted</label>
+    </div>
+    <svg id="chart" viewBox="0 0 980 420" role="img" aria-label="Policy error gauge history"></svg>
+    <div class="tip" id="tip"></div>
+  </section>
+
+  <section class="card">
+    <h2>December 2026 component breakdown (d)</h2>
+    <p class="sub">Positive scores mean more risk that policy is too tight. Scores are trailing 36-month z-scores of month-end readings through 10 Dec 2026.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th class="l">Bucket</th><th class="l">Input</th><th>Score (d)</th><th class="l">Too-tight direction</th><th class="l">Source</th><th>As of</th></tr></thead>
+        <tbody id="compBody"></tbody>
+      </table>
+    </div>
+    <h2 style="margin-top:14px">Buckets and enhancement sleeve</h2>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th class="l">Sleeve</th><th>December 2026 (d)</th><th class="l">Note</th></tr></thead>
+        <tbody id="bucketBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card honesty">
+    <h2>Methodology and honesty</h2>
+    <ul>
+      <li>This is a reconstruction. RIA does not publish its scaling formula. The −1 to +1 scale is <b>tanh</b> of the equal-weight average of the bucket averages. That scaling is inferred, not disclosed by RIA.</li>
+      <li>December 2026 rebuild: Core <b>+0.41</b> versus RIA +0.48 (difference −0.07). Full <b>+0.49</b> versus RIA +0.59 (difference −0.10). Across the 12 published 2026 full-gauge months, MAE is 0.061 and correlation is 0.994.</li>
+      <li>5-year breakeven excluding oil (d): the specified trailing-36-month residual on the WTI log change has 2026 MAE 0.40 versus RIA’s component scores. The best standard variant in the Phase 3 grid, monthly-average 5-year breakeven residual on the 6-month Brent log change, lowers MAE to 0.24, but December is +1.33 versus RIA +0.90. No tested standard construction closes the gap. The baseline was not replaced.</li>
+      <li>Dollar (d): the H.10 derived index, month-end level z-score, has December +1.03 versus RIA +2.1 and MAE 0.48. The closest standard alternative, the advanced-economy dollar index at month-end, has MAE 0.44 and December +1.16. Change z-scores do not close the gap. The dollar definition RIA uses remains unidentified.</li>
+      <li>Desk Enhanced v2 was tested with measures already on the desk: a Sahm-style unemployment gap, PCE inflation breadth, Dallas Fed trimmed-mean PCE, Chicago Fed financial conditions, and the 12-month change in initial claims. None improved lead time and peak separation without a later or weaker signal. The labour gap is also unavailable after the missing October 2025 unemployment reading. Desk v2 is therefore <b>not adopted</b>, and the Lebowitz rebuild is unchanged.</li>
+      <li>The 1-year US inflation swap was not available as a historical series long enough for the 2006–2023 check, so it was not tested. FIPI-US is internal and includes licensed survey components, so it was not used on this page.</li>
+      <li>Status uses the core gauge. Watch: core above zero and up at least 0.5 over three months, while the policy rate is at least 25 bp above its level 12 months earlier. Alert: core at or above 0.6 for two consecutive months under the same tightening filter. December 2026 is Watch. November 2026 is Off under that net 12-month filter, while RIA marked November Watch.</li>
+      <li>Sources: Federal Reserve Board interest-rate and exchange-rate data, U.S. Treasury yields, ETF and index closing prices, COMEX futures, World Bank commodity prices for early-2000 metals, and NBER recession dates. No licensed spread levels are shown.</li>
+    </ul>
+  </section>
+</main>
+<script>
+const DATA = {"rows":[{"m":"2004-11","core":-0.0627,"full":null,"proxy":-0.6214,"rec":0,"status":"Off"},{"m":"2004-12","core":-0.0092,"full":null,"proxy":-0.5202,"rec":0,"status":"Off"},{"m":"2005-01","core":0.2672,"full":null,"proxy":-0.3475,"rec":0,"status":"Off"},{"m":"2005-02","core":0.0428,"full":null,"proxy":-0.4663,"rec":0,"status":"Off"},{"m":"2005-03","core":-0.0199,"full":null,"proxy":-0.3866,"rec":0,"status":"Off"},{"m":"2005-04","core":0.1761,"full":null,"proxy":-0.1855,"rec":0,"status":"Off"},{"m":"2005-05","core":0.4783,"full":null,"proxy":-0.1128,"rec":0,"status":"Off"},{"m":"2005-06","core":0.6078,"full":null,"proxy":0.0963,"rec":0,"status":"Watch"},{"m":"2005-07","core":0.5062,"full":null,"proxy":-0.0273,"rec":0,"status":"Off"},{"m":"2005-08","core":0.621,"full":null,"proxy":0.166,"rec":0,"status":"Off"},{"m":"2005-09","core":0.4312,"full":null,"proxy":0.1153,"rec":0,"status":"Off"},{"m":"2005-10","core":0.5766,"full":null,"proxy":0.1512,"rec":0,"status":"Off"},{"m":"2005-11","core":0.7425,"full":null,"proxy":0.2692,"rec":0,"status":"Off"},{"m":"2005-12","core":0.7934,"full":null,"proxy":0.3324,"rec":0,"status":"Alert"},{"m":"2006-01","core":0.7538,"full":null,"proxy":0.2243,"rec":0,"status":"Alert"},{"m":"2006-02","core":0.7401,"full":null,"proxy":0.2216,"rec":0,"status":"Alert"},{"m":"2006-03","core":0.8357,"full":null,"proxy":0.1585,"rec":0,"status":"Alert"},{"m":"2006-04","core":0.7009,"full":null,"proxy":-0.2325,"rec":0,"status":"Alert"},{"m":"2006-05","core":0.7731,"full":null,"proxy":-0.0508,"rec":0,"status":"Alert"},{"m":"2006-06","core":0.7893,"full":null,"proxy":0.1759,"rec":0,"status":"Alert"},{"m":"2006-07","core":0.8343,"full":null,"proxy":0.3463,"rec":0,"status":"Alert"},{"m":"2006-08","core":0.8572,"full":null,"proxy":0.3055,"rec":0,"status":"Alert"},{"m":"2006-09","core":0.8918,"full":null,"proxy":0.4094,"rec":0,"status":"Alert"},{"m":"2006-10","core":0.9086,"full":null,"proxy":0.3424,"rec":0,"status":"Alert"},{"m":"2006-11","core":0.8834,"full":null,"proxy":0.1455,"rec":0,"status":"Alert"},{"m":"2006-12","core":0.8686,"full":null,"proxy":0.1792,"rec":0,"status":"Alert"},{"m":"2007-01","core":0.7793,"full":null,"proxy":0.0905,"rec":0,"status":"Alert"},{"m":"2007-02","core":0.8392,"full":null,"proxy":0.1383,"rec":0,"status":"Alert"},{"m":"2007-03","core":0.7551,"full":null,"proxy":0.0979,"rec":0,"status":"Alert"},{"m":"2007-04","core":0.705,"full":null,"proxy":0.0419,"rec":0,"status":"Alert"},{"m":"2007-05","core":0.7065,"full":null,"proxy":0.0073,"rec":0,"status":"Alert"},{"m":"2007-06","core":0.6658,"full":null,"proxy":0.1297,"rec":0,"status":"Off"},{"m":"2007-07","core":0.6561,"full":null,"proxy":0.3768,"rec":0,"status":"Off"},{"m":"2007-08","core":0.5651,"full":null,"proxy":0.3241,"rec":0,"status":"Off"},{"m":"2007-09","core":0.1737,"full":null,"proxy":0.0294,"rec":0,"status":"Off"},{"m":"2007-10","core":0.2592,"full":null,"proxy":0.1654,"rec":0,"status":"Off"},{"m":"2007-11","core":-0.0291,"full":null,"proxy":0.2841,"rec":0,"status":"Off"},{"m":"2007-12","core":-0.1684,"full":null,"proxy":0.2836,"rec":0,"status":"Off"},{"m":"2008-01","core":-0.7184,"full":null,"proxy":-0.1893,"rec":1,"status":"Off"},{"m":"2008-02","core":-0.7361,"full":null,"proxy":-0.3246,"rec":1,"status":"Off"},{"m":"2008-03","core":-0.7521,"full":null,"proxy":-0.3245,"rec":1,"status":"Off"},{"m":"2008-04","core":-0.6998,"full":null,"proxy":-0.3221,"rec":1,"status":"Off"},{"m":"2008-05","core":-0.8872,"full":null,"proxy":-0.5323,"rec":1,"status":"Off"},{"m":"2008-06","core":-0.7852,"full":null,"proxy":-0.3132,"rec":1,"status":"Off"},{"m":"2008-07","core":-0.7752,"full":null,"proxy":-0.4182,"rec":1,"status":"Off"},{"m":"2008-08","core":-0.506,"full":null,"proxy":0.0806,"rec":1,"status":"Off"},{"m":"2008-09","core":0.1674,"full":null,"proxy":0.635,"rec":1,"status":"Off"},{"m":"2008-10","core":-0.5631,"full":null,"proxy":0.5259,"rec":1,"status":"Off"},{"m":"2008-11","core":-0.4078,"full":null,"proxy":0.6873,"rec":1,"status":"Off"},{"m":"2008-12","core":0.434,"full":null,"proxy":0.745,"rec":1,"status":"Off"},{"m":"2009-01","core":-0.3864,"full":null,"proxy":0.5591,"rec":1,"status":"Off"},{"m":"2009-02","core":0.0083,"full":null,"proxy":0.6986,"rec":1,"status":"Off"},{"m":"2009-03","core":-0.2205,"full":null,"proxy":0.6366,"rec":1,"status":"Off"},{"m":"2009-04","core":-0.5355,"full":null,"proxy":0.2733,"rec":1,"status":"Off"},{"m":"2009-05","core":-0.5033,"full":null,"proxy":0.0465,"rec":1,"status":"Off"},{"m":"2009-06","core":-0.633,"full":null,"proxy":-0.0112,"rec":1,"status":"Off"},{"m":"2009-07","core":-0.7044,"full":null,"proxy":-0.2115,"rec":0,"status":"Off"},{"m":"2009-08","core":-0.5701,"full":null,"proxy":-0.1646,"rec":0,"status":"Off"},{"m":"2009-09","core":-0.6265,"full":null,"proxy":-0.3658,"rec":0,"status":"Off"},{"m":"2009-10","core":-0.6873,"full":null,"proxy":-0.3148,"rec":0,"status":"Off"},{"m":"2009-11","core":-0.7301,"full":null,"proxy":-0.3562,"rec":0,"status":"Off"},{"m":"2009-12","core":-0.8273,"full":null,"proxy":-0.503,"rec":0,"status":"Off"},{"m":"2010-01","core":-0.8258,"full":null,"proxy":-0.4496,"rec":0,"status":"Off"},{"m":"2010-02","core":-0.6149,"full":null,"proxy":-0.2602,"rec":0,"status":"Off"},{"m":"2010-03","core":-0.7141,"full":-0.4276,"proxy":-0.4276,"rec":0,"status":"Off"},{"m":"2010-04","core":-0.7622,"full":-0.5043,"proxy":-0.5043,"rec":0,"status":"Off"},{"m":"2010-05","core":-0.6128,"full":-0.2135,"proxy":-0.2135,"rec":0,"status":"Off"},{"m":"2010-06","core":-0.326,"full":0.037,"proxy":0.037,"rec":0,"status":"Off"},{"m":"2010-07","core":-0.2571,"full":-0.1044,"proxy":-0.1044,"rec":0,"status":"Off"},{"m":"2010-08","core":-0.083,"full":0.0677,"proxy":0.0677,"rec":0,"status":"Off"},{"m":"2010-09","core":-0.1062,"full":-0.2028,"proxy":-0.2028,"rec":0,"status":"Off"},{"m":"2010-10","core":-0.4339,"full":-0.4793,"proxy":-0.4793,"rec":0,"status":"Off"},{"m":"2010-11","core":-0.3271,"full":-0.4706,"proxy":-0.4706,"rec":0,"status":"Off"},{"m":"2010-12","core":-0.5444,"full":-0.6594,"proxy":-0.6594,"rec":0,"status":"Off"},{"m":"2011-01","core":-0.5757,"full":-0.676,"proxy":-0.676,"rec":0,"status":"Off"},{"m":"2011-02","core":-0.5591,"full":-0.7334,"proxy":-0.7334,"rec":0,"status":"Off"},{"m":"2011-03","core":-0.6588,"full":-0.792,"proxy":-0.792,"rec":0,"status":"Off"},{"m":"2011-04","core":-0.5995,"full":-0.8071,"proxy":-0.8071,"rec":0,"status":"Off"},{"m":"2011-05","core":-0.3227,"full":-0.6114,"proxy":-0.6114,"rec":0,"status":"Off"},{"m":"2011-06","core":-0.4799,"full":-0.6526,"proxy":-0.6526,"rec":0,"status":"Off"},{"m":"2011-07","core":-0.188,"full":-0.5476,"proxy":-0.5476,"rec":0,"status":"Off"},{"m":"2011-08","core":0.3206,"full":-0.1462,"proxy":-0.1462,"rec":0,"status":"Off"},{"m":"2011-09","core":0.5501,"full":0.3663,"proxy":0.3663,"rec":0,"status":"Off"},{"m":"2011-10","core":0.4039,"full":0.0477,"proxy":0.0477,"rec":0,"status":"Off"},{"m":"2011-11","core":0.3683,"full":0.1793,"proxy":0.1793,"rec":0,"status":"Off"},{"m":"2011-12","core":0.474,"full":0.3098,"proxy":0.3098,"rec":0,"status":"Off"},{"m":"2012-01","core":0.4605,"full":0.2089,"proxy":0.2089,"rec":0,"status":"Off"},{"m":"2012-02","core":0.2472,"full":0.0431,"proxy":0.0431,"rec":0,"status":"Off"},{"m":"2012-03","core":0.1098,"full":0.0248,"proxy":0.0248,"rec":0,"status":"Off"},{"m":"2012-04","core":0.3758,"full":0.2283,"proxy":0.2283,"rec":0,"status":"Off"},{"m":"2012-05","core":0.5022,"full":0.5482,"proxy":0.5482,"rec":0,"status":"Off"},{"m":"2012-06","core":0.4088,"full":0.4471,"proxy":0.4471,"rec":0,"status":"Off"},{"m":"2012-07","core":0.4376,"full":0.5453,"proxy":0.5453,"rec":0,"status":"Off"},{"m":"2012-08","core":0.3988,"full":0.4206,"proxy":0.4206,"rec":0,"status":"Off"},{"m":"2012-09","core":0.1318,"full":0.1779,"proxy":0.1779,"rec":0,"status":"Off"},{"m":"2012-10","core":0.0013,"full":0.1527,"proxy":0.1527,"rec":0,"status":"Off"},{"m":"2012-11","core":0.1743,"full":0.2171,"proxy":0.2171,"rec":0,"status":"Off"},{"m":"2012-12","core":0.052,"full":0.1093,"proxy":0.1093,"rec":0,"status":"Off"},{"m":"2013-01","core":-0.1342,"full":-0.0833,"proxy":-0.0833,"rec":0,"status":"Off"},{"m":"2013-02","core":-0.0299,"full":0.1312,"proxy":0.1312,"rec":0,"status":"Off"},{"m":"2013-03","core":0.0195,"full":0.204,"proxy":0.204,"rec":0,"status":"Off"},{"m":"2013-04","core":0.2521,"full":0.3858,"proxy":0.3858,"rec":0,"status":"Off"},{"m":"2013-05","core":0.1732,"full":0.3244,"proxy":0.3244,"rec":0,"status":"Off"},{"m":"2013-06","core":0.3215,"full":0.3094,"proxy":0.3094,"rec":0,"status":"Off"},{"m":"2013-07","core":0.0825,"full":0.0837,"proxy":0.0837,"rec":0,"status":"Off"},{"m":"2013-08","core":0.0983,"full":0.0489,"proxy":0.0489,"rec":0,"status":"Off"},{"m":"2013-09","core":0.0393,"full":-0.1232,"proxy":-0.1232,"rec":0,"status":"Off"},{"m":"2013-10","core":0.1394,"full":-0.0478,"proxy":-0.0478,"rec":0,"status":"Off"},{"m":"2013-11","core":0.2091,"full":-0.0464,"proxy":-0.0464,"rec":0,"status":"Off"},{"m":"2013-12","core":-0.1468,"full":-0.2902,"proxy":-0.2902,"rec":0,"status":"Off"},{"m":"2014-01","core":0.0706,"full":-0.0342,"proxy":-0.0342,"rec":0,"status":"Off"},{"m":"2014-02","core":0.0596,"full":-0.1391,"proxy":-0.1391,"rec":0,"status":"Off"},{"m":"2014-03","core":-0.2577,"full":-0.2274,"proxy":-0.2274,"rec":0,"status":"Off"},{"m":"2014-04","core":-0.2958,"full":-0.044,"proxy":-0.044,"rec":0,"status":"Off"},{"m":"2014-05","core":-0.2288,"full":0.0253,"proxy":0.0253,"rec":0,"status":"Off"},{"m":"2014-06","core":-0.5225,"full":-0.3372,"proxy":-0.3372,"rec":0,"status":"Off"},{"m":"2014-07","core":-0.6673,"full":-0.2625,"proxy":-0.2625,"rec":0,"status":"Off"},{"m":"2014-08","core":-0.2579,"full":0.1821,"proxy":0.1821,"rec":0,"status":"Off"},{"m":"2014-09","core":-0.1251,"full":0.5665,"proxy":0.5665,"rec":0,"status":"Off"},{"m":"2014-10","core":0.1334,"full":0.5933,"proxy":0.5933,"rec":0,"status":"Off"},{"m":"2014-11","core":0.3796,"full":0.7676,"proxy":0.7676,"rec":0,"status":"Off"},{"m":"2014-12","core":0.2848,"full":0.709,"proxy":0.709,"rec":0,"status":"Off"},{"m":"2015-01","core":0.6624,"full":0.8856,"proxy":0.8856,"rec":0,"status":"Off"},{"m":"2015-02","core":0.315,"full":0.6979,"proxy":0.6979,"rec":0,"status":"Off"},{"m":"2015-03","core":0.4251,"full":0.671,"proxy":0.671,"rec":0,"status":"Off"},{"m":"2015-04","core":0.2879,"full":0.5526,"proxy":0.5526,"rec":0,"status":"Off"},{"m":"2015-05","core":0.2761,"full":0.5248,"proxy":0.5248,"rec":0,"status":"Off"},{"m":"2015-06","core":0.0594,"full":0.3439,"proxy":0.3439,"rec":0,"status":"Off"},{"m":"2015-07","core":0.141,"full":0.4831,"proxy":0.4831,"rec":0,"status":"Off"},{"m":"2015-08","core":0.4537,"full":0.6423,"proxy":0.6423,"rec":0,"status":"Off"},{"m":"2015-09","core":0.6263,"full":0.717,"proxy":0.717,"rec":0,"status":"Off"},{"m":"2015-10","core":0.4803,"full":0.6392,"proxy":0.6392,"rec":0,"status":"Off"},{"m":"2015-11","core":0.2035,"full":0.5488,"proxy":0.5488,"rec":0,"status":"Off"},{"m":"2015-12","core":0.263,"full":0.6372,"proxy":0.6372,"rec":0,"status":"Off"},{"m":"2016-01","core":0.7477,"full":0.8651,"proxy":0.8651,"rec":0,"status":"Off"},{"m":"2016-02","core":0.7663,"full":0.8786,"proxy":0.8786,"rec":0,"status":"Alert"},{"m":"2016-03","core":0.5424,"full":0.7406,"proxy":0.7406,"rec":0,"status":"Off"},{"m":"2016-04","core":0.3384,"full":0.5,"proxy":0.5,"rec":0,"status":"Off"},{"m":"2016-05","core":0.4597,"full":0.6066,"proxy":0.6066,"rec":0,"status":"Off"},{"m":"2016-06","core":0.6771,"full":0.7225,"proxy":0.7225,"rec":0,"status":"Off"},{"m":"2016-07","core":0.4158,"full":0.4691,"proxy":0.4691,"rec":0,"status":"Off"},{"m":"2016-08","core":0.5095,"full":0.5018,"proxy":0.5018,"rec":0,"status":"Off"},{"m":"2016-09","core":0.2235,"full":0.2704,"proxy":0.2704,"rec":0,"status":"Off"},{"m":"2016-10","core":-0.1135,"full":0.209,"proxy":0.209,"rec":0,"status":"Off"},{"m":"2016-11","core":-0.5064,"full":-0.3797,"proxy":-0.3797,"rec":0,"status":"Off"},{"m":"2016-12","core":-0.3958,"full":-0.2916,"proxy":-0.2916,"rec":0,"status":"Off"},{"m":"2017-01","core":-0.5424,"full":-0.4839,"proxy":-0.4839,"rec":0,"status":"Off"},{"m":"2017-02","core":-0.4737,"full":-0.3975,"proxy":-0.3975,"rec":0,"status":"Off"},{"m":"2017-03","core":0.0147,"full":-0.1599,"proxy":-0.1599,"rec":0,"status":"Off"},{"m":"2017-04","core":0.166,"full":0.0443,"proxy":0.0443,"rec":0,"status":"Watch"},{"m":"2017-05","core":0.5301,"full":0.287,"proxy":0.287,"rec":0,"status":"Watch"},{"m":"2017-06","core":0.6801,"full":0.2927,"proxy":0.2927,"rec":0,"status":"Watch"},{"m":"2017-07","core":0.6298,"full":0.1924,"proxy":0.1924,"rec":0,"status":"Alert"},{"m":"2017-08","core":0.5901,"full":0.185,"proxy":0.185,"rec":0,"status":"Off"},{"m":"2017-09","core":0.4155,"full":-0.0046,"proxy":-0.0046,"rec":0,"status":"Off"},{"m":"2017-10","core":0.2889,"full":-0.1061,"proxy":-0.1061,"rec":0,"status":"Off"},{"m":"2017-11","core":0.2571,"full":-0.1324,"proxy":-0.1324,"rec":0,"status":"Off"},{"m":"2017-12","core":0.2518,"full":-0.1934,"proxy":-0.1934,"rec":0,"status":"Off"},{"m":"2018-01","core":-0.2623,"full":-0.4763,"proxy":-0.4763,"rec":0,"status":"Off"},{"m":"2018-02","core":-0.2086,"full":-0.335,"proxy":-0.335,"rec":0,"status":"Off"},{"m":"2018-03","core":0.2526,"full":-0.1165,"proxy":-0.1165,"rec":0,"status":"Off"},{"m":"2018-04","core":-0.0774,"full":-0.2903,"proxy":-0.2903,"rec":0,"status":"Off"},{"m":"2018-05","core":0.2509,"full":-0.1396,"proxy":-0.1396,"rec":0,"status":"Off"},{"m":"2018-06","core":0.262,"full":-0.1179,"proxy":-0.1179,"rec":0,"status":"Off"},{"m":"2018-07","core":0.0542,"full":-0.1345,"proxy":-0.1345,"rec":0,"status":"Off"},{"m":"2018-08","core":0.3023,"full":0.1265,"proxy":0.1265,"rec":0,"status":"Off"},{"m":"2018-09","core":0.2546,"full":0.1095,"proxy":0.1095,"rec":0,"status":"Off"},{"m":"2018-10","core":0.4112,"full":0.4723,"proxy":0.4723,"rec":0,"status":"Off"},{"m":"2018-11","core":0.6085,"full":0.5801,"proxy":0.5801,"rec":0,"status":"Off"},{"m":"2018-12","core":0.9516,"full":0.8557,"proxy":0.8557,"rec":0,"status":"Alert"},{"m":"2019-01","core":0.8951,"full":0.7227,"proxy":0.7227,"rec":0,"status":"Alert"},{"m":"2019-02","core":0.8009,"full":0.6279,"proxy":0.6279,"rec":0,"status":"Alert"},{"m":"2019-03","core":0.8693,"full":0.7852,"proxy":0.7852,"rec":0,"status":"Alert"},{"m":"2019-04","core":0.7999,"full":0.72,"proxy":0.72,"rec":0,"status":"Alert"},{"m":"2019-05","core":0.8948,"full":0.8656,"proxy":0.8656,"rec":0,"status":"Alert"},{"m":"2019-06","core":0.8959,"full":0.8505,"proxy":0.8505,"rec":0,"status":"Alert"},{"m":"2019-07","core":0.7957,"full":0.7947,"proxy":0.7947,"rec":0,"status":"Alert"},{"m":"2019-08","core":0.8983,"full":0.8868,"proxy":0.8868,"rec":0,"status":"Alert"},{"m":"2019-09","core":0.8526,"full":0.8605,"proxy":0.8605,"rec":0,"status":"Off"},{"m":"2019-10","core":0.736,"full":0.7564,"proxy":0.7564,"rec":0,"status":"Off"},{"m":"2019-11","core":0.6252,"full":0.7193,"proxy":0.7193,"rec":0,"status":"Off"},{"m":"2019-12","core":0.3361,"full":0.5007,"proxy":0.5007,"rec":0,"status":"Off"},{"m":"2020-01","core":0.5442,"full":0.7312,"proxy":0.7312,"rec":0,"status":"Off"},{"m":"2020-02","core":0.7485,"full":0.8657,"proxy":0.8657,"rec":0,"status":"Off"},{"m":"2020-03","core":0.4009,"full":0.9132,"proxy":0.9132,"rec":1,"status":"Off"},{"m":"2020-04","core":0.4585,"full":0.8673,"proxy":0.8673,"rec":1,"status":"Off"},{"m":"2020-05","core":0.4421,"full":0.7387,"proxy":0.7387,"rec":0,"status":"Off"},{"m":"2020-06","core":0.1068,"full":0.5725,"proxy":0.5725,"rec":0,"status":"Off"},{"m":"2020-07","core":-0.1524,"full":0.0757,"proxy":0.0757,"rec":0,"status":"Off"},{"m":"2020-08","core":-0.4857,"full":-0.3898,"proxy":-0.3898,"rec":0,"status":"Off"},{"m":"2020-09","core":-0.305,"full":-0.0556,"proxy":-0.0556,"rec":0,"status":"Off"},{"m":"2020-10","core":-0.4978,"full":-0.2656,"proxy":-0.2656,"rec":0,"status":"Off"},{"m":"2020-11","core":-0.4965,"full":-0.4677,"proxy":-0.4677,"rec":0,"status":"Off"},{"m":"2020-12","core":-0.7034,"full":-0.7216,"proxy":-0.7216,"rec":0,"status":"Off"},{"m":"2021-01","core":-0.8047,"full":-0.8163,"proxy":-0.8163,"rec":0,"status":"Off"},{"m":"2021-02","core":-0.8328,"full":-0.8639,"proxy":-0.8639,"rec":0,"status":"Off"},{"m":"2021-03","core":-0.9098,"full":-0.8535,"proxy":-0.8535,"rec":0,"status":"Off"},{"m":"2021-04","core":-0.8943,"full":-0.8709,"proxy":-0.8709,"rec":0,"status":"Off"},{"m":"2021-05","core":-0.8727,"full":-0.8561,"proxy":-0.8561,"rec":0,"status":"Off"},{"m":"2021-06","core":-0.8231,"full":-0.7889,"proxy":-0.7889,"rec":0,"status":"Off"},{"m":"2021-07","core":-0.8187,"full":-0.7407,"proxy":-0.7407,"rec":0,"status":"Off"},{"m":"2021-08","core":-0.8006,"full":-0.6795,"proxy":-0.6795,"rec":0,"status":"Off"},{"m":"2021-09","core":-0.839,"full":-0.6722,"proxy":-0.6722,"rec":0,"status":"Off"},{"m":"2021-10","core":-0.8906,"full":-0.7597,"proxy":-0.7597,"rec":0,"status":"Off"},{"m":"2021-11","core":-0.8893,"full":-0.6711,"proxy":-0.6711,"rec":0,"status":"Off"},{"m":"2021-12","core":-0.8941,"full":-0.6575,"proxy":-0.6575,"rec":0,"status":"Off"},{"m":"2022-01","core":-0.8537,"full":-0.5406,"proxy":-0.5406,"rec":0,"status":"Off"},{"m":"2022-02","core":-0.8666,"full":-0.5921,"proxy":-0.5921,"rec":0,"status":"Off"},{"m":"2022-03","core":-0.8991,"full":-0.6029,"proxy":-0.6029,"rec":0,"status":"Off"},{"m":"2022-04","core":-0.8564,"full":-0.2737,"proxy":-0.2737,"rec":0,"status":"Off"},{"m":"2022-05","core":-0.5876,"full":-0.0478,"proxy":-0.0478,"rec":0,"status":"Off"},{"m":"2022-06","core":-0.0039,"full":0.481,"proxy":0.481,"rec":0,"status":"Off"},{"m":"2022-07","core":0.2357,"full":0.4876,"proxy":0.4876,"rec":0,"status":"Watch"},{"m":"2022-08","core":0.342,"full":0.6074,"proxy":0.6074,"rec":0,"status":"Watch"},{"m":"2022-09","core":0.5736,"full":0.646,"proxy":0.646,"rec":0,"status":"Watch"},{"m":"2022-10","core":0.5388,"full":0.5455,"proxy":0.5455,"rec":0,"status":"Off"},{"m":"2022-11","core":0.7628,"full":0.602,"proxy":0.602,"rec":0,"status":"Off"},{"m":"2022-12","core":0.7784,"full":0.5689,"proxy":0.5689,"rec":0,"status":"Alert"},{"m":"2023-01","core":0.8467,"full":0.5974,"proxy":0.5974,"rec":0,"status":"Alert"},{"m":"2023-02","core":0.7373,"full":0.5576,"proxy":0.5576,"rec":0,"status":"Alert"},{"m":"2023-03","core":0.8562,"full":0.718,"proxy":0.718,"rec":0,"status":"Alert"},{"m":"2023-04","core":0.8924,"full":0.7774,"proxy":0.7774,"rec":0,"status":"Alert"},{"m":"2023-05","core":0.8807,"full":0.8163,"proxy":0.8163,"rec":0,"status":"Alert"},{"m":"2023-06","core":0.8297,"full":0.7314,"proxy":0.7314,"rec":0,"status":"Alert"},{"m":"2023-07","core":0.7408,"full":0.5421,"proxy":0.5421,"rec":0,"status":"Alert"},{"m":"2023-08","core":0.7909,"full":0.6472,"proxy":0.6472,"rec":0,"status":"Alert"},{"m":"2023-09","core":0.6394,"full":0.5968,"proxy":0.5968,"rec":0,"status":"Alert"},{"m":"2023-10","core":0.5758,"full":0.6494,"proxy":0.6494,"rec":0,"status":"Off"},{"m":"2023-11","core":0.732,"full":0.5887,"proxy":0.5887,"rec":0,"status":"Off"},{"m":"2023-12","core":0.8208,"full":0.6461,"proxy":0.6461,"rec":0,"status":"Alert"},{"m":"2024-01","core":0.7412,"full":0.6592,"proxy":0.6592,"rec":0,"status":"Alert"},{"m":"2024-02","core":0.6759,"full":0.6268,"proxy":0.6268,"rec":0,"status":"Alert"},{"m":"2024-03","core":0.6699,"full":0.6209,"proxy":0.6209,"rec":0,"status":"Alert"},{"m":"2024-04","core":0.3872,"full":0.4513,"proxy":0.4513,"rec":0,"status":"Off"},{"m":"2024-05","core":0.45,"full":0.2767,"proxy":0.2767,"rec":0,"status":"Off"},{"m":"2024-06","core":0.5615,"full":0.4537,"proxy":0.4537,"rec":0,"status":"Off"},{"m":"2024-07","core":0.5392,"full":0.433,"proxy":0.433,"rec":0,"status":"Off"},{"m":"2024-08","core":0.596,"full":0.5214,"proxy":0.5214,"rec":0,"status":"Off"},{"m":"2024-09","core":0.4225,"full":0.3092,"proxy":0.3092,"rec":0,"status":"Off"},{"m":"2024-10","core":0.2273,"full":0.2496,"proxy":0.2496,"rec":0,"status":"Off"},{"m":"2024-11","core":0.3172,"full":0.3101,"proxy":0.3101,"rec":0,"status":"Off"},{"m":"2024-12","core":-0.0633,"full":0.3266,"proxy":0.3266,"rec":0,"status":"Off"},{"m":"2025-01","core":-0.1983,"full":0.1243,"proxy":0.1243,"rec":0,"status":"Off"},{"m":"2025-02","core":0.0284,"full":0.3598,"proxy":0.3598,"rec":0,"status":"Off"},{"m":"2025-03","core":0.0268,"full":0.2568,"proxy":0.2568,"rec":0,"status":"Off"},{"m":"2025-04","core":0.0584,"full":0.3512,"proxy":0.3512,"rec":0,"status":"Off"},{"m":"2025-05","core":-0.2671,"full":0.0607,"proxy":0.0607,"rec":0,"status":"Off"},{"m":"2025-06","core":-0.1432,"full":-0.1543,"proxy":-0.1543,"rec":0,"status":"Off"},{"m":"2025-07","core":-0.4244,"full":-0.1971,"proxy":-0.1971,"rec":0,"status":"Off"},{"m":"2025-08","core":-0.5622,"full":-0.4254,"proxy":-0.4254,"rec":0,"status":"Off"},{"m":"2025-09","core":-0.5568,"full":-0.4803,"proxy":-0.4803,"rec":0,"status":"Off"},{"m":"2025-10","core":-0.4932,"full":-0.3726,"proxy":-0.3726,"rec":0,"status":"Off"},{"m":"2025-11","core":-0.3273,"full":-0.4299,"proxy":-0.4299,"rec":0,"status":"Off"},{"m":"2025-12","core":-0.5644,"full":-0.731,"proxy":-0.731,"rec":0,"status":"Off"},{"m":"2026-01","core":-0.638,"full":-0.7604,"proxy":-0.7604,"rec":0,"status":"Off"},{"m":"2026-02","core":-0.4261,"full":-0.5975,"proxy":-0.5975,"rec":0,"status":"Off"},{"m":"2026-03","core":-0.4288,"full":-0.4881,"proxy":-0.4881,"rec":0,"status":"Off"},{"m":"2026-04","core":-0.808,"full":-0.7467,"proxy":-0.7467,"rec":0,"status":"Off"},{"m":"2026-05","core":-0.73,"full":-0.6914,"proxy":-0.6914,"rec":0,"status":"Off"},{"m":"2026-06","core":-0.4539,"full":-0.4997,"proxy":-0.4997,"rec":0,"status":"Off"},{"m":"2026-07","core":-0.4014,"full":-0.4784,"proxy":-0.4784,"rec":0,"status":"Off"},{"m":"2026-08","core":-0.4672,"full":-0.5031,"proxy":-0.5031,"rec":0,"status":"Off"},{"m":"2026-09","core":-0.4547,"full":-0.3612,"proxy":-0.3612,"rec":0,"status":"Off"},{"m":"2026-10","core":-0.2575,"full":-0.1153,"proxy":-0.1153,"rec":0,"status":"Off"},{"m":"2026-11","core":0.217,"full":0.3157,"proxy":0.3157,"rec":0,"status":"Off"},{"m":"2026-12","core":0.4104,"full":0.4908,"proxy":0.4908,"rec":0,"status":"Watch"}],"components":[{"bucket":"Policy pricing","name":"2-year Treasury yield vs Fed funds","z":-1.451,"src":"Federal Reserve Board H.15","dir":"falls","date":"2026-12-10"},{"bucket":"Policy pricing","name":"10-year / 2-year yield curve","z":0.3236,"src":"Federal Reserve Board H.15","dir":"flattens","date":"2026-12-10"},{"bucket":"Policy pricing","name":"10-year / 3-month yield curve","z":-0.8338,"src":"Federal Reserve Board H.15","dir":"flattens","date":"2026-12-10"},{"bucket":"Policy pricing","name":"Near-term forward spread (d)","z":-1.2415,"src":"Derived from Treasury constant-maturity yields","dir":"falls","date":"2026-12-10"},{"bucket":"Inflation","name":"5-year, 5-year forward breakeven","z":1.6296,"src":"Federal Reserve Board","dir":"falls","date":"2026-12-10"},{"bucket":"Inflation","name":"5-year breakeven excluding oil (d)","z":1.0904,"src":"Derived: trailing 36-month residual on WTI log change","dir":"falls","date":"2026-12-10"},{"bucket":"Inflation","name":"10-year real yield","z":2.2988,"src":"Federal Reserve Board","dir":"rises","date":"2026-12-10"},{"bucket":"Growth and risk","name":"High yield vs Treasuries (HYG / IEF, price)","z":0.468,"src":"ETF closing prices","dir":"HY underperforms","date":"2026-12-10"},{"bucket":"Growth and risk","name":"Copper vs gold","z":0.189,"src":"COMEX futures closes","dir":"falls","date":"2026-12-10"},{"bucket":"Growth and risk","name":"Small caps vs S&P 500","z":0.1012,"src":"Index closing prices","dir":"underperforms","date":"2026-12-10"},{"bucket":"Growth and risk","name":"Regional banks vs S&P 500 (KRX)","z":1.5796,"src":"Index closing prices","dir":"underperforms","date":"2026-12-10"},{"bucket":"Growth and risk","name":"Consumer discretionary vs staples","z":0.4143,"src":"ETF closing prices","dir":"underperforms","date":"2026-12-10"},{"bucket":"Hard assets","name":"Gold / silver","z":0.4249,"src":"COMEX futures closes","dir":"rises","date":"2026-12-10"},{"bucket":"Hard assets","name":"U.S. dollar (d)","z":1.0267,"src":"Federal Reserve H.10 bilateral rates, derived index","dir":"strengthens","date":"2026-12-10"}],"buckets":[["Policy pricing",-0.8007],["Inflation",1.6729],["Growth and risk",0.5504],["Hard assets",0.7258]],"kpi":{"status":"Watch","core":0.4104,"full":0.4908}};
+const fmt = v => v==null ? "n/a" : (v>0?"+":"") + v.toFixed(2);
+document.getElementById("kStatus").textContent = DATA.kpi.status;
+document.getElementById("kCore").textContent = fmt(DATA.kpi.core);
+document.getElementById("kFull").textContent = fmt(DATA.kpi.full);
+
+const body = document.getElementById("compBody");
+DATA.components.forEach(c => {
+  const tr = document.createElement("tr");
+  const cls = c.z==null ? "" : (c.z>=0 ? "pos" : "neg");
+  tr.innerHTML = '<td class="l">' + c.bucket + '</td><td class="l">' + c.name + '</td><td class="' + cls + '">' + fmt(c.z) + '</td><td class="l">' + c.dir + '</td><td class="l">' + c.src + '</td><td>' + c.date + '</td>';
+  body.appendChild(tr);
+});
+const bb = document.getElementById("bucketBody");
+DATA.buckets.forEach(pair => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = '<td class="l">' + pair[0] + '</td><td>' + fmt(pair[1]) + '</td><td class="l">Lebowitz bucket average</td>';
+  bb.appendChild(tr);
+});
+const trd = document.createElement("tr");
+trd.innerHTML = '<td class="l">Desk v2 enhancement sleeve</td><td>Not adopted</td><td class="l">Labour, PCE breadth, trimmed-mean PCE, financial conditions and claims were tested and dropped</td>';
+bb.appendChild(trd);
+
+const svg = document.getElementById("chart");
+const tip = document.getElementById("tip");
+const W=980, H=420, L=48, R=16, T=16, B=36;
+const rows = DATA.rows;
+function xOf(i){ return L + (W-L-R) * (i/(rows.length-1)); }
+function yOf(v){ return T + (H-T-B) * ((1.05-v)/2.10); }
+function pathOf(key){
+  let d="", pen=false;
+  rows.forEach((r,i)=>{
+    const v=r[key];
+    if(v==null){ pen=false; return; }
+    d += (pen?"L":"M") + xOf(i).toFixed(1) + " " + yOf(v).toFixed(1) + " ";
+    pen=true;
+  });
+  return d;
+}
+function draw(){
+  const ns="http://www.w3.org/2000/svg";
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const add=(name, attrs)=>{ const el=document.createElementNS(ns,name); for(const k in attrs) el.setAttribute(k, attrs[k]); svg.appendChild(el); return el; };
+  let i=0;
+  while(i<rows.length){
+    if(rows[i].rec===1){
+      let j=i;
+      while(j+1<rows.length && rows[j+1].rec===1) j++;
+      add("rect",{x:xOf(i), y:T, width:Math.max(2, xOf(j)-xOf(i)), height:H-T-B, fill:"#e5e7eb"});
+      i=j+1;
+    } else i++;
+  }
+  [-1,-0.5,0,0.5,1].forEach(v=>{
+    add("line",{x1:L, x2:W-R, y1:yOf(v), y2:yOf(v), stroke: v===0 ? "#94a3b8" : "#e2e8f0"});
+    const t=add("text",{x:L-6, y:yOf(v)+4, "text-anchor":"end", "font-size":"11", fill:"#475569"});
+    t.textContent=v.toFixed(1);
+  });
+  add("line",{x1:L, x2:W-R, y1:yOf(0.6), y2:yOf(0.6), stroke:"#b00020", "stroke-dasharray":"5 4"});
+  const lab=add("text",{x:W-R-4, y:yOf(0.6)-4, "text-anchor":"end", "font-size":"11", fill:"#b00020"});
+  lab.textContent="+0.6";
+  if(document.getElementById("tProxy").checked) add("path",{d:pathOf("proxy"), fill:"none", stroke:"#e09a5a", "stroke-width":"1.6", "stroke-dasharray":"5 4"});
+  if(document.getElementById("tFull").checked) add("path",{d:pathOf("full"), fill:"none", stroke:"#c45911", "stroke-width":"2"});
+  if(document.getElementById("tCore").checked) add("path",{d:pathOf("core"), fill:"none", stroke:"#1f4e79", "stroke-width":"2.2"});
+  rows.forEach((r,idx)=>{
+    if(r.m.endsWith("-01") && Number(r.m.slice(0,4))%2===0){
+      const t=add("text",{x:xOf(idx), y:H-12, "text-anchor":"middle", "font-size":"11", fill:"#475569"});
+      t.textContent=r.m.slice(0,4);
+    }
+  });
+  const hit=add("rect",{x:L, y:T, width:W-L-R, height:H-T-B, fill:"transparent"});
+  function show(ev){
+    const rect=svg.getBoundingClientRect();
+    const src = ev.touches ? ev.touches[0] : ev;
+    const px=(src.clientX-rect.left)/rect.width*W;
+    let idx=Math.round((px-L)/(W-L-R)*(rows.length-1));
+    idx=Math.max(0, Math.min(rows.length-1, idx));
+    const r=rows[idx];
+    tip.style.display="block";
+    tip.style.left=Math.min(window.innerWidth-250, src.clientX+12)+"px";
+    tip.style.top=(src.clientY+12)+"px";
+    tip.innerHTML = r.m + "<br>Core " + fmt(r.core) + "<br>Full exact " + fmt(r.full) + "<br>Full proxy " + fmt(r.proxy) + "<br>Status " + (r.status||"n/a");
+  }
+  hit.addEventListener("mousemove", show);
+  hit.addEventListener("click", show);
+  hit.addEventListener("touchstart", show, {passive:true});
+  hit.addEventListener("mouseleave", ()=>{ tip.style.display="none"; });
+}
+["tCore","tFull","tProxy"].forEach(id=>document.getElementById(id).addEventListener("change", draw));
+draw();
+</script>
+</body>
+</html>
