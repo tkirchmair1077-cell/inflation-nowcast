@@ -235,6 +235,43 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 .gsnaptext{font-size:13.5px;color:#e6edf8;margin:8px 0 0;line-height:1.45}
 .gsnapprov{font-size:12px;color:#9fb0c8;margin:8px 0 0;line-height:1.4}
 
+/* UX 27.12.: Sicht in Kacheln, Stationen-Dropdown, Aktualisieren-Button */
+.refreshbar button#refreshBtn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+.refreshbar button#refreshBtn[disabled]{opacity:.65;cursor:progress}
+.stand{white-space:nowrap}
+.kv .v.visv{font-size:13.5px}
+.kv .v.vis-good{color:var(--good)}
+.kv .v.vis-warn{color:var(--warn)}
+.kv .v.vis-bad{color:var(--bad)}
+.p4 .ln.visln span:last-child{font-weight:650}
+.p4 .ln.visln.vis-good span:last-child{color:var(--good)}
+.p4 .ln.visln.vis-warn span:last-child{color:var(--warn)}
+.p4 .ln.visln.vis-bad span:last-child{color:var(--bad)}
+@media(max-width:759px){.kv .v.visv{font-size:12px}}
+@media(max-width:420px){.p4 .ln.visln{flex-wrap:wrap}.p4 .ln.visln span:last-child{text-align:left}}
+details.stndrop{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:0 12px}
+details.stndrop>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 0;font-size:14px;font-weight:700;color:var(--acc)}
+details.stndrop>summary::-webkit-details-marker{display:none}
+details.stndrop>summary::before{content:"▸";font-size:13px;transition:transform .15s}
+details.stndrop[open]>summary::before{transform:rotate(90deg)}
+.stnbadge{display:inline-block;min-width:22px;text-align:center;background:var(--acc2);color:var(--acc);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.stnbody{padding:0 0 10px;font-size:12.5px}
+.stntbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.stntbl th,.stntbl td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.stntbl th{font-size:11.5px;color:var(--mut);font-weight:600}
+.stntbl th:first-child,.stntbl td:first-child{text-align:left;white-space:normal}
+.stntbl td small{color:var(--mut);font-weight:500}
+.stnnote{margin:6px 0 0;font-size:12px;color:var(--mut);line-height:1.4}
+@media(max-width:640px){
+ .stntbl thead{display:none}
+ .stntbl,.stntbl tbody,.stntbl tr,.stntbl td{display:block;width:100%}
+ .stntbl tr{border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:0 0 6px;background:#f7f9fc}
+ .stntbl td{display:flex;justify-content:space-between;gap:8px;border:0;padding:2px 0;text-align:right;white-space:normal}
+ .stntbl td::before{content:attr(data-l);color:var(--mut);font-weight:600;text-align:left}
+ .stntbl td:first-child{font-weight:700;font-size:13.5px;justify-content:flex-start;text-align:left}
+ .stntbl td:first-child::before{content:""}
+}
+
 </style>
 </head>
 <body>
@@ -246,8 +283,8 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 <span class="lbl">Höhe</span>
 <div class="seg" id="elevPills" role="group" aria-label="Höhe"></div>
 <div class="refreshbar">
-<button type="button" id="refreshBtn" aria-label="Live-Daten aktualisieren" title="Live-Daten aktualisieren">↻</button>
-<span class="stand" id="standTs">Stand –</span>
+<button type="button" id="refreshBtn" aria-label="Live-Daten aktualisieren" title="Live-Daten aktualisieren">⟳ Aktualisieren</button>
+<span class="stand" id="standTs" aria-live="polite">Aktualisiert: –</span>
 </div>
 </div>
 <nav class="jump" id="jump" aria-label="Abschnitte">
@@ -273,6 +310,10 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 <div class="livechips" id="liveChips"><span class="lchip">Lade Live-Daten…</span></div>
 <div class="livesrc" id="liveSrc"></div>
 </div>
+<details class="stndrop" id="stnDrop">
+<summary>Wetterstationen (Übersicht) <span class="stnbadge" id="stnBadge">–</span></summary>
+<div class="stnbody" id="stnBody"><p class="stnnote">Lade Stationsdaten…</p></div>
+</details>
 </section>
 
 <!-- ============ 2 ============ -->
@@ -1099,7 +1140,7 @@ function gsRender(){
 
 async function gsRefreshAll(manual){
   const btn = $("refreshBtn");
-  if(btn){ btn.disabled = true; btn.textContent = "↻ Refreshing…"; }
+  if(btn){ btn.disabled = true; btn.textContent = "⟳ Aktualisiere…"; }
   try{
     const id = locId;
     try{
@@ -1115,7 +1156,7 @@ async function gsRefreshAll(manual){
     GS.baseAt = D && D.generated_at ? new Date(D.generated_at) : GS.baseAt;
     await gsLoad(true);
   } finally {
-    if(btn){ btn.disabled = false; btn.textContent = "↻ Refresh"; }
+    if(btn){ btn.disabled = false; btn.textContent = "⟳ Aktualisieren"; }
     gsStand();
   }
 }
@@ -1807,7 +1848,15 @@ const Globe = (()=>{
     setFrame(start);
     requestAnimationFrame(loop);
   }
-  return {init, highlight(id){ activePin = id; }, debug(){ return {layer, fi, lon0, lat0, zoom, pins: pinPos.length, particles: particles.length, frames: G ? G.frames.length : 0}; }};
+  async function reload(){
+    if(!G) return;
+    const fresh = await getJSON("data/europe_globe.json");
+    if(!fresh || !Array.isArray(fresh.frames) || !fresh.frames.length) throw new Error("globe data empty");
+    G = fresh;
+    $("scrub").max = G.frames.length - 1;
+    setFrame(Math.min(fi, G.frames.length - 1));
+  }
+  return {init, reload, highlight(id){ activePin = id; }, debug(){ return {layer, fi, lon0, lat0, zoom, pins: pinPos.length, particles: particles.length, frames: G ? G.frames.length : 0}; }};
 })();
 window.Globe = Globe;
 
@@ -1885,7 +1934,7 @@ if ("serviceWorker" in navigator) {
     const ctl = typeof AbortController === "function" ? new AbortController() : null;
     const to = ctl ? setTimeout(() => ctl.abort(), 25000) : null;
     try{
-      const r = await fetch(pvURL(m.id), ctl ? {signal: ctl.signal} : undefined);
+      const r = await fetch(pvURL(m.id), ctl ? {signal: ctl.signal, cache: "no-store"} : {cache: "no-store"});
       if(!r.ok) throw new Error("HTTP " + r.status);
       return pvDaily(await r.json());
     } finally { if(to) clearTimeout(to); }
@@ -2315,6 +2364,17 @@ function pickSym(bs, snow, rain, gust, night, t, tmax){
   return best;
 }
 
+/* ---------- Sicht: schlechteste Stufe der 2-h-Blöcke im Fenster (wie Kompakt-Vorlage: Sicht = schlechteste Stufe) ---------- */
+const VIS_RANK = {"Clear": 0, "Mixed": 1, "Flat Light": 2, "Fog/Whiteout": 3};
+const VIS_DE = {"Clear": "Klar", "Mixed": "wechselnd", "Flat Light": "Flachlicht", "Fog/Whiteout": "Nebel / schlecht"};
+function worstVis(bs){
+  let best = null;
+  bs.forEach(b => { const v = b && b.vis; if(v && VIS_RANK[v] !== undefined && (best === null || VIS_RANK[v] > VIS_RANK[best])) best = v; });
+  return best;
+}
+function visDe(v){ return v && VIS_DE[v] ? VIS_DE[v] : "n/v"; }
+function visCls(v){ return v === "Clear" ? "vis-good" : v === "Flat Light" ? "vis-warn" : v === "Fog/Whiteout" ? "vis-bad" : ""; }
+
 /* ---------- Aggregation von 2-h-Blöcken ---------- */
 function blocksOf(e){ return (D && D.blocks && D.blocks[e || elev]) || []; }
 function idxWhere(fn){ const out = []; blocksOf().forEach((b,i) => { if(fn(b)) out.push(i); }); return out; }
@@ -2339,7 +2399,8 @@ function aggIdx(idxs){
     n: bs.length, t: mean(bs.map(b => b.t)), feels: mean(bs.map(b => b.feels)), tmin: Math.min(...bs.map(b => b.t).filter(ok)), tmax: Math.max(...bs.map(b => b.t).filter(ok)),
     snow, rain, gust, ridge: !!ridge, sun: sum(bs.map(b => b.sun)), wind: mean(bs.map(b => b.g)),
     fl: mean(fl), flmin: flmin.filter(ok).length ? Math.min(...flmin.filter(ok)) : null, flmax: flmax.filter(ok).length ? Math.max(...flmax.filter(ok)) : null,
-    sym: pickSym(bs, snow, rain, gust, night, mean(bs.map(b => b.t)), Math.max(...bs.map(b => b.t).filter(ok))), models, past: bs.every(b => b.past), nm: max(bs.map(b => b.nm))
+    sym: pickSym(bs, snow, rain, gust, night, mean(bs.map(b => b.t)), Math.max(...bs.map(b => b.t).filter(ok))), models, past: bs.every(b => b.past), nm: max(bs.map(b => b.nm)),
+    vis: worstVis(bs)
   };
 }
 
@@ -2375,8 +2436,9 @@ function renderTop(){
 function gsStandDe(){
   const el = $("standTs"); if(!el) return;
   const t = GS.fetchedAt || GS.baseAt;
-  el.textContent = t ? "Stand " + gsHM(t.toISOString()) + " CET/CEST" : "Stand –";
-  el.title = "Automatische Aktualisierung alle 2 h";
+  if(UX.refreshing){ el.textContent = "Aktualisiere…"; return; }
+  el.textContent = t ? "Aktualisiert: " + gsHM(t.toISOString()) + " MEZ" : "Aktualisiert: –";
+  el.title = "Zeitpunkt des letzten Ladens der Live-Daten (Europe/Zurich) · automatische Aktualisierung alle 2 h";
 }
 
 /* ---------- Abschnitt 1: Heute ---------- */
@@ -2399,10 +2461,11 @@ function renderToday(){
     h += '<div><span class="k">Neuschnee</span><span class="v">'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.1 ? ' <small>Regen '+f1(a.rain)+' mm</small>' : '')+'</span></div>';
     h += '<div><span class="k">'+(a.ridge ? 'Böen Grat' : 'Böen')+'</span><span class="v">'+f0(a.gust)+' <small>km/h</small></span></div>';
     h += '<div><span class="k">Frostgrenze</span><span class="v">'+f0(a.fl)+' <small>m</small></span></div>';
+    h += '<div><span class="k">Sicht</span><span class="v visv '+visCls(a.vis)+'">'+escK(visDe(a.vis))+'</span></div>';
     h += '</div></div>';
   });
   $("todayCards").innerHTML = h;
-  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d).";
+  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d).";
 }
 
 /* ---------- Live-Leiste ---------- */
@@ -2426,7 +2489,7 @@ function renderLive(){
   if(locId === "thalwil"){
     title.textContent = "Live · Open-Meteo aktuell (Modellanalyse)";
     const o = K.om.thalwil;
-    if(!o){ chips.innerHTML = '<span class="lchip">'+(K.omErr.thalwil ? 'Open-Meteo aktuell nicht verfügbar ('+escK(K.omErr.thalwil)+')' : 'Lade Open-Meteo aktuell…')+'</span>'; src.textContent = ""; return; }
+    if(!o){ chips.innerHTML = '<span class="lchip">'+(K.omErr.thalwil ? 'Open-Meteo aktuell nicht verfügbar ('+escK(K.omErr.thalwil)+')' : 'Lade Open-Meteo aktuell…')+'</span>'; src.textContent = ""; renderStations(); return; }
     const c = o.cur;
     const sym = wmoSymT(c.weather_code, c.snowfall, c.rain, c.wind_gusts_10m, c.temperature_2m, c.temperature_2m);
     let h = '<span class="lchip"><b>'+escK(COND[sym] || sym)+'</b><span class="sm">'+escK(String(c.time||"").slice(11,16))+' CET/CEST · Modellhöhe '+f0(o.elev)+' m</span></span>';
@@ -2436,6 +2499,7 @@ function renderLive(){
     h += '<span class="lchip">Schneehöhe <b>'+(ok(c.snow_depth) ? f0(c.snow_depth*100) : "–")+' cm</b><span class="sm">Modell, getrennt vom Neuschnee</span></span>';
     chips.innerHTML = h;
     src.textContent = "Open-Meteo (CC BY 4.0), current-Werte aus dem Modell, keine Stationsmessung (U). Für Thalwil werden keine GeoSphere-TAWES/INCA-Daten gezeigt." + (K.omErr.thalwil ? " Letzte Aktualisierung fehlgeschlagen, vorheriger Stand." : "");
+    renderStations();
     return;
   }
   const rows = (GS.loc === locId && GS.tawes) || [];
@@ -2451,15 +2515,46 @@ function renderLive(){
       h += '<span class="lchip inca">INCA 1 km <b>'+t1(t)+'</b><span class="sm">Analyse '+escK(gsHM(inc.ts[i]))+' CET/CEST · Wind '+f0(w)+' km/h · Feuchte '+f0(at("2r"))+' % · Niederschlag letzte Stunde '+f1(at("tp"))+' mm</span></span>';
     }
   }
-  rows.forEach(r => {
-    const s = r.s;
-    h += '<span class="lchip"><b>'+escK(gsTitle(s.name))+'</b> '+t1(r.tl)+'<span class="sm">'+f0(s.alt)+' m · '+f1(s.km)+' km'+(r.time ? ' · '+escK(gsHM(r.time))+' CET/CEST' : '')+' · Wind/Böen '+f0(ok(r.ff)?r.ff*3.6:null)+' / '+f0(ok(r.ffx)?r.ffx*3.6:null)+' km/h'+(ok(r.schnee) ? ' · Schneehöhe '+f0(r.schnee)+' cm' : '')+'</span></span>';
-  });
+  if(rows.length){
+    const latest = rows.map(r=>r.time).filter(Boolean).sort().pop();
+    h += '<span class="lchip"><b>'+rows.length+' TAWES-Stationen</b><span class="sm">'+(latest ? 'neueste Messung '+escK(gsHM(latest))+' MEZ · ' : '')+'Details im Dropdown „Wetterstationen (Übersicht)“ darunter</span></span>';
+  }
   if(!h){
     h = '<span class="lchip">'+(GS.status === "loading" ? 'Lade Live-Stationen…' : 'Live-Stationen derzeit nicht verfügbar')+'</span>';
   }
   chips.innerHTML = h;
   src.textContent = "Datenquelle: GeoSphere Austria (CC BY 4.0). Stationen: nächste aktive TAWES-Stationen im Umkreis von " + GS_TAWES_RADIUS_KM + " km, Rohwerte. Schneehöhe = vorhandene Schneedecke, getrennt vom Neuschnee.";
+  renderStations();
+}
+function renderStations(){
+  const body = $("stnBody"), badge = $("stnBadge");
+  if(!body || !badge) return;
+  if(locId === "thalwil"){
+    badge.textContent = "0";
+    body.innerHTML = '<p class="stnnote">Für Thalwil werden keine Stationsmessungen geladen: Die Seite lädt nur GeoSphere-TAWES-Stationen (Österreich) im Umkreis von ' + GS_TAWES_RADIUS_KM + ' km; im Umkreis von Thalwil liegt keine. Die Live-Leiste oben zeigt Open-Meteo-Modellwerte (current), keine Stationsmessung (U).</p>';
+    return;
+  }
+  const rows = (GS.loc === locId && GS.tawes) || [];
+  if(!rows.length){
+    badge.textContent = GS.status === "loading" ? "…" : "0";
+    body.innerHTML = '<p class="stnnote">'+(GS.status === "loading" ? 'Lade Stationsdaten…' : 'Stationsdaten (GeoSphere TAWES) derzeit nicht verfügbar.')+'</p>';
+    return;
+  }
+  badge.textContent = String(rows.length);
+  let h = '<table class="stntbl"><thead><tr><th>Station</th><th>Höhe</th><th>Temp.</th><th>Wind / Böen</th><th>Schneehöhe</th><th>Messzeit</th><th>Quelle</th></tr></thead><tbody>';
+  rows.forEach(r => {
+    const s = r.s;
+    h += '<tr><td data-l="Station">'+escK(gsTitle(s.name))+' <small>· '+f1(s.km)+' km</small></td>'+
+      '<td data-l="Höhe">'+f0(s.alt)+' m</td>'+
+      '<td data-l="Temp.">'+t1(r.tl)+'</td>'+
+      '<td data-l="Wind / Böen">'+f0(ok(r.ff)?r.ff*3.6:null)+' / '+f0(ok(r.ffx)?r.ffx*3.6:null)+' km/h</td>'+
+      '<td data-l="Schneehöhe">'+(ok(r.schnee) ? f0(r.schnee)+' cm' : '–')+'</td>'+
+      '<td data-l="Messzeit">'+(r.time ? escK(gsHM(r.time))+' MEZ' : '–')+'</td>'+
+      '<td data-l="Quelle">GeoSphere TAWES</td></tr>';
+  });
+  h += '</tbody></table>';
+  h += '<p class="stnnote">Nächste aktive TAWES-Stationen im Umkreis von '+GS_TAWES_RADIUS_KM+' km, 10-Minuten-Rohwerte (V). „–“ = von der Station nicht gemeldet. Schneehöhe = vorhandene Schneedecke, getrennt vom Neuschnee. Datenquelle: GeoSphere Austria (CC BY 4.0).</p>';
+  body.innerHTML = h;
 }
 
 /* ---------- Abschnitt 2: 5 Tage im 4-h-Raster ---------- */
@@ -2540,6 +2635,7 @@ function renderBoxes(){
       h += '<div class="ln"><span>Neuschnee</span><span>'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.2 ? ' · '+f1(a.rain)+' mm' : '')+'</span></div>';
       h += '<div class="ln"><span>'+(a.ridge ? 'Böen Grat' : 'Böen')+'</span><span>'+f0(a.gust)+' km/h</span></div>';
       h += '<div class="ln"><span>Frostgrenze</span><span>'+f0(a.fl)+' m</span></div>';
+      h += '<div class="ln visln '+visCls(a.vis)+'"><span>Sicht</span><span>'+escK(visDe(a.vis))+'</span></div>';
       h += '</button>';
       if(K.openKey === key) h += detailHTML(a, w, dShort(date));
     });
@@ -2705,8 +2801,26 @@ const _gsRender = gsRender;
 gsRender = function(){ _gsRender.apply(this, arguments); if(D && elev){ renderLive(); renderBoxes(); gsStandDe(); } };
 const _gsStand = gsStand;
 gsStand = function(){ _gsStand.apply(this, arguments); gsStandDe(); };
+const UX = { refreshing: false, doneAt: null };
 const _gsRefreshAll = gsRefreshAll;
-gsRefreshAll = async function(manual){ await _gsRefreshAll.apply(this, arguments); if(locId === "thalwil") await omCurrent(true); const b = $("refreshBtn"); if(b) b.textContent = "↻"; };
+gsRefreshAll = async function(manual){
+  const b = $("refreshBtn");
+  UX.refreshing = true;
+  if(b){ b.disabled = true; b.textContent = "⟳ Aktualisiere…"; }
+  gsStandDe();
+  try{
+    await _gsRefreshAll.apply(this, arguments);
+    if(locId === "thalwil") await omCurrent(true);
+    if(manual && window.Globe && typeof Globe.reload === "function"){ try{ await Globe.reload(); }catch(e){ /* Weltkugel behält den bisherigen Stand */ } }
+  } finally {
+    UX.refreshing = false;
+    UX.doneAt = new Date();
+    GS.fetchedAt = UX.doneAt;
+    if(b){ b.disabled = false; b.textContent = "⟳ Aktualisieren"; }
+    if(D && elev) renderLive();
+    gsStandDe();
+  }
+};
 
 $("locPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.openKey = null; K.daySel = "all"; setLocation(b.dataset.loc); });
 $("elevPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; elev = b.dataset.e; K.openKey = null; renderAll(); if(locId === "thalwil") omCurrent(true); });
