@@ -1,0 +1,42 @@
+# Zero-token weather refresh. Drop into .github/workflows/refresh-weather.yml.
+# Assumes this folder is deployed as weather/ in the repository:
+#   weather/index.html, weather/scripts/refresh_weather.py, weather/data/*.json
+# If the page is the repository root instead, change the paths to scripts/ and data/.
+name: Refresh personal weather page
+
+on:
+  schedule:
+    - cron: "20 2,8,14,20 * * *"   # UTC, about 2 h after the 00/06/12/18 UTC model runs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-weather
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install --quiet requests numpy
+      - name: Refresh forecast JSON
+        run: python3 weather/scripts/refresh_weather.py
+      - name: Commit data if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weather/data/*.json
+          if git diff --staged --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "weather: refresh forecast data [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
