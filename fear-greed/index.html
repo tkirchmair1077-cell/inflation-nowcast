@@ -472,6 +472,448 @@ details.note-drop .caveat-line{margin-top:8px}
 </ul></details>
 </section>
 <!--VIX_OVERVIEW:END-->
+<!--COCKPIT_FG:BEGIN-->
+<style id="cockpit-style">
+#cockpitMount{box-sizing:border-box;margin:28px 0 8px;background:#f5f7fa;color:#0f1c30;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;border:1px solid #e2e7ee;border-radius:14px;overflow:hidden}
+#cockpitMount *,#cockpitMount *::before,#cockpitMount *::after{box-sizing:border-box}
+#cockpitMount{
+  --bg:#f5f7fa; --surface:#ffffff; --surface-2:#f9fafc; --border:#e2e7ee; --border-strong:#cfd7e2;
+  --text:#0f1c30; --text-2:#56657c; --text-3:#8391a6; --grid:#e8ecf2;
+  --navy:#14305a; --accent:#2f5d9e;
+  --green:#2e8b5a; --green-bg:#e7f4ec; --red:#b23a36; --red-bg:#fbebea; --amber:#a9741a; --amber-bg:#fdf2d9; --neutral-bg:#eef1f5;
+  --shadow:0 1px 2px rgba(15,28,48,.05), 0 1px 8px rgba(15,28,48,.03);
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+#cockpitMount .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+#cockpitMount header.cockpit-hero{background:linear-gradient(180deg,#0f2342 0%,#14305a 100%);color:#fff;border-bottom:3px solid #c9a24a}
+#cockpitMount .cockpit-hero .hero-in{max-width:1240px;margin:0 auto;padding:26px 28px 22px;display:flex;gap:24px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+#cockpitMount .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9fb3d1;font-weight:600}
+#cockpitMount h1{margin:4px 0 6px;font-size:30px;font-weight:650;letter-spacing:-.015em;line-height:1.15}
+#cockpitMount .sub{color:#c9d5e8;font-size:14px;max-width:720px}
+#cockpitMount .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#cockpitMount .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 11px}
+#cockpitMount .badge.internal{background:#c9a24a;color:#1a1405}
+#cockpitMount .badge.draft{background:rgba(255,255,255,.1);color:#e5ebf4;border:1px solid rgba(255,255,255,.25)}
+#cockpitMount .dtag{font-size:.78em;font-weight:600;color:var(--text-3);letter-spacing:0;white-space:nowrap}
+#cockpitMount .asof{display:grid;grid-template-columns:auto auto;gap:4px 18px;font-size:12.5px;color:#c9d5e8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 16px}
+#cockpitMount .asof .k{color:#9fb3d1}
+#cockpitMount .asof .v{color:#fff;font-weight:600;text-align:right}
+#cockpitMount main{padding:8px 0 56px}
+#cockpitMount .summary{margin:20px 0 4px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--navy);border-radius:10px;padding:14px 18px;box-shadow:var(--shadow)}
+#cockpitMount .summary .lbl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:650}
+#cockpitMount .summary p{margin:4px 0 0;font-size:14.5px}
+#cockpitMount .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 12px;flex-wrap:wrap}
+#cockpitMount .sec-head h2{margin:0;font-size:19px;font-weight:650;letter-spacing:-.01em}
+#cockpitMount .sec-head h2 .no{color:var(--text-3);font-weight:600;margin-right:8px}
+#cockpitMount .sec-head .hint{color:var(--text-2);font-size:12.5px}
+#cockpitMount .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+#cockpitMount .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#cockpitMount .pillar{padding:16px 16px 14px;position:relative;overflow:hidden}
+#cockpitMount .pillar::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--pc,var(--navy))}
+#cockpitMount .pillar.fg{--pc:#6b5aa6;background:linear-gradient(180deg,#fbfaff,#fff)}
+#cockpitMount .pillar.rates{--pc:#14305a}
+#cockpitMount .pillar.credit{--pc:#8a5a1f}
+#cockpitMount .pillar.eq{--pc:#2f5d9e}
+#cockpitMount .p-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:650}
+#cockpitMount .p-state{font-size:17px;font-weight:650;margin:4px 0 2px;line-height:1.25}
+#cockpitMount .p-desc{font-size:12.5px;color:var(--text-2);margin-bottom:10px;min-height:38px}
+#cockpitMount .mini{list-style:none;margin:0;padding:0;border-top:1px solid var(--grid)}
+#cockpitMount .mini li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--grid);font-size:12.5px}
+#cockpitMount .mini li:last-child{border-bottom:0}
+#cockpitMount .mi-l{color:var(--text-2)}
+#cockpitMount .mi-v{font-weight:650;white-space:nowrap}
+#cockpitMount .mi-r{text-align:right;font-weight:650;border-radius:5px;padding:1px 5px;font-size:12px;min-width:32px}
+#cockpitMount .rk-stress{background:var(--red-bg);color:var(--red)}
+#cockpitMount .rk-calm{background:var(--green-bg);color:var(--green)}
+#cockpitMount .rk-mid{background:var(--neutral-bg);color:var(--text-2)}
+#cockpitMount .rk-sent{background:#efecf8;color:#5a4a96}
+#cockpitMount .method-note{margin-top:12px;font-size:12.5px;color:var(--text-2);background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:8px;padding:9px 12px}
+#cockpitMount .lights{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:14px}
+#cockpitMount .light{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 11px}
+#cockpitMount .light.on{border-color:#e6c98a;background:#fffdf7}
+#cockpitMount .lt-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650}
+#cockpitMount .lt-n{flex:1;line-height:1.25}
+#cockpitMount .dot{width:9px;height:9px;border-radius:50%;background:#c3ccd8;flex:0 0 auto}
+#cockpitMount .light.on .dot{background:#c4872a;box-shadow:0 0 0 3px #f6e6c4}
+#cockpitMount .lt-s{font-size:10.5px;color:var(--text-3);font-weight:700;letter-spacing:.05em}
+#cockpitMount .light.on .lt-s{color:var(--amber)}
+#cockpitMount .lt-d{font-size:11.5px;color:var(--text-2);margin-top:5px;line-height:1.35}
+#cockpitMount .lt-t{font-size:10.5px;color:var(--text-3);margin-top:4px;font-style:italic}
+#cockpitMount .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#cockpitMount .col{padding:0 0 6px}
+#cockpitMount .col-h{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--border);background:var(--surface-2);border-radius:12px 12px 0 0}
+#cockpitMount .col-h h3{margin:0;font-size:15px;font-weight:650}
+#cockpitMount .col-h .cnt{font-size:11.5px;color:var(--text-3)}
+#cockpitMount .metric{padding:13px 16px 11px;border-bottom:1px solid var(--grid)}
+#cockpitMount .metric:last-child{border-bottom:0}
+#cockpitMount .m-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#cockpitMount .m-name{font-weight:650;font-size:14px}
+#cockpitMount .m-val{font-size:20px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+#cockpitMount .m-note{font-size:12px;color:var(--text-2);margin-top:1px}
+#cockpitMount .m-rank{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px}
+#cockpitMount .rk{font-weight:700;border-radius:5px;padding:1px 6px}
+#cockpitMount .rk-lbl{color:var(--text-3)}
+#cockpitMount .m-chg{margin-left:auto;color:var(--text-2)}
+#cockpitMount .m-chg b{color:var(--text);font-weight:650}
+#cockpitMount .pbar{margin-top:6px}
+#cockpitMount .ptrack{position:relative;height:9px;border-radius:5px;background:#eef1f5;overflow:visible}
+#cockpitMount .z{position:absolute;top:0;bottom:0}
+#cockpitMount .z-stress{background:rgba(178,58,54,.16)}
+#cockpitMount .z-calm{background:rgba(46,139,90,.16)}
+#cockpitMount .z-sent{background:rgba(107,90,166,.10)}
+#cockpitMount .pfill{position:absolute;left:0;top:3px;height:3px;border-radius:2px;background:#8a98ad}
+#cockpitMount .pfill.stress{background:#b23a36}
+#cockpitMount .pfill.calm{background:#2e8b5a}
+#cockpitMount .pfill.sent{background:#6b5aa6}
+#cockpitMount .pmark{position:absolute;top:-3px;width:3px;height:15px;margin-left:-1.5px;border-radius:2px;background:var(--text);box-shadow:0 0 0 1.5px #fff}
+#cockpitMount .pscale{display:flex;justify-content:space-between;font-size:9.5px;color:var(--text-3);margin-top:3px;padding:0 1px}
+#cockpitMount .pscale span{width:20px;text-align:center}
+#cockpitMount .pscale span:first-child{text-align:left}
+#cockpitMount .pscale span:last-child{text-align:right}
+#cockpitMount .m-foot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--text-3);margin-top:5px}
+#cockpitMount .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin:10px 2px 0}
+#cockpitMount .legend i{display:inline-block;width:14px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+#cockpitMount .tag{display:inline-block;font-size:10px;font-weight:650;letter-spacing:.03em;border-radius:4px;padding:0 5px;background:var(--neutral-bg);color:var(--text-2);vertical-align:1px;text-transform:uppercase}
+#cockpitMount .tag-yahoo{background:var(--amber-bg);color:var(--amber)}
+#cockpitMount .tag-bbg{background:#e8eef8;color:#1f3f73}
+#cockpitMount .two>*, #cockpitMount .fit-top>*, #cockpitMount .grid3>*, #cockpitMount .pillars>*, #cockpitMount .lights>*{min-width:0}
+#cockpitMount .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
+#cockpitMount .pad{padding:16px 18px}
+#cockpitMount .pad h3{margin:0 0 4px;font-size:15px;font-weight:650}
+#cockpitMount .muted{color:var(--text-2);font-size:12.5px;margin:0 0 10px}
+#cockpitMount .gauge{width:100%;max-width:400px;display:block;margin:0 auto}
+#cockpitMount .gt{font-size:11px;fill:#8391a6;font-family:var(--font)}
+#cockpitMount .gv{font-size:36px;font-weight:700;fill:#0f1c30;font-family:var(--font)}
+#cockpitMount .g-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--text-2);margin-top:2px}
+#cockpitMount .g-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#cockpitMount .g-delta{text-align:center;font-size:12.5px;color:var(--text-2);margin-top:8px}
+#cockpitMount .g-delta b{color:var(--text)}
+#cockpitMount .hcs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+#cockpitMount .hc{background:var(--surface-2);border:1px solid var(--grid);border-radius:8px;padding:8px 8px 7px;display:flex;flex-direction:column;gap:1px}
+#cockpitMount .hc-l{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);font-weight:650}
+#cockpitMount .hc-v{font-size:18px;font-weight:650}
+#cockpitMount .hc-z{font-size:11.5px;font-weight:600;color:var(--text-2)}
+#cockpitMount .hc-d{font-size:11px;color:var(--text-3)}
+#cockpitMount .hc-n{font-size:10px;color:var(--amber);font-style:italic}
+#cockpitMount .comps{margin-top:16px;border-top:1px solid var(--grid);padding-top:12px}
+#cockpitMount .comps h4, #cockpitMount .sigs h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+#cockpitMount .comp{margin-bottom:9px}
+#cockpitMount .c-top{display:flex;justify-content:space-between;font-size:12.5px}
+#cockpitMount .c-top b{font-weight:650}
+#cockpitMount .cbar{height:6px;background:#eef1f5;border-radius:3px;margin-top:3px;overflow:hidden}
+#cockpitMount .cbar i{display:block;height:100%;background:#6b5aa6;border-radius:3px}
+#cockpitMount .cbar.empty{background:repeating-linear-gradient(90deg,#eef1f5 0 6px,#e2e7ee 6px 9px)}
+#cockpitMount .comp.na .c-top b{color:var(--text-3);font-weight:600}
+#cockpitMount .c-note{font-size:11px;color:var(--text-3);margin-top:2px;line-height:1.35}
+#cockpitMount .sigs{margin-top:14px;border-top:1px solid var(--grid);padding-top:12px}
+#cockpitMount .sig{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--grid)}
+#cockpitMount .sig:last-child{border-bottom:0}
+#cockpitMount .sig .s-d{color:var(--text-3);font-size:11.5px}
+#cockpitMount .pill{font-size:11px;font-weight:650;border-radius:999px;padding:1px 8px;white-space:nowrap}
+#cockpitMount .pill.neutral{background:var(--neutral-bg);color:var(--text-2)}
+#cockpitMount .pill.calm{background:var(--green-bg);color:var(--green)}
+#cockpitMount .pill.watch{background:var(--amber-bg);color:var(--amber)}
+#cockpitMount .corr{width:100%;height:auto;display:block}
+#cockpitMount .cg{font-size:11px;font-weight:700;fill:#8391a6;letter-spacing:.06em;text-transform:uppercase;font-family:var(--font)}
+#cockpitMount .cl{font-size:12.5px;fill:#0f1c30;font-family:var(--font)}
+#cockpitMount .cv{font-size:12px;fill:#14305a;font-weight:600;font-family:var(--font)}
+#cockpitMount .cv.c2{fill:#4b74b3}
+#cockpitMount .cn{font-size:11px;fill:#8391a6;font-family:var(--font)}
+#cockpitMount .ct{font-size:11px;fill:#8391a6;font-family:var(--font)}
+#cockpitMount .ch{font-weight:650}
+#cockpitMount .lg-row{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-bottom:6px}
+#cockpitMount .lg-row i{display:inline-block;width:16px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+#cockpitMount .fit-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:14px}
+#cockpitMount .formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;background:#0f2342;color:#f1f5fb;border-radius:8px;padding:12px 14px;margin:6px 0 12px;overflow-x:auto;white-space:nowrap}
+#cockpitMount .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#cockpitMount .kpi{background:var(--surface-2);border:1px solid var(--grid);border-radius:9px;padding:10px 12px}
+#cockpitMount .kpi .l{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);font-weight:650}
+#cockpitMount .kpi .v{display:block;font-size:22px;font-weight:650;letter-spacing:-.01em;margin-top:2px}
+#cockpitMount .kpi .s{display:block;font-size:11.5px;color:var(--text-2)}
+#cockpitMount .kpi.gap{background:#fffdf7;border-color:#e6c98a}
+#cockpitMount .kpi.gap .v{color:var(--amber)}
+#cockpitMount .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+#cockpitMount .ax{font-size:11px;fill:#8391a6;font-family:var(--font)}
+#cockpitMount .ax.lbl{fill:#14305a;font-weight:650}
+#cockpitMount .fitchart{width:100%;height:auto;display:block}
+#cockpitMount .caveats{margin-top:14px;background:#fffdf7;border:1px solid #ecd9ad;border-radius:10px;padding:12px 16px;font-size:12.5px}
+#cockpitMount .caveats b{color:var(--amber)}
+#cockpitMount .caveats ul{margin:6px 0 0;padding-left:18px}
+#cockpitMount .caveats li{margin:3px 0}
+#cockpitMount table{width:100%;border-collapse:collapse;font-size:12.5px}
+#cockpitMount th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);font-weight:650;text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-strong);background:var(--surface-2)}
+#cockpitMount td{padding:7px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
+#cockpitMount tr:last-child td{border-bottom:0}
+#cockpitMount td.num, #cockpitMount th.num{text-align:right}
+#cockpitMount td.dt{white-space:nowrap;color:var(--text-2)}
+#cockpitMount .tn{font-weight:650;white-space:nowrap}
+#cockpitMount .tb{color:var(--text-2)}
+#cockpitMount .pos{color:var(--green);font-weight:650}
+#cockpitMount .neg{color:var(--red);font-weight:650}
+#cockpitMount .zero{color:var(--text-2)}
+#cockpitMount .tcells{display:inline-flex;gap:2px;margin-right:8px;vertical-align:1px}
+#cockpitMount .tc{width:7px;height:10px;border-radius:1.5px;background:#e2e7ee;display:inline-block}
+#cockpitMount .tc.on{background:#2f5d9e}
+#cockpitMount .tablewrap{overflow-x:auto}
+#cockpitMount footer.method{margin-top:34px}
+#cockpitMount .foot-note{font-size:12px;color:var(--text-2);margin-top:12px}
+#cockpitMount .small{font-size:11.5px;color:var(--text-3)}
+@media (max-width:1100px){#cockpitMount .pillars{grid-template-columns:repeat(2,1fr)}
+#cockpitMount .lights{grid-template-columns:repeat(4,1fr)}
+#cockpitMount .two, #cockpitMount .fit-top{grid-template-columns:1fr}}
+@media (max-width:820px){#cockpitMount .grid3{grid-template-columns:1fr}
+#cockpitMount .lights{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){#cockpitMount .wrap{padding:0 14px}
+#cockpitMount .cockpit-hero .hero-in{padding:20px 14px 18px}
+#cockpitMount h1{font-size:24px}
+#cockpitMount .pillars{grid-template-columns:1fr}
+#cockpitMount .p-desc{min-height:0}
+#cockpitMount .lights{grid-template-columns:1fr}
+#cockpitMount .hcs{grid-template-columns:repeat(2,1fr)}
+#cockpitMount .kpis, #cockpitMount .stats{grid-template-columns:repeat(2,1fr)}
+#cockpitMount .asof{width:100%}
+#cockpitMount .m-val{font-size:18px}
+#cockpitMount .formula{font-size:12.5px}
+#cockpitMount .tb{display:none}
+#cockpitMount th.tbh{display:none}}
+</style>
+<section id="cockpitMount" aria-label="Markt-Cockpit und Fear and Greed">
+<header class="cockpit-hero">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow">Fixed Income · Credit · Equity Macro Desk</div>
+      <h1>Markt-Cockpit &amp; Fear &amp; Greed</h1>
+      <div class="sub">Zinsen, Kredit und Aktien/Volatilität im 1-Jahres-Perzentil, daneben Fear &amp; Greed als separates Sentiment-Panel, Cross-Asset-Korrelationen und der Vergleich HY-Spread vs. S&amp;P-500-Drawdown.</div>
+      <div class="badges"><span class="badge internal">Nur für interne Verwendung</span></div>
+    </div>
+    <div class="asof">
+      <span class="k">Aktien / Vol Stand</span><span class="v">24. Dez 2026</span>
+      <span class="k">Kredit-Spreads Stand</span><span class="v">23. Dez 2026</span>
+      <span class="k">US 10Y / Realrendite Stand</span><span class="v">22. Dez 2026</span>
+      <span class="k">Fear &amp; Greed Stand</span><span class="v">24. Dez 2026</span>
+      <span class="k">Daten erstellt</span><span class="v">25. Dez 2026, 19:46 (Zürich)</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="summary"><span class="lbl">Kurzbild</span><p>Fear &amp; Greed steht bei 52,5 (Neutral) (d), der S&amp;P-500-Trend-Score bei 80 (d). Kreditspreads und die 10Y-Rendite liegen hoch in ihren eigenen 1-Jahres-Bereichen. HY liegt +0,24 pp (d) über dem Spread, den der S&amp;P-Drawdown impliziert. Lagebild, kein Signal.</p></div>
+
+  <div class="sec-head"><h2><span class="no">01</span>Regime-Überblick</h2><span class="hint">Vier Säulen nebeneinander · Zahl rechts = 1-Jahres-Perzentil · Warnlichter: 3 von 7 an (d)</span></div>
+  
+<div class="pillars">
+  <div class="card pillar rates">
+    <div class="p-k">Zinsen · Rates</div>
+    <div class="p-state">Renditen hoch im 1-Jahres-Band</div>
+    <div class="p-desc">US 10Y und Realrendite im oberen Bereich ihres 1-Jahres-Fensters; 2s10s flach im unteren Bereich. Trend-Scores US 2Y/10Y/30Y bei 0 (d).</div>
+    <ul class="mini"><li><span class="mi-l">US 10Y Rendite</span><span class="mi-v">5,02 %</span><span class="mi-r rk-stress">88 (d)</span></li><li><span class="mi-l">US 10Y Realrendite</span><span class="mi-v">2,86 %</span><span class="mi-r rk-stress">90 (d)</span></li><li><span class="mi-l">2s10s-Kurve</span><span class="mi-v">0,19 pp</span><span class="mi-r rk-stress">5 (d)</span></li><li><span class="mi-l">MOVE</span><span class="mi-v">82,73</span><span class="mi-r rk-mid">67 (d)</span></li></ul>
+  </div>
+  <div class="card pillar credit">
+    <div class="p-k">Kredit · Credit</div>
+    <div class="p-state">Spreads hoch im 1-Jahres-Band</div>
+    <div class="p-desc">Alle vier Spread-Kennzahlen liegen über dem 85. Perzentil ihres 1-Jahres-Fensters, trotz leichter Einengung über 5 Handelstage.</div>
+    <ul class="mini"><li><span class="mi-l">US IG Spread</span><span class="mi-v">0,96 pp</span><span class="mi-r rk-stress">94 (d)</span></li><li><span class="mi-l">US HY Spread</span><span class="mi-v">3,55 pp</span><span class="mi-r rk-stress">92 (d)</span></li><li><span class="mi-l">CCC minus BB</span><span class="mi-v">11,24 pp</span><span class="mi-r rk-stress">86 (d)</span></li><li><span class="mi-l">EUR HY Spread</span><span class="mi-v">3,52 pp</span><span class="mi-r rk-stress">89 (d)</span></li></ul>
+  </div>
+  <div class="card pillar eq">
+    <div class="p-k">Aktien &amp; Volatilität · Equity &amp; Vol</div>
+    <div class="p-state">Trend stark, Tail-Preis hoch</div>
+    <div class="p-desc">S&amp;P-Trend-Score 80 (d) und VIX-Kurve im Contango; gleichzeitig SKEW im oberen Bereich des 1-Jahres-Fensters.</div>
+    <ul class="mini"><li><span class="mi-l">S&amp;P-500-Trend</span><span class="mi-v">80 (d)</span><span class="mi-r rk-mid">44 (d)</span></li><li><span class="mi-l">VIX-Terminstruktur</span><span class="mi-v">0,792 (d)</span><span class="mi-r rk-calm">2 (d)</span></li><li><span class="mi-l">SKEW</span><span class="mi-v">152,37</span><span class="mi-r rk-stress">89 (d)</span></li></ul>
+  </div>
+  <div class="card pillar fg">
+    <div class="p-k">Fear &amp; Greed · Sentiment (separat)</div>
+    <div class="p-state">52,5 (d) · Neutral</div>
+    <div class="p-desc">Stand 24. Dez 2026, 4 von 5 Live-Komponenten. Vortag 39,6 (Fear) am 23. Dez 2026, nicht like-for-like.</div>
+    <ul class="mini"><li><span class="mi-l">Fear &amp; Greed</span><span class="mi-v">52,5 (d)</span><span class="mi-r rk-sent">48 (d)</span></li>
+      <li><span class="mi-l">Vortag (23. Dez)</span><span class="mi-v">39,6</span><span class="mi-r rk-sent">Fear</span></li>
+      <li><span class="mi-l">1 Woche (17. Dez)</span><span class="mi-v">28,2</span><span class="mi-r rk-sent">Fear</span></li>
+    </ul>
+  </div>
+</div>
+<div class="method-note"><b>Warum getrennt:</b> Fear &amp; Greed ist ein gleichgewichteter Sentiment-Composite aus Perzentilen von VIX, S&amp;P-Abstand zur 50-Tage-Linie, Monats-RSI, IWM vs. SPY und (wenn verfügbar) HY-Z-Score. Er überschneidet sich stark mit Aktien-Kennzahlen des Cockpits (Korrelation der Niveaus mit „S&amp;P vs. 50-Tage-Linie“ +0,777 (d), mit VIX/VIX3M −0,697 (d)). Ein gemeinsamer Score würde diese Information doppelt zählen und Zins-, Kredit- und Stimmungssignale vermischen. Deshalb steht Fear &amp; Greed als eigenes Panel daneben und wird nur über Korrelationen verglichen.</div>
+<div class="lights"><div class="light off"><div class="lt-h"><span class="dot"></span><span class="lt-n">S&amp;P unter 200-Tage-Linie</span><span class="lt-s">AUS</span></div><div class="lt-d">S&amp;P 7431 vs. 200-Tage-Linie 7391 am 24. Dez 2026</div><div class="lt-t">noch nicht getestet</div></div><div class="light off"><div class="lt-h"><span class="dot"></span><span class="lt-n">S&amp;P-Trend schwach</span><span class="lt-s">AUS</span></div><div class="lt-d">Trend-Score 80 (d). Schwach heisst unter 40.</div><div class="lt-t">noch nicht getestet</div></div><div class="light on"><div class="lt-h"><span class="dot"></span><span class="lt-n">HY weiter als S&amp;P-impliziert</span><span class="lt-s">AN</span></div><div class="lt-d">Abstand +0,24 pp (d) am 23. Dez 2026: tatsächlich 3,55, impliziert 3,31 (d).</div><div class="lt-t">noch nicht getestet</div></div><div class="light off"><div class="lt-h"><span class="dot"></span><span class="lt-n">VIX-Kurve invertiert</span><span class="lt-s">AUS</span></div><div class="lt-d">VIX/VIX3M 0,79 (d) am 24. Dez 2026.</div><div class="lt-t">noch nicht getestet</div></div><div class="light on"><div class="lt-h"><span class="dot"></span><span class="lt-n">Skew steil</span><span class="lt-s">AN</span></div><div class="lt-d">SKEW 152,4, 1-Jahres-Rang 89 (d). Steil heisst Rang 80 oder höher.</div><div class="lt-t">noch nicht getestet</div></div><div class="light off"><div class="lt-h"><span class="dot"></span><span class="lt-n">Kurve invertiert</span><span class="lt-s">AUS</span></div><div class="lt-d">2s10s 0,19 pp am 24. Dez 2026.</div><div class="lt-t">noch nicht getestet</div></div><div class="light on"><div class="lt-h"><span class="dot"></span><span class="lt-n">10Y unter dem 1-Jahres-Hoch</span><span class="lt-s">AN</span></div><div class="lt-d">10Y 5,02 % liegt 0,29 pp (d) unter dem 1-Jahres-Hoch von 5,31 %. An, wenn mindestens 0,25 pp darunter.</div><div class="lt-t">noch nicht getestet</div></div></div>
+
+
+  <div class="sec-head"><h2><span class="no">02</span>Market Cockpit · 1Y-Perzentil-Matrix</h2><span class="hint">Niveau, Datum, 1-Jahres-Perzentil (Mid-Rank der letzten 252 Handelstage), Veränderung über 5 Handelstage</span></div>
+  <div class="grid3">
+    <div class="card col"><div class="col-h"><h3>Zinsen</h3><span class="cnt">4 Kennzahlen</span></div><div class="metric" data-key="dgs10">
+  <div class="m-top"><div class="m-name">US 10Y Rendite</div><div class="m-val">5,02 %</div></div>
+  <div class="m-note">Nominale Treasury-Rendite</div>
+  <div class="m-rank"><span class="rk rk-stress">87,7</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>+0,18 pp (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 87,7"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill stress" style="width:87.7%"></i><i class="pmark" style="left:87.7%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>22. Dez 2026</span><span>FRED DGS10</span></div>
+</div><div class="metric" data-key="dfii10">
+  <div class="m-top"><div class="m-name">US 10Y Realrendite</div><div class="m-val">2,86 %</div></div>
+  <div class="m-note">TIPS-Realrendite</div>
+  <div class="m-rank"><span class="rk rk-stress">90,3</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>+0,09 pp (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 90,3"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill stress" style="width:90.3%"></i><i class="pmark" style="left:90.3%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>22. Dez 2026</span><span>FRED DFII10</span></div>
+</div><div class="metric" data-key="t10y2y">
+  <div class="m-top"><div class="m-name">2s10s-Kurve</div><div class="m-val">0,19 pp (d)</div></div>
+  <div class="m-note">10Y minus 2Y</div>
+  <div class="m-rank"><span class="rk rk-stress">5,0</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>+0,01 pp (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 5,0"><div class="ptrack"><i class="z z-stress" style="left:0;width:20%"></i><i class="z z-calm" style="left:80%;width:20%"></i><i class="pfill stress" style="width:5.0%"></i><i class="pmark" style="left:5.0%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>24. Dez 2026</span><span>FRED T10Y2Y</span></div>
+</div><div class="metric" data-key="move">
+  <div class="m-top"><div class="m-name">MOVE <span class="tag tag-yahoo">Yahoo</span></div><div class="m-val">82,73</div></div>
+  <div class="m-note">Implizite Treasury-Volatilität · Quelle: Yahoo Finance</div>
+  <div class="m-rank"><span class="rk rk-mid">66,9</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>−5,11 (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 66,9"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill mid" style="width:66.9%"></i><i class="pmark" style="left:66.9%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>24. Dez 2026</span><span>Yahoo Finance ^MOVE</span></div>
+</div></div>
+    <div class="card col"><div class="col-h"><h3>Kredit</h3><span class="cnt">4 Kennzahlen</span></div><div class="metric" data-key="ig">
+  <div class="m-top"><div class="m-name">US IG Spread</div><div class="m-val">0,96 pp</div></div>
+  <div class="m-note">ICE BofA IG OAS</div>
+  <div class="m-rank"><span class="rk rk-stress">93,7</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>−0,07 pp (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 93,7"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill stress" style="width:93.7%"></i><i class="pmark" style="left:93.7%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>23. Dez 2026</span><span>FRED BAMLC0A0CM</span></div>
+</div><div class="metric" data-key="hy">
+  <div class="m-top"><div class="m-name">US HY Spread</div><div class="m-val">3,55 pp</div></div>
+  <div class="m-note">ICE BofA HY OAS</div>
+  <div class="m-rank"><span class="rk rk-stress">92,1</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>−0,34 pp (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 92,1"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill stress" style="width:92.1%"></i><i class="pmark" style="left:92.1%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>23. Dez 2026</span><span>FRED BAMLH0A0HYM2</span></div>
+</div><div class="metric" data-key="ccc_bb">
+  <div class="m-top"><div class="m-name">CCC minus BB</div><div class="m-val">11,24 pp (d)</div></div>
+  <div class="m-note">CCC-OAS minus BB-OAS</div>
+  <div class="m-rank"><span class="rk rk-stress">85,5</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>−0,07 pp (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 85,5"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill stress" style="width:85.5%"></i><i class="pmark" style="left:85.5%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>23. Dez 2026</span><span>FRED BAMLH0A3HYC − BAMLH0A1HYBB</span></div>
+</div><div class="metric" data-key="eur_hy">
+  <div class="m-top"><div class="m-name">EUR HY Spread</div><div class="m-val">3,52 pp</div></div>
+  <div class="m-note">ICE BofA Euro HY OAS</div>
+  <div class="m-rank"><span class="rk rk-stress">89,3</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>−0,23 pp (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 89,3"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill stress" style="width:89.3%"></i><i class="pmark" style="left:89.3%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>23. Dez 2026</span><span>FRED BAMLHE00EHYIOAS</span></div>
+</div></div>
+    <div class="card col"><div class="col-h"><h3>Aktien &amp; Volatilität</h3><span class="cnt">3 Kennzahlen + Sentiment</span></div><div class="metric" data-key="spx_trend">
+  <div class="m-top"><div class="m-name">S&amp;P-500-Trend <span class="tag tag-yahoo">Yahoo</span></div><div class="m-val">80 (d)</div></div>
+  <div class="m-note">Trend-Score 0–100 · S&amp;P 7431, +0,34 % (d) vs. 50-Tage-Linie</div>
+  <div class="m-rank"><span class="rk rk-mid">44,4</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>+40 (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 44,4"><div class="ptrack"><i class="z z-stress" style="left:0;width:20%"></i><i class="z z-calm" style="left:80%;width:20%"></i><i class="pfill mid" style="width:44.4%"></i><i class="pmark" style="left:44.4%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>24. Dez 2026</span><span>Yahoo Finance ^GSPC</span></div>
+</div><div class="metric" data-key="vix_term">
+  <div class="m-top"><div class="m-name">VIX-Terminstruktur</div><div class="m-val">0,792 (d)</div></div>
+  <div class="m-note">VIX / VIX3M · unter 1 = Contango</div>
+  <div class="m-rank"><span class="rk rk-calm">2,2</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>−0,134 (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 2,2"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill calm" style="width:2.2%"></i><i class="pmark" style="left:2.2%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>24. Dez 2026</span><span>Cboe VIX und VIX3M</span></div>
+</div><div class="metric" data-key="skew">
+  <div class="m-top"><div class="m-name">SKEW</div><div class="m-val">152,37</div></div>
+  <div class="m-note">Cboe SKEW · höher = steiler bepreister Tail</div>
+  <div class="m-rank"><span class="rk rk-stress">88,7</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>+11,36 (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 88,7"><div class="ptrack"><i class="z z-calm" style="left:0;width:20%"></i><i class="z z-stress" style="left:80%;width:20%"></i><i class="pfill stress" style="width:88.7%"></i><i class="pmark" style="left:88.7%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>24. Dez 2026</span><span>Cboe SKEW</span></div>
+</div><div class="metric" data-key="fg">
+  <div class="m-top"><div class="m-name">Fear &amp; Greed</div><div class="m-val">52,5 (d)</div></div>
+  <div class="m-note">Neutral · 4 von 5 Live-Komponenten; HY-Komponente an diesem Tag fehlend</div>
+  <div class="m-rank"><span class="rk rk-sent">48,4</span><span class="rk-lbl">1J-Perzentil (d)</span>
+    <span class="m-chg">5 Handelstage: <b>+24,3 (d)</b></span></div>
+  <div class="pbar" role="img" aria-label="1-Jahres-Perzentil 48,4"><div class="ptrack"><i class="z z-sent" style="left:0;width:100%"></i><i class="pfill sent" style="width:48.4%"></i><i class="pmark" style="left:48.4%"></i></div><div class="pscale"><span>0</span><span>20</span><span>50</span><span>80</span><span>100</span></div></div>
+  <div class="m-foot"><span>24. Dez 2026</span><span>Kopie der täglichen Fear-&amp;-Greed-Lesung</span></div>
+</div></div>
+  </div>
+  <div class="legend"><span><i style="background:rgba(178,58,54,.35)"></i>Randzone (≤ 20 bzw. ≥ 80), in der ein Extrem eher Stress bedeutet</span><span><i style="background:rgba(46,139,90,.35)"></i>Randzone, in der ein Extrem eher Ruhe bedeutet</span><span><i style="background:rgba(107,90,166,.25)"></i>Sentiment (Fear &amp; Greed), keine Stress-Einordnung</span><span>Einordnung nur beschreibend, nicht getestet.</span></div>
+
+  <div class="card pad" style="margin-top:14px">
+    <h3>Trend-Scores je Markt</h3>
+    <p class="muted">Score 0–100 = je 20 Punkte für fünf Prüfungen: Schluss über 20-, 50- und 200-Tage-Durchschnitt, 50-Tage- über 200-Tage-Durchschnitt, Schluss über dem Schluss vor 63 Handelstagen. Renditen und Kreditspreads werden vorher negiert, ein höherer Score bedeutet also fallende Renditen bzw. engere Spreads. Nachbau nach dokumentierter Regel, nicht das geschützte Cockpit-Skript.</p>
+    <div class="tablewrap"><table><thead><tr><th>Markt</th><th class="tbh">Basis</th><th class="num">Heute</th><th class="num">Vor 20 Handelstagen</th><th class="num">Änderung</th><th>Datum</th></tr></thead><tbody><tr><td class="tn">US 2Y</td><td class="tb">Anleihepreis-Richtung: negierte 2Y-Rendite</td><td class="num"><span class="tcells"><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i></span><b>0 (d)</b></td><td class="num">40 (d)</td><td class="num neg">−40 (d)</td><td class="dt">22. Dez 2026</td></tr><tr><td class="tn">US 10Y</td><td class="tb">Anleihepreis-Richtung: negierte 10Y-Rendite</td><td class="num"><span class="tcells"><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i></span><b>0 (d)</b></td><td class="num">40 (d)</td><td class="num neg">−40 (d)</td><td class="dt">22. Dez 2026</td></tr><tr><td class="tn">US 30Y</td><td class="tb">Anleihepreis-Richtung: negierte 30Y-Rendite</td><td class="num"><span class="tcells"><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i></span><b>0 (d)</b></td><td class="num">40 (d)</td><td class="num neg">−40 (d)</td><td class="dt">22. Dez 2026</td></tr><tr><td class="tn">Bund 10Y</td><td class="tb">Anleihepreis-Richtung: negierte Bundesbank-10Y-Rendite</td><td class="num"><span class="tcells"><i class="tc on"></i><i class="tc on"></i><i class="tc "></i><i class="tc "></i><i class="tc "></i></span><b>40 (d)</b></td><td class="num">40 (d)</td><td class="num zero">0 (d)</td><td class="dt">23. Dez 2026</td></tr><tr><td class="tn">US 10Y real</td><td class="tb">Anleihepreis-Richtung: negierte 10Y-Realrendite</td><td class="num"><span class="tcells"><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i></span><b>0 (d)</b></td><td class="num">0 (d)</td><td class="num zero">0 (d)</td><td class="dt">22. Dez 2026</td></tr><tr><td class="tn">US IG</td><td class="tb">Kreditpreis-Richtung: negierter IG-OAS</td><td class="num"><span class="tcells"><i class="tc on"></i><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i></span><b>20 (d)</b></td><td class="num">0 (d)</td><td class="num pos">+20 (d)</td><td class="dt">23. Dez 2026</td></tr><tr><td class="tn">US HY</td><td class="tb">Kreditpreis-Richtung: negierter HY-OAS</td><td class="num"><span class="tcells"><i class="tc on"></i><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i></span><b>20 (d)</b></td><td class="num">0 (d)</td><td class="num pos">+20 (d)</td><td class="dt">23. Dez 2026</td></tr><tr><td class="tn">EM-USD-Anleihen</td><td class="tb">EMB-Preis</td><td class="num"><span class="tcells"><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i><i class="tc "></i></span><b>0 (d)</b></td><td class="num">0 (d)</td><td class="num zero">0 (d)</td><td class="dt">24. Dez 2026</td></tr><tr><td class="tn">S&amp;P 500</td><td class="tb">S&amp;P-500-Preis</td><td class="num"><span class="tcells"><i class="tc on"></i><i class="tc on"></i><i class="tc on"></i><i class="tc on"></i><i class="tc "></i></span><b>80 (d)</b></td><td class="num">20 (d)</td><td class="num pos">+60 (d)</td><td class="dt">24. Dez 2026</td></tr></tbody></table></div>
+  </div>
+
+  <div class="sec-head"><h2><span class="no">03</span>Fear &amp; Greed + Cross-Asset-Korrelationen</h2><span class="hint">Sentiment separat vom Cockpit · Korrelationen mit dem Fear-&amp;-Greed-Composite</span></div>
+  <div class="two">
+    <div class="card pad">
+      <h3>Fear &amp; Greed Composite</h3>
+      <p class="muted">Stand 24. Dez 2026 · 4 von 5 Live-Komponenten · 252-Tage-Perzentil 48,4 (d)</p>
+      <svg viewBox="0 0 400 236" class="gauge" role="img" aria-label="Fear &amp; Greed 52,5 Neutral">
+<defs><filter id="ns" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity=".25"/></filter></defs>
+<path d="M50.00,196.00 A150,150 0 0 1 91.95,91.95 L120.77,119.70 A110,110 0 0 0 90.00,196.00 Z" fill="#b23a36"/><path d="M95.95,87.95 A150,150 0 0 1 173.75,48.32 L180.75,87.70 A110,110 0 0 0 123.70,116.77 Z" fill="#d98a4a"/><path d="M179.33,47.43 A150,150 0 0 1 220.67,47.43 L215.16,87.05 A110,110 0 0 0 184.84,87.05 Z" fill="#c9b458"/><path d="M226.25,48.32 A150,150 0 0 1 304.05,87.95 L276.30,116.77 A110,110 0 0 0 219.25,87.70 Z" fill="#7fae6a"/><path d="M308.05,91.95 A150,150 0 0 1 350.00,196.00 L310.00,196.00 A110,110 0 0 0 279.23,119.70 Z" fill="#2e8b5a"/><line x1="46.0" y1="196.0" x2="39.0" y2="196.0" stroke="#8391a6" stroke-width="1.2"/><text x="26.0" y="200.0" text-anchor="end" class="gt">0</text><line x1="91.1" y1="87.1" x2="86.2" y2="82.2" stroke="#8391a6" stroke-width="1.2"/><text x="77.0" y="77.0" text-anchor="middle" class="gt">25</text><line x1="175.9" y1="43.9" x2="174.8" y2="37.0" stroke="#8391a6" stroke-width="1.2"/><text x="172.8" y="28.1" text-anchor="middle" class="gt">45</text><line x1="224.1" y1="43.9" x2="225.2" y2="37.0" stroke="#8391a6" stroke-width="1.2"/><text x="227.2" y="28.1" text-anchor="middle" class="gt">55</text><line x1="308.9" y1="87.1" x2="313.8" y2="82.2" stroke="#8391a6" stroke-width="1.2"/><text x="323.0" y="77.0" text-anchor="middle" class="gt">75</text><line x1="354.0" y1="196.0" x2="361.0" y2="196.0" stroke="#8391a6" stroke-width="1.2"/><text x="374.0" y="200.0" text-anchor="start" class="gt">100</text>
+<line x1="165.3" y1="93.7" x2="151.2" y2="52.0" stroke="#0f1c30" stroke-width="2" stroke-dasharray="3 2" opacity=".55"/>
+<line x1="200" y1="196" x2="207.8" y2="96.3" stroke="#0f1c30" stroke-width="3.5" stroke-linecap="round" filter="url(#ns)"/>
+<circle cx="200" cy="196" r="7" fill="#0f1c30"/><circle cx="200" cy="196" r="3" fill="#fff"/>
+<text x="200" y="226" text-anchor="middle" class="gv">52,5</text>
+</svg>
+      <div class="g-legend"><span><i style="background:#b23a36"></i>Extreme Fear ≤ 25</span><span><i style="background:#d98a4a"></i>Fear</span><span><i style="background:#c9b458"></i>Neutral 45–55</span><span><i style="background:#7fae6a"></i>Greed</span><span><i style="background:#2e8b5a"></i>Extreme Greed ≥ 75</span></div>
+      <div class="g-delta"><b>+13,0 (d)</b> vs. Vortag (39,6 am 23. Dez 2026, Angabe der Fear-&amp;-Greed-Seite) · gestrichelte Markierung = Vortag · Veränderung über 5 Handelstage +24,3 (52,5 − 28,2, seit 17. Dez 2026, Wert „1 Woche“ der publizierten Fear-&amp;-Greed-Seite) (d)</div>
+      <div class="hcs"><div class="hc"><span class="hc-l">Vortag</span><span class="hc-v">39,6</span><span class="hc-z">Fear</span><span class="hc-d">23. Dez 2026</span><span class="hc-n">nicht like-for-like</span></div><div class="hc"><span class="hc-l">1 Woche</span><span class="hc-v">28,2</span><span class="hc-z">Fear</span><span class="hc-d">17. Dez 2026</span><span class="hc-n">nicht like-for-like</span></div><div class="hc"><span class="hc-l">1 Monat</span><span class="hc-v">27,5</span><span class="hc-z">Fear</span><span class="hc-d">24. Nov 2026</span><span class="hc-n">nicht like-for-like</span></div><div class="hc"><span class="hc-l">1 Jahr</span><span class="hc-v">75,6</span><span class="hc-z">Extreme Greed</span><span class="hc-d">24. Dez 2025</span></div></div>
+      <p class="small" style="margin:6px 0 0">Nicht like-for-like: 23. Dez, 17. Dez und 24. Nov enthalten die High-Yield-Komponente; 24. Dez nicht. 252-Tage-Spanne laut Fear-&amp;-Greed-Seite: 21,0 – 81,6 (Tief 20. Mär 2026, Hoch 28. Mai 2026).</p>
+      <div class="comps"><h4>Komponenten · 24. Dez 2026</h4><div class="comp"><div class="c-top"><span>VIX (invertiert)</span><b>93,7 (d)</b></div><div class="cbar"><i style="width:93.7%"></i></div><div class="c-note">252-Tage-Perzentil des VIX-Schlusses, invertiert: hoher VIX = tiefer Score.</div></div><div class="comp"><div class="c-top"><span>% vs. 50-Tage-Linie</span><b>42,5 (d)</b></div><div class="cbar"><i style="width:42.5%"></i></div><div class="c-note">Abstand des S&amp;P 500 zu seiner 50-Tage-Linie, als 252-Tage-Perzentil. Keine Marktbreite.</div></div><div class="comp"><div class="c-top"><span>Momentum (Monats-RSI)</span><b>62,9 (d)</b></div><div class="cbar"><i style="width:62.9%"></i></div><div class="c-note">14-Perioden-Wilder-RSI auf monatlichen S&amp;P-500-Schlüssen. Bereits 0–100.</div></div><div class="comp"><div class="c-top"><span>Risikoappetit (IWM vs. SPY)</span><b>11,1 (d)</b></div><div class="cbar"><i style="width:11.1%"></i></div><div class="c-note">20-Tage-Rendite IWM minus SPY, als 252-Tage-Perzentil.</div></div><div class="comp na"><div class="c-top"><span>High-Yield-Kredit (Z-Score, invertiert)</span><b>fehlt</b></div><div class="cbar empty"></div><div class="c-note">Am 24. Dez 2026 nicht publiziert (letzter Stand 23. Dez 2026); nicht fortgeschrieben. Rohspread und Komponenten-Score sind lizenziert und werden nicht angezeigt.</div></div><div class="comp na"><div class="c-top"><span>ETF Put/Call (invertiert)</span><b>ausgeschlossen</b></div><div class="cbar empty"></div><div class="c-note">Dauerhaft ausgeschlossen: beim Methoden-Freeze am 22. Nov 2026 keine freie Cboe-Historie verfügbar.</div></div></div>
+      <div class="sigs"><h4>Signal-Stände der Fear-&amp;-Greed-Seite</h4><div class="sig"><span>Composite-Zone<br><span class="s-d">Score 52,5 (d)</span></span><span class="pill neutral">Neutral</span></div><div class="sig"><span>VIX-Kurve<br><span class="s-d">seit 11. Dez 2026</span></span><span class="pill calm">Contango</span></div><div class="sig"><span>Globale Marktbreite<br><span class="s-d">Stand 24. Dez 2026</span></span><span class="pill watch">Kürzlicher Trigger</span></div><div class="sig"><span>Einstiegssignal, 2 von 3 Alarmen<br><span class="s-d">Alarme: 3</span></span><span class="pill watch">Signal ausgelöst</span></div><div class="sig"><span>Austritt aus Extreme Fear<br><span class="s-d">Letzter Cross 16. Dez 2026</span></span><span class="pill neutral">Kein Trigger in Sicht</span></div><div class="sig"><span>Kredit-Z-Score-Signal<br><span class="s-d">Kredit Stand 23. Dez 2026</span></span><span class="pill neutral">Kein Trigger in Sicht</span></div><p class="small" style="margin:6px 0 0">Explorative Research-Signale, nicht für den Handel validiert.</p></div>
+    </div>
+    <div class="card pad">
+      <h3>Korrelation Cockpit-Kennzahlen vs. Fear &amp; Greed</h3>
+      <p class="muted">Pearson-Korrelation der Niveaus und der Veränderung über 21 Handelstage, jeweils auf gemeinsamen Handelstagen. Unterschiedliche Stichproben: ICE-Spreads erst ab Dez 2023.</p>
+      <div class="lg-row"><span><i style="background:#14305a"></i>Niveau</span><span><i style="background:#7ba5e6"></i>Veränderung über 21 Handelstage</span></div>
+      <div class="tablewrap"><svg viewBox="0 0 760 504" class="corr" role="img" aria-label="Korrelationen Cockpit-Kennzahlen mit Fear &amp; Greed"><line x1="200.0" y1="32" x2="200.0" y2="498" stroke="#e2e7ee" stroke-width="1"/><text x="200.0" y="26" text-anchor="middle" class="ct">−1,0</text><line x1="300.0" y1="32" x2="300.0" y2="498" stroke="#e2e7ee" stroke-width="1"/><text x="300.0" y="26" text-anchor="middle" class="ct">−0,5</text><line x1="400.0" y1="32" x2="400.0" y2="498" stroke="#8391a6" stroke-width="1"/><text x="400.0" y="26" text-anchor="middle" class="ct">0</text><line x1="500.0" y1="32" x2="500.0" y2="498" stroke="#e2e7ee" stroke-width="1"/><text x="500.0" y="26" text-anchor="middle" class="ct">+0,5</text><line x1="600.0" y1="32" x2="600.0" y2="498" stroke="#e2e7ee" stroke-width="1"/><text x="600.0" y="26" text-anchor="middle" class="ct">+1,0</text><text x="614" y="26" class="ct ch">Niveau (d)</text><text x="670" y="26" class="ct ch">Δ 21 T. (d)</text><text x="758" y="26" text-anchor="end" class="ct ch">n</text><text x="0" y="51" class="cg">Zinsen</text><text x="188" y="77" text-anchor="end" class="cl">US 10Y Rendite</text><rect x="400.0" y="63" width="5.0" height="8" rx="1.5" fill="#14305a"/><rect x="399.4" y="73" width="0.6" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="77" class="cv">+0,025</text><text x="670" y="77" class="cv c2">−0,003</text><text x="758" y="77" text-anchor="end" class="cn">8980</text><text x="188" y="105" text-anchor="end" class="cl">US 10Y Realrendite</text><rect x="385.6" y="91" width="14.4" height="8" rx="1.5" fill="#14305a"/><rect x="387.2" y="101" width="12.8" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="105" class="cv">−0,072</text><text x="670" y="105" class="cv c2">−0,064</text><text x="758" y="105" text-anchor="end" class="cn">5983</text><text x="188" y="133" text-anchor="end" class="cl">2s10s</text><rect x="400.0" y="119" width="1.0" height="8" rx="1.5" fill="#14305a"/><rect x="389.0" y="129" width="11.0" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="133" class="cv">+0,005</text><text x="670" y="133" class="cv c2">−0,055</text><text x="758" y="133" text-anchor="end" class="cn">8982</text><text x="188" y="161" text-anchor="end" class="cl">MOVE</text><rect x="350.4" y="147" width="49.6" height="8" rx="1.5" fill="#14305a"/><rect x="306.6" y="157" width="93.4" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="161" class="cv">−0,248</text><text x="670" y="161" class="cv c2">−0,467</text><text x="758" y="161" text-anchor="end" class="cn">2478</text><text x="0" y="187" class="cg">Kredit</text><text x="188" y="213" text-anchor="end" class="cl">US IG OAS</text><rect x="338.0" y="199" width="62.0" height="8" rx="1.5" fill="#14305a"/><rect x="304.4" y="209" width="95.6" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="213" class="cv">−0,310</text><text x="670" y="213" class="cv c2">−0,478</text><text x="758" y="213" text-anchor="end" class="cn">747</text><text x="188" y="241" text-anchor="end" class="cl">US HY OAS</text><rect x="322.8" y="227" width="77.2" height="8" rx="1.5" fill="#14305a"/><rect x="287.0" y="237" width="113.0" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="241" class="cv">−0,386</text><text x="670" y="241" class="cv c2">−0,565</text><text x="758" y="241" text-anchor="end" class="cn">748</text><text x="188" y="269" text-anchor="end" class="cl">CCC minus BB</text><rect x="353.2" y="255" width="46.8" height="8" rx="1.5" fill="#14305a"/><rect x="332.0" y="265" width="68.0" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="269" class="cv">−0,234</text><text x="670" y="269" class="cv c2">−0,340</text><text x="758" y="269" text-anchor="end" class="cn">748</text><text x="188" y="297" text-anchor="end" class="cl">EUR HY OAS</text><rect x="357.8" y="283" width="42.2" height="8" rx="1.5" fill="#14305a"/><rect x="332.2" y="293" width="67.8" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="297" class="cv">−0,211</text><text x="670" y="297" class="cv c2">−0,339</text><text x="758" y="297" text-anchor="end" class="cn">748</text><text x="188" y="325" text-anchor="end" class="cl">BAA10Y (Moody’s Baa − 10Y)</text><rect x="358.8" y="311" width="41.2" height="8" rx="1.5" fill="#14305a"/><rect x="363.0" y="321" width="37.0" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="325" class="cv">−0,206</text><text x="670" y="325" class="cv c2">−0,185</text><text x="758" y="325" text-anchor="end" class="cn">8978</text><text x="0" y="351" class="cg">Aktien &amp; Vol</text><text x="188" y="377" text-anchor="end" class="cl">VIX/VIX3M</text><rect x="260.6" y="363" width="139.4" height="8" rx="1.5" fill="#14305a"/><rect x="263.6" y="373" width="136.4" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="377" class="cv">−0,697</text><text x="670" y="377" class="cv c2">−0,682</text><text x="758" y="377" text-anchor="end" class="cn">4340</text><text x="188" y="405" text-anchor="end" class="cl">SKEW</text><rect x="400.0" y="391" width="16.6" height="8" rx="1.5" fill="#14305a"/><rect x="400.0" y="401" width="39.2" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="405" class="cv">+0,083</text><text x="670" y="405" class="cv c2">+0,196</text><text x="758" y="405" text-anchor="end" class="cn">9040</text><text x="188" y="433" text-anchor="end" class="cl">S&amp;P vs. 50-Tage-Linie</text><rect x="400.0" y="419" width="155.4" height="8" rx="1.5" fill="#14305a"/><rect x="400.0" y="429" width="150.0" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="433" class="cv">+0,777</text><text x="670" y="433" class="cv c2">+0,750</text><text x="758" y="433" text-anchor="end" class="cn">9056</text><text x="0" y="459" class="cg">Cross-Asset</text><text x="188" y="485" text-anchor="end" class="cl">HY minus S&amp;P-impliziert</text><rect x="389.0" y="471" width="11.0" height="8" rx="1.5" fill="#14305a"/><rect x="370.8" y="481" width="29.2" height="8" rx="1.5" fill="#7ba5e6"/><text x="614" y="485" class="cv">−0,055</text><text x="670" y="485" class="cv c2">−0,146</text><text x="758" y="485" text-anchor="end" class="cn">497</text></svg></div>
+      <div class="caveats" style="margin-top:12px"><b>Lesart.</b> Am stärksten hängt Fear &amp; Greed mit Aktien-Kennzahlen zusammen: positiv mit „S&amp;P vs. 50-Tage-Linie“ (+0,777 Niveau, d), negativ mit VIX/VIX3M (−0,697, d). Kreditspreads sind mässig negativ korreliert (US HY OAS −0,386 Niveau, −0,565 über 21 Handelstage, d). Zinsniveaus sind kaum korreliert. Der Abstand „HY minus S&amp;P-impliziert“ zeigt kaum Zusammenhang (−0,055, d). Korrelation ist keine Prognose.</div>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2><span class="no">04</span>Cross-Asset: Kredit vs. Aktien · HY OAS vs. S&amp;P-500-Drawdown</h2><span class="hint">Beschreibender Fit, Stand 23. Dez 2026</span></div>
+  <div class="fit-top">
+    <div class="card pad">
+      <h3>Aktueller Fit</h3>
+      <div class="formula">HY OAS = 2,742 − 10,02 × (S&amp;P 500 / 252-Tage-Hoch − 1) (d)</div>
+      <p class="muted">Rollierend 252 Handelstage, täglich neu geschätzt, gleichzeitiger beschreibender Fit · Fenster 23. Dez 2025 – 23. Dez 2026 · Stichprobe 26. Dez 2023 – 23. Dez 2026, n = 752</p>
+      <div class="kpis">
+        <div class="kpi"><span class="l">HY OAS tatsächlich</span><span class="v">3,55 pp</span><span class="s">23. Dez 2026</span></div>
+        <div class="kpi"><span class="l">S&amp;P-impliziert</span><span class="v">3,31 pp (d)</span><span class="s">exakt 3,307 pp (d)</span></div>
+        <div class="kpi gap"><span class="l">Abstand (Gap)</span><span class="v">+0,24 pp (d)</span><span class="s">exakt +0,243 pp (d) · HY weiter als impliziert</span></div>
+        <div class="kpi"><span class="l">S&amp;P-Drawdown</span><span class="v">−5,63 % (d)</span><span class="s">vs. 252-Tage-Hoch, 23. Dez 2026</span></div>
+        <div class="kpi"><span class="l">Rollierende Korrelation</span><span class="v">−0,774 (d)</span><span class="s">63 Handelstage, Δ HY OAS vs. S&amp;P-Log-Rendite</span></div>
+        <div class="kpi"><span class="l">Warnlicht</span><span class="v">AN</span><span class="s">HY weiter als S&amp;P-impliziert</span><span class="s">noch nicht getestet</span></div>
+      </div>
+      <h3 style="margin-top:16px">Out-of-Sample</h3>
+      <p class="muted">Einen Schritt voraus: Fit auf den vorherigen 252 Handelstagen, Prognose für den nächsten Tag · 26. Dez 2024 – 23. Dez 2026, n = 500</p>
+      <div class="stats">
+        <div class="kpi"><span class="l">OOS R² vs. Mittelwert</span><span class="v">0,638 (d)</span></div>
+        <div class="kpi"><span class="l">OOS R² vs. gleitendem Mittel</span><span class="v">0,640 (d)</span></div>
+        <div class="kpi"><span class="l">OOS RMSE</span><span class="v">0,21 pp (d)</span></div>
+      </div>
+    </div>
+    <div class="card pad">
+      <h3>HY OAS tatsächlich vs. S&amp;P-impliziert</h3>
+      <p class="muted">Wochenwerte (letzter Handelstag je Woche), 27. Dez 2024 – 23. Dez 2026</p>
+      <div class="lg-row"><span><i style="background:#14305a;height:3px"></i>HY OAS tatsächlich</span><span><i style="background:#c4872a;height:3px"></i>S&amp;P-impliziert</span></div>
+      <svg viewBox="0 0 760 330" class="fitchart" role="img" aria-label="HY OAS tatsächlich vs. S&amp;P-impliziert, Wochenwerte"><line x1="46" y1="290.0" x2="744" y2="290.0" stroke="#e8ecf2"/><text x="38" y="294.0" text-anchor="end" class="ax">2,5</text><line x1="46" y1="222.0" x2="744" y2="222.0" stroke="#e8ecf2"/><text x="38" y="226.0" text-anchor="end" class="ax">3,0</text><line x1="46" y1="154.0" x2="744" y2="154.0" stroke="#e8ecf2"/><text x="38" y="158.0" text-anchor="end" class="ax">3,5</text><line x1="46" y1="86.0" x2="744" y2="86.0" stroke="#e8ecf2"/><text x="38" y="90.0" text-anchor="end" class="ax">4,0</text><line x1="46" y1="18.0" x2="744" y2="18.0" stroke="#e8ecf2"/><text x="38" y="22.0" text-anchor="end" class="ax">4,5</text><text x="52.7" y="310" text-anchor="middle" class="ax">Jan 25</text><text x="140.2" y="310" text-anchor="middle" class="ax">Apr 25</text><text x="227.7" y="310" text-anchor="middle" class="ax">Jul 25</text><text x="315.2" y="310" text-anchor="middle" class="ax">Okt 25</text><text x="402.7" y="310" text-anchor="middle" class="ax">Jan 26</text><text x="490.2" y="310" text-anchor="middle" class="ax">Apr 26</text><text x="577.7" y="310" text-anchor="middle" class="ax">Jul 26</text><text x="665.2" y="310" text-anchor="middle" class="ax">Okt 26</text><path d="M46.0,196.3 L52.7,195.5 L59.5,188.5 L66.2,205.3 L72.9,214.4 L79.7,210.8 L86.4,211.5 L93.1,224.2 L99.8,209.9 L106.6,204.7 L113.3,187.9 L120.0,177.9 L126.8,183.1 L133.5,174.8 L140.2,99.6 L147.0,111.0 L153.7,92.5 L160.4,133.7 L167.1,159.6 L173.9,154.4 L180.6,206.9 L187.3,179.8 L194.1,199.3 L200.8,215.5 L207.5,211.9 L214.3,211.0 L221.0,244.4 L227.7,245.5 L234.4,243.2 L241.2,248.0 L247.9,248.1 L254.6,219.6 L261.4,247.7 L268.1,244.3 L274.8,248.2 L281.6,242.4 L288.3,246.9 L295.0,250.7 L301.7,253.1 L308.5,245.9 L315.2,256.4 L321.9,219.8 L328.7,240.4 L335.4,256.7 L342.1,247.6 L348.9,226.8 L355.6,226.9 L362.3,203.0 L369.0,245.5 L375.8,248.7 L382.5,238.6 L389.2,239.3 L396.0,249.7 L402.7,237.5 L409.4,249.6 L416.2,242.9 L422.9,238.7 L429.6,242.0 L436.3,240.2 L443.1,223.2 L449.8,235.3 L456.5,229.2 L463.3,205.0 L470.0,184.7 L476.7,160.7 L483.5,135.0 L490.2,173.6 L496.9,216.6 L503.6,244.2 L510.4,244.3 L517.1,244.0 L523.8,243.6 L530.6,230.6 L537.3,240.2 L544.0,244.4 L550.8,215.1 L557.5,223.2 L564.2,232.7 L570.9,217.5 L577.7,232.7 L584.4,243.9 L591.1,231.1 L597.9,226.6 L604.6,236.1 L611.3,250.6 L618.1,250.0 L624.8,237.6 L631.5,242.7 L638.2,244.2 L645.0,237.5 L651.7,237.5 L658.4,248.0 L665.2,245.0 L671.9,251.5 L678.6,234.5 L685.4,229.9 L692.1,224.0 L698.8,197.5 L705.5,219.0 L712.3,130.1 L719.0,176.8 L725.7,172.9 L732.5,131.3 L739.2,168.1 L744.0,180.2" fill="none" stroke="#c4872a" stroke-width="2" stroke-dasharray="5 3"/><path d="M46.0,243.8 L52.7,247.8 L59.5,247.8 L66.2,271.0 L72.9,276.4 L79.7,265.5 L86.4,266.9 L93.1,273.7 L99.8,251.9 L106.6,239.7 L113.3,226.1 L120.0,188.0 L126.8,193.4 L133.5,158.1 L140.2,24.8 L147.0,50.6 L153.7,83.3 L160.4,130.9 L167.1,140.4 L173.9,149.9 L180.6,200.2 L187.3,167.6 L194.1,179.8 L200.8,209.8 L207.5,197.5 L214.3,204.3 L221.0,219.3 L227.7,249.2 L234.4,226.1 L241.2,231.5 L247.9,243.8 L254.6,204.3 L261.4,230.2 L268.1,238.3 L274.8,238.3 L281.6,246.5 L288.3,245.1 L295.0,250.6 L301.7,260.1 L308.5,256.0 L315.2,249.2 L321.9,197.5 L328.7,216.6 L335.4,238.3 L342.1,230.2 L348.9,201.6 L355.6,212.5 L362.3,196.2 L369.0,228.8 L375.8,242.4 L382.5,234.2 L389.2,235.6 L396.0,241.0 L402.7,245.1 L409.4,257.4 L416.2,269.6 L422.9,265.5 L429.6,249.2 L436.3,239.7 L443.1,228.8 L449.8,241.0 L456.5,208.4 L463.3,204.3 L470.0,183.9 L476.7,189.4 L483.5,164.9 L490.2,198.9 L496.9,230.2 L503.6,245.1 L510.4,241.0 L517.1,253.3 L523.8,247.8 L530.6,249.2 L537.3,257.4 L544.0,260.1 L550.8,254.6 L557.5,261.4 L564.2,268.2 L570.9,245.1 L577.7,256.0 L584.4,264.2 L591.1,258.7 L597.9,250.6 L604.6,242.4 L611.3,262.8 L618.1,266.9 L624.8,262.8 L631.5,276.4 L638.2,265.5 L645.0,269.6 L651.7,265.5 L658.4,231.5 L665.2,208.4 L671.9,207.0 L678.6,179.8 L685.4,170.3 L692.1,162.2 L698.8,164.9 L705.5,190.7 L712.3,118.6 L719.0,129.5 L725.7,147.2 L732.5,113.2 L739.2,133.6 L744.0,147.2" fill="none" stroke="#14305a" stroke-width="2.2"/><circle cx="744.0" cy="147.2" r="4" fill="#14305a"/><circle cx="744.0" cy="180.2" r="4" fill="#c4872a"/><line x1="46" y1="290" x2="744" y2="290" stroke="#cfd7e2"/></svg>
+      <h3 style="margin-top:14px">Rollierende 63-Tage-Korrelation</h3>
+      <p class="muted">Tägliche Änderungen HY OAS vs. tägliche S&amp;P-500-Log-Renditen</p>
+      <svg viewBox="0 0 760 200" class="fitchart" role="img" aria-label="Rollierende 63-Tage-Korrelation"><line x1="46" y1="14.0" x2="744" y2="14.0" stroke="#e8ecf2"/><text x="38" y="18.0" text-anchor="end" class="ax">0</text><line x1="46" y1="51.5" x2="744" y2="51.5" stroke="#e8ecf2"/><text x="38" y="55.5" text-anchor="end" class="ax">−0,25</text><line x1="46" y1="89.0" x2="744" y2="89.0" stroke="#e8ecf2"/><text x="38" y="93.0" text-anchor="end" class="ax">−0,50</text><line x1="46" y1="126.5" x2="744" y2="126.5" stroke="#e8ecf2"/><text x="38" y="130.5" text-anchor="end" class="ax">−0,75</text><line x1="46" y1="164.0" x2="744" y2="164.0" stroke="#e8ecf2"/><text x="38" y="168.0" text-anchor="end" class="ax">−1,00</text><text x="52.7" y="184" text-anchor="middle" class="ax">Jan 25</text><text x="140.2" y="184" text-anchor="middle" class="ax">Apr 25</text><text x="227.7" y="184" text-anchor="middle" class="ax">Jul 25</text><text x="315.2" y="184" text-anchor="middle" class="ax">Okt 25</text><text x="402.7" y="184" text-anchor="middle" class="ax">Jan 26</text><text x="490.2" y="184" text-anchor="middle" class="ax">Apr 26</text><text x="577.7" y="184" text-anchor="middle" class="ax">Jul 26</text><text x="665.2" y="184" text-anchor="middle" class="ax">Okt 26</text><path d="M46.0,73.8 L52.7,77.6 L59.5,71.3 L66.2,79.8 L72.9,79.5 L79.7,82.4 L86.4,81.0 L93.1,69.8 L99.8,72.2 L106.6,62.1 L113.3,81.5 L120.0,102.5 L126.8,103.5 L133.5,125.2 L140.2,142.7 L147.0,130.1 L153.7,128.0 L160.4,129.4 L167.1,126.8 L173.9,126.2 L180.6,127.5 L187.3,127.2 L194.1,129.5 L200.8,128.6 L207.5,125.9 L214.3,125.9 L221.0,125.2 L227.7,124.8 L234.4,116.5 L241.2,120.6 L247.9,118.8 L254.6,129.5 L261.4,127.1 L268.1,112.9 L274.8,115.9 L281.6,106.7 L288.3,111.8 L295.0,113.0 L301.7,113.3 L308.5,115.7 L315.2,110.3 L321.9,124.2 L328.7,117.6 L335.4,119.4 L342.1,111.0 L348.9,116.3 L355.6,121.1 L362.3,119.1 L369.0,119.3 L375.8,117.3 L382.5,115.6 L389.2,115.1 L396.0,115.2 L402.7,114.4 L409.4,115.7 L416.2,109.7 L422.9,112.2 L429.6,108.3 L436.3,121.4 L443.1,119.1 L449.8,113.9 L456.5,118.4 L463.3,121.4 L470.0,112.0 L476.7,102.2 L483.5,105.8 L490.2,117.3 L496.9,121.4 L503.6,120.3 L510.4,118.5 L517.1,117.5 L523.8,112.1 L530.6,111.0 L537.3,110.5 L544.0,110.5 L550.8,103.5 L557.5,107.3 L564.2,102.5 L570.9,106.7 L577.7,90.7 L584.4,77.6 L591.1,76.1 L597.9,78.2 L604.6,82.4 L611.3,87.8 L618.1,87.3 L624.8,85.1 L631.5,84.0 L638.2,85.0 L645.0,85.1 L651.7,95.2 L658.4,79.5 L665.2,75.0 L671.9,81.8 L678.6,91.7 L685.4,92.6 L692.1,102.9 L698.8,109.5 L705.5,106.4 L712.3,117.9 L719.0,121.4 L725.7,122.3 L732.5,123.5 L739.2,129.7 L744.0,130.1" fill="none" stroke="#14305a" stroke-width="2"/><circle cx="744.0" cy="130.1" r="4" fill="#14305a"/><text x="736.0" y="146.1" text-anchor="end" class="ax lbl">−0,774 (d)</text><line x1="46" y1="164" x2="744" y2="164" stroke="#cfd7e2"/></svg>
+    </div>
+  </div>
+  <div class="caveats"><b>Ehrliche Einschränkungen.</b>
+    <ul>
+      <li>Der HY-Fit beruht auf der kurzen ICE-Stichprobe ab Dezember 2023 (26. Dez 2023 – 23. Dez 2026).</li>
+      <li>Dieselbe Drawdown-Regression auf Moody’s BAA minus 10Y ab 2. Jan 1986 hielt auf einem eingefrorenen 60/40-Split nicht: OOS R² −0,338 (d). Langfristig ist der Zusammenhang also nicht belegt.</li>
+      <li>Eine 63-Tage-S&amp;P-Rendite als Regressor hatte auf einem eingefrorenen 60/40-Split ein negatives OOS R² (−0,05, d); deshalb wird der Drawdown vom 252-Tage-Hoch verwendet.</li>
+      <li>Gleichzeitiger beschreibender Fit, kein Prognose- oder Handelssignal. Frühere Tests fanden keinen Prognosevorteil für die Zins-Trenddetektoren, der Cross-Asset-Regime-Monitor hat seine vorab festgelegten Prüfungen nicht bestanden, und Kredit-Signal 3 hatte vor 2008 keinen Vorteil.</li>
+    </ul>
+  </div>
+
+  <footer class="method">
+    <div class="sec-head"><h2><span class="no">05</span>Methodik &amp; Datenquellen</h2></div>
+    <div class="card tablewrap"><table><thead><tr><th>Kennzahl</th><th>Quelle</th><th>Datenstand</th></tr></thead><tbody><tr><td>US 10Y Rendite</td><td>FRED DGS10 </td><td class="dt">22. Dez 2026</td></tr><tr><td>US 10Y Realrendite</td><td>FRED DFII10 </td><td class="dt">22. Dez 2026</td></tr><tr><td>2s10s-Kurve</td><td>FRED T10Y2Y </td><td class="dt">24. Dez 2026</td></tr><tr><td>MOVE</td><td>Yahoo Finance ^MOVE</td><td class="dt">24. Dez 2026</td></tr><tr><td>US IG Spread</td><td>FRED BAMLC0A0CM </td><td class="dt">23. Dez 2026</td></tr><tr><td>US HY Spread</td><td>FRED BAMLH0A0HYM2 </td><td class="dt">23. Dez 2026</td></tr><tr><td>CCC minus BB</td><td>FRED BAMLH0A3HYC − BAMLH0A1HYBB </td><td class="dt">23. Dez 2026</td></tr><tr><td>EUR HY Spread</td><td>FRED BAMLHE00EHYIOAS </td><td class="dt">23. Dez 2026</td></tr><tr><td>S&amp;P-500-Trend</td><td>Yahoo Finance ^GSPC</td><td class="dt">24. Dez 2026</td></tr><tr><td>VIX-Terminstruktur</td><td>Cboe VIX und VIX3M </td><td class="dt">24. Dez 2026</td></tr><tr><td>SKEW</td><td>Cboe SKEW </td><td class="dt">24. Dez 2026</td></tr><tr><td>Fear &amp; Greed</td><td>Kopie der täglichen Fear-&amp;-Greed-Lesung <span class="tag">Kopie, kein Neulauf</span></td><td class="dt">24. Dez 2026</td></tr><tr><td>Bund 10Y (nur Trend-Score)</td><td>Deutsche Bundesbank, 10Y Bund, Svensson-Methode</td><td class="dt">23. Dez 2026</td></tr><tr><td>EM-USD-Anleihen (nur Trend-Score)</td><td>Yahoo Finance EMB</td><td class="dt">24. Dez 2026</td></tr><tr><td>US 2Y / US 30Y (nur Trend-Score)</td><td>FRED DGS2 / DGS30</td><td class="dt">22. Dez 2026</td></tr><tr><td>HY-vs.-S&amp;P-Fit</td><td>FRED BAMLH0A0HYM2 · S&amp;P 500: Yahoo Finance ^GSPC</td><td class="dt">23. Dez 2026</td></tr><tr><td>Fear-&amp;-Greed-Komponenten</td><td>Kopie der täglichen Fear-&amp;-Greed-Lesung (Lauf 25. Dez 2026, 07:14 Zürich); VIX und S&amp;P 500 am 24. Dez teils Yahoo-Schluss nach Overlap-Check</td><td class="dt">24. Dez 2026</td></tr><tr><td>CDS-Indizes, Swaption-Skew</td><td><span class="tag tag-bbg">keine freie Quelle</span> – nicht enthalten</td><td class="dt">–</td></tr></tbody></table></div>
+    <p class="foot-note"><b>Quellenhinweise:</b> FRED (Federal Reserve Bank of St. Louis), inkl. ICE BofA-Indizes; Cboe für VIX, VIX3M und SKEW; Deutsche Bundesbank für den Bund. <b>^MOVE, ^GSPC und EMB stammen von Yahoo Finance.</b> Fear &amp; Greed ist eine Kopie der täglichen Lesung, kein Neulauf. CDS-Indizes und Swaption-Skew fehlen hier, weil dafür keine freie Quelle vorliegt.</p>
+    <p class="foot-note"><b>(d)</b> = abgeleitete bzw. selbst berechnete Kennzahl (Perzentile, Veränderungen, Trend-Scores, Verhältnisse, Fits, Korrelationen, Composite-Scores). <b>1-Jahres-Perzentil:</b> Mid-Rank-Perzentil des aktuellen Werts innerhalb der letzten 252 Handelstage. <b>Datenstände:</b> US-Treasury-Renditen (10Y, Realrendite) 22. Dez 2026, Kreditspreads 23. Dez 2026, Aktien/Vol 24. Dez 2026. Die HY-Komponente von Fear &amp; Greed fehlte am 24. Dez 2026.</p>
+    <p class="foot-note"><b>Hinweis zum Chart:</b> In der Cockpit-Datendatei trägt der letzte Wochenpunkt das Datum 25. Dez 2026 (Freitag der Woche, US-Feiertag) und ist wertgleich mit dem Punkt vom 23. Dez 2026. Im Chart wird er als Duplikat weggelassen; der Fit-Stand ist der 23. Dez 2026.</p>
+    <p class="foot-note"><b>Hinweis zum Vortagswert:</b> Die kopierte Fear-&amp;-Greed-Historie speichert für den 23. Dez 2026 den Wert 48,1 (4 Komponenten, HY damals noch nicht publiziert). Die publizierte Fear-&amp;-Greed-Seite und die Spalte „Vortag“ der Lesung vom 24. Dez führen den 23. Dez mit 39,6 (inkl. HY). Hier wird 39,6 gezeigt. Gleiches gilt für den 17. Dez 2026: die kopierte Historie speichert 34,8, die publizierte Seite führt „1 Woche“ mit 28,2. Die Veränderung über 5 Handelstage wird deshalb mit +24,3 (52,5 − 28,2) gezeigt, nicht mit +17,7 (52,5 − 34,8).</p>
+    <p class="small">Nur für interne Verwendung · Keine Anlageberatung.</p>
+  </footer>
+</main>
+</section>
+<!--COCKPIT_FG:END-->
+
 <section aria-labelledby="hOOS" id="secOOS">
     <div class="sec-head">
       <h2 id="hOOS">2 &middot; OOS-validated entry signals</h2>
