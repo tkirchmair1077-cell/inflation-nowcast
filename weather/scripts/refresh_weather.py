@@ -1,0 +1,776 @@
+#!/usr/bin/env python3
+"""Zero-token refresh for the personal Alpine weather page (Lech, Kufstein/SkiWelt, Thalwil) + Europe 850 hPa globe.
+
+Pure Python (requests + numpy). No AI involved. Pulls multi-model forecasts from the free
+Open-Meteo API and writes compact JSON for the static index.html:
+  data/lech.json, data/kufstein.json, data/thalwil.json, data/europe_globe.json, data/manifest.json
+
+Method (carried over from the Lech 2-hourly ski forecast, generalised):
+  * 2-hour blocks, 5 rolling days starting today (Europe/Zurich).
+  * Block sums (snowfall, rain, precipitation, sunshine) use the two preceding-hour stamps;
+    instantaneous fields are the mean of the three stamps around the block; gusts are the block max.
+  * Blend = lead-weighted mean of deterministic models (high-res models weigh more on day 0-1).
+  * Rain = max(0, precipitation - snowfall)  [snowfall cm is ~1:1 with mm water equivalent in Open-Meteo].
+  * Freezing level: native where the model provides it, otherwise derived from the model's own
+    near-surface temperature at the location points with a 6.5 K/km lapse rate (median across points).
+  * Ensemble spread: ICON-D2-EPS (20 members) at one anchor point per location, applied to every
+    elevation of that location as a spread around the blend (documented on the page).
+"""
+import datetime as dt
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import time
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import requests
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DATA = Path(__file__).resolve().parent.parent / "data"
+TZ = ZoneInfo("Europe/Zurich")
+UA = {"User-Agent": "personal-alpine-weather-page/1.0 (non-commercial)"}
+API = "https://api.open-meteo.com/v1/forecast"
+ENS_API = "https://ensemble-api.open-meteo.com/v1/ensemble"
+NB = 60  # 5 days x 12 blocks
+
+LOCATIONS = [
+    {"id": "lech", "name": "Lech am Arlberg", "short": "Lech", "lat": 47.2100, "lon": 10.1419, "ski": True,
+     "anchor": 1,
+     "points": [
+         {"id": "1450", "elev": 1450, "label": "1,450 m Village", "short": "Village", "lat": 47.2100, "lon": 10.1419},
+         {"id": "2000", "elev": 2000, "label": "2,000 m Mid-Mountain", "short": "Mid-Mtn", "lat": 47.2100, "lon": 10.1419},
+         {"id": "2500", "elev": 2500, "label": "2,500 m Peak/Ridge", "short": "Peak", "lat": 47.2100, "lon": 10.1419, "ridge": True},
+     ], "default_elev": "2000"},
+    {"id": "kufstein", "name": "Kufstein / SkiWelt", "short": "Kufstein", "lat": 47.5833, "lon": 12.1667, "ski": True,
+     "anchor": 1,
+     "points": [
+         {"id": "500", "elev": 500, "label": "500 m Town", "short": "Town", "lat": 47.5833, "lon": 12.1667},
+         {"id": "1650", "elev": 1650, "label": "1,650 m SkiWelt", "short": "SkiWelt", "lat": 47.4800, "lon": 12.2200},
+     ], "default_elev": "1650"},
+    {"id": "thalwil", "name": "Thalwil ZH", "short": "Thalwil", "lat": 47.2953, "lon": 8.5647, "ski": False,
+     "anchor": 0,
+     "points": [
+         {"id": "435", "elev": 435, "label": "435 m Lake/Town", "short": "Lake/Town", "lat": 47.2953, "lon": 8.5647},
+         {"id": "870", "elev": 870, "label": "870 m Uetliberg/Zimmerberg", "short": "Uetliberg", "lat": 47.2953, "lon": 8.5647},
+     ], "default_elev": "435"},
+]
+
+DET = ["icon_d2", "meteoswiss_icon_ch1", "meteofrance_arome_france_hd", "meteoswiss_icon_ch2", "icon_eu",
+       "ecmwf_ifs", "ecmwf_aifs025_single", "meteofrance_arpege_europe", "gfs_seamless"]
+LAB = {"icon_d2": "ICON-D2", "meteoswiss_icon_ch1": "ICON-CH1", "meteofrance_arome_france_hd": "AROME-HD",
+       "meteoswiss_icon_ch2": "ICON-CH2", "icon_eu": "ICON-EU", "ecmwf_ifs": "ECMWF IFS",
+       "ecmwf_aifs025_single": "AIFS", "meteofrance_arpege_europe": "ARPEGE-EU", "gfs_seamless": "GFS",
+       "ecmwf_ifs025": "ECMWF IFS 0.25"}
+META_DET = {"icon_d2": "dwd_icon_d2", "meteoswiss_icon_ch1": "meteoswiss_icon_ch1",
+            "meteofrance_arome_france_hd": "meteofrance_arome_france_hd", "meteoswiss_icon_ch2": "meteoswiss_icon_ch2",
+            "icon_eu": "dwd_icon_eu", "ecmwf_ifs": "ecmwf_ifs", "ecmwf_aifs025_single": "ecmwf_aifs025_single",
+            "meteofrance_arpege_europe": "meteofrance_arpege_europe", "gfs_seamless": "ncep_gfs013",
+            "ecmwf_ifs025": "ecmwf_ifs025"}
+SHORT = {"icon_d2", "meteoswiss_icon_ch1", "meteofrance_arome_france_hd"}
+RIDGE_MODELS = ["icon_d2", "meteoswiss_icon_ch1", "meteoswiss_icon_ch2", "icon_eu"]
+SURF = ("temperature_2m,apparent_temperature,snowfall,precipitation,freezing_level_height,cloud_cover,cloud_cover_low,"
+        "relative_humidity_2m,sunshine_duration,wind_gusts_10m,wind_direction_10m")
+
+# Globe grids.
+# Fine Europe grid, 4 deg: 12N-80N (18 rows) x 56W-68E (32 cols) = 576 points.
+# Coarse global grid, 30 deg: 90S-90N (7 rows) x 180W-150E (12 cols) = 84 points, periodic in longitude.
+# The page draws the fine grid over Europe and blends into the coarse grid outside it, so the
+# shaded field covers the whole visible hemisphere with no rectangle edge.
+G_LATS = list(range(12, 81, 4))
+G_LONS = list(range(-56, 69, 4))
+C_LATS = list(range(-90, 91, 30))
+C_LONS = list(range(-180, 180, 30))
+GLOBE_BATCH = 96
+G_MODEL = "ecmwf_ifs025"
+G_VARS = ("temperature_850hPa,wind_speed_850hPa,wind_direction_850hPa,geopotential_height_500hPa,"
+          "wind_speed_500hPa,wind_direction_500hPa,pressure_msl,precipitation,snowfall")
+
+STATS = {"requests": 0, "cost": 0.0, "health": [], "generationtime_ms": 0.0}
+
+
+def get(url, tag, params):
+    for attempt in range(4):
+        try:
+            r = requests.get(url, params=params, headers=UA, timeout=120)
+        except Exception as e:  # network error
+            STATS["requests"] += 1
+            STATS["health"].append([tag, "exc", str(e)[:120]])
+            time.sleep(3 + 3 * attempt)
+            continue
+        STATS["requests"] += 1
+        c = float(r.headers.get("X-RateLimit-Cost", 0) or 0)
+        STATS["cost"] += c
+        STATS["health"].append([tag, r.status_code, round(c, 2), None if r.status_code == 200 else r.text[:200]])
+        time.sleep(0.4)
+        if r.status_code == 200:
+            j = r.json()
+            rows = j if isinstance(j, list) else [j]
+            try:
+                STATS["generationtime_ms"] += sum(float(x.get("generationtime_ms") or 0) for x in rows if isinstance(x, dict))
+            except Exception:
+                pass
+            return rows
+        if r.status_code == 429:
+            time.sleep(20 + 20 * attempt)
+        elif r.status_code >= 500:
+            time.sleep(5)
+        else:
+            return None
+    return None
+
+
+def meta(folder):
+    try:
+        r = requests.get(f"https://api.open-meteo.com/data/{folder}/static/meta.json", headers=UA, timeout=30)
+        STATS["requests"] += 1
+        STATS["cost"] += float(r.headers.get("X-RateLimit-Cost", 0) or 0)
+        if r.status_code != 200:
+            return None
+        j = r.json()
+        out = {}
+        for k in ("last_run_initialisation_time", "last_run_availability_time"):
+            v = j.get(k)
+            if isinstance(v, int):
+                out[k.replace("last_run_", "").replace("_time", "")] = dt.datetime.fromtimestamp(v, dt.UTC).astimezone(TZ).isoformat(timespec="minutes")
+        return out
+    except Exception:
+        return None
+
+
+def f(v):
+    return np.nan if v is None else float(v)
+
+
+def series(h, k, n):
+    if not h or k not in h or h[k] is None:
+        return np.full(n, np.nan)
+    return np.array([f(v) for v in h[k]], dtype=float)
+
+
+def r1(x, n=1):
+    if x is None:
+        return None
+    try:
+        if np.isnan(x):
+            return None
+    except TypeError:
+        pass
+    v = round(float(x), n)
+    return int(v) if n == 0 else v
+
+
+def compass(d):
+    if d is None or (isinstance(d, float) and np.isnan(d)):
+        return None
+    pts = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+    return pts[int(((d + 22.5) % 360) // 45)]
+
+
+def agg_blocks(arr, mode):
+    out = np.full(NB, np.nan)
+    n = len(arr)
+    for b in range(NB):
+        if 2 * b + 2 >= n:
+            break
+        if mode == "sum":
+            v = arr[[2 * b + 1, 2 * b + 2]]
+            if np.all(~np.isnan(v)):
+                out[b] = np.sum(v)
+        elif mode == "mean":
+            v = arr[[2 * b, 2 * b + 1, 2 * b + 2]]
+            if np.sum(~np.isnan(v)) >= 2:
+                out[b] = np.nanmean(v)
+        elif mode == "max":
+            v = arr[[2 * b + 1, 2 * b + 2]]
+            if np.any(~np.isnan(v)):
+                out[b] = np.nanmax(v)
+        elif mode == "circ":
+            v = arr[[2 * b, 2 * b + 1, 2 * b + 2]]
+            v = v[~np.isnan(v)]
+            if len(v) >= 2:
+                s = np.mean(np.sin(np.deg2rad(v)))
+                c = np.mean(np.cos(np.deg2rad(v)))
+                out[b] = (np.rad2deg(np.arctan2(s, c)) + 360) % 360
+    return out
+
+
+def weight(m, day):  # heuristic resolution/lead weighting, not skill-fitted
+    if day <= 1:
+        return 3.0 if m in SHORT else 2.0
+    return 1.0 if m in SHORT else 2.0
+
+
+def wavg(vals, ws):
+    vals = np.array(vals, float)
+    ws = np.array(ws, float)
+    ok = ~np.isnan(vals)
+    if ok.sum() == 0:
+        return np.nan
+    return float(np.sum(vals[ok] * ws[ok]) / np.sum(ws[ok]))
+
+
+def blend(models, getter, b, day, circ=False):
+    vals, ws, used = [], [], []
+    for m in models:
+        g = getter(m)
+        if g is None:
+            continue
+        v = g[b]
+        if v is None or np.isnan(v):
+            continue
+        vals.append(v)
+        ws.append(weight(m, day))
+        used.append(m)
+    if not vals:
+        return np.nan, used
+    if circ:
+        s = sum(w * math.sin(math.radians(v)) for v, w in zip(vals, ws))
+        c = sum(w * math.cos(math.radians(v)) for v, w in zip(vals, ws))
+        return (math.degrees(math.atan2(s, c)) + 360) % 360, used
+    return wavg(vals, ws), used
+
+
+def solar_is_day(lat, lon, when_utc):
+    """True if the sun is above the horizon (approx., refraction -0.833 deg)."""
+    doy = when_utc.timetuple().tm_yday
+    hour = when_utc.hour + when_utc.minute / 60
+    g = 2 * math.pi / 365 * (doy - 1 + (hour - 12) / 24)
+    eqtime = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    decl = 0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g) + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g)
+    tst = hour * 60 + eqtime + 4 * lon
+    ha = math.radians(tst / 4 - 180)
+    latr = math.radians(lat)
+    cz = math.sin(latr) * math.sin(decl) + math.cos(latr) * math.cos(decl) * math.cos(ha)
+    return math.degrees(math.asin(max(-1, min(1, cz)))) > -0.833
+
+
+def daylight_blocks(lat, lon, start_date):
+    out = np.zeros(NB)
+    for b in range(NB):
+        # block midpoint
+        local = dt.datetime.combine(start_date, dt.time(0)) + dt.timedelta(hours=2 * b + 1)
+        local = local.replace(tzinfo=TZ)
+        out[b] = 1.0 if solar_is_day(lat, lon, local.astimezone(dt.UTC)) else 0.0
+    return out
+
+
+# ---------------------------------------------------------------- locations
+def build_location(loc, raw, ens, start_date, now_local, runs):
+    pts = loc["points"]
+    NP = len(pts)
+    days = [start_date + dt.timedelta(days=i) for i in range(5)]
+    M = {}
+    for m in DET:
+        J = raw.get(m)
+        if not J or len(J) < NP:
+            continue
+        M[m] = {}
+        fl_native_any = False
+        for pi, p in enumerate(pts):
+            h = J[pi].get("hourly", {})
+            n = len(h.get("time", []))
+            d = {}
+            for k in ("snowfall", "precipitation", "sunshine_duration"):
+                d[k] = agg_blocks(series(h, k, n), "sum")
+            for k in ("temperature_2m", "apparent_temperature", "relative_humidity_2m", "cloud_cover", "cloud_cover_low",
+                      "freezing_level_height"):
+                d[k] = agg_blocks(series(h, k, n), "mean")
+            d["wind_gusts_10m"] = agg_blocks(series(h, "wind_gusts_10m", n), "max")
+            d["wind_direction_10m"] = agg_blocks(series(h, "wind_direction_10m", n), "circ")
+            if m == "meteofrance_arome_france_hd" or np.all(np.isnan(d["snowfall"])):
+                T = d["temperature_2m"]
+                pr = d["precipitation"]
+                sf = np.clip((1.5 - T) / 1.5, 0, 1)
+                d["snowfall"] = np.where(np.isnan(pr) | np.isnan(T), np.nan, pr * sf)
+            d["rain"] = np.where(np.isnan(d["precipitation"]), np.nan, np.maximum(0, d["precipitation"] - np.nan_to_num(d["snowfall"], nan=0.0)))
+            if not np.all(np.isnan(d["freezing_level_height"])):
+                fl_native_any = True
+            M[m][pi] = d
+        if fl_native_any:
+            M[m]["fl"] = M[m][0]["freezing_level_height"]
+            M[m]["fl_src"] = "native"
+        else:
+            est = []
+            for pi, p in enumerate(pts):
+                T = M[m][pi]["temperature_2m"]
+                est.append(p["elev"] + T / 6.5 * 1000.0)
+            with np.errstate(all="ignore"):
+                import warnings
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    fl = np.nanmedian(np.vstack(est), axis=0)
+            M[m]["fl"] = np.maximum(fl, 0)
+            M[m]["fl_src"] = "derived from surface T (6.5 K/km)"
+    models = [m for m in DET if m in M]
+
+    # ensemble spread at anchor
+    a = loc["anchor"]
+    ens_t, ens_s, ens_p = [], [], []
+    if ens:
+        h = ens[a].get("hourly", {})
+        n = len(h.get("time", []))
+        for key, mode, store in (("temperature_2m", "mean", ens_t), ("snowfall", "sum", ens_s), ("precipitation", "sum", ens_p)):
+            ks = [k for k in h if k == key or k.startswith(key + "_member")]
+            for k in ks:
+                store.append(agg_blocks(series(h, k, n), mode))
+    ens_t = np.array(ens_t) if ens_t else np.zeros((0, NB))
+    ens_s = np.array(ens_s) if ens_s else np.zeros((0, NB))
+    ens_p = np.array(ens_p) if ens_p else np.zeros((0, NB))
+
+    def col(A, b):
+        if A.size == 0:
+            return np.array([])
+        v = A[:, b]
+        return v[~np.isnan(v)]
+
+    def pct(v, q, nd=1):
+        return None if len(v) == 0 else round(float(np.percentile(v, q)), nd)
+
+    dl = {pi: daylight_blocks(p["lat"], p["lon"], start_date) for pi, p in enumerate(pts)}
+    out_blocks = {}
+    for pi, p in enumerate(pts):
+        blocks = []
+        for b in range(NB):
+            day = b // 12
+            hb = (b % 12) * 2
+            rec = {"b": f"{hb:02d}–{hb + 2:02d}", "d": days[day].strftime("%d"), "date": days[day].isoformat(), "sh": hb,
+                   "ski": 8 <= hb < 16}
+            end_local = dt.datetime.combine(days[day], dt.time(0), tzinfo=TZ) + dt.timedelta(hours=hb + 2)
+            rec["past"] = end_local <= now_local
+            vals = {}
+            for key, name, nd in (("temperature_2m", "t", 1), ("apparent_temperature", "feels", 1), ("snowfall", "sn", 1),
+                                  ("rain", "rn", 1), ("precipitation", "pr", 1), ("cloud_cover", "c", 0),
+                                  ("cloud_cover_low", "cl", 0), ("relative_humidity_2m", "rh", 0),
+                                  ("sunshine_duration", "sun_s", 0), ("wind_gusts_10m", "g", 0)):
+                v, _ = blend(models, lambda m, key=key, pi=pi: M[m][pi][key], b, day)
+                vals[name] = v
+                rec[name] = r1(v, nd)
+            v, _ = blend(models, lambda m, pi=pi: M[m][pi]["wind_direction_10m"], b, day, circ=True)
+            rec["wd"] = r1(v, 0)
+            rec["wc"] = compass(v)
+            rec["sun"] = None if rec["sun_s"] is None else int(round(rec["sun_s"] / 60))
+            rec.pop("sun_s")
+            rec["dl"] = bool(dl[pi][b] > 0)
+            tv = {LAB[m]: M[m][pi]["temperature_2m"][b] for m in models if not np.isnan(M[m][pi]["temperature_2m"][b])}
+            rec["tmin"] = r1(min(tv.values())) if tv else None
+            rec["tmax"] = r1(max(tv.values())) if tv else None
+            rec["nm"] = len(tv)
+            rows = []
+            for m in models:
+                d = M[m][pi]
+                if np.isnan(d["temperature_2m"][b]):
+                    continue
+                rows.append([LAB[m], r1(d["temperature_2m"][b]), r1(d["snowfall"][b]), r1(d["rain"][b]),
+                             r1(d["wind_gusts_10m"][b], 0), r1(d["cloud_cover_low"][b], 0),
+                             None if np.isnan(d["sunshine_duration"][b]) else int(round(d["sunshine_duration"][b] / 60))])
+            rec["m"] = rows
+            tp = col(ens_t, b)
+            rec["n"] = int(len(tp))
+            if len(tp) >= 3 and rec["t"] is not None:
+                med = float(np.median(tp))
+                rec["tp10"] = round(rec["t"] + float(np.percentile(tp, 10)) - med, 1)
+                rec["tp50"] = round(rec["t"] + float(np.percentile(tp, 50)) - med, 1)
+                rec["tp90"] = round(rec["t"] + float(np.percentile(tp, 90)) - med, 1)
+                spread = float(np.percentile(tp, 90) - np.percentile(tp, 10))
+            else:
+                rec["tp10"] = rec["tp50"] = rec["tp90"] = None
+                spread = None
+            sp = col(ens_s, b)
+            rec["sp10"] = pct(sp, 10)
+            rec["sp90"] = pct(sp, 90)
+            pp = col(ens_p, b)
+            rec["pop"] = None if len(pp) == 0 else int(round(100 * np.mean(pp > 0.2)))
+            # visibility
+            low = rec["cl"] if rec["cl"] is not None else 0
+            cld = rec["c"] if rec["c"] is not None else 0
+            rh = rec["rh"] if rec["rh"] is not None else 0
+            if low >= 85 and rh >= 90:
+                vis = "Fog/Whiteout"
+            elif low >= 65 and rh >= 85:
+                vis = "Flat Light"
+            elif low >= 35 or cld >= 85:
+                vis = "Mixed"
+            else:
+                vis = "Clear"
+            rec["vis"] = vis
+            snow = rec["sn"] or 0
+            rain = rec["rn"] or 0
+            sun = rec["sun"] or 0
+            windy = (rec["g"] or 0) >= (55 if p.get("ridge") else 50)
+            if snow >= 0.3 and windy:
+                sym = "wind_snow"
+            elif rain >= 0.2 and snow >= 0.2 and (rec["t"] is None or rec["t"] > -1.0):
+                sym = "rain_mix"
+            elif rain >= 0.2 and snow >= 0.2:
+                sym = "heavy_snow" if snow >= 1.5 else "light_snow"
+            elif rain >= 0.3 and snow < 0.2:
+                sym = "rain"
+            elif snow >= 1.5:
+                sym = "heavy_snow"
+            elif snow >= 0.3:
+                sym = "light_snow"
+            elif vis in ("Fog/Whiteout", "Flat Light"):
+                sym = "fog"
+            elif rec["dl"] and sun >= 84 and (cld < 60 or low < 25):
+                sym = "sun"
+            elif not rec["dl"] and cld < 35:
+                sym = "clear_night"
+            elif rec["dl"] and sun >= 36:
+                sym = "partly_cloudy"
+            elif not rec["dl"] and cld < 75:
+                sym = "partly_cloudy"
+            elif cld >= 75 or low >= 50:
+                sym = "cloudy"
+            else:
+                sym = "partly_cloudy"
+            rec["sym"] = sym
+            dr = (rec["tmax"] - rec["tmin"]) if rec["tmin"] is not None else None
+            if dr is None:
+                conf = None
+            elif spread is None:
+                conf = "High" if dr <= 3.0 else ("Low" if dr > 6.0 else "Med")
+            elif spread <= 3.0 and dr <= 4.0:
+                conf = "High"
+            elif spread > 5.0 or dr > 6.5:
+                conf = "Low"
+            else:
+                conf = "Med"
+            rec["conf"] = conf
+            rec["spread"] = None if spread is None else round(spread, 1)
+            blocks.append(rec)
+        out_blocks[p["id"]] = blocks
+
+    # freezing level
+    fl_out, fl_models = [], []
+    for b in range(NB):
+        day = b // 12
+        v, _ = blend(models, lambda m: M[m]["fl"], b, day)
+        vv = [M[m]["fl"][b] for m in models if not np.isnan(M[m]["fl"][b])]
+        fl_out.append([r1(v, 0), r1(min(vv), 0) if vv else None, r1(max(vv), 0) if vv else None])
+        fl_models.append({LAB[m]: r1(M[m]["fl"][b], 0) for m in models if not np.isnan(M[m]["fl"][b])})
+
+    # ridge (Lech 2,500 m)
+    ridge = None
+    ridge_pi = next((i for i, p in enumerate(pts) if p.get("ridge")), None)
+    if ridge_pi is not None:
+        ridge = []
+        rm = [m for m in RIDGE_MODELS if m in M] or models
+        for b in range(NB):
+            day = b // 12
+            v, _ = blend(rm, lambda m: M[m][ridge_pi]["wind_gusts_10m"], b, day)
+            dv, _ = blend(rm, lambda m: M[m][ridge_pi]["wind_direction_10m"], b, day, circ=True)
+            gm = {LAB[m]: r1(M[m][ridge_pi]["wind_gusts_10m"][b], 0) for m in rm if not np.isnan(M[m][ridge_pi]["wind_gusts_10m"][b])}
+            risk = None if np.isnan(v) else ("high" if v > 55 else ("elevated" if v > 45 else "low"))
+            ridge.append([r1(v, 0), r1(dv, 0), compass(dv), gm, risk])
+        for pi, p in enumerate(pts):
+            if p.get("ridge"):
+                for b in range(NB):
+                    out_blocks[p["id"]][b]["rg"] = ridge[b][0]
+                    if ridge[b][4] and ridge[b][4] != "low":
+                        out_blocks[p["id"]][b]["lh"] = ridge[b][4]
+
+    # daily summary
+    day_sum = []
+    for di, dd in enumerate(days):
+        idx = list(range(di * 12, di * 12 + 12))
+        dayh = [i for i in idx if 8 <= (i % 12) * 2 < 18]
+        e = {"date": dd.isoformat(), "label": dd.strftime("%a ") + str(dd.day) + dd.strftime(" %b"), "elev": {}}
+        for pi, p in enumerate(pts):
+            bl = [out_blocks[p["id"]][i] for i in idx]
+            dh = [out_blocks[p["id"]][i] for i in dayh]
+            ts = [x["t"] for x in bl if x["t"] is not None]
+            scores = []
+            for x in dh:
+                s = 0
+                s += {"Clear": 2, "Mixed": 1, "Flat Light": -1, "Fog/Whiteout": -2}[x["vis"]]
+                if (x["sun"] or 0) >= 60:
+                    s += 1
+                if (x["sn"] or 0) >= 1.0:
+                    s -= 1
+                if (x["rn"] or 0) >= 0.5:
+                    s -= 1
+                if (x.get("rg") or x["g"] or 0) >= 55:
+                    s -= 2
+                scores.append((x["b"], s))
+            best = max(scores, key=lambda z: z[1]) if scores else None
+            e["elev"][p["id"]] = {
+                "snow_cm": round(sum(x["sn"] or 0 for x in bl), 1),
+                "rain_mm": round(sum(x["rn"] or 0 for x in bl), 1),
+                "precip_mm": round(sum(x["pr"] or 0 for x in bl), 1),
+                "t_min": min(ts) if ts else None, "t_max": max(ts) if ts else None,
+                "gust_max": max((x["g"] or 0) for x in bl),
+                "sun_h": round(sum(x["sun"] or 0 for x in bl) / 60, 1),
+                "pop_max": max((x["pop"] or 0) for x in bl),
+                "best_block": best[0] if best else None,
+                "fog_blocks_day": sum(1 for x in dh if x["vis"] in ("Fog/Whiteout", "Flat Light")),
+            }
+        fls = [fl_out[i][0] for i in dayh if fl_out[i][0] is not None]
+        e["fl_min"] = min(fls) if fls else None
+        e["fl_max"] = max(fls) if fls else None
+        if ridge:
+            e["ridge_gust_max"] = max((ridge[i][0] or 0) for i in idx)
+        day_sum.append(e)
+
+    cum = {}
+    for p in pts:
+        c, arr = 0.0, []
+        for x in out_blocks[p["id"]]:
+            c += x["sn"] or 0
+            arr.append(round(c, 1))
+        cum[p["id"]] = {"cumulative_cm": arr, "total_cm": round(c, 1)}
+
+    return {
+        "id": loc["id"], "name": loc["name"], "short": loc["short"], "ski": loc["ski"],
+        "lat": loc["lat"], "lon": loc["lon"],
+        "generated_at": now_local.isoformat(timespec="minutes"),
+        "timezone": "Europe/Zurich",
+        "days": [{"date": d.isoformat(), "dd": d.strftime("%d"), "label": d.strftime("%a ") + str(d.day) + d.strftime(" %b"),
+                  "short": d.strftime("%a ") + str(d.day)} for d in days],
+        "elevations": [{"id": p["id"], "elev": p["elev"], "label": p["label"], "short": p["short"], "lat": p["lat"], "lon": p["lon"],
+                        "ridge": bool(p.get("ridge"))} for p in pts],
+        "default_elev": loc["default_elev"],
+        "blocks": out_blocks,
+        "fl": fl_out, "fl_models": fl_models,
+        "fl_sources": {LAB[m]: M[m]["fl_src"] for m in models},
+        "ridge": ridge,
+        "daily": day_sum, "cum": cum,
+        "models_used": [LAB[m] for m in models],
+        "models_missing": [LAB[m] for m in DET if m not in M],
+        "ensemble": {"model": "ICON-D2-EPS", "members": int(ens_t.shape[0]), "anchor": pts[a]["label"],
+                     "note": "spread (p10-p90) from ICON-D2-EPS at the anchor point, centred on the blend; ICON-D2-EPS reaches ~48 h, later blocks use fewer members or none"},
+        "model_runs": runs,
+    }
+
+
+# ---------------------------------------------------------------- globe
+def fetch_grid(lats, lons, tag, sd, ed):
+    """Fetch one regular grid, batched so URLs stay short. Returns list of location responses in lat-outer, lon-inner order."""
+    pts = [(la, lo) for la in lats for lo in lons]
+    out = []
+    for b in range(0, len(pts), GLOBE_BATCH):
+        chunk = pts[b:b + GLOBE_BATCH]
+        J = get(API, f"{tag}:{b // GLOBE_BATCH}", dict(
+            latitude=",".join(str(la) for la, lo in chunk),
+            longitude=",".join(str(lo) for la, lo in chunk),
+            hourly=G_VARS, models=G_MODEL, timezone="Europe/Zurich", start_date=sd, end_date=ed,
+            wind_speed_unit="kmh", cell_selection="nearest"))
+        if not J or len(J) < len(chunk):
+            return None
+        out.extend(J)
+    return out
+
+
+def grid_frames(J, lats, lons, start_date):
+    npts = len(lats) * len(lons)
+    times = J[0]["hourly"]["time"]
+    idx_of = {t: i for i, t in enumerate(times)}
+
+    def val(pi, key, i):
+        h = J[pi]["hourly"]
+        arr = h.get(key)
+        if arr is None or i is None or i >= len(arr) or arr[i] is None:
+            return None
+        return arr[i]
+
+    frames = []
+    for k in range(21):
+        t = dt.datetime.combine(start_date, dt.time(0)) + dt.timedelta(hours=6 * k)
+        i = idx_of.get(t.strftime("%Y-%m-%dT%H:%M"))
+        fr = {"t": t.replace(tzinfo=TZ).isoformat(timespec="minutes"),
+              "label": t.strftime("%a ") + str(t.day) + t.strftime(" %b %H:%M")}
+        t850, u850, v850, z500, u500, v500, msl, p6, s6 = ([] for _ in range(9))
+        for pi in range(npts):
+            tt = val(pi, "temperature_850hPa", i)
+            ws = val(pi, "wind_speed_850hPa", i)
+            wd = val(pi, "wind_direction_850hPa", i)
+            t850.append(None if tt is None else round(tt, 1))
+            if ws is None or wd is None:
+                u850.append(None); v850.append(None)
+            else:
+                u850.append(round(-ws * math.sin(math.radians(wd)), 1)); v850.append(round(-ws * math.cos(math.radians(wd)), 1))
+            z = val(pi, "geopotential_height_500hPa", i)
+            z500.append(None if z is None else round(z / 10.0, 1))  # dam
+            ws = val(pi, "wind_speed_500hPa", i)
+            wd = val(pi, "wind_direction_500hPa", i)
+            if ws is None or wd is None:
+                u500.append(None); v500.append(None)
+            else:
+                u500.append(round(-ws * math.sin(math.radians(wd)), 1)); v500.append(round(-ws * math.cos(math.radians(wd)), 1))
+            pr = val(pi, "pressure_msl", i)
+            msl.append(None if pr is None else round(pr, 1))
+            ps, ss, cnt = 0.0, 0.0, 0
+            if i is not None:
+                for j in range(max(0, i - 5), i + 1):
+                    a = val(pi, "precipitation", j)
+                    sn = val(pi, "snowfall", j)
+                    if a is not None:
+                        ps += a; cnt += 1
+                    if sn is not None:
+                        ss += sn
+            p6.append(round(ps, 1) if cnt else None)
+            s6.append(round(ss, 1) if cnt else None)
+        fr.update({"t850": t850, "u850": u850, "v850": v850, "z500": z500, "u500": u500, "v500": v500,
+                   "mslp": msl, "p6": p6, "s6": s6})
+        frames.append(fr)
+    return frames
+
+
+def coverage(frames, keys=("t850", "z500", "mslp", "p6", "u850", "s6")):
+    return {k: sum(1 for fr in frames for v in fr[k] if v is not None) for k in keys}
+
+
+def build_globe(JF, JC, start_date, now_local, run):
+    if not JF or len(JF) < len(G_LATS) * len(G_LONS):
+        return None
+    if not JC or len(JC) < len(C_LATS) * len(C_LONS):
+        return None
+    fine = grid_frames(JF, G_LATS, G_LONS, start_date)
+    coarse = grid_frames(JC, C_LATS, C_LONS, start_date)
+    # merge time labels into fine frames, coarse arrays alongside
+    frames = []
+    for a, b in zip(fine, coarse):
+        fr = dict(a)
+        for k in ("t850", "u850", "v850", "z500", "u500", "v500", "mslp", "p6", "s6"):
+            fr["c_" + k] = b[k]
+        frames.append(fr)
+    nf = len(G_LATS) * len(G_LONS)
+    nc = len(C_LATS) * len(C_LONS)
+    return {
+        "model": LAB[G_MODEL], "model_id": G_MODEL, "model_run": run,
+        "generated_at": now_local.isoformat(timespec="minutes"),
+        "grid": {"lats": G_LATS, "lons": G_LONS, "nlat": len(G_LATS), "nlon": len(G_LONS),
+                  "step_deg": 4, "order": "lat outer, lon inner", "points": nf},
+        "coarse": {"lats": C_LATS, "lons": C_LONS, "nlat": len(C_LATS), "nlon": len(C_LONS),
+                    "step_deg": 30, "periodic_lon": True, "prefix": "c_", "points": nc,
+                    "note": "global background; arrays stored in each frame as c_<field>"},
+        "units": {"t850": "degC", "u850": "km/h eastward", "v850": "km/h northward", "z500": "dam", "mslp": "hPa",
+                  "p6": "mm per 6 h", "s6": "cm per 6 h"},
+        "frames": frames,
+        "coverage_non_null": coverage(fine),
+        "coverage_total": len(fine) * nf,
+        "coarse_coverage_non_null": coverage(coarse),
+        "coarse_coverage_total": len(coarse) * nc,
+        "pins": [{"id": l["id"], "name": l["short"], "lat": l["lat"], "lon": l["lon"]} for l in LOCATIONS],
+    }
+
+
+def clean(o):
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [clean(v) for v in o]
+    if isinstance(o, (np.floating,)):
+        o = float(o)
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+        return None
+    return o
+
+
+def write_json(name, obj):
+    path = Path(DATA) / name
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w") as fh:
+        json.dump(clean(obj), fh, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
+    return os.path.getsize(path)
+
+
+def main():
+    t0 = time.time()
+    Path(DATA).mkdir(parents=True, exist_ok=True)
+    now_local = dt.datetime.now(TZ)
+    start_date = now_local.date()
+    end_date = start_date + dt.timedelta(days=5)
+    sd, ed = start_date.isoformat(), end_date.isoformat()
+
+    # flat list of points across locations
+    flat = [(loc, p) for loc in LOCATIONS for p in loc["points"]]
+    lats = ",".join(str(p["lat"]) for _, p in flat)
+    lons = ",".join(str(p["lon"]) for _, p in flat)
+    elevs = ",".join(str(p["elev"]) for _, p in flat)
+
+    runs = {}
+    raw_by_loc = {loc["id"]: {} for loc in LOCATIONS}
+    for m in DET:
+        runs[LAB[m]] = meta(META_DET[m])
+        J = get(API, "det:" + m, dict(latitude=lats, longitude=lons, elevation=elevs, hourly=SURF, models=m,
+                                      timezone="Europe/Zurich", start_date=sd, end_date=ed, wind_speed_unit="kmh"))
+        if not J:
+            print("WARN deterministic model failed:", m, file=sys.stderr)
+            continue
+        off = 0
+        for loc in LOCATIONS:
+            n = len(loc["points"])
+            raw_by_loc[loc["id"]][m] = J[off:off + n]
+            off += n
+
+    # ensemble: anchor points only
+    anchors = [loc["points"][loc["anchor"]] for loc in LOCATIONS]
+    E = get(ENS_API, "ens:icon_d2", dict(latitude=",".join(str(p["lat"]) for p in anchors),
+                                        longitude=",".join(str(p["lon"]) for p in anchors),
+                                        elevation=",".join(str(p["elev"]) for p in anchors),
+                                        hourly="temperature_2m,snowfall,precipitation", models="icon_d2",
+                                        timezone="Europe/Zurich", start_date=sd, end_date=ed))
+    runs["ICON-D2-EPS"] = None
+    try:
+        r = requests.get("https://ensemble-api.open-meteo.com/data/dwd_icon_d2_eps/static/meta.json", headers=UA, timeout=30)
+        STATS["requests"] += 1
+        if r.status_code == 200:
+            j = r.json()
+            runs["ICON-D2-EPS"] = {k.replace("last_run_", "").replace("_time", ""): dt.datetime.fromtimestamp(j[k], dt.UTC).astimezone(TZ).isoformat(timespec="minutes")
+                                   for k in ("last_run_initialisation_time", "last_run_availability_time") if isinstance(j.get(k), int)}
+    except Exception:
+        pass
+
+    sizes = {}
+    ok_locs = []
+    for li, loc in enumerate(LOCATIONS):
+        if not raw_by_loc[loc["id"]]:
+            print("ERROR no deterministic data for", loc["id"], file=sys.stderr)
+            continue
+        ens = None
+        if E and len(E) > li:
+            ens = [E[li]] * len(loc["points"])
+        obj = build_location(loc, raw_by_loc[loc["id"]], ens, start_date, now_local, runs)
+        sizes[loc["id"] + ".json"] = write_json(loc["id"] + ".json", obj)
+        ok_locs.append(loc["id"])
+
+    # globe
+    JF = fetch_grid(G_LATS, G_LONS, "globe-fine:" + G_MODEL, sd, ed)
+    JC = fetch_grid(C_LATS, C_LONS, "globe-coarse:" + G_MODEL, sd, ed)
+    grun = meta(META_DET[G_MODEL])
+    globe = build_globe(JF, JC, start_date, now_local, grun)
+    if globe:
+        sizes["europe_globe.json"] = write_json("europe_globe.json", globe)
+    else:
+        print("ERROR globe grid failed; keeping previous europe_globe.json if any", file=sys.stderr)
+
+    manifest = {
+        "generated_at": now_local.isoformat(timespec="minutes"),
+        "start_date": sd, "end_date": (start_date + dt.timedelta(days=4)).isoformat(),
+        "locations": [{"id": l["id"], "name": l["name"], "file": l["id"] + ".json"} for l in LOCATIONS if l["id"] in ok_locs],
+        "globe": "europe_globe.json" if globe else None,
+        "model_runs": dict(runs, **{"ECMWF IFS 0.25": grun}),
+        "api": {"http_requests": STATS["requests"], "weighted_cost": round(STATS["cost"], 1),
+                "weighted_cost_4x_day": round(STATS["cost"] * 4, 1),
+                "generationtime_ms": round(STATS["generationtime_ms"], 1)},
+        "runtime_s": round(time.time() - t0, 1),
+        "health": STATS["health"],
+    }
+    sizes["manifest.json"] = write_json("manifest.json", manifest)
+    print(json.dumps({"sizes": sizes, "api": manifest["api"], "runtime_s": manifest["runtime_s"],
+                      "globe_coverage": globe["coverage_non_null"] if globe else None,
+                      "globe_total": globe["coverage_total"] if globe else None,
+                      "runs": manifest["model_runs"]}, indent=1, default=str))
+    if len(ok_locs) < len(LOCATIONS) or not globe:
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
