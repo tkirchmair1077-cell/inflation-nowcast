@@ -100,6 +100,25 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12.5px}
   .locpick{width:100%}
   .locpick select{flex:1}
 }
+
+.outlookrow{display:flex;gap:14px;align-items:flex-start}
+.outavatar{flex:0 0 auto;width:84px;height:84px;border-radius:22px;background:linear-gradient(160deg,#0b1426,#1e3a5f);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(186,214,255,.25)}
+.outavatar svg{display:block}
+.outcap{font-size:12px;color:var(--muted);margin-top:4px;text-align:center;max-width:92px}
+.horizon{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.horizon button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.horizon button[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:#fff}
+.xcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.xcard{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--soft)}
+.xcard .dl{font-weight:650;font-size:13px}
+.xcard .tt{font-size:15px;margin-top:2px}
+.xcard .sm{font-size:12px;color:var(--muted)}
+.badge-ai{display:inline-block;background:#7c3aed;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700}
+.badge-ph{display:inline-block;background:#334155;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
+#extendedSec table{border-collapse:collapse;width:100%;font-size:12.5px}
+#extendedSec th,#extendedSec td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right;white-space:nowrap}
+#extendedSec th:first-child,#extendedSec td:first-child{text-align:left}
+@media (max-width:520px){.outavatar{width:72px;height:72px;border-radius:18px}.outlookrow{gap:10px}}
 </style>
 </head>
 <body>
@@ -122,8 +141,23 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12.5px}
 
 <section id="outlook">
   <h2 id="outTitle">Outlook</h2>
-  <div id="lead" class="lead"></div>
+  <div class="outlookrow"><div><div class="outavatar" id="outavatar"></div><div class="outcap" id="outcap"></div></div><div id="lead" class="lead"></div></div>
   <div class="gt" id="gt"></div>
+</section>
+
+
+<div class="horizon" id="horizon" role="group" aria-label="Forecast horizon">
+  <button type="button" data-h="5" aria-pressed="true">5-Day (2h Alpine)</button>
+  <button type="button" data-h="7" aria-pressed="false">7-Day</button>
+  <button type="button" data-h="14" aria-pressed="false">14-Day (incl. AI)</button>
+</div>
+<section id="extendedSec" hidden>
+  <h2 id="extTitle">Extended forecast</h2>
+  <div class="note" id="extNote"></div>
+  <div class="xcards" id="extCards" style="margin-top:10px"></div>
+  <h3>AI vs physics models</h3>
+  <div class="scroll"><table id="extTable"></table></div>
+  <div class="note" id="extSpread" style="margin-top:8px"></div>
 </section>
 
 <div class="controls">
@@ -163,7 +197,7 @@ footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12.5px}
 
 <section class="globeSec" id="globeSec">
   <h2>Europe · 850 hPa globe forecast</h2>
-  <div class="note" id="globeSub">Animated 3D globe · drag to rotate · scroll or +/− to zoom · 6-hourly steps for 5 days</div>
+  <div class="note" id="globeSub">Animated 3D globe · drag to rotate · scroll or +/− to zoom · 3-hourly steps for 5 days</div>
   <div class="glayers" id="glayers" role="group" aria-label="Globe layers">
     <button type="button" data-l="t850" aria-pressed="true">850 hPa Temp + Wind</button>
     <button type="button" data-l="z500" aria-pressed="false">500 hPa Geopotential (Jet / Troughs)</button>
@@ -223,10 +257,12 @@ function avatar(sym, size){
   else if(sym==="rain") body = cloud("#94a3b8",0,-5,0.98) + drop(16,44) + drop(27,46) + drop(37,44) + drop(21,50);
   else if(sym==="rain_mix") body = cloud("#94a3b8",0,-5,0.98) + flake(16,44,3.2) + drop(27,45) + flake(37,44,3.2) + drop(21,50);
   else if(sym==="wind_snow") body = cloud("#64748b",-2,-7,0.9) + '<g stroke="#64748b" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M5 39 Q16 35 24 39 Q30 42 35 38"/><path d="M9 46 Q20 42 30 46 Q36 48 42 44"/></g>' + flake(40,36,2.8) + flake(15,50,2.6);
+  else if(sym==="storm") body = cloud("#475569",0,-6,0.98) + '<path d="M27 36 L20 47 H26 L23 54 L34 42 H28 L32 36 Z" fill="#facc15" stroke="#ca8a04" stroke-width="0.6"/>' + drop(14,46) + drop(38,46);
+  else if(sym==="windy") body = '<g stroke="#7dd3fc" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M6 20 Q18 14 28 20 Q34 24 40 18"/><path d="M8 30 Q22 24 34 30 Q40 34 46 28"/><path d="M6 40 Q16 36 26 40 Q32 43 38 39"/></g>';
   else body = cloud("#cbd5e1");
   return '<svg viewBox="0 0 52 54" width="'+s+'" height="'+s+'" aria-label="'+sym.replace('_',' ')+'" role="img">'+body+'</svg>';
 }
-const SYMNAME = {sun:"Sun",clear_night:"Clear night",partly_cloudy:"Partly cloudy",cloudy:"Cloudy",fog:"Fog / flat light",light_snow:"Light snow",heavy_snow:"Heavy snow",rain:"Rain",rain_mix:"Rain / snow mix",wind_snow:"Wind + snow"};
+const SYMNAME = {sun:"Sun",clear_night:"Clear night",partly_cloudy:"Partly cloudy",cloudy:"Cloudy",fog:"Fog / flat light",light_snow:"Light snow",heavy_snow:"Heavy snow",rain:"Rain",rain_mix:"Rain / snow mix",wind_snow:"Wind + snow",storm:"Storm",windy:"Windy / Föhn"};
 
 /* ---------------- forecast state ---------------- */
 const cache = {};
@@ -506,10 +542,147 @@ function renderCaveats(){
    '<li><b>Globe:</b> ECMWF IFS 0.25° on a 4° Europe grid (12–80° N, 56° W–68° E) blended into a 30° global background grid, so the shading covers the whole visible globe. Bilinearly smoothed for display. Large-scale pattern only, not a local forecast.</li>'+
    '</ul>';
 }
+
+let horizon = "5";
+function dominantSym(){
+  const arr = D.blocks[elev] || [];
+  const counts = {};
+  let gust = 0, snow=0, rain=0;
+  for(const b of arr){
+    const k = b.sym || "cloudy";
+    counts[k] = (counts[k]||0) + 1;
+    gust = Math.max(gust, b.g||0, b.rg||0);
+    snow += b.sn||0; rain += b.rn||0;
+  }
+  let best = "cloudy", n = -1;
+  for(const k of Object.keys(counts)){ if(counts[k] > n){ best = k; n = counts[k]; } }
+  if(gust >= 60 && (snow+rain) >= 2) best = "storm";
+  else if(gust >= 55 && snow < 1 && rain < 1 && best !== "heavy_snow") best = "windy";
+  return best;
+}
+function paintOutlookAvatar(){
+  if(!D || !elev) return;
+  const sym = dominantSym();
+  $("outavatar").innerHTML = avatar(sym, 68);
+  $("outcap").textContent = (SYMNAME[sym] || sym) + " · " + elevObj().short;
+}
+function wmoSym(code, snow, rain, wind){
+  snow = snow||0; rain = rain||0;
+  if(snow >= 0.3 && rain >= 0.3 && snow < rain*1.5 && rain < snow*1.5) return "rain_mix";
+  if(snow >= 0.3 && snow >= rain) return snow >= 8 ? "heavy_snow" : "light_snow";
+  if(rain >= 0.3 && rain > snow) return (code!==null && code!==undefined && Math.round(code)>=95) ? "storm" : "rain";
+  if(code===null || code===undefined){
+    if((snow||0) >= 1.5) return "heavy_snow";
+    if((snow||0) >= 0.3) return "light_snow";
+    if((rain||0) >= 0.3) return "rain";
+    return "partly_cloudy";
+  }
+  const c = Math.round(code);
+  if(c >= 95) return "storm";
+  if(c===68 || c===69 || c===83 || c===84) return "rain_mix";
+  if((c>=71 && c<=77) || c===85 || c===86) return (snow||0) >= 8 || c===75 || c===86 ? "heavy_snow" : "light_snow";
+  if((c>=51 && c<=67) || (c>=80 && c<=82)) return "rain";
+  if(c===45 || c===48) return "fog";
+  if(c===3) return "cloudy";
+  if(c===1 || c===2) return "partly_cloudy";
+  if(c===0) return "sun";
+  if((wind||0) >= 55) return "windy";
+  return "cloudy";
+}
+function blendDay(ev, di){
+  const ids = ["ecmwf_aifs025_single","ecmwf_ifs025","gfs_seamless","icon_global","gem_global"];
+  const keys = ["tmin","tmax","snow_cm","rain_mm","precip_mm","wind_kmh","gust_kmh","code","sun_h"];
+  const out = {};
+  for(const k of keys){
+    const vals = [];
+    for(const id of ids){
+      const m = ev.models[id];
+      if(!m || m[k][di]===null || m[k][di]===undefined) continue;
+      vals.push(m[k][di]);
+    }
+    out[k] = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+  }
+  return out;
+}
+function fmtOr(v, n, unit){
+  if(v===null || v===undefined) return "n/a";
+  return fmt(v, n) + (unit||"");
+}
+function renderExtended(){
+  const sec = $("extendedSec");
+  const short = horizon === "5";
+  sec.hidden = short;
+  ["timelineSec","chartsSec"].forEach(id=>{ const el=$(id); if(el) el.hidden = !short; });
+  const dailySec = $("daily") && $("daily").closest("section");
+  if(dailySec) dailySec.hidden = !short;
+  const ctl = document.querySelector(".controls");
+  if(ctl) ctl.hidden = !short;
+  document.querySelectorAll("#horizon button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.h===horizon));
+  if(short || !D.extended) return;
+  const X = D.extended;
+  const n = horizon === "7" ? 7 : 14;
+  const ev = X.elev[elev] || X.elev[D.default_elev];
+  $("extTitle").textContent = n + "-day outlook · " + D.name + " · " + elevObj().label;
+  $("extNote").textContent = "Daily values are the mean of the available models for this elevation. ECMWF AIFS is the AI model. ICON global covers about 7 days and GEM about 10 days. Freezing level: " + (ev.fl_source || "GFS") + ".";
+  let cards = "";
+  for(let di=0; di<n; di++){
+    const b = blendDay(ev, di);
+    const sym = wmoSym(b.code, b.snow_cm, b.rain_mm, b.wind_kmh);
+    const fl = (ev.fl_min && ev.fl_min[di]!==null) ? fmt(ev.fl_min[di],0) + "–" + fmt(ev.fl_max[di],0) + " m" : "n/a";
+    cards += '<div class="xcard"><div class="dl">' + X.days[di].label + (di>=7 ? ' <span class="badge-ai">AI range</span>' : '') + '</div>' +
+      '<div>' + avatar(sym, 42) + '</div>' +
+      '<div class="tt">' + fmtOr(b.tmin,0) + '…' + fmtOr(b.tmax,0) + ' °C</div>' +
+      '<div class="sm">Snow ' + fmtOr(b.snow_cm,1," cm") + ' · Rain ' + fmtOr(b.rain_mm,1," mm") + '</div>' +
+      '<div class="sm">Freezing level ' + fl + '</div>' +
+      '<div class="sm">Wind ' + fmtOr(b.wind_kmh,0," km/h") + (b.gust_kmh!==null ? ' · gust ' + fmt(b.gust_kmh,0) : '') + '</div>' +
+      '<div class="sm">' + (SYMNAME[sym]||sym) + '</div></div>';
+  }
+  $("extCards").innerHTML = cards;
+  const models = X.models.filter(m=>m.available);
+  let head = "<tr><th>Day</th>" + models.map(m=>'<th>' + m.label + (m.kind==="AI" ? ' <span class="badge-ai">AI</span>' : ' <span class="badge-ph">physics</span>') + '<br>min / max °C</th>').join("") + "<th>Snow cm<br>AIFS / IFS / GFS</th></tr>";
+  let body = "";
+  for(let di=0; di<n; di++){
+    body += "<tr><td>" + X.days[di].short + "</td>";
+    for(const m of models){
+      const md = ev.models[m.id];
+      const a = md ? md.tmin[di] : null, c = md ? md.tmax[di] : null;
+      body += "<td>" + (a===null||c===null ? "—" : fmt(a,0) + " / " + fmt(c,0)) + "</td>";
+    }
+    const snows = ["ecmwf_aifs025_single","ecmwf_ifs025","gfs_seamless"].map(id=>{
+      const md = ev.models[id];
+      const v = md ? md.snow_cm[di] : null;
+      return v===null || v===undefined ? "—" : fmt(v,1);
+    });
+    body += "<td>" + snows.join(" / ") + "</td></tr>";
+  }
+  $("extTable").innerHTML = head + body;
+  const sp = X.spread;
+  if(sp){
+    const bits = [];
+    for(let di=7; di<n; di++){
+      if(sp.tmax_p10[di]===null) continue;
+      bits.push(X.days[di].short + " max " + fmt(sp.tmax_p10[di],0) + "…" + fmt(sp.tmax_p90[di],0) + " °C");
+    }
+    const width = [];
+    for(let di=7; di<Math.min(n,14); di++){
+      if(sp.tmax_p10[di]!==null && sp.tmax_p90[di]!==null) width.push(sp.tmax_p90[di]-sp.tmax_p10[di]);
+    }
+    const avg = width.length ? width.reduce((a,b)=>a+b,0)/width.length : null;
+    const conf = avg===null ? "n/a" : avg <= 4 ? "higher" : avg <= 7 ? "medium" : "lower";
+    $("extSpread").textContent = "Confidence for days 8–" + n + ": " + conf + (avg===null ? "" : " (mean AIFS-ensemble p10–p90 width " + fmt(avg,1) + " °C)") + ". Spread from " + X.spread_model + " at " + X.spread_anchor + ". " + (bits.length ? "Daily max range: " + bits.join("; ") + "." : "");
+  } else {
+    $("extSpread").textContent = "Ensemble spread is not available for this run.";
+  }
+}
+
 function renderAll(){
+  paintOutlookAvatar(); renderExtended();
   renderControls(); renderTimeline(); renderChart1(); renderChart2(); renderChart3();
   $("chartTitle").textContent = (day==="all" ? "5-day" : (D.days.find(d=>d.dd===day)||{}).label) + " graphs, 2-hour resolution · selected elevation " + elevObj().label;
 }
+
+document.querySelectorAll("#horizon button").forEach(b=>b.addEventListener("click", ()=>{ horizon = b.dataset.h; renderExtended(); }));
+
 async function setLocation(id, push){
   try{
     D = await loadLoc(id);
@@ -645,15 +818,32 @@ const Globe = (()=>{
     const fine = bilinear(fr[key], G.grid.lats, G.grid.lons, lat, lon, false);
     const coarseArr = fr["c_" + key];
     const coarse = coarseArr ? bicubicCoarse(coarseArr, G.coarse.lats, G.coarse.lons, lat, lon) : null;
-    if(fine === null) return coarse;
-    if(coarse === null) return fine;
-    const lats = G.grid.lats, lons = G.grid.lons;
-    const d = Math.min(lat - lats[0], lats[lats.length-1] - lat, lon - lons[0], lons[lons.length-1] - lon);
-    const margin = 8;
-    if(d >= margin) return fine;
-    const w = Math.max(0, d) / margin;
-    const s = w*w*(3-2*w);
-    return fine * s + coarse * (1 - s);
+    let base;
+    if(fine === null) base = coarse;
+    else if(coarse === null) base = fine;
+    else {
+      const lats = G.grid.lats, lons = G.grid.lons;
+      const d = Math.min(lat - lats[0], lats[lats.length-1] - lat, lon - lons[0], lons[lons.length-1] - lon);
+      const margin = 8;
+      if(d >= margin) base = fine;
+      else {
+        const w = Math.max(0, d) / margin;
+        const sm = w*w*(3-2*w);
+        base = fine * sm + coarse * (1 - sm);
+      }
+    }
+    const coreArr = (G.core && fr["h_" + key]) ? fr["h_" + key] : null;
+    if(!coreArr || base === null) return base;
+    const clats = G.core.lats, clons = G.core.lons;
+    const dc = Math.min(lat - clats[0], clats[clats.length-1] - lat, lon - clons[0], clons[clons.length-1] - lon);
+    if(dc <= 0) return base;
+    const core = bilinear(coreArr, clats, clons, lat, lon, false);
+    if(core === null) return base;
+    const cm = 4;
+    if(dc >= cm) return core;
+    const w = dc / cm;
+    const sm = w*w*(3-2*w);
+    return core * sm + base * (1 - sm);
   }
   function frame(){ return G.frames[fi]; }
 
@@ -982,6 +1172,39 @@ const Globe = (()=>{
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
     }
   }
+  function drawBarbs(){
+    const fr = frame();
+    ctx.save();
+    const R = Math.min(Wd, Hd) * 0.46 * zoom;
+    ctx.beginPath(); ctx.arc(Wd/2, Hd/2, R, 0, Math.PI*2); ctx.clip();
+    const step = Wd < 600 ? 6 : 4;
+    for(let lat=32; lat<=64; lat+=step){
+      for(let lon=-16; lon<=36; lon+=step){
+        const u = gridSample(fr, "u850", lat, lon), v = gridSample(fr, "v850", lat, lon);
+        if(u===null || v===null) continue;
+        const [x,y,c] = project(lat, lon);
+        if(c < 0.18) continue;
+        const spd = Math.hypot(u, v);
+        if(spd < 4) continue;
+        const ang = Math.atan2(u, v); // direction wind blows toward, screen y down later
+        const len = 11 + Math.min(10, spd/8);
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.atan2(u, -v));
+        ctx.strokeStyle = "rgba(15,23,42,0.72)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(0, len*0.45); ctx.lineTo(0, -len*0.55); ctx.stroke();
+        const feathers = Math.min(4, Math.floor(spd / 20));
+        for(let k=0;k<feathers;k++){
+          const yy = -len*0.55 + k*3.2;
+          ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(5.5, yy - 2.2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
   function draw(){
     if(!G) return;
     drawSpace();
@@ -998,7 +1221,13 @@ const Globe = (()=>{
     ctx.restore();
     drawLand();
     const fr = frame();
-    if(layer==="t850"){ contourBlended("t850", 0, "rgba(255,255,255,0.95)", 2.2, true, ()=>"0 °C"); }
+    if(layer==="t850"){
+      for(const L of [-15,-10,-5,0,5,10]){
+        const major = L===0;
+        contourBlended("t850", L, major ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.55)", major ? 2.2 : 1.1, true, v => (v>0?"+":"") + v + "°");
+      }
+      drawBarbs();
+    }
     if(layer==="z500"){ for(let L=492; L<=612; L+=6){ contourBlended("z500", L, L%12===0 ? "rgba(15,23,42,0.85)" : "rgba(15,23,42,0.55)", L%12===0 ? 1.6 : 1.0, L%12===0, v=>String(v)); } }
     if(layer==="mslp"){ for(let L=940; L<=1060; L+=5){ contourBlended("mslp", L, "rgba(15,23,42,0.75)", 1.2, L%10===0, v=>String(v)); } drawHL(); }
     if(layer==="precip"){ contourBlended("t850", 0, "rgba(255,255,255,0.6)", 1.2, false, ()=>""); }
@@ -1139,7 +1368,7 @@ const Globe = (()=>{
     G.frames.forEach((f,i)=>{ if(i%4===0) ticks.push(f.label.replace(/ \d\d:\d\d$/, "")); });
     $("gticks").innerHTML = ticks.map(t=>"<span>"+t+"</span>").join("");
     const run = G.model_run && G.model_run.initialisation ? " · run " + G.model_run.initialisation.slice(0,16).replace("T"," ") : "";
-    $("globeSub").textContent = G.model + run + " · " + G.grid.step_deg + "° Europe grid (" + G.grid.nlat + " × " + G.grid.nlon + ") + global background · " + G.frames.length + " six-hourly steps · drag to rotate · scroll or +/− to zoom · ⌖ resets to Europe";
+    $("globeSub").textContent = G.model + run + " · " + G.grid.step_deg + "° Europe grid (" + G.grid.nlat + " × " + G.grid.nlon + ") + global background · " + G.frames.length + " " + (G.step_hours===3 ? "three-hourly" : "six-hourly") + " steps" + (G.core ? " · 2° Alps core" : "") + " · drag to rotate · scroll or +/− to zoom · ⌖ resets to Europe";
     // start at the frame closest to now, else 0
     let start = 0;
     const now = Date.now();
