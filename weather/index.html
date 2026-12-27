@@ -215,6 +215,26 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 .pvinterp li{margin:3px 0}
 .pvfoot{font-size:12px;color:var(--muted);margin-top:8px}
 
+/* Section 4 mobile fix (27.12.2026): HUD leaves the canvas overlay on narrow screens */
+@media (max-width: 640px){
+.gstage{display:flex;flex-direction:column}
+.gstage .ghud{position:static;order:-1;left:auto;top:auto;border-radius:0;border-width:0 0 1px 0;background:rgba(8,12,22,.85);padding:7px 10px;font-size:12px;line-height:1.35}
+.gstage .ghud b{font-size:13px}
+.gstage .gtools{top:auto;bottom:8px;right:8px;flex-direction:row;gap:5px}
+.gstage .gtools button{width:30px;height:30px;border-radius:9px;font-size:15px}
+}
+/* Section 4 static 850 hPa snapshot maps (Option B) */
+.gsnap{margin-top:16px;border:1px solid rgba(148,170,205,.22);border-radius:16px;padding:12px;background:rgba(255,255,255,.04)}
+.gsnap h3{margin:0 0 4px;font-size:15.5px;color:#f1f5fb}
+.gsnap .gsnote{font-size:12px;color:#9fb0c8;margin:0 0 8px}
+.gsnaptabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.gsnaptabs button{border:1px solid rgba(148,170,205,.28);background:rgba(255,255,255,.06);color:#dbe6f5;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.gsnaptabs button[aria-pressed="true"]{background:#e6edf8;color:#0b1220;border-color:#e6edf8;font-weight:600}
+.gsnap img{width:100%;height:auto;display:block;border-radius:12px;background:#fff}
+.gsnapcap{font-size:12.5px;color:#c6d3e6;margin:6px 0 0}
+.gsnaptext{font-size:13.5px;color:#e6edf8;margin:8px 0 0;line-height:1.45}
+.gsnapprov{font-size:12px;color:#9fb0c8;margin:8px 0 0;line-height:1.4}
+
 </style>
 </head>
 <body>
@@ -288,8 +308,8 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 <button type="button" data-l="mslp" aria-pressed="false">Bodendruck (MSLP)</button>
 </div>
 <div class="gstage" id="gstage">
-<canvas id="globe" width="1200" height="760" aria-label="3D-Wetterkugel Europa"></canvas>
 <div class="ghud" id="ghud"></div>
+<canvas id="globe" width="1200" height="760" aria-label="3D-Wetterkugel Europa"></canvas>
 <div class="gtools">
 <button type="button" id="zin" aria-label="Vergrößern">+</button>
 <button type="button" id="zout" aria-label="Verkleinern">−</button>
@@ -307,6 +327,17 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 </div>
 <div class="gticks" id="gticks"></div>
 <div class="note" style="margin-top:8px">Pins: Thalwil, Kufstein, Lech. Pin antippen wechselt den Ort oben. Windpartikel folgen dem 850-hPa-Wind (500-hPa-Wind auf der Geopotential-Ebene). Großräumiges Muster, keine Lokalprognose.</div>
+</div>
+<div class="gsnap" id="globeSnap">
+<h3>850 hPa Großwetterlage · hochauflösende Karten (+12 h / +48 h / +96 h)</h3>
+<p class="gsnote">Statische Momentaufnahmen (Snapshot-Karten) aus dem ECMWF-IFS-Lauf vom 27.12.2026, 00 UTC – getrennt von der interaktiven 3D-Weltkugel oben, die ihre Daten live im Browser lädt.</p>
+<div class="gsnaptabs" id="globeSnapTabs" role="group" aria-label="Zeitpunkt der Karte">
+<button type="button" data-g="12" aria-pressed="true">Heute 27.12.</button><button type="button" data-g="48" aria-pressed="false">+48 h Di 29.12.</button><button type="button" data-g="96" aria-pressed="false">+96 h Do 31.12.</button>
+</div>
+<img id="globeSnapImg" src="data/globe_12.png" width="1066" height="1118" alt="Weltkugel Heute, So 27.12. · gültig 13:00 MEZ: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck">
+<p class="gsnapcap" id="globeSnapCap">Heute, So 27.12. · gültig 13:00 MEZ</p>
+<p class="gsnaptext" id="globeSnapText">Heute Mittag (13 MEZ) liegt über Lech in 850 hPa −2,2 °C (V), bei hohem Bodendruck (1026 hPa) und einem Tiefdruckkomplex über dem Nordmeer/Skandinavien. Bis Dienstag (29.12., 01 MEZ) steigt die 850-hPa-Temperatur über Lech auf −0,3 °C und das 500-hPa-Geopotential auf 564,5 gpdam (V): mildere Höhenluft, Frostgrenze zeitweise über 2.000 m.</p>
+<p class="gsnapprov" id="globeSnapProv">Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 27.12.2026 00 UTC (Open Data, AWS-Spiegel); Karten erstellt 27.12.2026, ca. 17:19 MEZ. Der Lauf 12 UTC war um 17:15 MEZ noch nicht verfügbar. Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (27.12. 13 MEZ), +48 h (29.12. 01 MEZ) und +96 h (31.12. 01 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Die Einordnung ist Interpretation (U). Diese Karten werden nicht automatisch aktualisiert. Quelle: ECMWF, CC BY 4.0, bearbeitet.</p>
 </div>
 </section>
 
@@ -1532,15 +1563,17 @@ const Globe = (()=>{
       const [x,y,c] = project(pin.lat, pin.lon);
       if(c <= 0.05) continue;
       const on = pin.id === activePin;
-      ctx.beginPath(); ctx.arc(x, y, on ? 7 : 5.5, 0, Math.PI*2);
+      const mob = Wd < 480; // narrow phone canvas: larger pins/labels (drawing only)
+      const ps = mob ? 1.35 : 1, fs = mob ? 15 : 12, lh = mob ? 11.5 : 9;
+      ctx.beginPath(); ctx.arc(x, y, (on ? 7 : 5.5) * ps, 0, Math.PI*2);
       ctx.fillStyle = on ? "#fbbf24" : "#f8fafc"; ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = "#0b1220"; ctx.stroke();
-      ctx.font = (on ? "bold " : "") + "12px -apple-system, sans-serif";
+      ctx.lineWidth = mob ? 2.5 : 2; ctx.strokeStyle = "#0b1220"; ctx.stroke();
+      ctx.font = (on || mob ? "bold " : "") + fs + "px -apple-system, sans-serif";
       const tw = ctx.measureText(pin.name).width;
-      ctx.fillStyle = "rgba(8,12,22,.7)";
+      ctx.fillStyle = mob ? "rgba(8,12,22,.85)" : "rgba(8,12,22,.7)";
       ctx.beginPath();
-      const lx = x + (labelDx[pin.id]||0), ly = y + (labelDy[pin.id]||-16);
-      ctx.roundRect ? ctx.roundRect(lx - tw/2 - 5, ly - 9, tw + 10, 18, 6) : ctx.rect(lx - tw/2 - 5, ly - 9, tw + 10, 18);
+      const lx = x + (labelDx[pin.id]||0), ly = y + (labelDy[pin.id]||-16) * (mob ? 1.2 : 1);
+      ctx.roundRect ? ctx.roundRect(lx - tw/2 - 5, ly - lh, tw + 10, 2*lh, 6) : ctx.rect(lx - tw/2 - 5, ly - lh, tw + 10, 2*lh);
       ctx.fill();
       ctx.fillStyle = on ? "#fde68a" : "#f8fafc";
       ctx.fillText(pin.name, lx, ly);
@@ -2644,6 +2677,30 @@ window.addEventListener("scroll", () => {
   links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
 }, {passive: true});
 if(D && elev) renderKompakt();
+})();
+</script>
+
+<script>
+/* Section 4: static 850 hPa snapshot maps (+12 h / +48 h / +96 h), tab switch only. */
+(function(){
+"use strict";
+var S = {
+ "12": ["data/globe_12.png", "Heute, So 27.12. · gültig 13:00 MEZ", "Heute Mittag (13 MEZ) liegt über Lech in 850 hPa −2,2 °C (V), bei hohem Bodendruck (1026 hPa) und einem Tiefdruckkomplex über dem Nordmeer/Skandinavien. Bis Dienstag (29.12., 01 MEZ) steigt die 850-hPa-Temperatur über Lech auf −0,3 °C und das 500-hPa-Geopotential auf 564,5 gpdam (V): mildere Höhenluft, Frostgrenze zeitweise über 2.000 m."],
+ "48": ["data/globe_48.png", "Di 29.12. · gültig 01:00 MEZ", "Bis Dienstag (29.12., 01 MEZ) steigt die 850-hPa-Temperatur über Lech auf −0,3 °C und das 500-hPa-Geopotential auf 564,5 gpdam (V): mildere Höhenluft, Frostgrenze zeitweise über 2.000 m. Das kräftigste Tief (963 hPa) liegt weit im Nordosten über der Barentssee, das Azorenhoch bleibt bei etwa 1038 hPa."],
+ "96": ["data/globe_96.png", "Do 31.12. · gültig 01:00 MEZ", "Am 31.12. (01 MEZ) ist der Bodendruck über Lech auf 1005 hPa gefallen; ein Tief mit 976 hPa liegt über der Nordsee (V). Die 850-hPa-Temperatur über Lech beträgt zu diesem Zeitpunkt noch +2,2 °C, während es über Skandinavien bis −8 °C kalt ist; die Abkühlung in Lech folgt laut Höhenkarte erst im Tagesverlauf (Einordnung, U)."]
+};
+var tabs = document.getElementById("globeSnapTabs");
+if(!tabs) return;
+tabs.addEventListener("click", function(ev){
+  var b = ev.target.closest("button"); if(!b || !S[b.dataset.g]) return;
+  var k = b.dataset.g, d = S[k];
+  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  var img = document.getElementById("globeSnapImg");
+  img.src = d[0];
+  img.alt = "Weltkugel " + d[1] + ": Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck";
+  document.getElementById("globeSnapCap").textContent = d[1];
+  document.getElementById("globeSnapText").textContent = d[2];
+});
 })();
 </script>
 
