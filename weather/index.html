@@ -91,6 +91,8 @@ section{padding:22px 0 6px;scroll-margin-top:118px}
 .dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px;gap:8px;flex-wrap:wrap}
 .dayhead h3{margin:0;font-size:15px}
 .dayhead span{font-size:12.5px;color:var(--mut)}
+.dayhead .sund{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:baseline}
+.dayhead .sund .sunic{flex:0 0 auto;display:inline-block;vertical-align:-2px}
 .p4grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:760px){.p4grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
 .p4{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 10px 9px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:block;width:100%;min-width:0}
@@ -3025,6 +3027,24 @@ function detailHTML(a, w, dlabel, date){
   h += ' Neuschnee ist nicht die Schneehöhe.</p></div>';
   return h;
 }
+/* Sonnenstunden des Tages (aggregiert) neben Neuschnee/Regen in der Tageszeile der 4-h-Forecast-Kacheln.
+   Quelle: daily[].elev[Stufe].sun_h der Prognosedatei (Stunden). Fallback: Summe der 2-h-Blöcke des Tages (b.sun in Minuten) / 60.
+   Fehlt beides: „–“. */
+const SUN_DAY_SVG = '<svg class="sunic" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.4" y2="4.6"/></g><circle cx="12" cy="12" r="5" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.2"/></svg>';
+function daySunHours(date){
+  const dd = (D.daily || []).find(x => x.date === date);
+  const v = dd && dd.elev && dd.elev[elev] ? dd.elev[elev].sun_h : null;
+  if(ok(v)) return { h: Number(v), src: "daily" };
+  const mins = blocksOf().filter(b => b.date === date).map(b => b.sun);
+  const s = sum(mins);
+  if(ok(s)) return { h: s / 60, src: "blocks" };
+  return { h: null, src: null };
+}
+function sunDayHTML(date){
+  const r = daySunHours(date);
+  const tip = "Sonnenstunden (Tag)" + (r.src === "blocks" ? ", Summe der 2-h-Blöcke (d)" : r.src === "daily" ? ", Tageswert der Prognosedatei" : "");
+  return ' · <span class="sund" title="' + escK(tip) + '" aria-label="' + escK(tip + ": " + (ok(r.h) ? f1(r.h) + " Stunden" : "nicht verfügbar")) + '">' + SUN_DAY_SVG + '<span>' + (ok(r.h) ? f1(r.h) : "–") + ' h</span></span>';
+}
 function renderBoxes(){
   renderDayTabs();
   $("gsLine").innerHTML = gsNoteText();
@@ -3035,7 +3055,7 @@ function renderBoxes(){
   days.forEach(date => {
     const dayIdx = idxWhere(b => b.date === date);
     const dsn = sum(dayIdx.map(i => blocksOf()[i].sn)), drn = sum(dayIdx.map(i => blocksOf()[i].rn));
-    h += '<div class="dayblock"><div class="dayhead"><h3>'+dShort(date)+'</h3><span>Neuschnee '+f1(dsn)+' cm · Regen '+f1(drn)+' mm</span></div><div class="p4grid">';
+    h += '<div class="dayblock"><div class="dayhead"><h3>'+dShort(date)+'</h3><span>Neuschnee '+f1(dsn)+' cm · Regen '+f1(drn)+' mm'+sunDayHTML(date)+'</span></div><div class="p4grid">';
     dayWindows(date).forEach(w => {
       const a = aggIdx(winIdx(w));
       const key = date + "|" + w.label;
