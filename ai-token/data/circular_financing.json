@@ -1,10 +1,10 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-28T05:50:00+01:00",
+ "as_of": "2026-12-28T07:33:00+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
   "text": "The overall tier remains Elevated (since 20 Nov); Critical is not confirmed, and no new Watch-or-higher signal has appeared since the 25 Dec scan. US markets were closed for Christmas and the weekend, so the latest US closes and public CDS-tape prints are unchanged (latest 5y DTCC prints via irates.today: CoreWeave 1,103.8bp on 22 Dec, Oracle 391.5bp on 4 Dec; V). A press report noted recent highs in hyperscaler and neocloud CDS before slight year-end tightening (U; unattributed press levels omitted). The reported pause of SoftBank's SB Energy IPO, which a $1.5bn Nvidia share purchase and a planned $3.0bn credit facility depend on, still rests on a single press origin, and EDGAR shows no withdrawal filing (V). Singapore charged former Nvidia customer Megaspeed on 28 Dec over 576 servers worth about $161.84m with no disclosed Nvidia financing exposure (V), and President Trump said on 27 Dec he will allow the Export Controls Modernization Act to become law without his signature (V; effective 2 Jan 2027, d); both are context items, not financing-stress signals.",
-  "as_of": "2026-12-28T05:50:00+01:00"
+  "as_of": "2026-12-28T07:33:00+01:00"
  },
  "status": {
   "current_user_alert": "AM 25 Dec: new provisional Watch at SoftBank / SB Energy. SoftBank has reportedly paused the SB Energy IPO (U, one press origin). The S-1/A of 19 Nov ties a $1.5bn Nvidia share purchase and a planned $3.0bn credit facility to the IPO (V). Nvidia's guarantees for OpenAI-linked leases at the Ohio site are capped at $105.0bn (V). Overall tier remains Elevated (since 20 Nov); Critical not confirmed. Independent source check completed 25 Dec 05:52 CET.",
@@ -294,6 +294,29 @@
    ]
   },
   {
+   "id": "carmenli-gpu-rental-regulatory-turning-point-2026-12-28",
+   "tone": "neutral",
+   "event_time": "2026-12-28T00:13:00+01:00",
+   "as_of": "2026-12-28",
+   "node": "GPU rental / neoclouds (qualitative)",
+   "title": "Mon 28 Dec 00:13 Zurich: Carmen Li (CEO, Silicon Data) flags Q1 2027 as a possible regulatory turning point for global GPU rental markets. She points to US export-control legislation and BIS rules on remote access to GPUs, including possible coverage of US-based GPUs, with deadlines from January to early March. She expects possible shifts in how GPU capacity is allocated, prices diverging by region, and a regulatory risk premium in GPU rental forward contracts. Post V; the legislative and BIS dates are her claims and were not checked against primary sources here (U). Qualitative context only, not a Watch.",
+   "relationship": "Demand/utilisation channel (GPU rental pricing): export-control and remote-access rules could change where GPU capacity is allocated and how rental forwards are priced, which matters for neocloud revenue and the collateral value of GPUs backing their debt.",
+   "figures": [
+    {
+     "label": "Nature of the signal",
+     "value": "Opinion that Q1 2027 could be a regulatory turning point for GPU rental markets",
+     "unit": "",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "X post by @carmenli, 28 Dec 2026 00:13 Zurich",
+     "url": "https://x.com/carmenli/status/2137325925968535839"
+    }
+   ]
+  },
+  {
    "id": "export-controls-act-law-without-signature-2026-12-27",
    "tone": "negative",
    "event_time": "2026-12-27T22:26:00+01:00",
@@ -362,6 +385,52 @@
     {
      "title": "irates.today DTCC public CDS tape: Oracle",
      "url": "https://irates.today/name/oracle.html"
+    }
+   ]
+  },
+  {
+   "id": "carmenli-memory-price-indices-split-2026-12-26",
+   "tone": "neutral",
+   "event_time": "2026-12-26T20:51:00+01:00",
+   "as_of": "2026-12-26",
+   "node": "AI hardware supply chain / memory (qualitative)",
+   "title": "Sat 26 Dec 20:51 Zurich: Carmen Li (CEO, Silicon Data) points to a split in Silicon Data's memory price indices over six months: GDDR6 is at a six-month high, while DDR5 rose but stays below its November peak. She notes that GDDR and HBM supply is concentrated in Samsung, SK hynix and Micron. Post V; the index direction is as she stated it (U). Qualitative context only, not a Watch.",
+   "relationship": "Supply/cost channel (AI hardware inputs): memory prices and supplier concentration affect the cost and pace of GPU and data-centre build-outs financed in the circular loop.",
+   "figures": [
+    {
+     "label": "Nature of the signal",
+     "value": "GDDR6 at a six-month high; DDR5 up but below its November peak (direction as stated)",
+     "unit": "",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "X post by @carmenli, 26 Dec 2026 20:51 Zurich",
+     "url": "https://x.com/carmenli/status/2136912832331485497"
+    }
+   ]
+  },
+  {
+   "id": "carmenli-agentic-ai-cpu-rental-demand-2026-12-25",
+   "tone": "neutral",
+   "event_time": "2026-12-25T18:44:00+01:00",
+   "as_of": "2026-12-25",
+   "node": "AI compute demand / CPU rental (qualitative)",
+   "title": "Fri 25 Dec 18:44 Zurich: Carmen Li (CEO, Silicon Data) argues that agentic AI shifts demand towards CPUs (orchestration, browser automation, code execution, API calls), so AI workloads can run on neocloud GPUs and still use a lot of hyperscaler CPU. She says Silicon Data's AI host CPU rental indices (on-demand and spot) rose this year and ended 2026 at their highs. Post V; the direction of the index is as she stated it (U). Qualitative context only, not a Watch.",
+   "relationship": "Demand/utilisation channel: agentic workloads may spread compute demand from GPU rental at neoclouds to CPU capacity at hyperscalers, relevant to how end-user AI demand supports compute commitments.",
+   "figures": [
+    {
+     "label": "Nature of the signal",
+     "value": "Opinion that agentic AI shifts demand towards CPUs; CPU rental indices said to have ended 2026 at highs",
+     "unit": "",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "X post by @carmenli, 25 Dec 2026 18:44 Zurich",
+     "url": "https://x.com/carmenli/status/2136518464990798182"
     }
    ]
   },
@@ -8676,6 +8745,7 @@
   }
  ],
  "caveats": [
+  "28 Dec pre-08:00 fix: three qualitative Silicon Data items added from its public alerts file (28 Dec 00:13, 26 Dec 20:51 and 25 Dec 18:44 Zurich); context only, no tier change. Post texts V; the regulatory dates and index directions are as stated by the author (U). Licensed index figures and percentages are not shown.",
   "25 Dec AM independent source check (completed 05:52 CET; tier remains Elevated, Critical not confirmed). The SB Energy IPO pause is U: every version found traces back to one press origin, the original was not readable, and no company statement or second independently sourced report was found. S-1/A figures are V as company disclosure; its exhibits, including the Nvidia share agreements, were not read. The operating status of SB Energy's Austin-area site after 19 Nov was not established. The federal permit notice describes two buildings against 17 leases in the S-1/A, so it may cover only part of the campus. No current public SoftBank 5y CDS level was found. The SoftBank share price is intraday, not a close.",
   "24 Dec PM independent source check (completed 24 Dec 16:33 CET; tier remains Elevated, Critical not confirmed). Megaspeed: the 28 Dec court date and the inspector appointment are V from Singapore primary sources; the number of charges is U, from press citing the same court records, which counts as one origin. The Reuters original was not readable; a Reuters copy on Kyodo News was read instead. No police or Attorney-General's Chambers statement on the charges was found. CDS: press-reported 23 Dec moves are U with a single origin, and no public 5y level was found for that day. No new filing on EDGAR for the ten SEC registrants checked at 16:31 CET (V). OpenAI and SoftBank are not covered by that check. Moody's, Fitch and S&P rating pages could not be read, so new rating actions are only covered through news. US share prices are intraday: the session closes early at 19:00 CET.",
   "24 Dec AM independent source check (completed 24 Dec 05:54 CET; tier remains Elevated, Critical not confirmed). OpenAI compute figures ($90bn+ for 2027, $120-160bn for 2028, $750bn through 2030) are U: one paywalled original, not read, known only through relays. CNBC's 'nearly 90%' OpenAI share of Nvidia's guarantees is U; $105.0bn / $118.0bn = 89.0% (d) is a plausible basis that CNBC does not confirm. Whether the Ohio financing terms are still open rests on unnamed people cited by CNBC (U). S. 6088: presented to the President 21 Dec (V); the GovInfo record was last updated 23 Dec 10:06 CET and may lag. This supersedes the 23 Dec note that no presentation was recorded. No Moody's or Fitch action on Nvidia since 23 Dec was found (not confirmed absent). No new 8-K, 6-K, 10-Q or 10-K for Nvidia, Oracle, Broadcom, CoreWeave, Nebius, Anthropic, Microsoft, Amazon, Alphabet or AMD since 23 Dec 16:33 CET (V, EDGAR). The public CDS tape is thin: single prints are not marks.",
