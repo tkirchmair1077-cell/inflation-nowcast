@@ -1071,6 +1071,125 @@ def refresh_ch_warnings(now_local=None):
         return None
 
 
+
+# ---- Local station fallback (Stationsabgleich 28.12.2026) ----------------------------------
+# Writes data/stations_local.json: latest open station observations used by index.html when the
+# live browser fetch (GeoSphere TAWES / MeteoSwiss VQHA80) fails. Never raises.
+LOCAL_TAWES_URL = "https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min"
+LOCAL_SMN_URL = "https://data.geo.admin.ch/ch.meteoschweiz.messwerte-aktuell/VQHA80.csv"
+LOCAL_TAWES_ELEV = {"11308": 1478.0, "11306": 1244.0, "11307": 1221.0, "11110": 2079.0, "11124": 2805.0,
+                    "11130": 490.0, "11135": 1794.0, "8989044": 1667.0}
+LOCAL_TAWES_IDS = {
+    "lech": ["11308", "11306", "11307", "11110", "11124"],
+    "kufstein": ["11130", "11135", "8989044"],
+}
+LOCAL_TAWES_NAMES = {
+    "11308": "Warth", "11306": "Schröcken", "11307": "Langen am Arlberg", "11110": "Galzig", "11124": "Valluga",
+    "11130": "Kufstein", "11135": "Hahnenkamm/Ehrenbachhöhe", "8989044": "Hahnenkamm/Sonnenrast",
+}
+LOCAL_SMN_IDS = ["WAE", "CHZ", "REH", "SMA", "KLO", "UEB", "LAE"]
+LOCAL_SMN_NAMES = {
+    "WAE": ("Wädenswil", 485.0), "CHZ": ("Cham", 443.0), "REH": ("Zürich / Affoltern", 444.0),
+    "SMA": ("Zürich / Fluntern", 604.0), "KLO": ("Zürich / Kloten", 426.0), "UEB": ("Uetliberg", 854.0),
+    "LAE": ("Lägern", 845.0),
+}
+
+
+def _loc_num(v):
+    try:
+        if v is None or v == "-" or v == "":
+            return None
+        x = float(v)
+        return None if math.isnan(x) else x
+    except Exception:
+        return None
+
+
+def _loc_latest(ts, arr):
+    if not isinstance(arr, list):
+        return None, None
+    for i in range(len(arr) - 1, -1, -1):
+        if arr[i] is not None:
+            return arr[i], (ts[i] if i < len(ts) else None)
+    return None, None
+
+
+def refresh_local_stations(now_local=None):
+    """Write data/stations_local.json from GeoSphere TAWES and MeteoSwiss open data. Never raises."""
+    now_local = now_local or dt.datetime.now(TZ)
+    out = {"generated_at": now_local.isoformat(timespec="minutes"), "sources": {}, "stations": {"lech": [], "kufstein": [], "thalwil": []}}
+    errors = []
+    try:
+        ids = sorted({s for v in LOCAL_TAWES_IDS.values() for s in v})
+        r = requests.get(LOCAL_TAWES_URL, params={"parameters": "TL,TP,RF,RR,SCHNEE", "station_ids": ",".join(ids)}, headers=UA, timeout=40)
+        r.raise_for_status()
+        j = r.json()
+        ts = j.get("timestamps") or []
+        by_id = {}
+        for ft in j.get("features") or []:
+            p = ft.get("properties") or {}
+            sid = str(p.get("station"))
+            P = p.get("parameters") or {}
+            row = {"id": sid, "name": LOCAL_TAWES_NAMES.get(sid, sid), "source": "GeoSphere TAWES", "elev": LOCAL_TAWES_ELEV.get(sid)}
+            t_time = None
+            for key, dst in (("TL", "t"), ("TP", "td"), ("RF", "rh"), ("RR", "rr"), ("SCHNEE", "snow_depth")):
+                v, tt = _loc_latest(ts, (P.get(key) or {}).get("data"))
+                row[dst] = _loc_num(v)
+                if key == "TL":
+                    t_time = tt
+            row["time"] = t_time or (ts[-1] if ts else None)
+            by_id[sid] = row
+        for loc, lst in LOCAL_TAWES_IDS.items():
+            out["stations"][loc] = [by_id[s] for s in lst if s in by_id]
+        out["sources"]["geosphere_tawes"] = {"url": LOCAL_TAWES_URL, "ok": True}
+    except Exception as e:
+        errors.append("GeoSphere TAWES: " + str(e)[:160])
+        out["sources"]["geosphere_tawes"] = {"url": LOCAL_TAWES_URL, "ok": False}
+    try:
+        r = requests.get(LOCAL_SMN_URL, headers=UA, timeout=40)
+        r.raise_for_status()
+        text = r.content.decode("latin-1")
+        lines = [ln for ln in text.splitlines() if ln.strip()]
+        head = lines[0].split(";")
+        ix = {k: i for i, k in enumerate(head)}
+        rows = []
+        for ln in lines[1:]:
+            c = ln.split(";")
+            sid = c[0].strip()
+            if sid not in LOCAL_SMN_IDS:
+                continue
+            def col(k):
+                i = ix.get(k)
+                return _loc_num(c[i]) if i is not None and i < len(c) else None
+            stamp = c[ix["Date"]].strip() if "Date" in ix and ix["Date"] < len(c) else ""
+            iso = None
+            if len(stamp) == 12:
+                iso = f"{stamp[0:4]}-{stamp[4:6]}-{stamp[6:8]}T{stamp[8:10]}:{stamp[10:12]}:00+00:00"  # MeteoSwiss stamps are UTC
+            t = col("tre200s0")
+            rh = col("ure200s0")
+            td = col("tde200s0")
+            if t is None and col("ta1tows0") is not None:  # tower-only stations
+                t, rh, td = col("ta1tows0"), col("uretows0"), col("tdetows0")
+            nm, elev = LOCAL_SMN_NAMES.get(sid, (sid, None))
+            rows.append({"id": sid, "name": nm, "source": "MeteoSwiss SwissMetNet", "elev": elev, "time": iso,
+                         "t": t, "td": td, "rh": rh, "rr": col("rre150z0"), "snow_depth": None})
+        out["stations"]["thalwil"] = rows
+        out["sources"]["meteoswiss"] = {"url": LOCAL_SMN_URL, "ok": True}
+    except Exception as e:
+        errors.append("MeteoSwiss: " + str(e)[:160])
+        out["sources"]["meteoswiss"] = {"url": LOCAL_SMN_URL, "ok": False}
+    if errors:
+        out["errors"] = errors
+    try:
+        if not any(out["stations"].values()):
+            print("WARN stations_local.json: no station data, keeping previous file if any", errors, file=sys.stderr)
+            return
+        size = write_json("stations_local.json", out)
+        print(json.dumps({"stations_local.json": size, "counts": {k: len(v) for k, v in out["stations"].items()}, "errors": errors}, ensure_ascii=False))
+    except Exception as e:
+        print("WARN stations_local.json not written:", e, file=sys.stderr)
+
+
 def main():
     t0 = time.time()
     Path(DATA).mkdir(parents=True, exist_ok=True)
@@ -1163,6 +1282,10 @@ def main():
         refresh_ch_warnings(now_local)
     except Exception as e:
         print("WARN Swiss warnings refresh failed:", e, file=sys.stderr)
+    try:
+        refresh_local_stations(now_local)
+    except Exception as e:
+        print("WARN local stations refresh failed:", e, file=sys.stderr)
     print(json.dumps({"sizes": sizes, "api": manifest["api"], "runtime_s": manifest["runtime_s"],
                       "globe_coverage": globe["coverage_non_null"] if globe else None,
                       "globe_total": globe["coverage_total"] if globe else None,
