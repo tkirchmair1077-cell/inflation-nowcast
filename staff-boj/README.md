@@ -6,9 +6,9 @@ Publish set for GitHub Pages (`inflation-nowcast/`).
 - `data/desk.json` — figures and text from the desk's saved note. Do not invent numbers.
 - `README.md` — this file.
 
-**As of:** 24 Dec 2026 for SPPI November 2026 (preliminary, released 24 Dec 2026); other series as of 22 Dec 2026 (update of the refresh of 21 Dec 2026, on the refresh of 15 Dec 2026 on the refresh of 11 Dec and the first run of 1 Nov 2026)
-**Commentary:** 24 Dec 2026 (Governor Ueda's Keidanren speech of 24 Dec 2026 and SPPI November 2026 added; October-minutes comment of 23 Dec 2026 kept; January call unchanged)
-**Source:** BoJ Staff Desk update of 24 Dec 2026; official outturns from the Statistics Bureau of Japan, Cabinet Office (ESRI), MHLW and the Bank of Japan.
+**As of:** 25 Dec 2026 for Tokyo ku-area CPI December 2026 (preliminary, released 25 Dec 2026); commentary updated 28 Dec 2026 for the BoJ Summary of Opinions at the 17–18 Dec 2026 meeting (released 28 Dec 2026); 24 Dec 2026 for SPPI November 2026 (preliminary, released 24 Dec 2026); other series as of 22 Dec 2026 (update of the refresh of 21 Dec 2026, on the refresh of 15 Dec 2026 on the refresh of 11 Dec and the first run of 1 Nov 2026)
+**Commentary:** 28 Dec 2026 (BoJ Summary of Opinions at the 17–18 Dec 2026 meeting, released 28 Dec 2026, added; Tokyo ku-area CPI December 2026 kept; Governor Ueda's Keidanren speech of 24 Dec 2026 and SPPI November 2026 kept; October-minutes comment of 23 Dec 2026 kept; January call probabilities unchanged)
+**Source:** BoJ Staff Desk update of 28 Dec 2026; official outturns from the Statistics Bureau of Japan, Cabinet Office (ESRI), MHLW and the Bank of Japan.
 
 Language: English.
 
