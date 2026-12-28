@@ -184,6 +184,48 @@ tr.sfs-row-in td{background:#faf8ff}
 .sfs-val{display:contents}
 @media (max-width:640px){.sfs-val{display:block;flex:1 1 auto;text-align:right;min-width:0}.sfs-val .sfs-sub{display:block}}
 </style>
+<style>
+/* How to read this GEX page (explainer, 28 Dec 2026) */
+.gx-guide{margin:18px 0 0;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.gx-guide>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;font-weight:650;font-size:14.5px;color:var(--text);border-radius:14px}
+.gx-guide>summary::-webkit-details-marker{display:none}
+.gx-guide>summary::before{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .15s;margin:0 2px}
+.gx-guide[open]>summary::before{transform:rotate(45deg)}
+.gx-guide>summary:hover{background:var(--surface-2)}
+.gx-guide>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gx-guide .gx-sum-hint{font-weight:450;font-size:12px;color:var(--text-3)}
+.gx-guide .gx-body{padding:2px 18px 18px}
+.gx-intro{margin:4px 0 12px;font-size:13px;color:var(--text-2)}
+.gx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gx-card{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);padding:14px 16px}
+.gx-card h3{margin:0 0 8px;font-size:14px;font-weight:650;display:flex;align-items:baseline;gap:8px}
+.gx-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--navy);color:var(--navy-ink);font-size:12px;font-weight:700}
+.gx-card p{margin:6px 0;font-size:13px;line-height:1.55}
+.gx-card ul,.gx-card ol{margin:6px 0 4px;padding-left:20px}
+.gx-card li{margin:0 0 6px;font-size:13px;line-height:1.5}
+.gx-note{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--amber);background:var(--amber-bg);border-radius:6px;font-size:12.5px;line-height:1.5}
+.gx-foot{margin:12px 0 0;font-size:12.5px;color:var(--text-2)}
+.gx-mini{display:block;width:100%;max-width:460px;height:auto;margin:2px 0 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.gx-mini text{font-family:var(--font);font-size:11px;fill:var(--text-2)}
+.gx-mini text.gx-b{font-weight:700}
+.gx-mini .gx-call{fill:var(--green)}
+.gx-mini .gx-put{fill:var(--red)}
+.gx-mini text.gx-call-t{fill:var(--green);font-weight:700}
+.gx-mini text.gx-put-t{fill:var(--red);font-weight:700}
+.gx-mini text.gx-spot-t{fill:var(--accent);font-weight:700}
+.gx-mini .gx-spot{stroke:var(--accent)}
+.gx-mini .gx-axis{stroke:var(--border-strong)}
+.gx-mini .gx-grid-l{stroke:var(--grid)}
+.gx-mini .gx-flip{stroke:var(--amber)}
+.gx-mini text.gx-flip-t{fill:var(--amber);font-weight:700}
+.gx-mini .gx-arrow-g{stroke:var(--green);fill:var(--green)}
+.gx-mini .gx-arrow-r{stroke:var(--red);fill:var(--red)}
+.gx-mini .gx-path{stroke:var(--text-3);fill:none}
+.gx-mini .gx-band{fill:var(--green-bg)}
+.gx-mini .gx-band-r{fill:var(--red-bg)}
+@media (max-width:900px){.gx-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.gx-guide>summary{padding:11px 14px}.gx-guide .gx-body{padding:2px 12px 14px}.gx-card{padding:12px 12px}.gx-guide .gx-sum-hint{flex-basis:100%;padding-left:22px}}
+</style>
 </head>
 <body>
 <nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a><a href="/inflation-nowcast/spx-gex/" class="active" aria-current="page">SPX GEX</a><a href="/inflation-nowcast/fx-1m/">FX 1M Setup</a><a href="/inflation-nowcast/regimes/">Regimes</a></nav>
@@ -224,6 +266,116 @@ tr.sfs-row-in td{background:#faf8ff}
 </table></div>
     <p class="legend-d">Levels (d) derived from the public option chain (naive OI dealer-sign). Trigger lines are rule-of-thumb readings of those levels — Opinion, not a recommendation.</p>
   </div>
+
+  <!-- gex-explainer:start -->
+  <details class="gx-guide" id="how-to-read-gex">
+    <summary><span>How to read this GEX page</span><span class="gx-sum-hint">Four short cards: the bars, the walls and the flip, the gamma regime, and a pre-trade checklist · open / close</span></summary>
+    <div class="gx-body">
+      <p class="gx-intro">Gamma exposure (GEX) estimates how much dealers would have to trade to stay hedged when the index moves by 1%. Read as a map of where hedging flows are likely to lean against price or push with it. Schematic diagrams below; the live levels are in the sections of this page.</p>
+      <div class="gx-grid">
+
+        <div class="gx-card" id="gx-bars">
+          <h3><span class="gx-num">1</span>Reading the bars and the spot line</h3>
+          <svg class="gx-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" role="img" aria-label="Schematic GEX by strike: green call gamma bars above zero, red put gamma bars below zero, dashed spot line">
+            <line class="gx-grid-l" x1="36" x2="404" y1="40" y2="40"/>
+            <line class="gx-grid-l" x1="36" x2="404" y1="140" y2="140"/>
+            <line class="gx-axis" x1="36" x2="404" y1="90" y2="90"/>
+            <text x="32" y="44" text-anchor="end">+</text>
+            <text x="32" y="94" text-anchor="end">0</text>
+            <text x="32" y="144" text-anchor="end">−</text>
+            <rect class="gx-call" x="52" y="78" width="16" height="12"/>
+            <rect class="gx-put" x="52" y="90" width="16" height="8"/>
+            <rect class="gx-call" x="84" y="70" width="16" height="20"/>
+            <rect class="gx-put" x="84" y="90" width="16" height="14"/>
+            <rect class="gx-call" x="116" y="74" width="16" height="16"/>
+            <rect class="gx-put" x="116" y="90" width="16" height="56"/>
+            <rect class="gx-call" x="148" y="62" width="16" height="28"/>
+            <rect class="gx-put" x="148" y="90" width="16" height="30"/>
+            <rect class="gx-call" x="180" y="72" width="16" height="18"/>
+            <rect class="gx-put" x="180" y="90" width="16" height="22"/>
+            <rect class="gx-call" x="212" y="58" width="16" height="32"/>
+            <rect class="gx-put" x="212" y="90" width="16" height="12"/>
+            <rect class="gx-call" x="244" y="66" width="16" height="24"/>
+            <rect class="gx-put" x="244" y="90" width="16" height="10"/>
+            <rect class="gx-call" x="276" y="30" width="16" height="60"/>
+            <rect class="gx-put" x="276" y="90" width="16" height="14"/>
+            <rect class="gx-call" x="308" y="64" width="16" height="26"/>
+            <rect class="gx-put" x="308" y="90" width="16" height="8"/>
+            <rect class="gx-call" x="340" y="72" width="16" height="18"/>
+            <rect class="gx-put" x="340" y="90" width="16" height="6"/>
+            <rect class="gx-call" x="372" y="76" width="16" height="14"/>
+            <rect class="gx-put" x="372" y="90" width="16" height="5"/>
+            <line class="gx-spot" x1="236" x2="236" y1="18" y2="156" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <text class="gx-spot-t" x="236" y="14" text-anchor="middle">Spot</text>
+            <text class="gx-put-t" x="124" y="170" text-anchor="middle">Put wall</text>
+            <text class="gx-call-t" x="284" y="170" text-anchor="middle">Call wall</text>
+            <text x="404" y="184" text-anchor="end">Strike →</text>
+          </svg>
+          <ul>
+            <li><b>One bar per strike.</b> On the by-strike charts (for example the SPX 0DTE GEX by strike chart), each strike shows its call gamma in green above zero and its put gamma in red below zero.</li>
+            <li><b>The dashed spot line</b> marks the reference SPX level, so you can see which concentrations sit above and below the market.</li>
+            <li><b>Tall bars mark strikes where hedging is concentrated.</b> The larger the gamma at a strike, the more dealers must trade as the index moves through it, which is why price often reacts there.</li>
+            <li>Bar size is in USD per 1% move. The net GEX profile chart instead plots total net gamma as a curve across hypothetical spot levels; the gamma flip is where that curve crosses zero.</li>
+          </ul>
+        </div>
+
+        <div class="gx-card" id="gx-walls">
+          <h3><span class="gx-num">2</span>Call wall, put wall and gamma flip</h3>
+          <svg class="gx-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-label="Schematic ladder: put wall below, gamma flip in the middle, spot above the flip, call wall above">
+            <line class="gx-axis" x1="40" x2="40" y1="16" y2="136" stroke-width="2"/>
+            <line class="gx-call" x1="28" x2="150" y1="28" y2="28" stroke="var(--green)" stroke-width="3"/>
+            <text class="gx-call-t" x="158" y="32">Call wall · rallies often stall or pin here</text>
+            <line class="gx-spot" x1="28" x2="150" y1="58" y2="58" stroke-width="2" stroke-dasharray="5 4"/>
+            <text class="gx-spot-t" x="158" y="62">Spot (reference)</text>
+            <line class="gx-flip" x1="28" x2="150" y1="88" y2="88" stroke="var(--amber)" stroke-width="3"/>
+            <text class="gx-flip-t" x="158" y="92">Gamma flip · regime boundary</text>
+            <line class="gx-put" x1="28" x2="150" y1="122" y2="122" stroke="var(--red)" stroke-width="3"/>
+            <text class="gx-put-t" x="158" y="126">Put wall · cushion, faster if broken</text>
+          </svg>
+          <ul>
+            <li><b>Call wall:</b> the strike with the largest call gamma above spot. In a long-gamma market, rallies often slow or pin near it, so it works as an upper reference.</li>
+            <li><b>Put wall:</b> the strike with the largest put gamma below spot. It often cushions declines; if it breaks while gamma is short, hedging can speed the move up.</li>
+            <li><b>Gamma flip:</b> the SPX level where estimated dealer gamma changes sign. Above it hedging tends to stabilise the market; below it, to amplify moves. This page shows a next-expiry (0DTE) flip and a full-board (≤90DTE / all-expiry) flip, which can differ.</li>
+            <li>All three are <b>dynamic hedging zones, not guaranteed barriers</b>. They shift with spot, time and open interest, and are recalculated at each refresh.</li>
+          </ul>
+        </div>
+
+        <div class="gx-card" id="gx-regime">
+          <h3><span class="gx-num">3</span>Positive (long) vs negative (short) gamma</h3>
+          <svg class="gx-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 172" role="img" aria-label="Schematic: in positive gamma price oscillates in a range; in negative gamma moves extend into trends">
+            <rect class="gx-band" x="14" y="30" width="186" height="92" rx="6"/>
+            <rect class="gx-band-r" x="220" y="30" width="186" height="92" rx="6"/>
+            <text class="gx-call-t" x="107" y="22" text-anchor="middle">Positive gamma: dampened</text>
+            <text class="gx-put-t" x="313" y="22" text-anchor="middle">Negative gamma: amplified</text>
+            <path class="gx-path" d="M22 78 C 36 50, 50 50, 64 78 S 92 106, 106 78 S 134 50, 148 78 S 176 106, 192 78" stroke-width="2"/>
+            <line class="gx-grid-l" x1="22" x2="192" y1="78" y2="78" stroke-dasharray="3 3"/>
+            <path class="gx-path" d="M228 52 L 262 66 L 280 60 L 312 92 L 330 86 L 362 112 L 398 116" stroke-width="2"/>
+            <path class="gx-arrow-r" d="M392 110 L 402 118 L 390 121 Z"/>
+            <text x="107" y="141" text-anchor="middle">Hedges lean against the move</text>
+            <text x="313" y="141" text-anchor="middle">Hedges push with the move</text>
+            <text x="210" y="163" text-anchor="middle">Size of moves, not their direction</text>
+          </svg>
+          <p><b>Positive net GEX (long gamma).</b> Dealers hedge against price: they tend to sell rallies and buy dips. Moves are dampened, realised volatility tends to be lower, and the index can stick in a range between the walls.</p>
+          <p><b>Negative net GEX (short gamma).</b> Dealers hedge with price: they tend to sell into declines and buy into rallies. Trends can extend faster and intraday swings get wider; breaks of a wall or the flip carry more follow-through.</p>
+          <p>Core Judgement states the regime, and “How long or short gamma is the market?” compares it with its own history and with the distance to the flip. The history table there shows that lower-gamma days have had larger next-day moves on average.</p>
+          <p class="gx-note"><b>Assumption, not observation.</b> GEX on this page rests on the standard dealer-positioning convention (dealers net long calls, net short puts) applied to public open interest. Actual dealer books are not observable, and spreads or boxes are not netted.</p>
+        </div>
+
+        <div class="gx-card" id="gx-checklist">
+          <h3><span class="gx-num">4</span>Four checks before a trade, using this page</h3>
+          <ol>
+            <li><b>Regime and flip.</b> In Core Judgement and Regime Overview, check whether SPX is long, short or mixed gamma, where the reference spot sits versus the next-expiry and full-board flips, and the sign and size of net GEX.</li>
+            <li><b>Walls and spot position.</b> In “Most Important Levels at a glance”, find the call wall and put wall and see whether spot is close to one of them or has room in between. Read the trigger lines as rules of thumb.</li>
+            <li><b>Near-dated gamma and expected range.</b> Compare the SPX 0DTE card with “Liquidity-Scaled SPX GEX &amp; Next 4 Expirations” (flip, walls and expiry cliff per expiry), then read the implied 1-sigma move and the SPX Probability Cone for the range options imply.</li>
+            <li><b>Scale and tail context.</b> Read liquidity-scaled net GEX as a share of SPY 20-day dollar volume to judge how large the hedging is relative to market liquidity, and use the 1-Year SPX Option-Implied Tail Odds as longer-horizon context.</li>
+          </ol>
+          <p class="gx-foot">GEX shows where moves may slow down or speed up. It does not predict direction, and every level here is derived from public data. Research only, not a recommendation.</p>
+        </div>
+
+      </div>
+    </div>
+  </details>
+  <!-- gex-explainer:end -->
 
   <div class="sec-head" id="cone"><h2>SPX Probability Cone</h2><span class="hint">Option-implied, skew-adjusted · from the 23 Dec close 7,378.44 · (d)</span></div>
   <div class="cone-card">
