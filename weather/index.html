@@ -334,6 +334,18 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 .detail .hh .ht{font-size:12px;font-weight:750}
 .detail .hh .hp{font-size:10.5px;color:var(--mut);line-height:1.2;min-height:13px}
 .detail .hnote{font-size:11.5px;color:var(--mut);margin:0}
+
+/* Stationsabgleich 28.12.2026: Jetzt-Anzeige */
+.nowhero{display:flex;gap:12px;align-items:center;margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.nowhero[hidden]{display:none}
+.nowhero .nowsym .sym{width:64px;height:64px;display:block}
+.nowhero .nowtxt{min-width:0}
+.nowhero .nowk{font-size:12px;color:var(--mut);font-weight:700}
+.nowhero .nowline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.nowhero .nowt{font-size:28px;font-weight:800;line-height:1.15}
+.nowhero .nowc{font-size:16px;font-weight:700}
+.nowhero .nownote{font-size:11.5px;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}
+.p4 .stnadj{font-size:10.5px;color:#1d4ed8;margin-top:3px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -369,6 +381,7 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 <div class="shead"><span class="num">1</span><h2 id="heuteTitle">Heute</h2><span class="sub" id="heuteElev"></span></div>
 <div class="grid3" id="todayCards"><div class="card tc">Lade…</div></div>
 <p class="past" id="heuteNote"></p>
+<div class="nowhero" id="nowHero" aria-live="polite" hidden></div>
 <div class="livebar" id="liveBar">
 <h3 id="liveBarTitle">Live</h3>
 <div class="livechips" id="liveChips"><span class="lchip">Lade Live-Daten…</span></div>
@@ -2544,7 +2557,7 @@ function ksym(kind){
    cold  = Fenster durchgehend unter/um 0 °C (tmax <= 0, t <= −1 oder t <= 0 bei tmax <= 0,5) → nie Regen/Schneeregen.
    warm  = t >= 3 °C und kaum Schnee (< 0,5 cm) → Regen statt Schneeregen.
    sonst = Mischbereich: Schneeregen nur, wenn Schnee UND Regen >= 0,3 und keines das andere um Faktor 3 überwiegt. */
-function precipPhase(sym, snow, rain, t, tmax){
+function precipPhaseBase(sym, snow, rain, t, tmax){
   snow = snow || 0; rain = rain || 0;
   const hasT = ok(t), hasX = ok(tmax);
   /* t <= −1 zählt nur als Frost, wenn das Fenster nicht über +0,5 °C steigt (Tageswerte der 10-Tage-Sicht: Mittel aus min/max). */
@@ -2574,7 +2587,20 @@ function precipPhase(sym, snow, rain, t, tmax){
   if(sym === "rain" && snow >= 0.3 && snow >= rain) return snowSym();
   return sym;
 }
+/* Stationsabgleich 28.12.2026: Grenzbereich um 0 °C.
+   Regen/Niesel bei t <= 0,5 °C (oder t <= 0,8 °C mit Schneeanteil) → Schnee; reiner Regen bei 0,5 < t <= 1,5 °C → Schneeregen.
+   Nicht, wenn das Fenster auf >= 3 °C steigt (tmax >= 3). */
+function precipPhase(sym, snow, rain, t, tmax){
+  const out = precipPhaseBase(sym, snow, rain, t, tmax);
+  if(!ok(t)) return out;
+  if(ok(tmax) && tmax >= 3.0) return out;
+  snow = snow || 0;
+  if((out === "rain" || out === "rain_mix") && (t <= 0.5 || (t <= 0.8 && snow > 0))) return snow >= 8 ? "heavy_snow" : "light_snow";
+  if(out === "rain" && t > 0.5 && t <= 1.5) return "rain_mix";
+  return out;
+}
 window.wxPrecipPhase = precipPhase;
+
 function pickSym(bs, snow, rain, gust, night, t, tmax){
   const counts = {};
   bs.forEach(b => { counts[b.sym] = (counts[b.sym]||0) + 1; });
@@ -2762,6 +2788,25 @@ function renderStations(){
   const body = $("stnBody"), badge = $("stnBadge");
   if(!body || !badge) return;
   if(locId === "thalwil"){
+    const S = NOW.st.thalwil;
+    const rows = S ? Object.values(S.rows || {}).filter(r => ok(r.t)).sort((a, b) => a.km - b.km) : [];
+    if(rows.length){
+      badge.textContent = String(rows.length);
+      let h = '<table class="stntbl"><thead><tr><th>Station</th><th>Höhe</th><th>Temp.</th><th>Taupunkt</th><th>Feuchte</th><th>Niederschlag 10 Min.</th><th>Messzeit</th><th>Quelle</th></tr></thead><tbody>';
+      rows.forEach(r => {
+        h += '<tr><td data-l="Station">'+escK(r.name)+' <small>· '+f1(r.km)+' km</small></td>'+
+          '<td data-l="Höhe">'+f0(r.elev)+' m</td>'+
+          '<td data-l="Temp.">'+t1(r.t)+'</td>'+
+          '<td data-l="Taupunkt">'+t1(ok(r.td) ? r.td : dewFromRH(r.t, r.rh))+'</td>'+
+          '<td data-l="Feuchte">'+f0(r.rh)+' %</td>'+
+          '<td data-l="Niederschlag 10 Min.">'+(ok(r.rr) ? f1(r.rr)+' mm' : '–')+'</td>'+
+          '<td data-l="Messzeit">'+(r.time ? escK(hmLocal(r.time))+' Uhr' : '–')+'</td>'+
+          '<td data-l="Quelle">MeteoSwiss SwissMetNet'+(r.via === "fallback" ? ' (Prognosedatei)' : '')+'</td></tr>';
+      });
+      h += '</tbody></table><p class="stnnote">SwissMetNet-Stationen um Thalwil, 10-Minuten-Rohwerte (V) aus MeteoSwiss Open Data (VQHA80). „–“ = nicht gemeldet. Quelle: Bundesamt für Meteorologie und Klimatologie MeteoSchweiz.</p>';
+      body.innerHTML = h;
+      return;
+    }
     badge.textContent = "0";
     body.innerHTML = '<p class="stnnote">Für Thalwil werden keine Stationsmessungen geladen: Die Seite lädt nur GeoSphere-TAWES-Stationen (Österreich) im Umkreis von ' + GS_TAWES_RADIUS_KM + ' km; im Umkreis von Thalwil liegt keine. Die Live-Leiste oben zeigt Open-Meteo-Modellwerte (current), keine Stationsmessung (U).</p>';
     return;
@@ -2997,7 +3042,11 @@ function renderBoxes(){
       if(!a){ h += '<div class="p4'+(w.night?' night':'')+'"><div class="h"><span>'+w.label+'</span></div><div class="mid">n/v</div></div>'; return; }
       h += '<button type="button" class="p4'+(w.night?' night':'')+(K.openKey===key?' open':'')+'" data-k="'+escK(key)+'" aria-expanded="'+(K.openKey===key)+'">';
       h += '<div class="h"><span>'+w.label+'</span><span>'+(ok(a.gust) && a.gust >= 55 ? '⚠ Wind' : '')+'</span></div>';
-      h += '<div class="mid">'+ksym(daySym(a.sym, w.night))+'<div class="t">'+t1(a.t)+'<small>gef. '+t1(a.feels)+'</small></div></div>';
+      const adj = boxStationAdjust(date, w, a);
+      const boxSym = adj && adj.sym ? adj.sym : daySym(a.sym, w.night);
+      const boxT = adj && adj.t !== null ? adj.t : a.t;
+      h += '<div class="mid">'+ksym(boxSym)+'<div class="t">'+t1(boxT)+'<small>gef. '+t1(a.feels)+'</small></div></div>';
+      if(adj) h += '<div class="stnadj">'+escK(adj.note)+'</div>';
       h += '<div class="ln"><span>Neuschnee</span><span>'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.2 ? ' · '+f1(a.rain)+' mm' : '')+'</span></div>';
       h += '<div class="ln"><span>'+(a.ridge ? 'Böen Grat' : 'Böen')+'</span><span>'+f0(a.gust)+' km/h</span></div>';
       h += '<div class="ln"><span>Frostgrenze</span><span>'+f0(a.fl)+' m</span></div>';
@@ -3419,11 +3468,350 @@ function renderKCaveats(){
     '</ul>';
 }
 
+
+/* ================= Stationsabgleich 28.12.2026 =================
+   Standing rule (Thomas, 28.12.2026): "immer lokale wetterstation prüfen und entsprechend anpassen falls keine übereinstimmung".
+   Jetzt-Anzeige = Open-Meteo current (Modell) am gewählten Höhenpunkt, abgeglichen mit der nächsten höhenpassenden
+   offenen Messstation (GeoSphere TAWES für Lech/Kufstein, MeteoSwiss SwissMetNet für Thalwil; Fallback data/stations_local.json).
+   ================================================================ */
+const NOW = { om: {}, omErr: {}, omPending: {}, st: {}, stErr: {}, stPending: {}, fb: null, fbAt: 0, fbErr: null, timer: null };
+const STN_FRESH_MIN = 90;
+const STN_MAX_DZ = 250;
+const STN_PREF_DZ = 150;
+const LAPSE = 0.0065; /* K/m */
+const VALLEY_ELEV = { lech: "1450", kufstein: "500", thalwil: "435" };
+const STN_CATALOG = {
+  lech: [
+    {id: "11308", name: "Warth", elev: 1478, km: 6.1, src: "tawes"},
+    {id: "11306", name: "Schröcken", elev: 1244, km: 7.1, src: "tawes"},
+    {id: "11307", name: "Langen am Arlberg", elev: 1221, km: 8.8, src: "tawes"},
+    {id: "11110", name: "Galzig", elev: 2079, km: 11.1, src: "tawes"},
+    {id: "11124", name: "Valluga", elev: 2805, km: 7.9, src: "tawes"}
+  ],
+  kufstein: [
+    {id: "11130", name: "Kufstein", elev: 490, km: 0.9, src: "tawes"},
+    {id: "11135", name: "Hahnenkamm/Ehrenbachhöhe", elev: 1794, km: 23.4, src: "tawes"},
+    {id: "8989044", name: "Hahnenkamm/Sonnenrast", elev: 1667, km: 24.2, src: "tawes"}
+  ],
+  thalwil: [
+    {id: "WAE", name: "Wädenswil", elev: 485, km: 11.9, src: "smn"},
+    {id: "CHZ", name: "Cham", elev: 443, km: 14.1, src: "smn"},
+    {id: "REH", name: "Zürich / Affoltern", elev: 444, km: 15.1, src: "smn"},
+    {id: "KLO", name: "Zürich / Kloten", elev: 426, km: 20.6, src: "smn"},
+    {id: "SMA", name: "Zürich / Fluntern", elev: 604, km: 9.5, src: "smn"},
+    {id: "UEB", name: "Uetliberg", elev: 854, km: 8.4, src: "smn"},
+    {id: "LAE", name: "Lägern", elev: 845, km: 24.4, src: "smn"}
+  ]
+};
+function wetBulb(t, rh){
+  if(!ok(t) || !ok(rh) || rh < 0 || rh > 100) return null;
+  return t * Math.atan(0.151977 * Math.sqrt(rh + 8.313659)) + Math.atan(t + rh) - Math.atan(rh - 1.676331)
+    + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh) - 4.686035;
+}
+function dewFromRH(t, rh){
+  if(!ok(t) || !ok(rh) || rh <= 0) return null;
+  const a = 17.625, b = 243.04, g = Math.log(rh / 100) + a * t / (b + t);
+  return b * g / (a - g);
+}
+function parseStamp(s){
+  if(!s) return null;
+  let x = String(s);
+  if(/^\d{12}$/.test(x)) x = x.slice(0,4) + "-" + x.slice(4,6) + "-" + x.slice(6,8) + "T" + x.slice(8,10) + ":" + x.slice(10,12) + ":00Z"; /* MeteoSwiss: UTC */
+  else if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(x)) x += ":00";
+  const d = new Date(x);
+  return isNaN(d.getTime()) ? null : d;
+}
+function ageMin(d){ return d ? (Date.now() - d.getTime()) / 60e3 : Infinity; }
+function hmLocal(d){ return d ? d.toLocaleTimeString("de-CH", {hour: "2-digit", minute: "2-digit", timeZone: "Europe/Zurich"}) : "–"; }
+function zurichNow(){
+  const parts = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date());
+  const p = {}; parts.forEach(x => { p[x.type] = x.value; });
+  return { date: p.year + "-" + p.month + "-" + p.day, hour: Number(p.hour), minute: Number(p.minute) };
+}
+function isValleyElev(){ const eo = elevObj(); return !!eo && String(eo.id) === VALLEY_ELEV[locId]; }
+
+/* ---------- Laden: Open-Meteo current (alle Orte, gewählte Höhe) ---------- */
+function nowOmKey(){ return locId + "|" + elev; }
+async function nowOmLoad(force){
+  if(!D || !elev) return;
+  const key = nowOmKey(), id = locId, el = elev;
+  const have = NOW.om[key];
+  if(!force && have && Date.now() - have.at < 10 * 60e3) return;
+  if(NOW.omPending[key]) return NOW.omPending[key];
+  const eo = D.elevations.find(x => x.id === el) || D.elevations[0];
+  const lat = (eo && typeof eo.lat === "number") ? eo.lat : D.lat, lon = (eo && typeof eo.lon === "number") ? eo.lon : D.lon;
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + (eo && eo.elev ? "&elevation=" + eo.elev : "") +
+    "&current=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation,rain,snowfall,weather_code,cloud_cover&timezone=Europe%2FZurich";
+  NOW.omPending[key] = (async () => {
+    try{
+      const j = await gsFetch(url, 15000);
+      if(!j || !j.current) throw new Error("keine current-Daten");
+      NOW.om[key] = { at: Date.now(), cur: j.current, gridElev: j.elevation, loc: id, elev: el };
+      delete NOW.omErr[key];
+    }catch(e){ NOW.omErr[key] = String(e && e.message || e); }
+    finally{ delete NOW.omPending[key]; nowChanged(); }
+  })();
+  return NOW.omPending[key];
+}
+
+/* ---------- Laden: Messstationen ---------- */
+async function nowText(url, ms){
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const to = ctl ? setTimeout(() => ctl.abort(), ms || 15000) : null;
+  try{
+    const r = await fetch(url, {cache: "no-store", signal: ctl ? ctl.signal : undefined});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return await r.text();
+  } finally { if(to) clearTimeout(to); }
+}
+function gsLatestIdx(arr){ if(!Array.isArray(arr)) return -1; for(let i = arr.length - 1; i >= 0; i--){ if(arr[i] !== null && arr[i] !== undefined) return i; } return -1; }
+async function nowStationsLoad(force){
+  if(!D) return;
+  const id = locId;
+  const have = NOW.st[id];
+  if(!force && have && Date.now() - have.at < 10 * 60e3) return;
+  if(NOW.stPending[id]) return NOW.stPending[id];
+  const cat = STN_CATALOG[id] || [];
+  NOW.stPending[id] = (async () => {
+    const rows = {};
+    let liveOk = false, err = null;
+    try{
+      if(id === "thalwil"){
+        const txt = await nowText("https://data.geo.admin.ch/ch.meteoschweiz.messwerte-aktuell/VQHA80.csv", 15000);
+        const lines = txt.split(/\r?\n/).filter(l => l.trim());
+        const head = lines[0].split(";").map(s => s.trim());
+        const ix = {}; head.forEach((h, i) => { ix[h] = i; });
+        const num = (c, k) => { const i = ix[k]; if(i === undefined || i >= c.length) return null; const v = c[i].trim(); if(v === "" || v === "-") return null; const n = Number(v); return isFinite(n) ? n : null; };
+        lines.slice(1).forEach(l => {
+          const c = l.split(";"); const sid = c[0].trim();
+          const meta = cat.find(s => s.id === sid); if(!meta) return;
+          let t = num(c, "tre200s0"), rh = num(c, "ure200s0"), td = num(c, "tde200s0");
+          if(t === null && num(c, "ta1tows0") !== null){ t = num(c, "ta1tows0"); rh = num(c, "uretows0"); td = num(c, "tdetows0"); }
+          const stamp = ix.Date !== undefined ? c[ix.Date] : null;
+          rows[sid] = Object.assign({}, meta, { t, rh, td, rr: num(c, "rre150z0"), time: parseStamp(stamp ? stamp.trim() : null), via: "live" });
+        });
+        liveOk = Object.keys(rows).length > 0;
+      } else {
+        const ids = cat.map(s => s.id).join(",");
+        const j = await gsFetch("https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min?parameters=TL,TP,RF,RR,SCHNEE&station_ids=" + ids, 15000);
+        if(!j || !Array.isArray(j.features)) throw new Error("keine TAWES-Daten");
+        const ts = j.timestamps || [];
+        cat.forEach(meta => {
+          const ft = j.features.find(x => x.properties && String(x.properties.station) === meta.id);
+          if(!ft) return;
+          const P = ft.properties.parameters || {};
+          const g = k => { const i = P[k] ? gsLatestIdx(P[k].data) : -1; return i >= 0 ? P[k].data[i] : null; };
+          const it = P.TL ? gsLatestIdx(P.TL.data) : -1;
+          const time = it >= 0 ? parseStamp(ts[it]) : (ts.length ? parseStamp(ts[ts.length - 1]) : null);
+          rows[meta.id] = Object.assign({}, meta, { t: g("TL"), td: g("TP"), rh: g("RF"), rr: g("RR"), snow_depth: g("SCHNEE"), time, via: "live" });
+        });
+        liveOk = Object.values(rows).some(r => ok(r.t));
+      }
+    }catch(e){ err = String(e && e.message || e); }
+    if(!liveOk){
+      /* Fallback: stations_local.json (vom Refresh-Skript geschrieben) */
+      try{
+        if(!NOW.fb || Date.now() - NOW.fbAt > 10 * 60e3){
+          const txt = await nowText("data/stations_local.json?v=" + Date.now(), 15000);
+          NOW.fb = JSON.parse(txt); NOW.fbAt = Date.now(); NOW.fbErr = null;
+        }
+        const list = (NOW.fb && NOW.fb.stations && NOW.fb.stations[id]) || [];
+        list.forEach(r => {
+          const meta = cat.find(s => s.id === String(r.id)); if(!meta) return;
+          rows[meta.id] = Object.assign({}, meta, { t: r.t, td: r.td, rh: r.rh, rr: r.rr, snow_depth: r.snow_depth, time: parseStamp(r.time), via: "fallback" });
+        });
+      }catch(e2){ NOW.fbErr = String(e2 && e2.message || e2); }
+    }
+    NOW.st[id] = { at: Date.now(), rows, liveOk, err };
+    delete NOW.stPending[id];
+    nowChanged();
+  })();
+  return NOW.stPending[id];
+}
+
+/* ---------- Auswahl der höhenpassenden Station ---------- */
+function pickStation(){
+  const S = NOW.st[locId];
+  const eo = elevObj();
+  if(!S || !eo) return null;
+  const target = Number(eo.elev);
+  const cands = Object.values(S.rows || {}).filter(r => ok(r.t) && r.time && ageMin(r.time) <= STN_FRESH_MIN && ageMin(r.time) >= -20 && Math.abs(r.elev - target) <= STN_MAX_DZ);
+  if(!cands.length) return null;
+  const pref = cands.filter(r => Math.abs(r.elev - target) <= STN_PREF_DZ);
+  const pool = pref.length ? pref : cands;
+  pool.sort((a, b) => (a.km - b.km) || (Math.abs(a.elev - target) - Math.abs(b.elev - target)));
+  const s = pool[0];
+  const dz = target - s.elev; /* Ziel minus Station */
+  const tAdj = Math.abs(s.elev - target) <= 60 ? s.t : s.t + LAPSE * (s.elev - target); /* <= 60 m Höhendifferenz: Messwert direkt; sonst 0,65 K/100 m (d) */
+  const td = ok(s.td) ? s.td : dewFromRH(s.t, s.rh);
+  const tw = wetBulb(s.t, s.rh);
+  return { s, target, dz, tAdj, td, tw, close: Math.abs(s.elev - target) <= STN_PREF_DZ };
+}
+
+/* ---------- Abgleich ---------- */
+function isRainSym(sym){ return sym === "rain" || sym === "rain_mix" || sym === "storm"; }
+function isSnowSym(sym){ return sym === "light_snow" || sym === "heavy_snow" || sym === "wind_snow"; }
+function isDrySym(sym){ return ["fog", "cloudy", "sun", "partly_cloudy", "clear_night", "partly_night", "windy"].includes(sym); }
+function reconcileNow(){
+  const key = nowOmKey();
+  const M = NOW.om[key];
+  const c = M ? M.cur : null;
+  const P = pickStation();
+  const out = { model: null, station: P, t: null, sym: null, modelSym: null, tAdjusted: false, symAdjusted: false, reasons: [], pending: !M && !NOW.omErr[key] };
+  if(c){
+    out.model = c;
+    out.modelSym = wmoSymT(c.weather_code, c.snowfall, c.rain, null, c.temperature_2m, c.temperature_2m);
+    out.modelRawSym = wmoSym(c.weather_code, c.snowfall, c.rain, null); /* Modellsymbol vor der Temperatur-Phasenregel */
+    out.sym = out.modelSym;
+    out.t = c.temperature_2m;
+  }
+  if(!P){ if(!c) out.sym = null; return out; }
+  const s = P.s;
+  /* Temperatur */
+  if(!c || !ok(c.temperature_2m)){
+    out.t = P.tAdj; out.tAdjusted = true; out.reasons.push("Modellwert fehlt, Stationswert gezeigt");
+  } else {
+    const diff = Math.abs(P.tAdj - c.temperature_2m);
+    if(P.close || diff >= 0.3){
+      if(diff >= 0.05){ out.t = P.tAdj; out.tAdjusted = true; }
+      else out.t = P.tAdj;
+    }
+  }
+  /* Phase: Stationsmessung entscheidet */
+  const stT = s.t, tw = P.tw, td = P.td;
+  const cold = (ok(tw) && tw <= 0.5) || (ok(stT) && stT <= 0.5) || (ok(stT) && stT <= 0.8 && ok(td) && td <= 0) || (ok(stT) && stT <= 0.0);
+  const mixBand = !cold && ((ok(tw) && tw > 0.5 && tw <= 1.5) || (!ok(tw) && ok(stT) && stT > 0.5 && stT <= 1.5));
+  const warm = ok(stT) && stT >= 3.0 && (!ok(tw) || tw >= 2.0);
+  const stWet = ok(s.rr) && s.rr >= 0.1;
+  const modelWet = c && ((ok(c.precipitation) && c.precipitation > 0) || (ok(c.rain) && c.rain > 0) || (ok(c.snowfall) && c.snowfall > 0));
+  let sym = out.sym;
+  const heavy = c && ok(c.snowfall) && c.snowfall >= 1.0;
+  if(sym){
+    if(isRainSym(sym) && sym !== "storm" && cold){
+      sym = heavy ? "heavy_snow" : "light_snow"; out.reasons.push("Station um/unter dem Gefrierpunkt bzw. Feuchtkugel ≤ 0,5 °C → Schnee statt Regen");
+    } else if(sym === "storm" && cold){
+      sym = "light_snow"; out.reasons.push("Station um/unter dem Gefrierpunkt → Schnee");
+    } else if(isRainSym(sym) && sym === "rain" && mixBand && (modelWet || stWet || true)){
+      sym = "rain_mix"; out.reasons.push("Station im Grenzbereich (Feuchtkugel 0,5–1,5 °C) → Schneeregen");
+    } else if(isSnowSym(sym) && warm){
+      sym = "rain"; out.reasons.push("Station ≥ 3 °C und Feuchtkugel ≥ 2 °C → Regen statt Schnee");
+    }
+    if(isDrySym(sym) && stWet){
+      if(cold){ sym = "light_snow"; out.reasons.push("Station misst Niederschlag bei Feuchtkugel ≤ 0,5 °C → leichter Schneefall"); }
+      else if(mixBand){ sym = "rain_mix"; out.reasons.push("Station misst Niederschlag im Grenzbereich → Schneeregen"); }
+      else { sym = "rain"; out.reasons.push("Station misst Niederschlag → leichter Regen"); }
+    }
+  } else {
+    /* kein Modellwert: Symbol nur, wenn die Station Niederschlag misst */
+    if(stWet){ sym = cold ? "light_snow" : mixBand ? "rain_mix" : "rain"; out.reasons.push("nur Stationsmessung"); }
+  }
+  if(sym !== out.sym) out.symAdjusted = true;
+  out.sym = sym;
+  out.cold = cold;
+  return out;
+}
+
+/* ---------- Anzeige ---------- */
+function stnLabel(P){
+  const s = P.s;
+  return "Messstation " + s.name + " " + f0(s.elev) + " m";
+}
+function nowNoteText(R){
+  const P = R.station;
+  const c = R.model;
+  if(!P){
+    const S = NOW.st[locId];
+    if(!S) return "Lokale Messstation wird geladen…";
+    return "Keine frische, höhenpassende Messstation (≤ " + STN_MAX_DZ + " m Höhendifferenz, ≤ " + STN_FRESH_MIN + " Min.) – Modellwert Open-Meteo.";
+  }
+  const s = P.s;
+  let txt = stnLabel(P) + ": " + t1(s.t);
+  if(Math.abs(P.dz) > 60) txt += " → " + t1(P.tAdj) + " auf " + f0(P.target) + " m (d, 0,65 K/100 m)";
+  if(c && ok(c.temperature_2m)) txt += R.tAdjusted ? " (Modell " + t1(c.temperature_2m) + " angepasst)" : " (Modell " + t1(c.temperature_2m) + ", übereinstimmend)";
+  const extra = [];
+  if(ok(P.tw)) extra.push("Feuchtkugel " + t1(P.tw));
+  if(ok(P.td)) extra.push("Taupunkt " + t1(P.td));
+  if(ok(s.rh)) extra.push("Feuchte " + f0(s.rh) + " %");
+  if(ok(s.rr)) extra.push("Niederschlag " + f1(s.rr) + " mm/10 Min.");
+  extra.push("Messung " + hmLocal(s.time) + " Uhr");
+  extra.push(f1(s.km) + " km");
+  txt += " · " + extra.join(" · ");
+  const rawSym = R.modelRawSym || R.modelSym;
+  if(rawSym && R.sym && rawSym !== R.sym && (isRainSym(rawSym) || isSnowSym(rawSym) || isDrySym(rawSym))) txt += " · Symbol Modell " + (COND[rawSym] || rawSym) + " → " + (COND[R.sym] || R.sym) + " nach Stationsabgleich";
+  txt += " · " + (s.src === "smn" ? "MeteoSwiss SwissMetNet" : "GeoSphere Austria TAWES") + (s.via === "fallback" ? ", Stand der Prognosedatei (Live-Abruf fehlgeschlagen)" : ", live");
+  return txt;
+}
+function renderNow(){
+  const host = $("nowHero");
+  if(!host || !D || !elev) return;
+  const R = reconcileNow();
+  window.__wxNow = R;
+  if(!R.model && !R.station){
+    host.hidden = false;
+    host.innerHTML = '<div class="nowtxt"><div class="nowk">Jetzt · ' + escK(elevLabel()) + '</div><div class="nownote">' + (R.pending || !NOW.st[locId] ? "Lade aktuelle Werte…" : "Aktuelle Werte derzeit nicht verfügbar.") + '</div></div>';
+    return;
+  }
+  host.hidden = false;
+  const sym = R.sym || "cloudy";
+  const c = R.model;
+  let h = '<div class="nowsym" data-sym="' + escK(sym) + '">' + ksym(sym) + '</div><div class="nowtxt">';
+  h += '<div class="nowk">Jetzt · ' + escK(LOCNAME[locId] || D.name) + ' · ' + escK(elevLabel()) + (c && c.time ? ' · ' + escK(String(c.time).slice(11, 16)) + ' Uhr' : '') + '</div>';
+  h += '<div class="nowline"><span class="nowt" id="nowTemp">' + t1(R.t) + '</span><span class="nowc" id="nowCond">' + escK(COND[sym] || sym) + '</span></div>';
+  h += '<div class="nownote" id="nowNote">' + escK(nowNoteText(R)) + '</div>';
+  h += '</div>';
+  host.innerHTML = h;
+  host.dataset.sym = sym;
+  host.dataset.adjusted = R.symAdjusted ? "1" : "0";
+}
+function nowChanged(){
+  if(!D || !elev) return;
+  try{ renderNow(); renderBoxes(); if(locId === "thalwil") renderStations(); }catch(e){ console.error("stationsabgleich", e); }
+}
+function nowEnsure(force){
+  nowOmLoad(force);
+  nowStationsLoad(force);
+}
+
+/* Aktives 4-h-Fenster (heutiger Zeitslot) */
+function activeSlot(){
+  const n = zurichNow();
+  if(!D || !D.days || !D.days.length) return null;
+  if(n.hour >= 8 && n.hour < 12) return { date: n.date, label: "08–12" };
+  if(n.hour >= 12 && n.hour < 16) return { date: n.date, label: "12–16" };
+  if(n.hour >= 16 && n.hour < 20) return { date: n.date, label: "16–20" };
+  if(n.hour >= 20) return { date: n.date, label: n.hour >= 20 ? "Nacht 20–08" : "" };
+  return { date: addDays(n.date, -1), label: "Nacht 20–08" };
+}
+function boxStationAdjust(date, w, a){
+  /* Nur Talhöhe, nur das aktuell laufende Fenster, nur mit frischer höhenpassender Talstation. */
+  if(!isValleyElev()) return null;
+  const slot = activeSlot();
+  if(!slot || slot.date !== date || slot.label !== w.label) return null;
+  if(NOW.om[nowOmKey()] && NOW.om[nowOmKey()].elev !== elev) return null;
+  const R = reconcileNow();
+  if(!R.station) return null;
+  const res = { sym: null, t: null, note: "" };
+  const stWet = ok(R.station.s.rr) && R.station.s.rr >= 0.1;
+  const modelWet = R.model && ((ok(R.model.precipitation) && R.model.precipitation > 0) || (ok(R.model.rain) && R.model.rain > 0) || (ok(R.model.snowfall) && R.model.snowfall > 0) || isRainSym(R.modelRawSym) || isSnowSym(R.modelRawSym));
+  if(R.sym && isDrySym(a.sym) && (stWet || modelWet) && (isRainSym(R.sym) || isSnowSym(R.sym))){
+    res.sym = R.sym;
+  } else if(R.sym && (isRainSym(a.sym) || isSnowSym(a.sym) || isDrySym(a.sym))){
+    if(R.symAdjusted || ((isRainSym(a.sym) && isSnowSym(R.sym)) || (isSnowSym(a.sym) && R.sym === "rain") || (a.sym === "rain" && R.sym === "rain_mix"))){
+      if(a.sym !== R.sym && !(isDrySym(R.sym) && !isDrySym(a.sym))) res.sym = R.sym;
+    }
+  }
+  if(ok(R.t) && ok(a.t) && Math.abs(R.t - a.t) >= 0.3) res.t = R.t;
+  if(!res.sym && res.t === null) return null;
+  res.note = "abgeglichen mit " + stnLabel(R.station) + " (" + t1(R.station.s.t) + ", " + hmLocal(R.station.s.time) + " Uhr)";
+  return res;
+}
+
 function renderKompakt(){
   if(!D || !elev) return;
-  try{ renderTop(); renderToday(); renderLive(); renderBoxes(); renderCharts(); renderKCaveats(); }
+  try{ renderTop(); renderToday(); renderNow(); renderLive(); renderBoxes(); renderCharts(); renderKCaveats(); }
   catch(e){ console.error("kompakt render", e); }
   if(locId === "thalwil") omCurrent(false);
+  nowEnsure(false);
 }
 window.renderKompakt = renderKompakt;
 
@@ -3431,7 +3819,7 @@ window.renderKompakt = renderKompakt;
 const _renderAll = renderAll;
 renderAll = function(){ _renderAll.apply(this, arguments); renderKompakt(); };
 const _gsRender = gsRender;
-gsRender = function(){ _gsRender.apply(this, arguments); if(D && elev){ renderLive(); renderBoxes(); gsStandDe(); } };
+gsRender = function(){ _gsRender.apply(this, arguments); if(D && elev){ renderLive(); renderNow(); renderBoxes(); gsStandDe(); } };
 const _gsStand = gsStand;
 gsStand = function(){ _gsStand.apply(this, arguments); gsStandDe(); };
 const UX = { refreshing: false, doneAt: null };
@@ -3444,6 +3832,7 @@ gsRefreshAll = async function(manual){
   try{
     await _gsRefreshAll.apply(this, arguments);
     if(locId === "thalwil") await omCurrent(true);
+    try{ await Promise.all([nowOmLoad(true), nowStationsLoad(true)]); }catch(e){ /* Jetzt-Anzeige behält den bisherigen Stand */ }
     if(manual && window.Globe && typeof Globe.reload === "function"){ try{ await Globe.reload(); }catch(e){ /* Weltkugel behält den bisherigen Stand */ } }
     if(manual && window.PV && typeof PV.reload === "function"){ try{ await PV.reload(); }catch(e){ /* Polarvortex behält den bisherigen Stand */ } }
     try{ await h4Ensure(true); }catch(e){ /* Charts behalten Tageswerte mit Hinweis */ }
@@ -3458,7 +3847,7 @@ gsRefreshAll = async function(manual){
 };
 
 $("locPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.openKey = null; K.daySel = "all"; setLocation(b.dataset.loc); });
-$("elevPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; elev = b.dataset.e; K.openKey = null; renderAll(); if(locId === "thalwil") omCurrent(true); });
+$("elevPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; elev = b.dataset.e; K.openKey = null; renderAll(); if(locId === "thalwil") omCurrent(true); nowEnsure(true); });
 $("dayTabs").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.daySel = b.dataset.d; K.openKey = null; renderBoxes(); });
 $("p4wrap").addEventListener("click", ev => { const b = ev.target.closest(".p4"); if(!b || !b.dataset.k) return; K.openKey = K.openKey === b.dataset.k ? null : b.dataset.k; renderBoxes(); if(K.openKey) h4Ensure(false); });
 $("rangeSeg").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.range = b.dataset.r; renderCharts(); h4Ensure(false); });
@@ -3471,6 +3860,7 @@ window.addEventListener("scroll", () => {
   links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
 }, {passive: true});
 if(D && elev) renderKompakt();
+NOW.timer = setInterval(() => { if(!document.hidden && D && elev) nowEnsure(true); }, 10 * 60e3);
 })();
 </script>
 
