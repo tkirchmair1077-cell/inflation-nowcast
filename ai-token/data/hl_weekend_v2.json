@@ -207,7 +207,8 @@
  "ai_median_n": 9,
  "old_feed_as_of": "2026-12-21T06:53:07+01:00",
  "old_ai_median_pct": 2.12,
- "stale_label": null,
+ "stale_label": "Last week's data (closes 18 Dec, panel 21 Dec): refresh failed, update pending",
+ "latest_finished_weekend_friday": "2026-12-24",
  "method": [
   "Weekend move (d) = perp 15-minute bar close at the end of the internal weekend session ÷ Friday official close − 1. US names: Sun 20 Dec 20:00 ET (02:00 Mon Zurich). After 20:05 ET trade.xyz switches back to external prices (overnight session), so later quotes are no longer a pure weekend reading.",
   "Latest (d) = current mark at build time ÷ Friday close − 1; it already contains all trading with external prices after the weekend session ended, up to the snapshot time.",

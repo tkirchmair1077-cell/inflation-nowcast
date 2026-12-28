@@ -1,10 +1,10 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-25T05:53:59+01:00",
+ "as_of": "2026-12-28T05:50:00+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "The overall tier remains Elevated (since 20 Nov); Critical is not confirmed. A new provisional Watch was added on 25 Dec at SoftBank / SB Energy: SoftBank has reportedly paused the IPO of the unit building OpenAI's Ohio campus (U, one press origin; no withdrawal filing on EDGAR, V). SB Energy's S-1/A of 19 Nov ties a $1.5bn Nvidia share purchase and a planned $3.0bn credit facility to that IPO (V). Nvidia's guarantees for OpenAI-linked leases at the site are capped at $105.0bn, 89.0% (d) of its $118.0bn total (V), and generally take effect only when leases start, which requires SB Energy to finance the project (V). SoftBank Group traded at 4,397 yen at 05:37 CET, -2.66% (d) vs the 24 Dec close (V, intraday). US markets are closed on 25 Dec; at the early close on 24 Dec, Oracle rose 1.88%, CoreWeave 2.35% and Nvidia 0.72% (V, d). The public swap tape shows no 5y CDS print for CoreWeave, Oracle or Nvidia on 23 or 24 Dec (V, thin; latest: CoreWeave 1,103.8bp on 22 Dec, Nvidia 131.0bp on 17 Dec, Oracle 392bp on 4 Dec), so there is no same-day credit confirmation.",
-  "as_of": "2026-12-25T05:53:59+01:00"
+  "text": "The overall tier remains Elevated (since 20 Nov); Critical is not confirmed, and no new Watch-or-higher signal has appeared since the 25 Dec scan. US markets were closed for Christmas and the weekend, so the latest US closes and public CDS-tape prints are unchanged (latest 5y DTCC prints via irates.today: CoreWeave 1,103.8bp on 22 Dec, Oracle 391.5bp on 4 Dec; V). A press report noted recent highs in hyperscaler and neocloud CDS before slight year-end tightening (U; unattributed press levels omitted). The reported pause of SoftBank's SB Energy IPO, which a $1.5bn Nvidia share purchase and a planned $3.0bn credit facility depend on, still rests on a single press origin, and EDGAR shows no withdrawal filing (V). Singapore charged former Nvidia customer Megaspeed on 28 Dec over 576 servers worth about $161.84m with no disclosed Nvidia financing exposure (V), and President Trump said on 27 Dec he will allow the Export Controls Modernization Act to become law without his signature (V; effective 2 Jan 2027, d); both are context items, not financing-stress signals.",
+  "as_of": "2026-12-28T05:50:00+01:00"
  },
  "status": {
   "current_user_alert": "AM 25 Dec: new provisional Watch at SoftBank / SB Energy. SoftBank has reportedly paused the SB Energy IPO (U, one press origin). The S-1/A of 19 Nov ties a $1.5bn Nvidia share purchase and a planned $3.0bn credit facility to the IPO (V). Nvidia's guarantees for OpenAI-linked leases at the Ohio site are capped at $105.0bn (V). Overall tier remains Elevated (since 20 Nov); Critical not confirmed. Independent source check completed 25 Dec 05:52 CET.",
@@ -217,6 +217,154 @@
   ]
  },
  "items": [
+  {
+   "id": "markets-closed-edgar-check-2026-12-28",
+   "tone": "neutral",
+   "event_time": "2026-12-28T05:40:00+01:00",
+   "as_of": "2026-12-28",
+   "node": "SoftBank / Nvidia / Oracle / CoreWeave / Nebius / AMD / Broadcom / Microsoft / SB Energy",
+   "title": "Holiday gap, 25-27 Dec: US cash-equity and credit markets were closed on 25 Dec (Christmas) and over the weekend, so the latest US closes remain those of 24 Dec (no new US price or CDS-tape data). In Tokyo on 28 Dec (05:24 CET), SoftBank Group (9984.T) traded at 4,442 yen, +0.07% (d) vs the 25 Dec close of 4,439 yen (V, Yahoo Finance). SEC EDGAR (re-checked 05:45 CET; V) shows no new filings since 24 Dec for Nvidia, Oracle, Broadcom, CoreWeave, Nebius, AMD, Microsoft or SB Energy; SB Energy's latest filing remains S-1/A No. 3 of 19 Nov 2026, with no Form RW withdrawal (V). The reported IPO pause (25 Dec) still traces to a single press origin citing people familiar (U); no company confirmation, denial, or second independent report found. No new Groundbrkr issue since 20 Nov 2026 (V).",
+   "relationship": "market-and-credit-tape",
+   "figures": [
+    {
+     "label": "SoftBank Group (9984.T) 28 Dec intraday",
+     "value": "4,442",
+     "unit": "JPY (+0.07% d vs 25 Dec close 4,439)",
+     "quality": "V"
+    },
+    {
+     "label": "New EDGAR filings since 24 Dec (8 issuers incl. SB Energy)",
+     "value": "0",
+     "unit": "filings",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance: SoftBank Group (9984.T)",
+     "url": "https://finance.yahoo.com/quote/9984.T/"
+    },
+    {
+     "title": "SEC EDGAR: SB Energy filing list",
+     "url": "https://data.sec.gov/submissions/CIK0002133037.json"
+    },
+    {
+     "title": "TheStreet: SoftBank's $500B Ohio plan has a money problem (26 Dec 2026)",
+     "url": "https://www.thestreet.com/latest-news/softbank-paused-ipo-ohio-funding-gap"
+    }
+   ]
+  },
+  {
+   "id": "megaspeed-charged-singapore-2026-12-28",
+   "tone": "neutral",
+   "event_time": "2026-12-28T03:20:00+01:00",
+   "as_of": "2026-12-28",
+   "node": "Nvidia",
+   "title": "Singapore charged Megaspeed International, a former Nvidia cloud customer, on 28 Dec with two charges under the CDSA and Penal Code for conspiring with Aperia International to illegally transfer 576 servers containing Nvidia chips, valued at about $161.84m, to Superphi (V, Singapore Police Force release, 28 Dec 10:20 SGT / 03:20 CET). It is the seventh company charged in the case (no individual named as defendant in this charge; five individuals charged separately in the broader case); press reports say the case was adjourned to 22 Feb 2027 (U). Nvidia is not charged and is mentioned only as chipmaker; Nvidia's Q3 FY27 10-Q cites Megaspeed solely for regulatory probes, subpoenas and lawsuits, with no receivables, loans or guarantees disclosed (V). Governance and export-control context only, not a financing-stress signal.",
+   "relationship": "legal-governance",
+   "figures": [
+    {
+     "label": "Charges vs Megaspeed",
+     "value": "2",
+     "unit": "charges (CDSA read with Penal Code)",
+     "quality": "V"
+    },
+    {
+     "label": "Servers allegedly transferred",
+     "value": "576",
+     "unit": "servers with Nvidia chips",
+     "quality": "V"
+    },
+    {
+     "label": "Value of servers",
+     "value": "161.84",
+     "unit": "USD m (approx.)",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Singapore Police Force: Megaspeed International Pte Ltd charged (28 Dec 2026)",
+     "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct"
+    },
+    {
+     "title": "BBC News: Singapore becomes first country to charge Megaspeed (28 Dec 2026)",
+     "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo"
+    }
+   ]
+  },
+  {
+   "id": "export-controls-act-law-without-signature-2026-12-27",
+   "tone": "negative",
+   "event_time": "2026-12-27T22:26:00+01:00",
+   "as_of": "2026-12-28",
+   "node": "Nvidia / AMD",
+   "title": "President Trump stated on 27 Dec (16:26 EST / 22:26 CET; V, Truth Social post) that he will not sign the Export Controls Modernization Act of 2026 (S. 6088) and will allow it to move forward without his signature. Congress.gov confirms the bill was presented on 21 Dec 2026 (V). Under Art. I, Sec. 7, Cl. 2 (10 days excluding Sundays), day 10 is Fri 1 Jan 2027, so the bill becomes law without signature on Sat 2 Jan 2027 (d); published Senate pro forma sessions (28 Dec, 31 Dec, 3 Jan; V) preclude a pocket veto (post-28 Dec House schedule not independently verified). Asian equities fell on 28 Dec as markets priced enactment (U). Channel: lower addressable chip demand for Nvidia and AMD; touches the circular loop only indirectly, via supplier revenue and cash available for ecosystem investments.",
+   "relationship": "policy-demand",
+   "figures": [
+    {
+     "label": "Presented to President",
+     "value": "21 Dec 2026",
+     "unit": "date",
+     "quality": "V"
+    },
+    {
+     "label": "Law without signature",
+     "value": "2 Jan 2027",
+     "unit": "date",
+     "quality": "(d)"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Truth Social: President Trump statement on Export Controls Modernization Act (27 Dec 2026)",
+     "url": "https://truthsocial.com/@realDonaldTrump/117860386332225859"
+    },
+    {
+     "title": "Yahoo Finance: Trump won't sign chip export control bill (27 Dec 2026)",
+     "url": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html"
+    }
+   ]
+  },
+  {
+   "id": "hyperscaler-cds-record-levels-2026-12-27",
+   "tone": "negative",
+   "event_time": "2026-12-27T18:00:00+01:00",
+   "as_of": "2026-12-28",
+   "node": "Oracle / CoreWeave / SoftBank / hyperscalers",
+   "title": "A financial press preview relayed by Yahoo Finance (27 Dec 12:00 EST / 18:00 CET; U) notes that five-year CDS protection on Oracle, SpaceX, CoreWeave and major hyperscalers (Alphabet, Amazon, Meta, Broadcom, Nvidia) reached fresh highs in recent weeks before tightening slightly, while weekly hyperscaler CDS trading volumes averaged about $4bn at year-end versus more than $9bn in September (U). The preview names no data provider and does not state whether its spread levels are composites or prints, so those unattributed press levels are not carried here. On the DTCC public swap tape (irates.today; V, thin), Oracle's highest 5y level in December is 391.5bp on 4 Dec (all other December days through 24 Dec have blank 5y levels), and CoreWeave's 5y tape high is 1,364.6bp on 24 Nov (Dec high 1,297.4bp on 16 Dec; latest 1,103.8bp on 22 Dec). No new move after 24 Dec; confirms the elevated credit backdrop already on the feed rather than adding a new signal.",
+   "relationship": "credit-confirmation",
+   "figures": [
+    {
+     "label": "Oracle 5y CDS, December DTCC tape high",
+     "value": "391.5",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave 5y CDS, latest DTCC tape print",
+     "value": "1,103.8",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Hyperscaler CDS weekly volume, year-end",
+     "value": "~4",
+     "unit": "USD bn per week (vs >9 in Sep)",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance: AI debt insurance surges to record level (27 Dec 2026)",
+     "url": "https://finance.yahoo.com/markets/options/articles/ai-debt-insurance-surges-record-170000759.html"
+    },
+    {
+     "title": "irates.today DTCC public CDS tape: Oracle",
+     "url": "https://irates.today/name/oracle.html"
+    }
+   ]
+  },
   {
    "id": "softbank-sb-energy-ipo-pause-2026-12-25",
    "tone": "negative",
@@ -8587,6 +8735,7 @@
   "29 Nov: Independent check. (a) The GMT Eight 'OpenAI bridge up to $30bn' item reads as a recycle of CNBC 22 Oct; flagged as stale, no current signing or friction news found (U). (b) CoreWeave gross debt $47,505m at 30 Sep 2026 is V (10-Q XBRL); unrestricted cash $4.122bn is from a search extract (U), restricted cash makes total $6.404bn, so X recaps compare gross debt with unrestricted cash only. (c) Latest post-25 Nov CDS print found (CRWV and ORCL, 27 Nov) is from an aggregator (U); the levels are not reproduced here; CDS prints from different vendors and methods are not mixed into one series. (d) The '$599bn AI debt issuance in 2026' figure traces to Bloomberg/JPMorgan data relayed on 28 Nov (U, original not opened) and is not a Federal Reserve figure; the Fed's ~$680bn advanced-computing debt through October uses a different definition and is not comparable. (e) Jensen Huang appears 1 Dec in a closed-door transcribed interview before House committees (V, House Select Committee on the CCP, 17 Nov), not a public hearing.",
   "30 Nov: Independent check. CDS after 25 Nov remain U only: the 27 Nov CRWV and ORCL levels relayed by an aggregator are its own conversion of vendor settlement prices and are not reproduced here, other press-relayed ORCL levels are higher still (levels not shown), so ORCL levels conflict across sources; nothing for NVDA. OpenAI: no new funding step, signing or friction since mid-November; a 12 Nov $15bn figure is U via relays and may include the ~$11bn first close.",
   "1 Dec: Independent check. Confirms the 30 Nov Oracle, CoreWeave and Nvidia CDS prints on irates.today (V as aggregator of the DTCC/SEC SDR, not the raw tape and not a mark), the 30 Nov Yahoo closes, and a correction of CoreWeave's full market cap to $26.67bn (the earlier ~$22.35bn figure was Class A only). Open gaps: no raw DTCC tape, no official TRACE, Bloomberg and IBD paywalled, no rating-agency report on the CoreWeave loan.",
-  "1 Dec PM: Independent check (~16:25 CET). Confirms the FT report exists (paywalled; Reuters could not verify; no second independent outlet), the OpenAI statement as quoted, that the about $13.5bn and $10.9bn losses are the same Q3 2026 investor update differing by about $2.6bn of stock-based compensation (d), the disputed $11bn versus $15bn closed amount, the absence of a 5y CDS print dated 1 Dec or later, the 16:25 Zurich Yahoo snapshots, SoftBank's 1 Oct $64.6bn / about 13% disclosure (V), and that a $10bn margin loan reported on 6 Aug has no confirmed draw (U). Open gaps: exact FT timestamp, official 1 Dec US closes, any 1 Dec CDS or bond print, SoftBank's 2 Dec Tokyo price, and confirmation of the margin-loan draw."
+  "1 Dec PM: Independent check (~16:25 CET). Confirms the FT report exists (paywalled; Reuters could not verify; no second independent outlet), the OpenAI statement as quoted, that the about $13.5bn and $10.9bn losses are the same Q3 2026 investor update differing by about $2.6bn of stock-based compensation (d), the disputed $11bn versus $15bn closed amount, the absence of a 5y CDS print dated 1 Dec or later, the 16:25 Zurich Yahoo snapshots, SoftBank's 1 Oct $64.6bn / about 13% disclosure (V), and that a $10bn margin loan reported on 6 Aug has no confirmed draw (U). Open gaps: exact FT timestamp, official 1 Dec US closes, any 1 Dec CDS or bond print, SoftBank's 2 Dec Tokyo price, and confirmation of the margin-loan draw.",
+  "28 Dec AM scan (independent source check completed 28 Dec 05:48 CET): US markets closed 25-27 Dec, so no new US closes or DTCC CDS tape prints after 24 Dec. Unattributed press CDS highs (27 Dec FT preview via Yahoo; full text 403) omit data provider and composite/print basis and are not carried; DTCC public swap tape (irates.today, V, thin) shows Oracle 5y high 391.5bp (4 Dec) and CoreWeave 5y 1,103.8bp (22 Dec; Nov high 1,364.6bp, Dec high 1,297.4bp), while SpaceX tape CSV returned 403. SB Energy IPO pause remains single-origin U with no EDGAR Form RW or newer filing since 19 Nov (V). S. 6088 statement verified via Truth Social (27 Dec 22:26 CET, V) and 21 Dec presentation via Congress.gov (V); 2 Jan 2027 enactment is (d) and post-28 Dec House pro forma schedule was not independently verified. Megaspeed charges verified via SPF release (28 Dec 03:20 CET, V) with no Nvidia financing exposure in Nvidia's Q3 FY27 10-Q (V); 22 Feb 2027 adjournment date is U."
  ]
 }
