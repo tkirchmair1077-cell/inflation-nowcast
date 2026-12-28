@@ -1,41 +1,41 @@
 {
- "as_of": "2026-12-25T06:31+01:00",
+ "as_of": "2026-12-28T06:31+01:00",
  "source": "https://api.hyperliquid.xyz/info",
  "markets": [
   {
    "coin": "xyz:ANT",
    "issuer": "Anthropic PBC",
    "unit": "USD per share (perp mark)",
-   "mark": 157.35,
-   "chg_24h_pct": 2.0,
-   "volume_24h_usd": 454106998,
+   "mark": 155.65,
+   "chg_24h_pct": -0.8,
+   "volume_24h_usd": 76309024,
    "thin": false
   },
   {
    "coin": "io:ANTH",
    "issuer": "Anthropic PBC",
    "unit": "implied FD valuation, USD bn (d)",
-   "mark": 2771.1,
-   "chg_24h_pct": 1.93,
-   "volume_24h_usd": 12136169,
+   "mark": 2743.8,
+   "chg_24h_pct": -0.88,
+   "volume_24h_usd": 2919479,
    "thin": false
   },
   {
    "coin": "io:OAI",
    "issuer": "OpenAI Group PBC",
    "unit": "implied FD valuation, USD bn (d)",
-   "mark": 1567.7,
-   "chg_24h_pct": 1.92,
-   "volume_24h_usd": 3664765,
+   "mark": 1564.9,
+   "chg_24h_pct": -1.32,
+   "volume_24h_usd": 1101968,
    "thin": false
   },
   {
    "coin": "para:ANTH",
    "issuer": "Anthropic PBC",
    "unit": "USD per share (perp mark)",
-   "mark": 157.32,
-   "chg_24h_pct": 1.98,
-   "volume_24h_usd": 956355,
+   "mark": 155.71,
+   "chg_24h_pct": -0.72,
+   "volume_24h_usd": 123757,
    "thin": true
   }
  ],
@@ -283,7 +283,19 @@
    ],
    [
     "2026-12-25",
-    157.4
+    158.15
+   ],
+   [
+    "2026-12-26",
+    156.87
+   ],
+   [
+    "2026-12-27",
+    155.97
+   ],
+   [
+    "2026-12-28",
+    155.63
    ]
   ],
   "io:ANTH": [
@@ -801,7 +813,19 @@
    ],
    [
     "2026-12-25",
-    2773.8
+    2787.2
+   ],
+   [
+    "2026-12-26",
+    2767.0
+   ],
+   [
+    "2026-12-27",
+    2748.6
+   ],
+   [
+    "2026-12-28",
+    2741.7
    ]
   ],
   "io:OAI": [
@@ -1263,7 +1287,19 @@
    ],
    [
     "2026-12-25",
-    1568.1
+    1590.2
+   ],
+   [
+    "2026-12-26",
+    1589.7
+   ],
+   [
+    "2026-12-27",
+    1589.1
+   ],
+   [
+    "2026-12-28",
+    1563.1
    ]
   ],
   "para:ANTH": [
@@ -1505,7 +1541,19 @@
    ],
    [
     "2026-12-25",
-    157.39
+    158.25
+   ],
+   [
+    "2026-12-26",
+    157.04
+   ],
+   [
+    "2026-12-27",
+    156.14
+   ],
+   [
+    "2026-12-28",
+    155.87
    ]
   ]
  },
