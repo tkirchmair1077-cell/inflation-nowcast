@@ -721,6 +721,130 @@ def fetch_extended(start_date):
     return result
 
 
+# ---- inserted before "# ---------------------------------------------------------------- globe"
+EXT_HOURLY = ("temperature_2m,precipitation,snowfall,cloud_cover,cloud_cover_low,is_day,"
+              "weather_code,freezing_level_height,wind_gusts_10m")
+
+
+def fetch_extended_6h(start_date, extended):
+    """6-hour buckets (00-06, 06-12, 12-18, 18-24) for the 7/14-day charts, same 5 models as the daily outlook.
+
+    Stored as extended[loc]["h6"]. Means of instantaneous values at the stamps inside the bucket
+    (h0..h0+6, like the 2-h blocks); sums of preceding-hour amounts at stamps h0+1..h0+6.
+    Values are the mean across the models that deliver the bucket. Does not touch the 5-day blocks.
+    """
+    if not extended:
+        return
+    flat = [p for loc in LOCATIONS for p in loc["points"]]
+    lats = ",".join(str(p["lat"]) for p in flat)
+    lons = ",".join(str(p["lon"]) for p in flat)
+    elevs = ",".join(str(p["elev"]) for p in flat)
+    end = start_date + dt.timedelta(days=EXT_DAYS - 1)
+    J = get(API, "ext:hourly6h", dict(
+        latitude=lats, longitude=lons, elevation=elevs, hourly=EXT_HOURLY,
+        models=",".join(m["id"] for m in EXT_MODELS), timezone="Europe/Zurich",
+        start_date=start_date.isoformat(), end_date=end.isoformat(), wind_speed_unit="kmh"))
+    if not J or len(J) < len(flat):
+        print("WARN extended 6h hourly failed; keeping daily-only extended outlook", file=sys.stderr)
+        return
+    days = [(start_date + dt.timedelta(days=i)).isoformat() for i in range(EXT_DAYS)]
+
+    def series(h, base, m):
+        a = h.get(base + "_" + m)
+        if a is None and base in h and len(EXT_MODELS) == 1:
+            a = h.get(base)
+        return a
+
+    def r1(v, n=1):
+        return None if v is None else round(float(v), n)
+
+    offset = 0
+    for loc in LOCATIONS:
+        out = {}
+        for pi, p in enumerate(loc["points"]):
+            h = (J[offset + pi] or {}).get("hourly") or {}
+            times = h.get("time") or []
+            ix = {t: i for i, t in enumerate(times)}
+
+            def stamp(date, hour):
+                d = dt.date.fromisoformat(date) + dt.timedelta(days=hour // 24)
+                return d.isoformat() + "T%02d:00" % (hour % 24)
+
+            def vals(date, h0, base, mode, models):
+                res = []
+                for m in models:
+                    a = series(h, base, m)
+                    if not a:
+                        continue
+                    rng = range(h0, h0 + 7) if mode == "mean" else range(h0 + 1, h0 + 7)
+                    v = []
+                    for s in rng:
+                        i = ix.get(stamp(date, s))
+                        if i is not None and i < len(a) and a[i] is not None:
+                            v.append(float(a[i]))
+                    need = len(list(rng))
+                    if v and len(v) >= (need + 1) // 2:
+                        res.append(sum(v) / len(v) if mode == "mean" else sum(v))
+                return res
+
+            slots = []
+            mids = [m["id"] for m in EXT_MODELS]
+            for date in days:
+                for h0 in (0, 6, 12, 18):
+                    tm = vals(date, h0, "temperature_2m", "mean", mids)
+                    pr = vals(date, h0, "precipitation", "sum", mids)
+                    sf = vals(date, h0, "snowfall", "sum", mids)
+                    cc = vals(date, h0, "cloud_cover", "mean", mids)
+                    cl = vals(date, h0, "cloud_cover_low", "mean", mids)
+                    gu = vals(date, h0, "wind_gusts_10m", "mean", mids)
+                    fl = vals(date, h0, "freezing_level_height", "mean", ["gfs_seamless"])
+                    fog_n = fog_d = 0
+                    for m in mids:
+                        wc = series(h, "weather_code", m)
+                        if not wc:
+                            continue
+                        for s in range(h0, h0 + 7):
+                            i = ix.get(stamp(date, s))
+                            if i is not None and i < len(wc) and wc[i] is not None:
+                                fog_d += 1
+                                if int(wc[i]) in (45, 48):
+                                    fog_n += 1
+                    day_n = day_d = 0
+                    isd = series(h, "is_day", "gfs_seamless") or series(h, "is_day", "ecmwf_ifs025")
+                    if isd:
+                        for s in range(h0, h0 + 6):
+                            i = ix.get(stamp(date, s))
+                            if i is not None and i < len(isd) and isd[i] is not None:
+                                day_d += 1
+                                day_n += 1 if isd[i] else 0
+                    snow = sum(sf) / len(sf) if sf else None
+                    prec = sum(pr) / len(pr) if pr else None
+                    rain = max(0.0, prec - (snow or 0.0)) if prec is not None else None
+                    slots.append({
+                        "date": date, "h0": h0,
+                        "t": r1(sum(tm) / len(tm)) if tm else None,
+                        "tmin": r1(min(tm)) if tm else None,
+                        "tmax": r1(max(tm)) if tm else None,
+                        "n": len(tm),
+                        "snow": r1(snow), "rain": r1(rain),
+                        "cloud": r1(sum(cc) / len(cc), 0) if cc else None,
+                        "low": r1(sum(cl) / len(cl), 0) if cl else None,
+                        "gust": r1(max(gu), 0) if gu else None,
+                        "fl": r1(sum(fl) / len(fl), 0) if fl else None,
+                        "fog": r1(fog_n / fog_d, 2) if fog_d else None,
+                        "day": r1(day_n / day_d, 2) if day_d else None,
+                    })
+            out[p["id"]] = slots
+        offset += len(loc["points"])
+        if loc["id"] in extended:
+            extended[loc["id"]]["h6"] = {
+                "step_h": 6,
+                "buckets": ["00-06", "06-12", "12-18", "18-24"],
+                "models": [m["id"] for m in EXT_MODELS],
+                "elev": out,
+                "note": "6-hour buckets from Open-Meteo hourly output, mean of the available models (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). t = mean, snow/rain = bucket sum, fl = GFS freezing level mean.",
+            }
+
 # ---------------------------------------------------------------- globe
 def fetch_grid(lats, lons, tag, sd, ed, variables=None):
     """Fetch one regular grid, batched so URLs stay short. Returns list of location responses in lat-outer, lon-inner order."""
@@ -1399,6 +1523,10 @@ def main():
         pass
 
     extended = fetch_extended(start_date)
+    try:
+        fetch_extended_6h(start_date, extended)
+    except Exception as e:
+        print("WARN extended 6h buckets failed:", e, file=sys.stderr)
 
     sizes = {}
     ok_locs = []
