@@ -9,7 +9,8 @@ Method (carried over from the Lech 2-hourly ski forecast, generalised):
   * 2-hour blocks, 5 rolling days starting today (Europe/Zurich).
   * Block sums (snowfall, rain, precipitation, sunshine) use the two preceding-hour stamps;
     instantaneous fields are the mean of the three stamps around the block; gusts are the block max.
-  * Blend = lead-weighted mean of deterministic models (high-res models weigh more on day 0-1).
+  * Blend = weighted mean of up to 10 deterministic models (9 Open-Meteo + GeoSphere Austria NWP 1 km),
+    with the backtest-adjusted weights of 28 Dec 2026 (W_D12 / W_D35).
   * Rain = max(0, precipitation - snowfall)  [snowfall cm is ~1:1 with mm water equivalent in Open-Meteo].
   * Freezing level: native where the model provides it, otherwise derived from the model's own
     near-surface temperature at the location points with a 6.5 K/km lapse rate (median across points).
@@ -64,7 +65,8 @@ DET = ["icon_d2", "meteoswiss_icon_ch1", "meteofrance_arome_france_hd", "meteosw
 LAB = {"icon_d2": "ICON-D2", "meteoswiss_icon_ch1": "ICON-CH1", "meteofrance_arome_france_hd": "AROME-HD",
        "meteoswiss_icon_ch2": "ICON-CH2", "icon_eu": "ICON-EU", "ecmwf_ifs": "ECMWF IFS",
        "ecmwf_aifs025_single": "AIFS", "meteofrance_arpege_europe": "ARPEGE-EU", "gfs_seamless": "GFS",
-       "ecmwf_ifs025": "ECMWF IFS 0.25"}
+       "ecmwf_ifs025": "ECMWF IFS 0.25", "geosphere_nwp_1km": "GeoSphere 1 km"}
+GEO = "geosphere_nwp_1km"
 META_DET = {"icon_d2": "dwd_icon_d2", "meteoswiss_icon_ch1": "meteoswiss_icon_ch1",
             "meteofrance_arome_france_hd": "meteofrance_arome_france_hd", "meteoswiss_icon_ch2": "meteoswiss_icon_ch2",
             "icon_eu": "dwd_icon_eu", "ecmwf_ifs": "ecmwf_ifs", "ecmwf_aifs025_single": "ecmwf_aifs025_single",
@@ -205,10 +207,20 @@ def agg_blocks(arr, mode):
     return out
 
 
-def weight(m, day):  # heuristic resolution/lead weighting, not skill-fitted
-    if day <= 1:
-        return 3.0 if m in SHORT else 2.0
-    return 1.0 if m in SHORT else 2.0
+# Backtest-adjusted weights (28 Dec 2026, Lech blend vs GeoSphere stations Warth/Galzig).
+# day 0..4; day <= 1 = forecast days 1-2, day >= 2 = forecast days 3-5.
+# GeoSphere 1 km was not part of the backtest (no forecast archive); its weight 3 / 1 follows the
+# other km-scale Alpine models (U). Renormalised over the models available in each block.
+W_D12 = {"icon_d2": 3.0, "meteoswiss_icon_ch1": 3.0, "meteoswiss_icon_ch2": 3.0, "geosphere_nwp_1km": 3.0,
+         "meteofrance_arome_france_hd": 2.0, "icon_eu": 2.0, "ecmwf_aifs025_single": 2.0, "ecmwf_ifs": 2.0,
+         "meteofrance_arpege_europe": 1.5, "gfs_seamless": 1.0}
+W_D35 = {"meteoswiss_icon_ch2": 3.0, "ecmwf_aifs025_single": 2.5, "icon_eu": 2.0, "ecmwf_ifs": 1.5,
+         "meteofrance_arpege_europe": 1.5, "icon_d2": 1.0, "meteoswiss_icon_ch1": 1.0,
+         "meteofrance_arome_france_hd": 1.0, "geosphere_nwp_1km": 1.0, "gfs_seamless": 0.5}
+
+
+def weight(m, day):  # backtest-adjusted 10-model weights (28 Dec 2026)
+    return (W_D12 if day <= 1 else W_D35).get(m, 1.0)
 
 
 def wavg(vals, ws):
@@ -271,7 +283,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
     NP = len(pts)
     days = [start_date + dt.timedelta(days=i) for i in range(5)]
     M = {}
-    for m in DET:
+    for m in DET + [GEO]:
         J = raw.get(m)
         if not J or len(J) < NP:
             continue
@@ -312,7 +324,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
                     fl = np.nanmedian(np.vstack(est), axis=0)
             M[m]["fl"] = np.maximum(fl, 0)
             M[m]["fl_src"] = "derived from surface T (6.5 K/km)"
-    models = [m for m in DET if m in M]
+    models = [m for m in DET + [GEO] if m in M]
 
     # ensemble spread at anchor
     a = loc["anchor"]
@@ -451,21 +463,22 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
             blocks.append(rec)
         out_blocks[p["id"]] = blocks
 
-    # freezing level
+    # freezing level (GeoSphere 1 km excluded: its snowlmt is the snow line, not the 0 °C level)
     fl_out, fl_models = [], []
+    fl_models_list = [m for m in models if m != GEO]
     for b in range(NB):
         day = b // 12
-        v, _ = blend(models, lambda m: M[m]["fl"], b, day)
-        vv = [M[m]["fl"][b] for m in models if not np.isnan(M[m]["fl"][b])]
+        v, _ = blend(fl_models_list, lambda m: M[m]["fl"], b, day)
+        vv = [M[m]["fl"][b] for m in fl_models_list if not np.isnan(M[m]["fl"][b])]
         fl_out.append([r1(v, 0), r1(min(vv), 0) if vv else None, r1(max(vv), 0) if vv else None])
-        fl_models.append({LAB[m]: r1(M[m]["fl"][b], 0) for m in models if not np.isnan(M[m]["fl"][b])})
+        fl_models.append({LAB[m]: r1(M[m]["fl"][b], 0) for m in fl_models_list if not np.isnan(M[m]["fl"][b])})
 
     # ridge (Lech 2,500 m)
     ridge = None
     ridge_pi = next((i for i, p in enumerate(pts) if p.get("ridge")), None)
     if ridge_pi is not None:
         ridge = []
-        rm = [m for m in RIDGE_MODELS if m in M] or models
+        rm = [m for m in RIDGE_MODELS + [GEO] if m in M] or models
         for b in range(NB):
             day = b // 12
             v, _ = blend(rm, lambda m: M[m][ridge_pi]["wind_gusts_10m"], b, day)
@@ -542,11 +555,13 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
         "default_elev": loc["default_elev"],
         "blocks": out_blocks,
         "fl": fl_out, "fl_models": fl_models,
-        "fl_sources": {LAB[m]: M[m]["fl_src"] for m in models},
+        "fl_sources": {LAB[m]: M[m]["fl_src"] for m in fl_models_list},
         "ridge": ridge,
         "daily": day_sum, "cum": cum,
         "models_used": [LAB[m] for m in models],
-        "models_missing": [LAB[m] for m in DET if m not in M],
+        "models_missing": [LAB[m] for m in DET + [GEO] if m not in M],
+        "blend_weights": {"days_1_2": {LAB[k]: v for k, v in W_D12.items()}, "days_3_5": {LAB[k]: v for k, v in W_D35.items()},
+                          "note": "backtest-adjusted 28 Dec 2026 (Warth/Galzig); GeoSphere 1 km weight set by analogy to km-scale Alpine models, not backtested (U); renormalised over models available in each block"},
         "ensemble": {"model": "ICON-D2-EPS", "members": int(ens_t.shape[0]), "anchor": pts[a]["label"],
                      "note": "spread (p10-p90) from ICON-D2-EPS at the anchor point, centred on the blend; ICON-D2-EPS reaches ~48 h, later blocks use fewer members or none"},
         "model_runs": runs,
@@ -1190,6 +1205,145 @@ def refresh_local_stations(now_local=None):
         print("WARN stations_local.json not written:", e, file=sys.stderr)
 
 
+# ---- GeoSphere Austria NWP 1 km: 10th deterministic blend model (28 Dec 2026) ----------------
+# GeoSphere has no elevation parameter and returns the nearest 1 km cell. Lech uses the same
+# elevation-matched cells as the Lech 2-hourly pipeline; Kufstein and Thalwil use the nearest cell
+# of each point. Temperature only is lapse-adjusted from the cell terrain (Open-Meteo elevation API)
+# to the target elevation with 6.5 K/km (d). Snowfall: sf (kg/m2) x 0.7 -> cm, as in the Lech pipeline.
+# If GeoSphere is unavailable the blend falls back to the 9 Open-Meteo models.
+GEO_LECH_CELLS = {1450: (47.205, 10.1347), 2000: (47.205, 10.1617), 2500: (47.178, 10.1212)}
+# Elevation-matched cells for the mountain levels of Kufstein/SkiWelt and Thalwil (terrain from the
+# Open-Meteo elevation API, checked 28 Dec 2026): nearest cell 984 m for SkiWelt 1650 m and 410 m for
+# Uetliberg/Zimmerberg 870 m would need lapse corrections of -4.3 °C and -3.0 °C.
+GEO_ELEV_CELLS = {("kufstein", "1650"): (47.48, 12.25), ("thalwil", "870"): (47.2653, 8.5347)}
+GEO_LAPSE = 0.0065
+GEO_SNOW_CM_PER_MM = 0.7
+GEO_PARAMS = "2t,sf,rain,snowlmt,10fg,10u,10v,sund,tcc,2r,tp"
+GEO_URL = "https://dataset.api.hub.geosphere.at/v1/timeseries/forecast/nwp-v2-1h-1km"
+
+
+def _geo_points():
+    pts = []
+    for loc in LOCATIONS:
+        for p in loc["points"]:
+            if loc["id"] == "lech" and int(p["elev"]) in GEO_LECH_CELLS:
+                pts.append(GEO_LECH_CELLS[int(p["elev"])])
+            elif (loc["id"], str(p["id"])) in GEO_ELEV_CELLS:
+                pts.append(GEO_ELEV_CELLS[(loc["id"], str(p["id"]))])
+            else:
+                pts.append((p["lat"], p["lon"]))
+    return pts
+
+
+def fetch_geosphere(start_date, end_date):
+    """Return ({loc_id: [open-meteo-like dict per point]}, info). Never raises."""
+    info = {"status": "failed"}
+    try:
+        pts = _geo_points()
+        start_utc = (dt.datetime.combine(start_date, dt.time(0), TZ) - dt.timedelta(days=1)).astimezone(dt.UTC)
+        prm = [("lat_lon", f"{a},{b}") for a, b in pts] + [("parameters", GEO_PARAMS),
+               ("start", start_utc.strftime("%Y-%m-%dT%H:%M+00:00"))]
+        j, last = None, None
+        for attempt in range(4):
+            try:
+                STATS["requests"] += 1
+                r = requests.get(GEO_URL, params=prm, headers=UA, timeout=90)
+                if r.status_code == 200:
+                    j = r.json()
+                    break
+                last = f"HTTP {r.status_code}: {r.text[:160]}"
+            except Exception as e:
+                last = f"exc {str(e)[:150]}"
+            time.sleep(6)
+        if j is None:
+            raise RuntimeError(last)
+        feats = j["features"]
+        if len(feats) != len(pts):
+            raise RuntimeError(f"expected {len(pts)} GeoSphere points, got {len(feats)}")
+        cells = [(f["geometry"]["coordinates"][1], f["geometry"]["coordinates"][0]) for f in feats]
+        terr = [None] * len(cells)
+        try:
+            STATS["requests"] += 1
+            er = requests.get("https://api.open-meteo.com/v1/elevation", headers=UA, timeout=40, params={
+                "latitude": ",".join(f"{c[0]:.4f}" for c in cells), "longitude": ",".join(f"{c[1]:.4f}" for c in cells)})
+            if er.status_code == 200:
+                terr = er.json().get("elevation") or terr
+        except Exception:
+            pass
+        local_times = [dt.datetime.fromisoformat(t).astimezone(TZ).strftime("%Y-%m-%dT%H:%M") for t in j["timestamps"]]
+        pos = {lt: i for i, lt in enumerate(local_times)}
+        axis, t = [], dt.datetime.combine(start_date, dt.time(0))
+        t_end = dt.datetime.combine(end_date, dt.time(23))
+        while t <= t_end:
+            axis.append(t.strftime("%Y-%m-%dT%H:%M"))
+            t += dt.timedelta(hours=1)
+        flat = [p for loc in LOCATIONS for p in loc["points"]]
+        conv, k = {}, 0
+        cell_info = {}
+        for loc in LOCATIONS:
+            conv[loc["id"]] = []
+            for p in loc["points"]:
+                P = feats[k]["properties"]["parameters"]
+                target = float(p["elev"])
+                if loc["id"] == "lech" and int(p["elev"]) in (1450, 2000, 2500):
+                    tm = {1450: 1450.0, 2000: 2040.0, 2500: 2456.0}[int(p["elev"])]
+                else:
+                    tm = terr[k] if k < len(terr) and terr[k] is not None else target
+                dT = GEO_LAPSE * (float(tm) - target)
+
+                def g(key, i, P=P):
+                    if key not in P or i >= len(P[key]["data"]):
+                        return None
+                    v = P[key]["data"][i]
+                    return None if v is None else float(v)
+
+                def col(fn):
+                    out = []
+                    for a in axis:
+                        i = pos.get(a)
+                        out.append(None if i is None else fn(i))
+                    return out
+
+                def nn(x):
+                    return None if x is None else max(0.0, x)
+
+                def wspd(i):
+                    u, v = g("10u", i), g("10v", i)
+                    return None if u is None or v is None else round(math.hypot(u, v) * 3.6, 2)
+
+                def wdir(i):
+                    u, v = g("10u", i), g("10v", i)
+                    if u is None or v is None or (u == 0 and v == 0):
+                        return None
+                    return round((270.0 - math.degrees(math.atan2(v, u))) % 360.0, 1)
+
+                h = {"time": axis}
+                h["temperature_2m"] = col(lambda i: None if g("2t", i) is None else round(g("2t", i) + dT, 2))
+                h["snowfall"] = col(lambda i: None if g("sf", i) is None else round(nn(g("sf", i)) * GEO_SNOW_CM_PER_MM, 3))
+                h["rain"] = col(lambda i: None if g("rain", i) is None else round(nn(g("rain", i)), 3))
+                h["precipitation"] = col(lambda i: None if g("tp", i) is None else round(nn(g("tp", i)), 3))
+                h["sunshine_duration"] = col(lambda i: None if g("sund", i) is None else round(min(3600.0, nn(g("sund", i))), 0))
+                h["wind_gusts_10m"] = col(lambda i: None if g("10fg", i) is None else round(g("10fg", i) * 3.6, 2))
+                h["wind_direction_10m"] = col(wdir)
+                h["cloud_cover"] = col(lambda i: g("tcc", i))
+                h["relative_humidity_2m"] = col(lambda i: None if g("2r", i) is None else min(100.0, g("2r", i)))
+                conv[loc["id"]].append({"latitude": cells[k][0], "longitude": cells[k][1], "hourly": h})
+                cell_info[f"{loc['id']}:{p['id']}"] = {"cell_lat": round(cells[k][0], 4), "cell_lon": round(cells[k][1], 4),
+                                                     "terrain_m": tm, "target_m": target, "lapse_adjustment_c": round(dT, 2)}
+                k += 1
+        ref = dt.datetime.fromisoformat(j["reference_time"])
+        info = {"status": "ok", "reference_time_cet": ref.astimezone(TZ).isoformat(timespec="minutes"),
+                "last_timestamp_cet": dt.datetime.fromisoformat(j["timestamps"][-1]).astimezone(TZ).isoformat(timespec="minutes"),
+                "cells": cell_info}
+        STATS["health"].append(["det:geosphere_nwp_1km", 200, 0.0, None])
+        return conv, info
+    except Exception as e:
+        info = {"status": "failed", "error": str(e)[:300]}
+        STATS["health"].append(["det:geosphere_nwp_1km", "failed", 0.0, str(e)[:200]])
+        print("WARN GeoSphere nwp-v2-1h-1km unavailable, blend uses the 9 Open-Meteo models:", str(e)[:200], file=sys.stderr)
+        return None, info
+
+
 def main():
     t0 = time.time()
     Path(DATA).mkdir(parents=True, exist_ok=True)
@@ -1218,6 +1372,13 @@ def main():
             n = len(loc["points"])
             raw_by_loc[loc["id"]][m] = J[off:off + n]
             off += n
+
+    geo, geo_info = fetch_geosphere(start_date, end_date)
+    if geo:
+        for loc in LOCATIONS:
+            raw_by_loc[loc["id"]][GEO] = geo[loc["id"]]
+        runs["GeoSphere 1 km"] = {"initialisation": geo_info.get("reference_time_cet"), "availability": None,
+                                 "last_timestamp": geo_info.get("last_timestamp_cet")}
 
     # ensemble: anchor points only
     anchors = [loc["points"][loc["anchor"]] for loc in LOCATIONS]
@@ -1276,6 +1437,8 @@ def main():
                 "generationtime_ms": round(STATS["generationtime_ms"], 1)},
         "runtime_s": round(time.time() - t0, 1),
         "health": STATS["health"],
+        "geosphere_nwp_1km": geo_info,
+        "blend_weights": {"days_1_2": {LAB[k]: v for k, v in W_D12.items()}, "days_3_5": {LAB[k]: v for k, v in W_D35.items()}},
     }
     sizes["manifest.json"] = write_json("manifest.json", manifest)
     try:

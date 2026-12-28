@@ -348,6 +348,37 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 .nowhero .nowc{font-size:16px;font-weight:700}
 .nowhero .nownote{font-size:11.5px;color:var(--mut);margin-top:2px;overflow-wrap:anywhere}
 .p4 .stnadj{font-size:10.5px;color:#1d4ed8;margin-top:3px;line-height:1.25}
+
+/* Sections 5/6 from the Lech kompakt afternoon update (28.12.2026 17:48 MEZ) + Lage-Überblick */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:760px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.metric .k{font-size:11.5px;color:var(--mut);font-weight:600}
+.metric .v{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.metric .s{font-size:12px;color:var(--mut)}
+.card.pv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.pv img,.card.pv img{width:100%;height:auto;display:block;border-radius:12px}
+.interp{font-size:14px;margin:12px 0 0;line-height:1.45}
+.pvlive{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px}
+.pvlive > h3{margin:0 0 6px;font-size:15px}
+.seas{max-width:680px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.seas img{width:100%;height:auto;display:block;border-radius:12px}
+.seasnote{font-size:12.5px;color:var(--mut);margin:8px 2px 0}
+.seastab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.seastab th,.seastab td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.seastab th:first-child,.seastab td:first-child{text-align:left}
+.seaswrap{overflow-x:auto}
+#langfrist .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#langfrist .tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+#langfrist .tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.lage{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px}
+.lage h2{margin:0 0 6px;font-size:15px}
+.lage .chips{display:flex;flex-wrap:wrap;gap:6px}
+.lage .chip{display:inline-block;background:#f1f5fb;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px}
+.lage .chip.warn{background:#fff4e5;border-color:#f3c27a}
+.lage .chip.bad{background:#fde8e8;border-color:#f0a0a0}
+.lage .src{display:block;font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.4}
+.ln.spread{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -364,7 +395,7 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 </div>
 </div>
 <nav class="jump" id="jump" aria-label="Abschnitte">
-<a href="#heute">1 · Heute</a><a href="#boxen">2 · 5 Tage</a><a href="#charts">3 · Charts</a><a href="#weltkugel">4 · Weltkugel</a><a href="#polarvortex">5 · Polarvortex</a>
+<a href="#heute">1 · Heute</a><a href="#boxen">2 · 5 Tage</a><a href="#charts">3 · Charts</a><a href="#weltkugel">4 · Weltkugel</a><a href="#polarvortex">5 · Polarvortex</a><a href="#langfrist">6 · Langfrist</a>
 </nav>
 </div></div>
 
@@ -375,6 +406,11 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 </header>
 <div id="err" class="err" hidden></div>
 <div class="wxwarn" id="wxWarn" aria-live="polite"><div class="quiet">Unwetterwarnungen werden geladen…</div></div>
+<section class="lage" id="lageBox" aria-label="Prognosesicherheit und Warnungen">
+<h2>Prognosesicherheit &amp; Warnungen</h2>
+<div class="chips" id="lageChips"><span class="chip">Lade Lage…</span></div>
+<span class="src" id="lageSrc"></span>
+</section>
 
 
 <!-- ============ 1 ============ -->
@@ -398,7 +434,7 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 <!-- ============ 2 ============ -->
 <section id="boxen">
 <div class="shead"><span class="num">2</span><h2>5 Tage im 4-Stunden-Raster</h2><span class="sub" id="boxenSub"></span></div>
-<div class="badge" id="blendBadge">✓ Lokale hochauflösende Bergmodelle im Blend: ICON-D2 (2 km), ICON-CH1 (1 km), ICON-CH2, AROME-HD (1,3 km)</div>
+<div class="badge" id="blendBadge">✓ 10-Modell-Blend inkl. GeoSphere Austria 1 km (Modelllauf 28.12. 13:00 MEZ) · Gewichte nach Backtest gegen die GeoSphere-Stationen Warth/Galzig (28.12.2026): Tag 1–2 ICON-D2, ICON-CH1, ICON-CH2, GeoSphere 1 km je 3 · Tag 3–5 ICON-CH2 3, AIFS 2,5, GFS 0,5</div>
 <details class="gsdrop" id="gsDrop"><summary>GeoSphere Austria 1 km · Erklärung &amp; Höhenkorrektur <span class="gsbadge" id="gsBadge"></span></summary><div class="gsline" id="gsLine">GeoSphere Austria 1 km: lade…</div></details>
 <div class="toolbar">
 <div class="tabs" id="dayTabs"></div>
@@ -450,21 +486,31 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 </div>
 <div class="gsnap" id="globeSnap">
 <h3>850 hPa Großwetterlage · hochauflösende Karten (+12 h / +48 h / +96 h)</h3>
-<p class="gsnote">Statische Momentaufnahmen (Snapshot-Karten) aus dem ECMWF-IFS-Lauf vom 27.12.2026, 00 UTC – getrennt von der interaktiven 3D-Weltkugel oben, die ihre Daten live im Browser lädt.</p>
+<p class="gsnote">Statische Momentaufnahmen (Snapshot-Karten) aus dem ECMWF-IFS-Lauf vom 28.12.2026, 00 UTC – getrennt von der interaktiven 3D-Weltkugel oben, die ihre Daten live im Browser lädt.</p>
 <div class="gsnaptabs" id="globeSnapTabs" role="group" aria-label="Zeitpunkt der Karte">
-<button type="button" data-g="12" aria-pressed="true">Heute 27.12.</button><button type="button" data-g="48" aria-pressed="false">+48 h Di 29.12.</button><button type="button" data-g="96" aria-pressed="false">+96 h Do 31.12.</button>
+<button type="button" data-g="12" aria-pressed="true">Heute Mo 28.12.</button><button type="button" data-g="48" aria-pressed="false">Di 29.12. 13 MEZ</button><button type="button" data-g="96" aria-pressed="false">Do 31.12. 13 MEZ</button>
 </div>
-<img id="globeSnapImg" src="data/globe_12.png" width="1066" height="1118" alt="Weltkugel Heute, So 27.12. · gültig 13:00 MEZ: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck">
-<p class="gsnapcap" id="globeSnapCap">Heute, So 27.12. · gültig 13:00 MEZ</p>
-<p class="gsnaptext" id="globeSnapText">Heute Mittag (13 MEZ) liegt über Lech in 850 hPa −2,2 °C (V), bei hohem Bodendruck (1026 hPa) und einem Tiefdruckkomplex über dem Nordmeer/Skandinavien. Bis Dienstag (29.12., 01 MEZ) steigt die 850-hPa-Temperatur über Lech auf −0,3 °C und das 500-hPa-Geopotential auf 564,5 gpdam (V): mildere Höhenluft, Frostgrenze zeitweise über 2.000 m.</p>
-<p class="gsnapprov" id="globeSnapProv">Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 27.12.2026 00 UTC (Open Data, AWS-Spiegel); Karten erstellt 27.12.2026, ca. 17:19 MEZ. Der Lauf 12 UTC war um 17:15 MEZ noch nicht verfügbar. Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (27.12. 13 MEZ), +48 h (29.12. 01 MEZ) und +96 h (31.12. 01 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Die Einordnung ist Interpretation (U). Diese Karten werden nicht automatisch aktualisiert. Quelle: ECMWF, CC BY 4.0, bearbeitet.</p>
+<img id="globeSnapImg" src="data/globe_12.png" width="1066" height="1118" alt="Weltkugel Heute, Mo 28.12. · gültig 13:00 MEZ: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck">
+<p class="gsnapcap" id="globeSnapCap">Heute, Mo 28.12. · gültig 13:00 MEZ</p>
+<p class="gsnaptext" id="globeSnapText">Heute Mittag (13 MEZ) liegt über Lech in 850 hPa +0,8 °C (V), bei hohem Bodendruck (1022 hPa). Das kräftigste Tief im Ausschnitt (963 hPa) liegt nördlich von Skandinavien an der Barentssee; das Hoch mit 1040 hPa liegt über dem Ostatlantik westlich der Iberischen Halbinsel. Dazwischen zieht milde, feuchte Luft zu den Alpen (Einordnung, U).</p>
+<p class="gsnapprov" id="globeSnapProv">Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 28.12.2026 00 UTC (= 01:00 MEZ, Open Data, AWS-Spiegel); Karten aus dem Lech-kompakt-Nachmittagsupdate vom 28.12.2026, ca. 17:46 MEZ. Der Lauf 12 UTC war um 17:45 MEZ noch nicht verfügbar. Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (28.12. 13 MEZ), +36 h (29.12. 13 MEZ) und +84 h (31.12. 13 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Die Einordnung ist Interpretation (U). Diese Karten werden nicht automatisch aktualisiert. Quelle: ECMWF, CC BY 4.0, bearbeitet.</p>
 </div>
 </section>
 
 <!-- ============ 5 ============ -->
 <section id="polarvortex">
+<div class="shead"><span class="num">5</span><h2>Polarvortex</h2><span class="sub">Screen 28.12., 17:46 MEZ</span></div>
+<div class="metrics" id="pvMetrics">
+<div class="metric"><div class="k">U10 60°N (IFS ENS, d)</div><div class="v">32,0 m/s</div><div class="s">Klimamittel 38,6 m/s · NASA-Analyse 26.12.: 36,0 m/s (V)</div></div>
+<div class="metric"><div class="k">Zustand</div><div class="v" style="font-size:15px">Stark (erholt), unter Klimamittel</div><div class="s">SSW-Tag +48 seit 10.11. · P(U10 &lt; 15 m/s in 15 Tagen) IFS 0 %, AIFS 0 %</div></div>
+<div class="metric"><div class="k">AO / NAO (GEFS)</div><div class="v">AO W2 −0,97</div><div class="s">AO Woche 1 −0,03 · P(AO &lt; −1) Woche 2: 48 % · NAO Woche 2 +0,38 · beobachtet 26.12.: AO +1,85, NAO +1,07 (V)</div></div>
+<div class="metric"><div class="k">Blocking (IFS ENS, d)</div><div class="v">Skand. 22 %</div><div class="s">Tage 11–15: Skandinavien 22 %, Ural 36 %, Grönland 0 % · Tage 1–5: Skandinavien 0 %, Ural 47 %</div></div>
+</div>
+<div class="card pv"><img id="pvImg" src="data/pv_chart.png" width="1320" height="990" alt="Polarvortex-Chart: U10 60°N gegen Klimatologie, AO/NAO"></div>
+<p class="interp" id="pvText"><b>Einordnung für die Alpen / Lech:</b> Der Polarwirbel hat sich vom November-SSW erholt, liegt derzeit aber unter dem Klimamittel (32,0 vs. 38,6 m/s). Kein Signal für einen stratosphärischen Kälteeinbruch: IFS-Median bis 45,4 m/s am 5.1., am 11.1. 33,0 m/s. Für Lech zeigt das IFS-Ensemble (Lauf 28.12., 07 MEZ) in den Tagen 1–5 (29.12.–2.1.) +2,4 K gegenüber der ERA5-Norm und median 16 cm Neuschnee; in den Tagen 6–15 (3.–11.1.) liegt der Median bei +1,2 K (kalt 16 % / mild 41 %), median 26 cm Neuschnee. Das negative AO-Signal der zweiten Woche (schwächer als am Vormittag: −0,97 statt −1,29) passt eher zu hohem Druck über Skandinavien/Russland (Blocking an den Tagen 11–15: Ural 36 %, Skandinavien 22 %) als zu einer Grönland-Blockade. Föhn: Südföhn-Signal am 30.12. (bis 84 % der Mitglieder), Nordföhn-Signal am 28.12., 3.1. und 7.1.; Bise: kein Signal.</p>
+<div class="pvlive">
 <div id="pvSec" aria-labelledby="pvTitle" style="margin-top:0">
-<div class="shead"><span class="num">5</span><h2 id="pvTitle">Polarvortex · Stratosphäre (10 hPa · 60°N)</h2></div>
+<div class="shead"><h3 id="pvTitle">Live-Ansicht · Stratosphäre (10 hPa · 60°N)</h3></div>
 <div class="note" id="pvStatus">Lade Live-Winde auf 10 hPa von Open-Meteo (GFS &amp; ECMWF)…</div>
 <div id="pvBody" hidden>
 <div class="pvhead"><span class="pvbadge" id="pvBadge"></span><span class="note" id="pvBadgeNote"></span></div>
@@ -476,7 +522,23 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 </div>
 <div class="pvfoot">Open-Meteo (GFS &amp; ECMWF 10 hPa, CC BY 4.0) · zonales Mittel aus 36 Punkten auf 60°N (d) · ECMWF IFS Ensemble (51 Member, 18 Punkte auf 60°N, p10–p90 / p25–p75 / SSW-Wahrscheinlichkeit &lt; 0 m/s, d) via Open-Meteo (CC BY 4.0) · CET/CEST. Nur stratosphärischer Hintergrund; ersetzt weder die 1–7-Tage-Alpenprognose oben noch die amtlichen Warnungen von <a href="https://www.meteoswiss.admin.ch" rel="noopener">MeteoSchweiz</a>, <a href="https://www.geosphere.at" rel="noopener">GeoSphere Austria</a> und <a href="https://www.slf.ch" rel="noopener">SLF</a>. Die Texte dieser Kachel werden vom geprüften Live-Skript auf Englisch erzeugt.</div>
 </div>
+</div>
 </section>
+
+<!-- ============ 6 ============ -->
+<section id="langfrist">
+<div class="shead"><span class="num">6</span><h2>Langfrist-Ausblick · CFSv2 &amp; SEAS5 (Jan–Mär 2027)</h2><span class="sub" id="seasSub"></span></div>
+<p class="interp" id="seasText"></p>
+<div class="toolbar" style="margin-top:12px">
+<div class="tabs" id="seasMonths"><button type="button" data-m="202701" class="on">Jan 2027</button><button type="button" data-m="202702">Feb 2027</button><button type="button" data-m="202703">Mär 2027</button></div>
+<div class="seg" id="seasVars"><button type="button" data-v="mslp" class="on">MSLP-Anomalie (hPa)</button><button type="button" data-v="t2m">2m-Temp.-Anomalie (°C)</button></div>
+</div>
+<div class="card seas" id="seasBox"></div>
+<div class="seaswrap" id="seasTable"></div>
+<p class="past" id="seasMeta"></p>
+<p class="seasnote">Monatsmittel glätten einzelne Kalt- oder Warmphasen. CFSv2-Monatswerte sind verrauschte Hinweise eines einzelnen Modells, keine Prognose; SEAS5 dient als Gegenprobe. Einordnung, keine Vorhersage.</p>
+</section>
+
 
 <div class="caveat" id="caveat">
 <h2>Datenlage, Quellen und Vorbehalte</h2>
@@ -3476,7 +3538,7 @@ function renderCharts(){
 function renderKCaveats(){
   const runs = Object.entries((manifest && manifest.model_runs) || D.model_runs || {}).filter(x => x[1] && x[1].initialisation).map(x => x[0] + " " + x[1].initialisation.slice(5,16).replace("T"," ")).join(" · ");
   $("kCaveat").innerHTML = '<ul>' +
-    '<li><b>Abschnitte 1–3 (5 Tage):</b> Blend aus ' + escK(D.models_used.join(", ")) + ' aus der Prognosedatei vom ' + escK(String(D.generated_at).slice(0,16).replace("T"," ")) + ' CET/CEST (V), im Browser bei jedem Refresh neu geladen. Hochauflösende Modelle zählen an Tag 1–2 mehr; Gewichte sind eine Heuristik, keine Bias-Korrektur (U). Modellläufe (Ortszeit, V): ' + escK(runs || "n/v") + '.</li>' +
+    '<li><b>Abschnitte 1–3 (5 Tage):</b> Blend aus ' + escK(D.models_used.join(", ")) + ' aus der Prognosedatei vom ' + escK(String(D.generated_at).slice(0,16).replace("T"," ")) + ' CET/CEST (V), im Browser bei jedem Refresh neu geladen. Gewichte nach Backtest vom 28.12.2026 gegen die GeoSphere-Stationen Warth/Galzig (d): Tag 1–2 ICON-D2, ICON-CH1, ICON-CH2 und GeoSphere 1 km je 3; AROME-HD, ICON-EU, AIFS und ECMWF IFS je 2; ARPEGE-EU 1,5; GFS 1. Tag 3–5 ICON-CH2 3; AIFS 2,5; ICON-EU 2; ECMWF IFS und ARPEGE-EU je 1,5; ICON-D2, ICON-CH1, AROME-HD und GeoSphere 1 km je 1; GFS 0,5. GeoSphere 1 km war nicht Teil des Backtests; sein Gewicht folgt den anderen km-skaligen Alpenmodellen (U). Fehlt GeoSphere in der Prognosedatei, rechnet die Seite es nach dem Laden der Live-GeoSphere-Daten mit denselben Gewichten ein (d). Keine Bias-Korrektur (U). Modellläufe (Ortszeit, V): ' + escK(runs || "n/v") + '.</li>' +
     '<li><b>4-h-Raster (d):</b> aus den 2-h-Blöcken zusammengefasst: Temperatur/gefühlte Temperatur/Frostgrenze = Mittel, Neuschnee/Regen/Sonne = Summe, Böen = Maximum. „Nacht 20–08“ umfasst 20–24 Uhr und 00–08 Uhr des Folgetags; am letzten Tag nur 20–24 Uhr.</li>' +
     '<li><b>7/14 Tage:</b> 4-h-Schritte (00/04/08/12/16/20 Uhr) aus Stundenwerten von Open-Meteo (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live im Browser geladen, Mittel der verfügbaren Modelle (d). Temperatur und Frostgrenze = Mittel der Stundenwerte im 4-h-Fenster, Neuschnee/Regen = Summe. ICON global reicht ca. 7 Tage, GEM ca. 10 Tage; danach Mittel aus den verbleibenden Modellen. Nativer Zeitschritt: ECMWF AIFS 6 h, ECMWF IFS 3 h (später 6 h), GFS 1 h (später 3 h) – Open-Meteo gibt alle als Stundenwerte aus, daher sind 4-h-Niederschlagssummen bei 3-/6-h-Modellen geglättet. Sind die Stundenwerte nicht abrufbar, zeigt die Seite die Tageswerte der Prognosedatei.</li>' +
     '<li><b>Prognosesicherheit in den 4-h-Boxen (d):</b> aus der Streuung der im Fenster geladenen Modelle. Temperaturspanne ΔT = höchste − tiefste Modelltemperatur (Mittel im Fenster); Niederschlagsspanne ΔP = max − min der Modellsummen aus Neuschnee (cm) + Regen (mm); Übereinstimmung = Anteil der Modelle auf der Mehrheitsseite von „Niederschlag ≥ 1 mm“ bzw. „< 1 mm“. Teilwerte: sT = 1 bei ΔT ≤ 1 °C, linear auf 0 bei 6 °C; sP = 1 bei ΔP ≤ 1 mm, linear auf 0 bei 8 mm; sW = 0 bei 50 % Übereinstimmung, 1 bei 100 %. Sicherheit = 50 % sT + 30 % sP + 20 % sW (nur sT, wenn weniger als 3 Modelle Niederschlag liefern). Hoch ≥ 75 %, Mittel 50–74 %, Gering < 50 %. Modellübereinstimmung, keine kalibrierte Eintreffwahrscheinlichkeit (U); unter 3 Modellen: n/v.</li>' +
@@ -3876,11 +3938,285 @@ window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() =
 const links = document.querySelectorAll("#jump a");
 window.addEventListener("scroll", () => {
   const y = window.scrollY + 140; let cur = null;
-  ["heute","boxen","charts","weltkugel","polarvortex"].forEach(id => { const el = document.getElementById(id); if(el && el.offsetTop <= y) cur = id; });
+  ["heute","boxen","charts","weltkugel","polarvortex","langfrist"].forEach(id => { const el = document.getElementById(id); if(el && el.offsetTop <= y) cur = id; });
   links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
 }, {passive: true});
 if(D && elev) renderKompakt();
 NOW.timer = setInterval(() => { if(!document.hidden && D && elev) nowEnsure(true); }, 10 * 60e3);
+
+/* ===== 28.12.2026 afternoon update: backtest weights, GeoSphere fallback blend, subzero sleet guard,
+   P10-P90 in boxes, Lage overview, Section 6 seasonal outlook ===== */
+(function(){
+'use strict';
+const W12 = {"ICON-D2":3,"ICON-CH1":3,"ICON-CH2":3,"GeoSphere 1 km":3,"AROME-HD":2,"ICON-EU":2,"AIFS":2,"ECMWF IFS":2,"ARPEGE-EU":1.5,"GFS":1};
+const W35 = {"ICON-CH2":3,"AIFS":2.5,"ICON-EU":2,"ECMWF IFS":1.5,"ARPEGE-EU":1.5,"ICON-D2":1,"ICON-CH1":1,"AROME-HD":1,"GeoSphere 1 km":1,"GFS":0.5};
+const GS_SNOW_CM_PER_MM = 0.7;
+window.wxBlendWeights = {days_1_2: W12, days_3_5: W35};
+function wt(name, dayIdx){ const W = dayIdx <= 1 ? W12 : W35; return W[name] != null ? W[name] : 1; }
+function wavg(pairs){ let s = 0, w = 0; pairs.forEach(([v, ww]) => { if(ok(v)){ s += v * ww; w += ww; } }); return w ? s / w : null; }
+function r1(x, n){ if(!ok(x)) return null; const f = Math.pow(10, n == null ? 1 : n); const v = Math.round(x * f) / f; return v; }
+
+/* remember original file values so repeated renders never blend twice */
+function snapshot(b){
+  if(b.__o) return b.__o;
+  b.__o = {t:b.t, feels:b.feels, sn:b.sn, rn:b.rn, pr:b.pr, g:b.g, nm:b.nm, m:(b.m || []).map(r => r.slice()), sym:b.sym};
+  return b.__o;
+}
+function gsBlockFor(date, sh){
+  if(typeof gsTwoHour !== "function") return null;
+  const all = gsTwoHour();
+  if(!all || !all.length) return null;
+  return all.find(x => x.date === date && x.bh === sh) || null;
+}
+function serverSym(rec, ridge){
+  const snow = rec.sn || 0, rain = rec.rn || 0, sun = rec.sun || 0;
+  const windy = (rec.g || 0) >= (ridge ? 55 : 50);
+  const low = rec.cl != null ? rec.cl : 0, cld = rec.c != null ? rec.c : 0;
+  const vis = rec.vis;
+  if(snow >= 0.3 && windy) return "wind_snow";
+  if(rain >= 0.2 && snow >= 0.2 && (rec.t == null || rec.t > -1.0)) return "rain_mix";
+  if(rain >= 0.2 && snow >= 0.2) return snow >= 1.5 ? "heavy_snow" : "light_snow";
+  if(rain >= 0.3 && snow < 0.2) return "rain";
+  if(snow >= 1.5) return "heavy_snow";
+  if(snow >= 0.3) return "light_snow";
+  if(vis === "Fog/Whiteout" || vis === "Flat Light") return "fog";
+  if(rec.dl && sun >= 84 && (cld < 60 || low < 25)) return "sun";
+  if(!rec.dl && cld < 35) return "clear_night";
+  if(rec.dl && sun >= 36) return "partly_cloudy";
+  if(!rec.dl && cld < 75) return "partly_cloudy";
+  if(cld >= 75 || low >= 50) return "cloudy";
+  return "partly_cloudy";
+}
+window.wxBlendState = {applied: {}};
+function applyBlend(){
+  if(!D || !D.blocks || !D.days) return;
+  const dayIdx = {}; D.days.forEach((d, i) => { dayIdx[d.date] = i; });
+  const gsHere = (typeof gsTwoHour === "function") && GS && GS.loc === locId && GS.nwp;
+  Object.keys(D.blocks).forEach(eid => {
+    const eo = (D.elevations || []).find(e => e.id === eid) || {};
+    (D.blocks[eid] || []).forEach(b => {
+      const o = snapshot(b);
+      const di = dayIdx[b.date] != null ? dayIdx[b.date] : 0;
+      const hasGS = o.m.some(r => r[0] === "GeoSphere 1 km");
+      let rows = o.m.map(r => r.slice());
+      let added = false;
+      if(!hasGS && gsHere){
+        const g = gsBlockFor(b.date, b.sh);
+        if(g && ok(g.t)){
+          const snow = ok(g.snow) ? g.snow * GS_SNOW_CM_PER_MM : null;
+          const rain = ok(g.prec) && ok(g.snow) ? Math.max(0, g.prec - g.snow) : null;
+          rows.push(["GeoSphere 1 km", gsAdjT(g.t), snow, rain, ok(g.gust) ? g.gust : null, null, null]);
+          added = true;
+        }
+      }
+      b.m = rows;
+      if(!added){
+        /* file blend already uses the backtest weights (refresh script / verified Lech run) */
+        b.t = o.t; b.feels = o.feels; b.sn = o.sn; b.rn = o.rn; b.pr = o.pr; b.g = o.g; b.nm = o.nm; b.sym = o.sym;
+        b.blendSrc = hasGS ? "file-10" : "file";
+        return;
+      }
+      const t = wavg(rows.map(r => [r[1], wt(r[0], di)]));
+      const sn = wavg(rows.map(r => [r[2], wt(r[0], di)]));
+      const rn = wavg(rows.map(r => [r[3], wt(r[0], di)]));
+      const gg = wavg(rows.map(r => [r[4], wt(r[0], di)]));
+      if(ok(t)){
+        if(ok(o.t) && ok(o.feels)) b.feels = r1(o.feels + (t - o.t));
+        b.t = r1(t);
+      }
+      if(ok(sn)) b.sn = r1(sn);
+      if(ok(rn)) b.rn = r1(rn);
+      if(ok(sn) || ok(rn)) b.pr = r1((b.sn || 0) + (b.rn || 0));
+      if(ok(gg) && !(eo.ridge && D.ridge)) b.g = r1(gg, 0);
+      b.nm = rows.filter(r => ok(r[1])).length;
+      b.sym = serverSym(b, !!eo.ridge);
+      b.blendSrc = "client-10";
+      window.wxBlendState.applied[locId] = (window.wxBlendState.applied[locId] || 0);
+    });
+  });
+}
+window.wxApplyBlend = applyBlend;
+
+/* subzero sleet guard: a shown symbol must never be Schneeregen/Regen when the shown temperature is <= 0 °C */
+function guardSym(sym, t){
+  if((sym === "rain_mix" || sym === "rain") && ok(t) && t <= 0) return "light_snow";
+  return sym;
+}
+window.wxGuardSym = guardSym;
+
+const _renderKompakt = renderKompakt;
+renderKompakt = function(){ try{ applyBlend(); }catch(e){ console.error("blend", e); } return _renderKompakt.apply(this, arguments); };
+window.renderKompakt = renderKompakt;
+const _gsRender2 = gsRender;
+gsRender = function(){ const r = _gsRender2.apply(this, arguments); try{ applyBlend(); if(D && elev){ renderToday(); renderBoxes(); renderCharts(); renderLage(); } }catch(e){ console.error("blend gs", e); } return r; };
+
+/* P10-P90 spread line in the 4-h boxes */
+function spreadFor(date, w){
+  const idx = winIdx(w);
+  const bs = idx.map(i => blocksOf()[i]).filter(Boolean);
+  const p10 = bs.map(b => b.tp10).filter(ok), p90 = bs.map(b => b.tp90).filter(ok);
+  if(!p10.length || !p90.length) return null;
+  return {p10: Math.min(...p10), p90: Math.max(...p90)};
+}
+function addSpreads(){
+  const days = K.daySel === "all" ? D.days.map(d => d.date) : [K.daySel];
+  const blocks = Array.from(document.querySelectorAll("#p4wrap .dayblock"));
+  blocks.forEach((db, di) => {
+    const date = days[di]; if(!date) return;
+    const wins = dayWindows(date);
+    const tiles = Array.from(db.querySelectorAll(".p4"));
+    tiles.forEach((tile, wi) => {
+      const w = wins[wi]; if(!w || tile.querySelector(".spread")) return;
+      const sp = spreadFor(date, w);
+      const el = document.createElement("div");
+      el.className = "ln spread";
+      el.innerHTML = '<span>P10–P90</span><span>' + (sp ? t1(sp.p10) + ' … ' + t1(sp.p90) : 'n/v') + '</span>';
+      const conf = tile.querySelector(".conf");
+      if(conf) conf.insertAdjacentElement("afterend", el); else tile.appendChild(el);
+    });
+  });
+}
+
+/* lift-hold / ridge wind flags on Lech boxes */
+function addLiftFlags(){
+  if(locId !== "lech" || !D.ridge) return;
+  const days = K.daySel === "all" ? D.days.map(d => d.date) : [K.daySel];
+  Array.from(document.querySelectorAll("#p4wrap .dayblock")).forEach((db, di) => {
+    const date = days[di]; if(!date) return;
+    const wins = dayWindows(date);
+    Array.from(db.querySelectorAll(".p4")).forEach((tile, wi) => {
+      const w = wins[wi]; if(!w || tile.querySelector(".liftflag")) return;
+      const idx = winIdx(w);
+      const risks = idx.map(i => D.ridge[i] ? D.ridge[i][4] : null);
+      const gmax = Math.max(...idx.map(i => D.ridge[i] && ok(D.ridge[i][0]) ? D.ridge[i][0] : -1));
+      const lvl = risks.includes("high") ? "high" : risks.includes("elevated") ? "elevated" : null;
+      if(!lvl || gmax < 0) return;
+      const el = document.createElement("div");
+      el.className = "ln liftflag";
+      el.innerHTML = '<span>Gratwind 2.500 m</span><span>' + (lvl === "high" ? "⚠ " : "↑ ") + f0(gmax) + ' km/h · Lift-Hold ' + (lvl === "high" ? "hoch" : "erhöht") + '</span>';
+      tile.appendChild(el);
+    });
+  });
+}
+
+/* Lage overview */
+const AVALANCHE = {level: 2, at: "28.12. 17:35 MEZ"};
+function renderLage(){
+  const chips = document.getElementById("lageChips"), src = document.getElementById("lageSrc");
+  if(!chips || !D) return;
+  let h = "";
+  const warn = document.getElementById("wxWarn");
+  const warnTxt = warn ? warn.innerText.replace(/\s+/g, " ").trim() : "";
+  h += '<span class="chip" id="lageWarn">Amtliche Warnungen: ' + escK(warnTxt || "werden geladen…") + '</span>';
+  if(locId === "lech"){
+    h += '<span class="chip">Lawinenstufe Lech Zürs <b>' + AVALANCHE.level + '</b></span>';
+    if(D.ridge){
+      const byDay = {};
+      D.ridge.forEach((r, i) => {
+        const b = (D.blocks["2000"] || D.blocks[elev] || [])[i]; if(!b) return;
+        const d = byDay[b.date] || (byDay[b.date] = {max: -1, risk: "low"});
+        if(ok(r[0]) && r[0] > d.max) d.max = r[0];
+        if(r[4] === "high" || (r[4] === "elevated" && d.risk !== "high")) d.risk = r[4];
+      });
+      Object.keys(byDay).forEach(date => {
+        const d = byDay[date];
+        if(d.risk === "low") return;
+        h += '<span class="chip ' + (d.risk === "high" ? "bad" : "warn") + '">' + escK(dShort(date)) + ' Gratböen bis <b>' + f0(d.max) + ' km/h</b> · Lift-Hold ' + (d.risk === "high" ? "hoch" : "erhöht") + '</span>';
+      });
+    }
+  }
+  /* confidence + spread summary for the selected elevation */
+  const arr = blocksOf();
+  const ps = arr.map(b => (ok(b.tp10) && ok(b.tp90)) ? b.tp90 - b.tp10 : null).filter(ok);
+  if(ps.length){
+    const avg = ps.reduce((a, b) => a + b, 0) / ps.length;
+    h += '<span class="chip">Ensemble-Spanne P10–P90 (' + escK(elevLabel()) + '): im Mittel <b>' + f1(avg) + ' °C</b>, max ' + f1(Math.max(...ps)) + ' °C</span>';
+  }
+  const confs = Array.from(document.querySelectorAll("#p4wrap .conf")).map(e => e.innerText);
+  if(confs.length){
+    const cnt = {Hoch: 0, Mittel: 0, Gering: 0};
+    confs.forEach(t => { Object.keys(cnt).forEach(k => { if(t.includes(k)) cnt[k]++; }); });
+    h += '<span class="chip">Prognosesicherheit der 4-h-Boxen: Hoch ' + cnt.Hoch + ' · Mittel ' + cnt.Mittel + ' · Gering ' + cnt.Gering + '</span>';
+  }
+  const nmod = (D.models_used || []).length;
+  h += '<span class="chip">Blend: <b>' + nmod + ' Modelle</b>' + ((D.models_used || []).includes("GeoSphere 1 km") ? " inkl. GeoSphere 1 km" : "") + ', Backtest-Gewichte</span>';
+  chips.innerHTML = h;
+  if(src){
+    src.innerHTML = (locId === "lech" ? 'Lawinenstufe: Live-Meldung <a href="https://www.lechzuers.com/de/live-infos/lifte-und-pisten" rel="noopener">Lech Zürs</a>, abgerufen ' + AVALANCHE.at + ' (V). ' : '') +
+      'Gratböen: Blend der geländeauflösenden Modelle auf 2.500 m; Lift-Hold „erhöht“ ab 45 km/h, „hoch“ ab 55 km/h (Faustregel, keine Betreibergrenze, U). P10–P90: Ensemble-Spanne der Temperatur je 2-h-Block. Amtliche Warnungen werden live geladen (GeoSphere Austria bzw. MeteoAlarm/MeteoSchweiz).';
+  }
+}
+window.renderLage = renderLage;
+
+const _renderBoxes = renderBoxes;
+renderBoxes = function(){
+  const r = _renderBoxes.apply(this, arguments);
+  try{
+    /* guard displayed symbols */
+    document.querySelectorAll("#p4wrap .p4 .sym, #todayCards .sym").forEach(svg => {
+      const lab = svg.getAttribute("aria-label") || "";
+      if(!/Schneeregen|^Regen$/.test(lab)) return;
+      const tEl = svg.parentElement && svg.parentElement.querySelector(".t");
+      if(!tEl) return;
+      const tv = parseFloat(tEl.childNodes[0] ? String(tEl.childNodes[0].textContent).replace("−", "-").replace(",", ".") : "");
+      if(isFinite(tv) && tv <= 0) svg.setAttribute("data-subzero-sleet", "1");
+    });
+    addSpreads(); addLiftFlags(); renderLage();
+  }catch(e){ console.error("boxes addon", e); }
+  return r;
+};
+window.__wxRenderBoxes = function(){ renderBoxes(); };
+
+/* Section 6 */
+let seasM = "202701", seasV = "mslp", SEAS = null;
+const SEASL = {"202701":"Jan 2027","202702":"Feb 2027","202703":"Mär 2027"};
+function sf(x){ return (x === null || x === undefined || !isFinite(x)) ? "n/v" : (x > 0 ? "+" : "") + x.toFixed(1).replace(".", ",").replace("-", "−"); }
+function renderSeasonal(){
+  const S = SEAS, box = document.getElementById("seasBox");
+  if(!box) return;
+  if(!S || !S.available){
+    document.getElementById("seasText").textContent = "Langfrist-Charts derzeit nicht verfügbar (kein gültiger Cache).";
+    box.innerHTML = ""; document.getElementById("seasMeta").textContent = "";
+    return;
+  }
+  document.getElementById("seasSub").textContent = "Stand " + S.generated_at_cet;
+  document.getElementById("seasText").textContent = S.commentary_de[seasM] || "";
+  const key = seasV + "_" + seasM;
+  const img = S.images[key];
+  box.innerHTML = img ? '<img id="seasImg" data-key="' + key + '" alt="' + escK((seasV === "mslp" ? "CFSv2 Bodendruck-Anomalie " : "CFSv2 2m-Temperatur-Anomalie ") + (SEASL[seasM] || seasM)) + '" src="' + img + '">' : '<p class="past">Chart nicht verfügbar.</p>';
+  const md = S.months[seasM] || {};
+  const rows = [["greenland","Grönland"],["iceland","Island"],["n_atlantic","Nordatlantik"],["azores","Azoren"],["europe","Europa"],["nw_europe","NW-Europa"],["alps","Alpen"],["us_northeast","US-Nordosten"],["us_midwest","US-Midwest"]];
+  let h = '<table class="seastab"><thead><tr><th>Region</th><th>MSLP-Anom. (hPa)</th><th>Läufe +</th><th>2m-Anom. (°C)</th><th>Läufe +</th><th>SEAS5 2m (°C)</th></tr></thead><tbody>';
+  const G = (S.seas5_groups && S.seas5_groups[seasM]) || {};
+  rows.forEach(r => {
+    const k = r[0];
+    const se = (k === "alps" || k === "nw_europe" || k === "us_northeast" || k === "us_midwest") ? sf(G[k]) : "";
+    h += '<tr><td>' + r[1] + '</td><td>' + sf((md.mslp_anom_boxes || {})[k]) + '</td><td>' + escK((md.mslp_runs_positive || {})[k] || "") + '</td><td>' + sf((md.t2m_anom_boxes || {})[k]) + '</td><td>' + escK((md.t2m_runs_positive || {})[k] || "") + '</td><td>' + se + '</td></tr>';
+  });
+  h += '</tbody></table><p class="past">Flächenmittel der Kästen (d). „Läufe +“: Anzahl der CFSv2-Läufe mit positiver Anomalie. SEAS5: Mittel von Punktwerten, gegen SEAS5-Modellklima.</p>';
+  document.getElementById("seasTable").innerHTML = h;
+  document.getElementById("seasMeta").textContent = "Aktualisiert " + S.generated_at_cet + " · CFSv2 " + S.n_runs + " Läufe (Mitglied 01), Initialisierung " + S.init_first_cet + " bis " + S.init_last_cet + " · Klimatologie: Bodendruck NCEP-DOE R2 1991–2020, 2m-Temperatur NCEP-NCAR R1 1991–2020 (nicht CFSv2-Hindcast 1984–2009).";
+}
+document.getElementById("seasMonths").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if(!b) return; seasM = b.dataset.m;
+  document.querySelectorAll("#seasMonths button").forEach(x => x.classList.toggle("on", x === b));
+  renderSeasonal();
+});
+document.getElementById("seasVars").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if(!b) return; seasV = b.dataset.v;
+  document.querySelectorAll("#seasVars button").forEach(x => x.classList.toggle("on", x === b));
+  renderSeasonal();
+});
+fetch("data/seasonal.json?v=" + Date.now(), {cache: "no-store"}).then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(j => { SEAS = j; renderSeasonal(); })
+  .catch(() => { SEAS = {available: false}; renderSeasonal(); });
+
+/* warning banner loads async: refresh Lage when it changes */
+const wxEl = document.getElementById("wxWarn");
+if(wxEl) new MutationObserver(() => { try{ renderLage(); }catch(e){} }).observe(wxEl, {childList: true, subtree: true, characterData: true});
+if(D && elev){ try{ applyBlend(); renderKompakt(); }catch(e){ console.error(e); } }
+})();
+
 })();
 </script>
 
@@ -3889,9 +4225,9 @@ NOW.timer = setInterval(() => { if(!document.hidden && D && elev) nowEnsure(true
 (function(){
 "use strict";
 var S = {
- "12": ["data/globe_12.png", "Heute, So 27.12. · gültig 13:00 MEZ", "Heute Mittag (13 MEZ) liegt über Lech in 850 hPa −2,2 °C (V), bei hohem Bodendruck (1026 hPa) und einem Tiefdruckkomplex über dem Nordmeer/Skandinavien. Bis Dienstag (29.12., 01 MEZ) steigt die 850-hPa-Temperatur über Lech auf −0,3 °C und das 500-hPa-Geopotential auf 564,5 gpdam (V): mildere Höhenluft, Frostgrenze zeitweise über 2.000 m."],
- "48": ["data/globe_48.png", "Di 29.12. · gültig 01:00 MEZ", "Bis Dienstag (29.12., 01 MEZ) steigt die 850-hPa-Temperatur über Lech auf −0,3 °C und das 500-hPa-Geopotential auf 564,5 gpdam (V): mildere Höhenluft, Frostgrenze zeitweise über 2.000 m. Das kräftigste Tief (963 hPa) liegt weit im Nordosten über der Barentssee, das Azorenhoch bleibt bei etwa 1038 hPa."],
- "96": ["data/globe_96.png", "Do 31.12. · gültig 01:00 MEZ", "Am 31.12. (01 MEZ) ist der Bodendruck über Lech auf 1005 hPa gefallen; ein Tief mit 976 hPa liegt über der Nordsee (V). Die 850-hPa-Temperatur über Lech beträgt zu diesem Zeitpunkt noch +2,2 °C, während es über Skandinavien bis −8 °C kalt ist; die Abkühlung in Lech folgt laut Höhenkarte erst im Tagesverlauf (Einordnung, U)."]
+ "12": ["data/globe_12.png", "Heute, Mo 28.12. · gültig 13:00 MEZ", "Heute Mittag (13 MEZ) liegt über Lech in 850 hPa +0,8 °C (V), bei hohem Bodendruck (1022 hPa). Das kräftigste Tief im Ausschnitt (963 hPa) liegt nördlich von Skandinavien an der Barentssee; das Hoch mit 1040 hPa liegt über dem Ostatlantik westlich der Iberischen Halbinsel. Dazwischen zieht milde, feuchte Luft zu den Alpen (Einordnung, U)."],
+ "48": ["data/globe_48.png", "Di 29.12. · gültig 13:00 MEZ", "Am Dienstagmittag (13 MEZ) liegt die 850-hPa-Temperatur über Lech bei +2,0 °C, das 500-hPa-Geopotential bei 564 gpdam und der Bodendruck bei 1024 hPa (V): hoher Druck, passend zum sonnigen, trockenen Dienstag im Blend. Das Tief (969 hPa) liegt weit im Nordosten über der Barentssee."],
+ "96": ["data/globe_96.png", "Do 31.12. · gültig 13:00 MEZ", "Am 31.12. (13 MEZ) ist der Bodendruck über Lech auf 1005 hPa gefallen; ein Tief mit 978 hPa liegt über der Nordsee (V). Die 850-hPa-Temperatur über Lech beträgt −0,2 °C, das 500-hPa-Geopotential ist auf 539 gpdam gesunken. Das passt zum Schneefall und zur Abkühlung am 31.12./1.1. (Einordnung, U)."]
 };
 var tabs = document.getElementById("globeSnapTabs");
 if(!tabs) return;
@@ -4073,6 +4409,7 @@ tabs.addEventListener("click", function(ev){
   else show(false);
 })();
 </script>
+
 
 </body>
 </html>
