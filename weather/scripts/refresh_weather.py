@@ -856,6 +856,221 @@ def write_json(name, obj):
     return os.path.getsize(path)
 
 
+
+# ---------- MeteoAlarm Switzerland warnings for Thalwil (same-origin JSON) ----------
+# The public MeteoAlarm Switzerland JSON feed is the CAP content of the official feed.
+# It sends no Access-Control-Allow-Origin header, so the browser cannot read it from
+# GitHub Pages. This job writes weather/data/warnings_ch.json, which the page reads
+# from the same origin. The workflow already commits weather/data/*.json.
+# Region filter: MeteoSwiss warning region "Thalwil-Wetzikon" (areaDesc), or any
+# warning polygon that contains Thalwil (47.2953 N, 8.5647 E). The CH CAP areas in
+# this feed carry no EMMA_ID and no geocode.
+CH_WARN_JSON = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-switzerland"
+CH_WARN_ATOM = "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-switzerland"
+CH_REGION = "Thalwil-Wetzikon"
+THALWIL_LAT, THALWIL_LON = 47.2953, 8.5647
+CH_LINK = "https://www.meteoswiss.admin.ch/wetter/gefahren/warnkarte.html"
+
+
+def _ch_parse_time(v):
+    if not v:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except Exception:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    return t
+
+
+def _ch_point_in_poly(lat, lon, poly):
+    pts = []
+    for tok in str(poly).split():
+        if "," not in tok:
+            continue
+        a, b = tok.split(",", 1)
+        try:
+            pts.append((float(a), float(b)))
+        except ValueError:
+            continue
+    if len(pts) < 3:
+        return False
+    inside = False
+    j = len(pts) - 1
+    for i, (yi, xi) in enumerate(pts):
+        yj, xj = pts[j]
+        if ((yi > lat) != (yj > lat)) and (lon < (xj - xi) * (lat - yi) / ((yj - yi) or 1e-15) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _ch_area_matches(area):
+    name = (area.get("areaDesc") or "").strip()
+    if name.casefold() == CH_REGION.casefold():
+        return "areaDesc"
+    for poly in area.get("polygon") or []:
+        if _ch_point_in_poly(THALWIL_LAT, THALWIL_LON, poly):
+            return "polygon"
+    return None
+
+
+def _ch_level(info):
+    raw = ""
+    for p in info.get("parameter") or []:
+        if p.get("valueName") == "awareness_level":
+            raw = str(p.get("value") or "")
+            break
+    num = None
+    color = ""
+    if raw:
+        parts = [x.strip() for x in raw.split(";")]
+        try:
+            num = int(parts[0])
+        except Exception:
+            num = None
+        if len(parts) > 1:
+            color = parts[1].lower()
+    sev = str(info.get("severity") or "")
+    if num is None:
+        num = {"Minor": 2, "Moderate": 3, "Severe": 4, "Extreme": 5}.get(sev)
+    if not color:
+        color = {1: "green", 2: "yellow", 3: "orange", 4: "red", 5: "red"}.get(num or 0, "")
+    label = {1: "Stufe 1", 2: "Gelb", 3: "Orange", 4: "Rot", 5: "Dunkelrot"}.get(num or 0, sev or "Warnung")
+    return {"level": num, "color": color, "label": label, "severity": sev, "awareness_level": raw}
+
+
+def _ch_local(t):
+    if not t:
+        return None
+    return t.astimezone(TZ).isoformat(timespec="minutes")
+
+
+def refresh_ch_warnings(now_local=None):
+    """Write data/warnings_ch.json. Never raises: a feed error must not fail the forecast refresh."""
+    now_local = now_local or dt.datetime.now(TZ)
+    out = Path(DATA) / "warnings_ch.json"
+    try:
+        atom_updated = None
+        atom_entries = None
+        try:
+            ra = requests.get(CH_WARN_ATOM, headers=UA, timeout=40)
+            if ra.status_code == 200:
+                txt = ra.text
+                m = __import__("re").search(r"<updated>([^<]+)</updated>", txt)
+                atom_updated = m.group(1) if m else None
+                atom_entries = txt.count("<entry")
+        except Exception as e:
+            print("WARN MeteoAlarm atom feed:", e, file=sys.stderr)
+
+        r = requests.get(CH_WARN_JSON, headers=UA, timeout=60)
+        r.raise_for_status()
+        payload = r.json()
+        warnings_in = payload.get("warnings") or []
+        kept = []
+        seen = set()
+        regions_seen = set()
+        geocode_seen = 0
+        for w in warnings_in:
+            alert = w.get("alert") or {}
+            if str(alert.get("status") or "Actual") != "Actual":
+                continue
+            if str(alert.get("msgType") or "Alert") == "Cancel":
+                continue
+            infos = alert.get("info") or []
+            de = next((i for i in infos if str(i.get("language") or "").lower().startswith("de")), None)
+            info = de or (infos[0] if infos else None)
+            if not info:
+                continue
+            expires = _ch_parse_time(info.get("expires"))
+            if expires and expires <= now_local:
+                continue
+            matched = []
+            areas = []
+            for area in info.get("area") or []:
+                if area.get("areaDesc"):
+                    regions_seen.add(area.get("areaDesc"))
+                if area.get("geocode"):
+                    geocode_seen += 1
+                how = _ch_area_matches(area)
+                if how:
+                    matched.append(how)
+                    areas.append(area.get("areaDesc"))
+            if not matched:
+                continue
+            ident = alert.get("identifier") or w.get("uuid") or ""
+            key = (ident, info.get("event"), info.get("onset"), info.get("expires"))
+            if key in seen:
+                continue
+            seen.add(key)
+            lvl = _ch_level(info)
+            onset = _ch_parse_time(info.get("onset"))
+            desc = (info.get("description") or "").strip()
+            impacts = ""
+            for p in info.get("parameter") or []:
+                if p.get("valueName") == "impacts":
+                    impacts = str(p.get("value") or "").strip()
+            kept.append({
+                "id": ident,
+                "event": info.get("event") or info.get("headline") or "Unwetterwarnung",
+                "headline": info.get("headline") or "",
+                "onset": _ch_local(onset),
+                "expires": _ch_local(expires),
+                "level": lvl["level"],
+                "color": lvl["color"],
+                "level_label": lvl["label"],
+                "severity": lvl["severity"],
+                "description": desc,
+                "impacts": impacts,
+                "areas": areas,
+                "match": sorted(set(matched)),
+            })
+        kept.sort(key=lambda x: (-(x["level"] or 0), x.get("onset") or ""))
+        obj = {
+            "ok": True,
+            "generated_at": now_local.isoformat(timespec="minutes"),
+            "source": "MeteoAlarm Switzerland (CAP, MeteoSwiss)",
+            "source_url": CH_WARN_JSON,
+            "atom_url": CH_WARN_ATOM,
+            "atom_updated": atom_updated,
+            "atom_entries": atom_entries,
+            "official_link": CH_LINK,
+            "location": "thalwil",
+            "region": {
+                "areaDesc": CH_REGION,
+                "point": {"lat": THALWIL_LAT, "lon": THALWIL_LON},
+                "emma_id": None,
+                "geocode_in_feed": geocode_seen > 0,
+                "rule": "areaDesc equals 'Thalwil-Wetzikon', or a CAP polygon contains Thalwil 47.2953 N, 8.5647 E. Swiss CAP areas in this feed have no EMMA_ID/geocode.",
+            },
+            "feed_warnings": len(warnings_in),
+            "feed_regions_seen": sorted(regions_seen),
+            "warnings": kept,
+        }
+        size = write_json("warnings_ch.json", obj)
+        print(json.dumps({"warnings_ch.json": size, "active": len(kept), "feed_warnings": len(warnings_in), "atom_entries": atom_entries}, ensure_ascii=False))
+        return obj
+    except Exception as e:
+        print("WARN warnings_ch.json not updated:", e, file=sys.stderr)
+        if not out.exists():
+            try:
+                write_json("warnings_ch.json", {
+                    "ok": False,
+                    "generated_at": now_local.isoformat(timespec="minutes"),
+                    "source": "MeteoAlarm Switzerland (CAP, MeteoSwiss)",
+                    "source_url": CH_WARN_JSON,
+                    "official_link": CH_LINK,
+                    "location": "thalwil",
+                    "error": str(e)[:300],
+                    "warnings": [],
+                    "region": {"areaDesc": CH_REGION, "emma_id": None},
+                })
+            except Exception as e2:
+                print("WARN could not write warnings_ch.json error stub:", e2, file=sys.stderr)
+        return None
+
+
 def main():
     t0 = time.time()
     Path(DATA).mkdir(parents=True, exist_ok=True)
@@ -944,6 +1159,10 @@ def main():
         "health": STATS["health"],
     }
     sizes["manifest.json"] = write_json("manifest.json", manifest)
+    try:
+        refresh_ch_warnings(now_local)
+    except Exception as e:
+        print("WARN Swiss warnings refresh failed:", e, file=sys.stderr)
     print(json.dumps({"sizes": sizes, "api": manifest["api"], "runtime_s": manifest["runtime_s"],
                       "globe_coverage": globe["coverage_non_null"] if globe else None,
                       "globe_total": globe["coverage_total"] if globe else None,

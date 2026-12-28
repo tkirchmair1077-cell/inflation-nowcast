@@ -115,6 +115,14 @@ section{padding:22px 0 6px;scroll-margin-top:118px}
 .local{font-weight:700;color:#1d6b3a}
 .gsline{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--mut);margin:0 0 10px}
 .gsline b{color:var(--ink)}
+details.gsdrop{margin:0 0 10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+details.gsdrop>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 0;font-size:13px;font-weight:700;color:var(--acc)}
+details.gsdrop>summary::-webkit-details-marker{display:none}
+details.gsdrop>summary::before{content:"▸";font-size:12px;transition:transform .15s}
+details.gsdrop[open]>summary::before{transform:rotate(90deg)}
+details.gsdrop .gsline{border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0 10px;margin:0;background:transparent}
+details.gsdrop .gsbadge{font-weight:600;color:var(--mut);font-size:12px;margin-left:auto;text-align:right}
+@media(max-width:480px){details.gsdrop>summary{font-size:12.5px;flex-wrap:wrap}details.gsdrop .gsbadge{margin-left:20px;text-align:left;width:100%}}
 .chart{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 10px 8px;margin-bottom:12px}
 .chart h3{margin:0 4px 2px;font-size:15px}
 .chart .cap{margin:0 4px 6px;font-size:12px;color:var(--mut)}
@@ -277,6 +285,55 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
  .stntbl td:first-child::before{content:""}
 }
 
+/* Design-Update 28.12.2026: Prognosesicherheit + 12-h-Wettersymbole */
+.p4 .ln.conf{margin-top:4px;padding-top:3px;border-top:1px dashed var(--line);align-items:center}
+.p4 .ln.conf span:last-child{font-weight:700;border-radius:999px;padding:0 6px;font-size:11px;white-space:nowrap}
+.p4 .ln.conf.conf-high span:last-child{background:#e3f5ea;color:#157347}
+.p4 .ln.conf.conf-med span:last-child{background:#fff4d6;color:#8a5a00}
+.p4 .ln.conf.conf-low span:last-child{background:#fde4e4;color:#b42318}
+@media(max-width:420px){.p4 .ln.conf{flex-wrap:wrap}.p4 .ln.conf span:last-child{padding:0 5px}}
+.sym12note{font-size:11.5px;color:var(--mut);margin:2px 4px 0}
+.cxscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cxscroll svg{width:780px;max-width:none}
+.cxhint{font-size:11.5px;color:var(--mut);margin:2px 4px 0}
+
+
+.wxwarn{margin:8px 0 2px}
+.wxwarn .quiet{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 12px;color:var(--mut);font-size:13px}
+.wxwarn .quiet a,.wxwarn .wlink{color:var(--acc);font-weight:650;text-decoration:none}
+.wxwarn .quiet a:hover,.wxwarn .wlink:hover{text-decoration:underline}
+.wxwarn .active{background:var(--card);border:1px solid var(--line);border-left:5px solid #d9a400;border-radius:12px;padding:10px 12px}
+.wxwarn .active.lv3{border-left-color:#e07b12}
+.wxwarn .active.lv4,.wxwarn .active.lv5{border-left-color:#c62828}
+.wxwarn .whead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px;font-weight:750}
+.wxwarn .badge{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:750;background:#fff4c2;color:#7a5b00}
+.wxwarn .badge.lv3{background:#ffe2c4;color:#9a4b00}
+.wxwarn .badge.lv4,.wxwarn .badge.lv5{background:#f8d0d0;color:#8e1b1b}
+.wxwarn .witem{padding:6px 0;border-top:1px solid var(--line)}
+.wxwarn .witem:first-of-type{border-top:0;padding-top:0}
+.wxwarn .wevent{font-weight:700}
+.wxwarn .wtime{color:var(--mut);font-size:13px}
+.wxwarn .wdesc{margin:3px 0 0;font-size:13.5px}
+.wxwarn .wfoot{margin-top:6px;font-size:12.5px;color:var(--mut)}
+
+.p4 .wbadge{display:inline-flex;align-items:center;gap:3px;margin-top:5px;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:750;background:#fff4c2;color:#7a5b00;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p4 .wbadge.lv3{background:#ffe2c4;color:#9a4b00}
+.p4 .wbadge.lv4,.p4 .wbadge.lv5{background:#f8d0d0;color:#8e1b1b}
+.detail .hboxwarn{margin:0 0 8px;padding:7px 9px;border:1px solid #f0d48a;border-left:4px solid #d9a400;border-radius:10px;background:#fffdf4;font-size:12.5px}
+.detail .hboxwarn.lv3{border-color:#f0c49a;border-left-color:#e07b12;background:#fff8f1}
+.detail .hboxwarn.lv4,.detail .hboxwarn.lv5{border-color:#efb4b4;border-left-color:#c62828;background:#fff6f6}
+.detail .hboxwarn .badge{display:inline-block;border-radius:999px;padding:0 7px;font-size:11px;font-weight:750;background:#fff4c2;color:#7a5b00}
+.detail .hboxwarn .badge.lv3{background:#ffe2c4;color:#9a4b00}
+.detail .hboxwarn .badge.lv4,.detail .hboxwarn .badge.lv5{background:#f8d0d0;color:#8e1b1b}
+.detail .hstripwrap{margin:0 0 10px}
+.detail .hstriphead{font-size:12.5px;font-weight:700;margin:0 0 4px}
+.detail .hstrip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:2px 0 6px;max-width:100%}
+.detail .hh{flex:0 0 auto;width:58px;text-align:center;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:4px 2px 5px}
+.detail .hh .hl{font-size:11px;font-weight:700;color:var(--mut)}
+.detail .hh .sym{width:30px;height:30px;display:block;margin:1px auto}
+.detail .hh .ht{font-size:12px;font-weight:750}
+.detail .hh .hp{font-size:10.5px;color:var(--mut);line-height:1.2;min-height:13px}
+.detail .hnote{font-size:11.5px;color:var(--mut);margin:0}
 </style>
 </head>
 <body>
@@ -303,6 +360,8 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 <p id="kSub">Lade Vorhersage…</p>
 </header>
 <div id="err" class="err" hidden></div>
+<div class="wxwarn" id="wxWarn" aria-live="polite"><div class="quiet">Unwetterwarnungen werden geladen…</div></div>
+
 
 <!-- ============ 1 ============ -->
 <section id="heute">
@@ -325,7 +384,7 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 <section id="boxen">
 <div class="shead"><span class="num">2</span><h2>5 Tage im 4-Stunden-Raster</h2><span class="sub" id="boxenSub"></span></div>
 <div class="badge" id="blendBadge">✓ Lokale hochauflösende Bergmodelle im Blend: ICON-D2 (2 km), ICON-CH1 (1 km), ICON-CH2, AROME-HD (1,3 km)</div>
-<div class="gsline" id="gsLine">GeoSphere Austria 1 km: lade…</div>
+<details class="gsdrop" id="gsDrop"><summary>GeoSphere Austria 1 km · Erklärung &amp; Höhenkorrektur <span class="gsbadge" id="gsBadge"></span></summary><div class="gsline" id="gsLine">GeoSphere Austria 1 km: lade…</div></details>
 <div class="toolbar">
 <div class="tabs" id="dayTabs"></div>
 <span class="past" style="margin:0">Box antippen: Modellvergleich inkl. GeoSphere 1 km für dieses 4-h-Fenster.</span>
@@ -2544,6 +2603,13 @@ function visCls(v){ return v === "Clear" ? "vis-good" : v === "Flat Light" ? "vi
 /* ---------- Aggregation von 2-h-Blöcken ---------- */
 function blocksOf(e){ return (D && D.blocks && D.blocks[e || elev]) || []; }
 function idxWhere(fn){ const out = []; blocksOf().forEach((b,i) => { if(fn(b)) out.push(i); }); return out; }
+/* Tagesfenster (08–12, 12–16, 16–20, Heute Vormittag/Nachmittag/Abend) zeigen nie Mondsymbole:
+   nach Sonnenuntergang (~16:30 im Winter) als „Klar“/„Teils bewölkt“ markierte Blöcke werden als Sonne / teils sonnig gezeigt.
+   Nur „Nacht 20–08“ behält Mondsymbole. */
+function daySym(sym, night){
+  if(night) return sym;
+  return sym === "clear_night" ? "sun" : sym === "partly_night" ? "partly_cloudy" : sym;
+}
 function aggIdx(idxs){
   const arr = blocksOf();
   const bs = idxs.map(i => arr[i]).filter(Boolean);
@@ -2621,7 +2687,7 @@ function renderToday(){
   TODAY_WINS.forEach(w => {
     const a = aggIdx(idxWhere(b => b.date === date && b.sh >= w.from && b.sh < w.to));
     if(!a){ h += '<div class="card tc"><h3>'+w.name+'</h3><div class="hrs">'+w.label+' Uhr</div><p class="past">n/v</p></div>'; return; }
-    h += '<div class="card tc'+(a.past?' pastwin':'')+'"><div class="wh"><div><h3>'+w.name+'</h3><div class="hrs">'+w.label+' Uhr</div><div class="cond">'+escK(COND[a.sym]||a.sym)+'</div></div>'+ksym(a.sym)+'</div>';
+    h += '<div class="card tc'+(a.past?' pastwin':'')+'"><div class="wh"><div><h3>'+w.name+'</h3><div class="hrs">'+w.label+' Uhr</div><div class="cond">'+escK(COND[daySym(a.sym, false)]||daySym(a.sym, false))+'</div></div>'+ksym(daySym(a.sym, false))+'</div>';
     h += '<div class="kv">';
     h += '<div><span class="k">Temperatur</span><span class="v">'+t1(a.t)+' <small>gefühlt '+t1(a.feels)+'</small></span></div>';
     h += '<div><span class="k">Neuschnee</span><span class="v">'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.1 ? ' <small>Regen '+f1(a.rain)+' mm</small>' : '')+'</span></div>';
@@ -2757,8 +2823,140 @@ function gsNoteText(){
   return "<b>GeoSphere Austria 1 km (0–55 h)</b> · Modelllauf " + (N.ref ? escK(gsDayDe(N.ref)) : "n/v") + " CET/CEST · abgefragt für " + escK(D.name) + " (" + Number(D.lat).toFixed(4) + "°N, " + Number(D.lon).toFixed(4) + "°E" + (qElev ? ", " + escK(ELEV_DE[qElev.id] || qElev.label) : "") + ")." + gridTxt +
     " " + escK(gsElevNote()) + ". Stundenwerte zu 2-h-Blöcken zusammengefasst: Schnee, Niederschlag, Böen = Intervall [t−1 h, t], daher nach t − 1 h zugeordnet. Im Modellvergleich je Box enthalten. Datenquelle: GeoSphere Austria (CC BY 4.0).";
 }
-function detailHTML(a, w, dlabel){
-  let h = '<div class="detail"><h4>'+escK(dlabel)+' · '+escK(w.label)+' Uhr · '+escK(elevLabel())+' · Modellvergleich</h4><table><tr><th>Modell</th><th>Temp.</th><th>Neuschnee</th><th>Regen</th><th>Böen</th></tr>';
+
+/* ---------- 28.12.2026: Unwetterwarnung in der Forecast-Box + stündliche Mini-Symbole im Dropdown ---------- */
+function zrhOffsetMs(utcMs){
+  const parts = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/Zurich", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false}).formatToParts(new Date(utcMs));
+  const g = {};
+  parts.forEach(p => { g[p.type] = p.value; });
+  const asUTC = Date.UTC(+g.year, +g.month - 1, +g.day, +g.hour % 24, +g.minute, +g.second);
+  return asUTC - utcMs;
+}
+function zrhLocalMs(date, hour){
+  const p = date.split("-").map(Number);
+  const dayAdd = Math.floor(hour / 24);
+  const hh = ((hour % 24) + 24) % 24;
+  const base = Date.UTC(p[0], p[1] - 1, p[2] + dayAdd, hh, 0, 0);
+  return base - zrhOffsetMs(base);
+}
+function boxInterval(date, w){
+  if(w.label === "08–12") return [zrhLocalMs(date, 8), zrhLocalMs(date, 12)];
+  if(w.label === "12–16") return [zrhLocalMs(date, 12), zrhLocalMs(date, 16)];
+  if(w.label === "16–20") return [zrhLocalMs(date, 16), zrhLocalMs(date, 20)];
+  if(w.label === "Nacht 20–08") return [zrhLocalMs(date, 20), zrhLocalMs(date, 32)];
+  return [zrhLocalMs(date, 20), zrhLocalMs(date, 24)];
+}
+function boxWarnings(date, w){
+  const pack = window.__wxWarnBox;
+  if(!pack || pack.loc !== locId || !Array.isArray(pack.items)) return [];
+  const iv = boxInterval(date, w);
+  return pack.items.filter(it => isFinite(it.start) && isFinite(it.end) && it.start < iv[1] && it.end > iv[0]);
+}
+function warnBadgeHTML(date, w){
+  const hits = boxWarnings(date, w);
+  if(!hits.length) return "";
+  const top = hits.slice().sort((a, b) => (b.rank || 0) - (a.rank || 0))[0];
+  const extra = hits.length > 1 ? " +" + (hits.length - 1) : "";
+  return '<div class="wbadge ' + escK(top.cls || "") + '" title="' + escK(hits.map(x => x.event + " · " + x.level).join("; ")) + '">⚠ ' + escK(top.level) + " " + escK(top.event) + extra + "</div>";
+}
+function warnDetailHTML(date, w){
+  const hits = boxWarnings(date, w);
+  if(!hits.length) return "";
+  const top = hits.slice().sort((a, b) => (b.rank || 0) - (a.rank || 0))[0];
+  let h = '<div class="hboxwarn ' + escK(top.cls || "") + '"><b>Unwetterwarnung in diesem Zeitfenster</b>';
+  hits.forEach(it => {
+    h += '<div style="margin-top:4px"><span class="badge ' + escK(it.cls || "") + '">' + escK(it.level) + '</span> <b>' + escK(it.event) + "</b>";
+    if(it.window) h += '<div class="wtime">' + escK(it.window) + "</div>";
+    if(it.desc) h += '<div>' + escK(it.desc) + "</div>";
+    h += "</div>";
+  });
+  h += "</div>";
+  return h;
+}
+function hourSym(snow, rain, cloud, low, isDay, t){
+  snow = snow || 0; rain = rain || 0;
+  let sym = "cloudy";
+  if(snow + rain >= 0.3){
+    if(snow >= 0.3 && rain >= 0.3) sym = "rain_mix";
+    else if(snow >= 0.3) sym = "light_snow";
+    else sym = "rain";
+    sym = precipPhase(sym, snow, rain, t, t);
+  } else if(ok(low) && low >= 80) sym = "fog";
+  else if(ok(cloud) && cloud >= 75) sym = "cloudy";
+  else if(ok(cloud) && cloud <= 30) sym = "sun";
+  else sym = "partly_cloudy";
+  const night = isDay === false;
+  if(night && sym === "sun") sym = "clear_night";
+  if(night && sym === "partly_cloudy") sym = "partly_night";
+  if(!night) sym = daySym(sym, false);
+  return sym;
+}
+function h4HourMean(hh, ix, stamp, base){
+  const vals = [];
+  H4_MODELS.forEach(m => {
+    const arr = h4Series(hh, base, m[0]);
+    const i = ix[stamp];
+    if(arr && i !== undefined && ok(arr[i])) vals.push(arr[i]);
+  });
+  return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+}
+function hourlyCells(date, w){
+  const E = h4Get();
+  const hours = [];
+  if(w.label === "08–12") for(let h = 8; h < 12; h++) hours.push(h);
+  else if(w.label === "12–16") for(let h = 12; h < 16; h++) hours.push(h);
+  else if(w.label === "16–20") for(let h = 16; h < 20; h++) hours.push(h);
+  else if(w.label === "Nacht 20–08") for(let h = 20; h < 32; h++) hours.push(h);
+  else for(let h = 20; h < 24; h++) hours.push(h);
+  if(E && E.hourly){
+    const hh = E.hourly, ix = h4Index(hh);
+    const cells = [];
+    hours.forEach(h => {
+      const start = h4Stamp(date, h);
+      const end = h4Stamp(date, h + 1);
+      if(ix[start] === undefined && ix[end] === undefined) return;
+      const t = h4HourMean(hh, ix, start, "temperature_2m");
+      const snow = h4HourMean(hh, ix, end, "snowfall");
+      const prec = h4HourMean(hh, ix, end, "precipitation");
+      const rain = ok(prec) ? Math.max(0, prec - (ok(snow) ? snow : 0)) : null;
+      const cloud = h4HourMean(hh, ix, start, "cloud_cover");
+      const low = h4HourMean(hh, ix, start, "cloud_cover_low");
+      const dayv = h4HourMean(hh, ix, start, "is_day");
+      const isDay = ok(dayv) ? dayv >= 0.5 : null;
+      cells.push({label: String(((h % 24) + 24) % 24).padStart(2, "0") + "h", sym: hourSym(snow, rain, cloud, low, isDay, t), t: t, snow: snow, rain: rain});
+    });
+    if(cells.length) return {mode: "1h", cells: cells};
+  }
+  const bs = winIdx(w).map(i => blocksOf()[i]).filter(Boolean);
+  const cells = bs.map(b => {
+    let sym = precipPhase(b.sym || "cloudy", b.sn, b.rn, b.t, b.tmax);
+    const night = !b.dl;
+    if(night && (sym === "sun" || sym === "partly_cloudy")) sym = sym === "sun" ? "clear_night" : "partly_night";
+    if(!night) sym = daySym(sym, false);
+    return {label: String(b.sh).padStart(2, "0") + "h", sym: sym, t: b.t, snow: b.sn, rain: b.rn};
+  });
+  return {mode: cells.length ? "2h" : "none", cells: cells, pending: !E && !K.h4Err[h4Key()]};
+}
+function hourlyStripHTML(date, w){
+  const pack = hourlyCells(date, w);
+  if(pack.mode === "none") return '<div class="hstripwrap"><p class="hnote">Stündlicher Wetterverlauf derzeit n/v.</p></div>';
+  const title = pack.mode === "1h" ? "Stündlicher Wetterverlauf" : (pack.pending ? "Wetterverlauf · 2-h-Fallback, Stundenwerte werden geladen" : "Wetterverlauf · 2-h-Fallback");
+  let h = '<div class="hstripwrap"><div class="hstriphead">' + title + '</div><div class="hstrip" role="list">';
+  pack.cells.forEach(c => {
+    let precip = "";
+    if(ok(c.snow) && c.snow >= 0.1) precip += f1(c.snow) + " cm";
+    if(ok(c.rain) && c.rain >= 0.1) precip += (precip ? " · " : "") + f1(c.rain) + " mm";
+    h += '<div class="hh" role="listitem"><div class="hl">' + escK(c.label) + "</div>" + ksym(c.sym) + '<div class="ht">' + t1(c.t) + '</div><div class="hp">' + escK(precip) + "</div></div>";
+  });
+  h += '</div><p class="hnote">' + (pack.mode === "1h" ? "Open-Meteo-Stundenwerte, Mittel der verfügbaren Modelle, Höhe der gewählten Stufe. Niederschlag der vorangehenden Stunde. Sonne oder Mond nach Tag oder Nacht der Stunde; unter 0 °C kein Regen oder Schneeregen." : "Keine Stundenwerte: je 2-h-Block der Prognosedatei ein Symbol.") + "</p></div>";
+  return h;
+}
+window.__wxRenderBoxes = function(){ if(typeof D !== "undefined" && D && elev) renderBoxes(); };
+
+function detailHTML(a, w, dlabel, date){
+  let h = '<div class="detail"><h4>'+escK(dlabel)+' · '+escK(w.label)+' Uhr · '+escK(elevLabel())+' · Modellvergleich</h4>';
+  if(date) h += warnDetailHTML(date, w) + hourlyStripHTML(date, w);
+  h += '<table><tr><th>Modell</th><th>Temp.</th><th>Neuschnee</th><th>Regen</th><th>Böen</th></tr>';
   const names = Object.keys(a.models).sort((x,y) => ORDER.indexOf(x) - ORDER.indexOf(y));
   names.forEach(nm => {
     const m = a.models[nm];
@@ -2785,6 +2983,7 @@ function detailHTML(a, w, dlabel){
 function renderBoxes(){
   renderDayTabs();
   $("gsLine").innerHTML = gsNoteText();
+  const gb = $("gsBadge"); if(gb){ const N = GS.nwp; gb.textContent = (N && GS.loc === locId) ? "Modelllauf " + (N.ref ? gsDayDe(N.ref) : "n/v") : (GS.status === "loading" ? "lade…" : "derzeit n/v"); }
   const days = K.daySel === "all" ? D.days.map(d => d.date) : [K.daySel];
   $("boxenSub").textContent = dShort(D.days[0].date) + " – " + dShort(D.days[D.days.length-1].date) + " · " + elevLabel();
   let h = "";
@@ -2798,13 +2997,15 @@ function renderBoxes(){
       if(!a){ h += '<div class="p4'+(w.night?' night':'')+'"><div class="h"><span>'+w.label+'</span></div><div class="mid">n/v</div></div>'; return; }
       h += '<button type="button" class="p4'+(w.night?' night':'')+(K.openKey===key?' open':'')+'" data-k="'+escK(key)+'" aria-expanded="'+(K.openKey===key)+'">';
       h += '<div class="h"><span>'+w.label+'</span><span>'+(ok(a.gust) && a.gust >= 55 ? '⚠ Wind' : '')+'</span></div>';
-      h += '<div class="mid">'+ksym(a.sym)+'<div class="t">'+t1(a.t)+'<small>gef. '+t1(a.feels)+'</small></div></div>';
+      h += '<div class="mid">'+ksym(daySym(a.sym, w.night))+'<div class="t">'+t1(a.t)+'<small>gef. '+t1(a.feels)+'</small></div></div>';
       h += '<div class="ln"><span>Neuschnee</span><span>'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.2 ? ' · '+f1(a.rain)+' mm' : '')+'</span></div>';
       h += '<div class="ln"><span>'+(a.ridge ? 'Böen Grat' : 'Böen')+'</span><span>'+f0(a.gust)+' km/h</span></div>';
       h += '<div class="ln"><span>Frostgrenze</span><span>'+f0(a.fl)+' m</span></div>';
       h += '<div class="ln visln '+visCls(a.vis)+'"><span>Sicht</span><span>'+escK(visDe(a.vis))+'</span></div>';
+      h += confHTML(a);
+      h += warnBadgeHTML(date, w);
       h += '</button>';
-      if(K.openKey === key) h += detailHTML(a, w, dShort(date));
+      if(K.openKey === key) h += detailHTML(a, w, dShort(date), date);
     });
     h += '</div></div>';
   });
@@ -2813,6 +3014,233 @@ function renderBoxes(){
 
 /* ---------- Abschnitt 3: Charts ---------- */
 function niceStep(span, n){ const raw = span / n; const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+
+/* ================= Design-Update 28.12.2026 =================
+   1) Prognosesicherheit in den 4-h-Forecast-Boxen (aus der Streuung der geladenen Modelle)
+   2) 7/14 Tage: 4-h-Auflösung aus live geladenen Open-Meteo-Stundenwerten (5 Modelle)
+   3) Wettersymbole je 12 h (00–12 / 12–24) direkt über dem Chart „Temperatur & Frostgrenze“
+   ============================================================ */
+const H4_MODELS = [["ecmwf_aifs025_single","ECMWF AIFS"],["ecmwf_ifs025","ECMWF IFS"],["gfs_seamless","GFS"],["icon_global","ICON global"],["gem_global","GEM"]];
+K.h4 = {}; K.h4Pending = {}; K.h4Err = {};
+
+/* ---------- 1) Prognosesicherheit ---------- */
+function boxConfidence(a){
+  const T = [], P = [];
+  Object.keys(a.models || {}).forEach(nm => {
+    const m = a.models[nm];
+    const t = mean(m.t); if(ok(t)) T.push(t);
+    const sn = sum(m.sn), rn = sum(m.rn);
+    if(ok(sn) || ok(rn)) P.push((ok(sn) ? sn : 0) + (ok(rn) ? rn : 0));
+  });
+  if(T.length < 3) return null;
+  const dT = Math.max(...T) - Math.min(...T);
+  const sT = Math.max(0, Math.min(1, 1 - Math.max(0, dT - 1.0) / 5.0));
+  let dP = null, sP = null, wetShare = null, sW = null;
+  if(P.length >= 3){
+    dP = Math.max(...P) - Math.min(...P);
+    sP = Math.max(0, Math.min(1, 1 - Math.max(0, dP - 1.0) / 7.0));
+    const wet = P.filter(p => p >= 1.0).length;
+    wetShare = Math.max(wet, P.length - wet) / P.length;
+    sW = Math.max(0, Math.min(1, (wetShare - 0.5) / 0.5));
+  }
+  const score = sP === null ? sT : 0.5 * sT + 0.3 * sP + 0.2 * sW;
+  const pct = Math.round(score * 100);
+  const label = pct >= 75 ? "Hoch" : pct >= 50 ? "Mittel" : "Gering";
+  return { pct, label, dT, dP, nT: T.length, nP: P.length, wetShare };
+}
+function confHTML(a){
+  const c = boxConfidence(a);
+  if(!c) return '<div class="ln conf"><span>Sicherheit</span><span>n/v</span></div>';
+  const cls = c.label === "Hoch" ? "conf-high" : c.label === "Mittel" ? "conf-med" : "conf-low";
+  const tip = "Prognosesicherheit (d) aus der Streuung der " + c.nT + " Modelle in diesem Fenster: Temperaturspanne max−min " + f1(c.dT) + " °C" +
+    (c.dP === null ? "" : ", Spanne Niederschlag (Neuschnee cm + Regen mm) max−min " + f1(c.dP) + ", Übereinstimmung nass/trocken " + Math.round(c.wetShare * 100) + " %") +
+    ". 100 % = Spanne ≤ 1 °C bzw. ≤ 1 mm und alle Modelle einig über Niederschlag; 0 % ab 6 °C bzw. 8 mm Spanne. Keine kalibrierte Wahrscheinlichkeit (U).";
+  return '<div class="ln conf ' + cls + '" title="' + escK(tip) + '"><span>Sicherheit</span><span>' + c.label + ' · ' + c.pct + ' %</span></div>';
+}
+
+/* ---------- Stundenwerte für 7/14 Tage und 12-h-Symbole ---------- */
+function h4Key(){ return locId + "|" + elev; }
+function h4Get(){ const e = K.h4[h4Key()]; return e && e.loc === locId && e.elev === elev ? e : null; }
+async function h4Ensure(force){
+  if(!D || !elev) return;
+  const key = h4Key(), id = locId, el = elev;
+  const have = K.h4[key];
+  if(!force && have && Date.now() - have.at < 30 * 60e3) return;
+  if(K.h4Pending[key]) return K.h4Pending[key];
+  const eo = D.elevations.find(x => x.id === el) || D.elevations[0];
+  const lat = (eo && typeof eo.lat === "number") ? eo.lat : D.lat, lon = (eo && typeof eo.lon === "number") ? eo.lon : D.lon;
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + (eo && eo.elev ? "&elevation=" + eo.elev : "") +
+    "&hourly=temperature_2m,precipitation,snowfall,weather_code,cloud_cover,cloud_cover_low,is_day,freezing_level_height&models=" + H4_MODELS.map(m => m[0]).join(",") +
+    "&forecast_days=15&timezone=Europe%2FZurich";
+  K.h4Pending[key] = (async () => {
+    try{
+      const j = await gsFetch(url, 25000);
+      if(!j || !j.hourly || !Array.isArray(j.hourly.time)) throw new Error("keine Stundenwerte");
+      K.h4[key] = { at: Date.now(), loc: id, elev: el, hourly: j.hourly, fetched: new Date(), gridElev: j.elevation };
+      delete K.h4Err[key];
+    }catch(e){
+      K.h4Err[key] = String(e && e.message || e);
+    } finally {
+      delete K.h4Pending[key];
+      if(D && locId === id && elev === el){ renderCharts(); renderBoxes(); }
+    }
+  })();
+  return K.h4Pending[key];
+}
+function h4Index(hh){ const ix = {}; hh.time.forEach((t, i) => { ix[t] = i; }); return ix; }
+function h4Stamp(date, hour){ /* hour 0..24+ erlaubt, läuft in Folgetage */
+  const d = addDays(date, Math.floor(hour / 24)), h = ((hour % 24) + 24) % 24;
+  return d + "T" + String(h).padStart(2, "0") + ":00";
+}
+function h4Series(hh, base, m){ return hh[base + "_" + m] || null; }
+/* Mittel der Momentanwerte an den Stempelzeiten s0..s1 (wie 2-h-Blöcke der Prognosedatei) */
+function h4Mean(arr, ix, date, s0, s1){
+  if(!arr) return null;
+  const v = [];
+  for(let s = s0; s <= s1; s++){ const i = ix[h4Stamp(date, s)]; if(i !== undefined && ok(arr[i])) v.push(arr[i]); }
+  return v.length >= Math.ceil((s1 - s0 + 1) / 2) ? v.reduce((x, y) => x + y, 0) / v.length : null;
+}
+/* Summe der Vorstunden-Mengen an den Stempelzeiten s0+1..s1 */
+function h4Sum(arr, ix, date, s0, s1){
+  if(!arr) return null;
+  const v = []; let n = 0;
+  for(let s = s0 + 1; s <= s1; s++){ n++; const i = ix[h4Stamp(date, s)]; if(i !== undefined && ok(arr[i])) v.push(arr[i]); }
+  return v.length && v.length >= Math.ceil(n / 2) ? v.reduce((x, y) => x + y, 0) : null;
+}
+function h4Vals(hh, ix, date, s0, s1, base, mode){
+  const out = [];
+  H4_MODELS.forEach(m => { const v = mode === "sum" ? h4Sum(h4Series(hh, base, m[0]), ix, date, s0, s1) : h4Mean(h4Series(hh, base, m[0]), ix, date, s0, s1); if(ok(v)) out.push(v); });
+  return out;
+}
+function h4Slot(hh, ix, date, h0, len){
+  const s1 = h0 + len;
+  const tm = h4Vals(hh, ix, date, h0, s1, "temperature_2m", "mean");
+  const pr = h4Vals(hh, ix, date, h0, s1, "precipitation", "sum");
+  const sf = h4Vals(hh, ix, date, h0, s1, "snowfall", "sum");
+  const fl = h4Mean(h4Series(hh, "freezing_level_height", "gfs_seamless"), ix, date, h0, s1);
+  const snow = sf.length ? mean(sf) : null;
+  const prec = pr.length ? mean(pr) : null;
+  const rain = ok(prec) ? Math.max(0, prec - (ok(snow) ? snow : 0)) : null;
+  return { t: tm.length ? mean(tm) : null, tmin: tm.length ? Math.min(...tm) : null, tmax: tm.length ? Math.max(...tm) : null, nT: tm.length,
+    snow, rain, fl };
+}
+function chartData4h(nDays){
+  const E = h4Get(); if(!E) return null;
+  const hh = E.hourly, ix = h4Index(hh);
+  const start = D.days[0].date;
+  const slots = [], days = [];
+  for(let d = 0; d < nDays; d++){
+    const date = addDays(start, d);
+    days.push({ date, i0: slots.length });
+    for(let h0 = 0; h0 < 24; h0 += 4){ const s = h4Slot(hh, ix, date, h0, 4); s.date = date; s.h0 = h0; slots.push(s); }
+  }
+  if(!slots.some(s => ok(s.t))) return null;
+  const cover = H4_MODELS.map(m => { const a = h4Series(hh, "temperature_2m", m[0]); if(!a) return m[1] + " n/v"; let last = -1; a.forEach((v, i) => { if(ok(v)) last = i; }); return m[1] + " bis " + (last >= 0 ? hh.time[last].slice(8, 10) + "." + hh.time[last].slice(5, 7) + ". " + hh.time[last].slice(11, 13) + " Uhr" : "n/v"); });
+  return { daily: false, h4: true, n: slots.length, t: slots.map(s => s.t), t2: null,
+    band: slots.map(s => s.nT >= 2 ? [s.tmin, s.tmax] : null),
+    fl: slots.map(s => s.fl), flBand: null, slots,
+    days: slots.map(s => ({ date: s.date, h0: s.h0, snow: s.snow, rain: s.rain })),
+    dayStarts: days.map(d => d.i0), dayList: days, cover, fetched: E.fetched };
+}
+
+/* ---------- 3) Wettersymbole je 12 h ---------- */
+function sym12Classify(snow, rain, fogShare, cloud, low, dayShare, t, tmax){
+  snow = snow || 0; rain = rain || 0;
+  if(snow + rain < 0.5 && fogShare >= 0.34) return "fog";
+  let base = "cloudy";
+  if(snow >= 0.3 && rain >= 0.3) base = (snow >= rain * 3) ? "light_snow" : (rain >= snow * 3) ? "rain" : "rain_mix";
+  else if(snow >= 0.3) base = "light_snow";
+  else if(rain >= 0.3) base = "rain";
+  if(base !== "cloudy"){
+    /* gleiche Phasenregel wie die Box-Symbole (Schneeregen-Fix 27.12.2026): unter 0 °C kein Regen/Schneeregen */
+    const ph = precipPhase(base, snow, rain, t, tmax);
+    if(ph === "rain_mix") return "mix";
+    if(ph === "rain" || ph === "storm") return "rain";
+    return "snow";
+  }
+  if(ok(low) && low >= 70 && fogShare >= 0.2) return "fog";
+  if(ok(cloud) && cloud >= 75) return "cloudy";
+  /* Beide 12-h-Blöcke (00–12 Vormittag, 12–24 Nachmittag) enthalten Tageslicht; im Winter liegt der Tageslichtanteil
+     aber unter 50 %. Daher Tagessymbole, sobald der Block überhaupt Tageslicht enthält; Mond nur bei 0 Tageslicht. */
+  const daytime = !(ok(dayShare) && dayShare <= 0);
+  if(ok(cloud) && cloud <= 30) return daytime ? "sun" : "clear_night";
+  if(!ok(cloud) && !ok(low)) return "cloudy";
+  return daytime ? "partly" : "partly_night";
+}
+const SYM12_DE = { sun: "Sonne", partly: "teils sonnig", cloudy: "bewölkt", fog: "Nebel", snow: "Schnee", rain: "Regen", mix: "Schneeregen", clear_night: "klar (Nacht)", partly_night: "teils bewölkt (Nacht)" };
+function sym12From5d(date, h0){
+  const arr = blocksOf();
+  const idx = idxWhere(b => b.date === date && b.sh >= h0 && b.sh < h0 + 12);
+  if(!idx.length) return null;
+  const bs = idx.map(i => arr[i]);
+  const snow = sum(bs.map(b => b.sn)) || 0, rain = sum(bs.map(b => b.rn)) || 0;
+  const fogShare = bs.filter(b => b.vis === "Fog/Whiteout" || b.sym === "fog").length / bs.length;
+  const cloud = mean(bs.map(b => b.c)), low = mean(bs.map(b => b.cl));
+  const dayShare = bs.filter(b => b.dl).length / bs.length;
+  const t = mean(bs.map(b => b.t)), tx = bs.map(b => b.tmax).filter(ok);
+  return { kind: sym12Classify(snow, rain, fogShare, cloud, low, dayShare, t, tx.length ? Math.max(...tx) : null), snow, rain, n: bs.length };
+}
+function sym12FromHourly(date, h0){
+  const E = h4Get(); if(!E) return null;
+  const hh = E.hourly, ix = h4Index(hh), s1 = h0 + 12;
+  const sf = h4Vals(hh, ix, date, h0, s1, "snowfall", "sum");
+  const pr = h4Vals(hh, ix, date, h0, s1, "precipitation", "sum");
+  const snow = sf.length ? mean(sf) : 0;
+  const rain = pr.length ? Math.max(0, mean(pr) - snow) : 0;
+  let fogN = 0, fogD = 0;
+  H4_MODELS.forEach(m => { const wc = h4Series(hh, "weather_code", m[0]); if(!wc) return; for(let s = h0; s <= s1; s++){ const i = ix[h4Stamp(date, s)]; if(i !== undefined && ok(wc[i])){ fogD++; if(wc[i] === 45 || wc[i] === 48) fogN++; } } });
+  const cloud = mean(h4Vals(hh, ix, date, h0, s1, "cloud_cover", "mean"));
+  const low = mean(h4Vals(hh, ix, date, h0, s1, "cloud_cover_low", "mean"));
+  let dayN = 0, dayD = 0;
+  for(let s = h0; s < s1; s++){ const i = ix[h4Stamp(date, s)]; const v = hh.is_day_gfs_seamless || hh.is_day_ecmwf_ifs025; if(i !== undefined && v && ok(v[i])){ dayD++; if(v[i]) dayN++; } }
+  if(!sf.length && !pr.length && !fogD) return null;
+  const tv = h4Vals(hh, ix, date, h0, s1, "temperature_2m", "mean");
+  const t = tv.length ? mean(tv) : null;
+  /* wärmstes Modell-Stundenmittel im Block als Obergrenze */
+  let tmax = null;
+  for(let q = h0; q <= s1; q++){ const vals = []; H4_MODELS.forEach(m => { const a = h4Series(hh, "temperature_2m", m[0]); const i = ix[h4Stamp(date, q)]; if(a && i !== undefined && ok(a[i])) vals.push(a[i]); }); if(vals.length){ const mm = mean(vals); if(tmax === null || mm > tmax) tmax = mm; } }
+  return { kind: sym12Classify(snow, rain, fogD ? fogN / fogD : 0, cloud, low, dayD ? dayN / dayD : 0.5, t, tmax), snow, rain };
+}
+function sym12Icon(kind, cx, cy, s){
+  /* s = Kantenlänge; eigenständige, klare Mini-Symbole (kein Schneeregen-Mischsymbol aus Fremdteilen) */
+  const k = s / 24, X = v => (cx + (v - 12) * k).toFixed(1), Y = v => (cy + (v - 12) * k).toFixed(1);
+  const cloud = (fill, dy) => '<path d="M' + X(6) + ' ' + Y(16 + dy) + ' Q' + X(2.5) + ' ' + Y(16 + dy) + ' ' + X(2.5) + ' ' + Y(12.8 + dy) + ' Q' + X(2.5) + ' ' + Y(10) + ' ' + X(5.6) + ' ' + Y(9.6 + dy) + ' Q' + X(6.6) + ' ' + Y(5.5 + dy) + ' ' + X(11) + ' ' + Y(5.5 + dy) + ' Q' + X(14.8) + ' ' + Y(5.5 + dy) + ' ' + X(15.8) + ' ' + Y(9 + dy) + ' Q' + X(20.5) + ' ' + Y(9 + dy) + ' ' + X(20.5) + ' ' + Y(12.8 + dy) + ' Q' + X(20.5) + ' ' + Y(16 + dy) + ' ' + X(17) + ' ' + Y(16 + dy) + ' Z" fill="' + fill + '"/>';
+  const flake = (x, y, r) => '<g stroke="#2563eb" stroke-width="' + (1.3 * k).toFixed(2) + '" stroke-linecap="round"><line x1="' + X(x - r) + '" y1="' + Y(y) + '" x2="' + X(x + r) + '" y2="' + Y(y) + '"/><line x1="' + X(x - r / 2) + '" y1="' + Y(y - r * 0.87) + '" x2="' + X(x + r / 2) + '" y2="' + Y(y + r * 0.87) + '"/><line x1="' + X(x - r / 2) + '" y1="' + Y(y + r * 0.87) + '" x2="' + X(x + r / 2) + '" y2="' + Y(y - r * 0.87) + '"/></g>';
+  const drop = (x, y) => '<path d="M' + X(x) + ' ' + Y(y - 2.6) + ' Q' + X(x + 2) + ' ' + Y(y + 0.4) + ' ' + X(x) + ' ' + Y(y + 2.2) + ' Q' + X(x - 2) + ' ' + Y(y + 0.4) + ' ' + X(x) + ' ' + Y(y - 2.6) + 'Z" fill="#0d9488"/>';
+  const sun = (x, y, r) => { let g = '<g stroke="#f59e0b" stroke-width="' + (1.5 * k).toFixed(2) + '" stroke-linecap="round">'; for(let q = 0; q < 8; q++){ const a = Math.PI * q / 4; g += '<line x1="' + X(x + Math.cos(a) * (r + 1.6)) + '" y1="' + Y(y + Math.sin(a) * (r + 1.6)) + '" x2="' + X(x + Math.cos(a) * (r + 3.6)) + '" y2="' + Y(y + Math.sin(a) * (r + 3.6)) + '"/>'; } return g + '</g><circle cx="' + X(x) + '" cy="' + Y(y) + '" r="' + (r * k).toFixed(1) + '" fill="#fbbf24"/>'; };
+  let b = "";
+  if(kind === "sun") b = sun(12, 12, 5);
+  else if(kind === "partly") b = sun(8.5, 8.5, 3.8) + cloud("#e2e8f0", 2) ;
+  else if(kind === "cloudy") b = cloud("#cbd5e1", -1) + '<g transform="translate(' + (2.2 * k).toFixed(1) + ' ' + (3 * k).toFixed(1) + ')">' + cloud("#94a3b8", -1) + '</g>';
+  else if(kind === "fog") b = cloud("#dbe3ec", -3) + '<g stroke="#64748b" stroke-width="' + (1.8 * k).toFixed(2) + '" stroke-linecap="round"><line x1="' + X(4) + '" y1="' + Y(16.5) + '" x2="' + X(20) + '" y2="' + Y(16.5) + '"/><line x1="' + X(6) + '" y1="' + Y(20) + '" x2="' + X(18) + '" y2="' + Y(20) + '"/></g>';
+  else if(kind === "snow") b = cloud("#cbd5e1", -3) + flake(8, 19.5, 2.2) + flake(15.5, 19.5, 2.2);
+  else if(kind === "rain") b = cloud("#94a3b8", -3) + drop(8, 19.5) + drop(12, 21) + drop(16, 19.5);
+  else if(kind === "mix") b = cloud("#a8b6c6", -3) + drop(7, 19.6) + drop(10.4, 21.2) + flake(16.8, 20, 2.8);
+  else if(kind === "clear_night") b = '<path d="M' + X(14.5) + ' ' + Y(3.5) + ' a8.5 8.5 0 1 0 6 14.5 a6.8 6.8 0 1 1 -6 -14.5z" fill="#f6d365" stroke="#d4a72c" stroke-width="' + (0.6 * k).toFixed(2) + '"/>';
+  else if(kind === "partly_night") b = '<path d="M' + X(10) + ' ' + Y(2.5) + ' a6.5 6.5 0 1 0 4.5 11 a5.2 5.2 0 1 1 -4.5 -11z" fill="#f6d365"/>' + cloud("#cbd5e1", 3);
+  return '<g class="s12" data-kind="' + kind + '">' + b + '</g>';
+}
+function sym12Strip(C, geo){
+  /* geo: {x0, x1, slot, n, dayList:[{date, i0}], top} → SVG + Höhe */
+  const nDays = geo.dayList.length;
+  const halfW = (geo.x1 - geo.x0) / (nDays * 2);
+  const size = Math.max(9, Math.min(26, halfW * 0.78));
+  const cy = geo.top + size / 2 + 1;
+  let s = "", missing = 0;
+  geo.dayList.forEach((d, di) => {
+    [0, 12].forEach((h0, hi) => {
+      const r = C.h4 ? sym12FromHourly(d.date, h0) : sym12From5d(d.date, h0);
+      const cx = geo.x0 + halfW * (di * 2 + hi + 0.5);
+      if(!r){ missing++; return; }
+      const lab = dShort(d.date) + " " + (h0 === 0 ? "00–12" : "12–24") + " Uhr: " + SYM12_DE[r.kind] + (r.snow >= 0.3 || r.rain >= 0.3 ? " (Neuschnee " + f1(r.snow) + " cm, Regen " + f1(r.rain) + " mm)" : "");
+      s += '<g><title>' + escK(lab) + '</title>' + sym12Icon(r.kind, cx, cy, size) + '</g>';
+      if(hi === 1 && di < nDays - 1){ const x = geo.x0 + halfW * (di * 2 + 2); s += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + geo.top + '" y2="' + (geo.top + size + 2).toFixed(1) + '" stroke="#e3e9f0"/>'; }
+      else if(hi === 0){ const x = geo.x0 + halfW * (di * 2 + 1); s += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (geo.top + 2) + '" y2="' + (geo.top + size).toFixed(1) + '" stroke="#f1f5f9"/>'; }
+    });
+  });
+  return { svg: s, h: size + 6, missing, size };
+}
+
 function chartData(){
   const r = K.range;
   if(r === "5"){
@@ -2840,23 +3268,40 @@ function svgOpen(Wd, Hd, label){ return '<svg viewBox="0 0 '+Wd+' '+Hd+'" role="
 function renderCharts(){
   document.querySelectorAll("#rangeSeg button").forEach(b => b.classList.toggle("on", b.dataset.r === K.range));
   $("chartElev").textContent = (LOCNAME[locId] || D.name) + " · " + elevLabel();
-  const C = chartData();
+  let C = chartData();
+  let h4Note = "";
+  if(K.range !== "5"){
+    const C4 = chartData4h(+K.range);
+    if(C4){ C = C4; }
+    else {
+      h4Ensure(false);
+      const err = K.h4Err[h4Key()];
+      h4Note = err ? "4-h-Auflösung derzeit nicht verfügbar (Open-Meteo-Stundenwerte: " + err + ") – Tageswerte aus der Prognosedatei." : "Lade 4-h-Auflösung (Open-Meteo-Stundenwerte)… bis dahin Tageswerte aus der Prognosedatei.";
+    }
+  } else if(!h4Get()) { h4Ensure(false); }
   if(!C){ $("c1").innerHTML = '<p class="past">Erweiterte Prognose n/v</p>'; $("c2").innerHTML = ""; return; }
   const narrow = window.innerWidth < 600;
-  const Wd = narrow ? 420 : 960, Hd = narrow ? 250 : 300, ML = 40, MR = 46, MT = 12, MB = 40;
+  /* Handy + 14 Tage: Charts breiter zeichnen und seitlich scrollbar machen, damit 4-h-Schritte und 12-h-Symbole lesbar bleiben */
+  const wideScroll = narrow && C.h4 && +K.range >= 14;
+  const Wd = wideScroll ? 860 : narrow ? 420 : 960, Hd0 = narrow ? 250 : 300, ML = 40, MR = 46, MB = 40;
+  const symTop = 2;
+  const dayListSym = C.h4 ? C.dayList : (C.daily ? C.days.map((d,i) => ({date: d.date, i0: i})) : C.dayStarts.map((s0, k) => ({date: D.days[k].date, i0: s0})));
+  const strip = sym12Strip(C, { x0: ML, x1: Wd - MR, dayList: dayListSym, top: symTop });
+  const MT = Math.ceil(symTop + strip.h + 4), Hd = Hd0 + MT - 12;
   const x0 = ML, x1 = Wd - MR, top = MT, bot = Hd - MB;
   const slot = (x1 - x0) / C.n;
   const X = i => C.daily ? x0 + slot * (i + 0.5) : x0 + slot * i + (C.n > 1 ? 0 : 0);
   const Xend = C.daily ? x1 : x0 + slot * (C.n - 1);
-  const dayMarks = C.daily ? C.days.map((d,i) => ({i, date: d.date})) : C.dayStarts.map((s, k) => ({i: s, date: D.days[k].date}));
+  const dayMarks = C.h4 ? C.dayList.map(d => ({i: d.i0, date: d.date})) : C.daily ? C.days.map((d,i) => ({i, date: d.date})) : C.dayStarts.map((s, k) => ({i: s, date: D.days[k].date}));
   function xAxis(){
     let s = '<line x1="'+x0+'" x2="'+x1+'" y1="'+bot+'" y2="'+bot+'" stroke="#c3cfdb"/>';
     dayMarks.forEach(m => {
       const x = C.daily ? X(m.i) : x0 + slot * m.i;
       if(!C.daily) s += '<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+top+'" y2="'+bot+'" stroke="#e3e9f0"/>';
-      const lab = dShort(m.date).replace(/^\S+ /, narrow && C.n > 7 ? "" : "");
-      const tx = C.daily ? x : x0 + slot * (m.i + 6);
-      if(!narrow || C.n <= 7 || m.i % 2 === 0) s += '<text x="'+Math.min(tx, x1 - 4).toFixed(1)+'" y="'+(bot+16)+'" text-anchor="middle" font-size="'+(narrow?10:11.5)+'" font-weight="600" fill="#14283c">'+escK(C.daily && narrow && C.n > 7 ? dparts(m.date).d + "." : lab)+'</text>';
+      const many = dayMarks.length > 7;
+      const lab = dShort(m.date).replace(/^\S+ /, narrow && many ? "" : "");
+      const tx = C.daily ? x : x0 + slot * (m.i + (C.h4 ? 3 : 6));
+      if(!narrow || !many || dayMarks.indexOf(m) % 2 === 0) s += '<text x="'+Math.min(tx, x1 - 4).toFixed(1)+'" y="'+(bot+16)+'" text-anchor="middle" font-size="'+(narrow?10:11.5)+'" font-weight="600" fill="#14283c">'+escK(narrow && many ? dparts(m.date).d + "." : lab)+'</text>';
     });
     return s;
   }
@@ -2878,7 +3323,8 @@ function renderCharts(){
   const fmax = Math.max(3000, Math.ceil(Math.max(...fv, 1000) / 500) * 500);
   const YT = v => bot - (v - tmin) / (tmax - tmin) * (bot - top);
   const YF = v => bot - v / fmax * (bot - top);
-  let s = svgOpen(Wd, Hd, "Temperatur und Frostgrenze");
+  let s = svgOpen(Wd, Hd, "Temperatur und Frostgrenze mit Wettersymbolen je 12 Stunden");
+  s += strip.svg;
   const st = niceStep(tmax - tmin, 4);
   for(let v = Math.ceil(tmin / st) * st; v <= tmax; v += st){
     const y = YT(v); s += '<line x1="'+x0+'" x2="'+x1+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#eef2f7"/><text x="'+(ML-5)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#5b6b7c">'+f0(v)+'°</text>';
@@ -2895,10 +3341,15 @@ function renderCharts(){
   s += '<text x="'+x0+'" y="'+(top+2)+'" font-size="10.5" fill="#5b6b7c"></text>';
   s += '</svg>';
   $("c1").innerHTML = s;
-  $("l1").innerHTML = (C.daily ? '<span><i style="background:#dc2626"></i>Tagesmaximum °C</span><span><i style="background:#2563eb"></i>Tagesminimum °C</span><span><i style="background:#94a3b8"></i>Frostgrenze Tagesmitte (d), Band Tages-Min–Max (rechte Achse, m)</span>'
+  $("c1").classList.toggle("cxscroll", wideScroll);
+  $("c2").classList.toggle("cxscroll", wideScroll);
+  $("l1").innerHTML = (C.h4 ? '<span><i style="background:#dc2626"></i>Temperatur '+escK(elevLabel())+' (4-h-Mittel)</span><span><i class="band" style="background:#2563eb"></i>Modellspanne min–max je 4 h</span><span><i style="background:#94a3b8"></i>Frostgrenze GFS (4-h-Mittel, rechte Achse, m)</span>'
+    : C.daily ? '<span><i style="background:#dc2626"></i>Tagesmaximum °C</span><span><i style="background:#2563eb"></i>Tagesminimum °C</span><span><i style="background:#94a3b8"></i>Frostgrenze Tagesmitte (d), Band Tages-Min–Max (rechte Achse, m)</span>'
     : '<span><i style="background:#dc2626"></i>Temperatur '+escK(elevLabel())+' (2-h)</span><span><i class="band" style="background:#2563eb"></i>Ensemble P10–P90</span><span><i style="background:#94a3b8"></i>Frostgrenze (rechte Achse, m)</span>') +
-    '<span><i style="background:#0f4c81"></i>gewählte Höhe '+escK(elevLabel())+'</span>';
-  $("cap1").textContent = C.daily ? K.range + " Tage, Tageswerte: Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). Frostgrenze: " + (C.flSource || "GFS") + "." : "5 Tage in 2-h-Auflösung, Blend aus " + D.models_used.length + " Modellen.";
+    '<span><i style="background:#0f4c81"></i>gewählte Höhe '+escK(elevLabel())+'</span>' +
+    '<span class="sym12leg">Symbole oben: je 12 h (00–12 / 12–24 Uhr) – Sonne, teils sonnig, bewölkt, Nebel, Schnee, Regen, Schneeregen (antippen/überfahren für Details)</span>';
+  $("cap1").textContent = C.h4 ? K.range + " Tage in 4-h-Auflösung (" + C.n + " Schritte, 00/04/08/12/16/20 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live von Open-Meteo geladen. Frostgrenze: GFS." + (strip.missing ? " Symbole: " + strip.missing + " Zwölf-Stunden-Blöcke ohne Daten." : "")
+    : C.daily ? K.range + " Tage, Tageswerte: Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). Frostgrenze: " + (C.flSource || "GFS") + ". " + h4Note : "5 Tage in 2-h-Auflösung, Blend aus " + D.models_used.length + " Modellen.";
 
   /* chart 2 */
   const Hd2 = narrow ? 220 : 260, bot2 = Hd2 - MB;
@@ -2915,7 +3366,18 @@ function renderCharts(){
   for(let v = 0; v <= vtop + 1e-9; v += step){ const y = YV(v); q += '<line x1="'+x0+'" x2="'+x1+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#eef2f7"/><text x="'+(ML-5)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#5b6b7c">'+f0(v)+'</text>'; }
   for(let v = 0; v <= ctop + 1e-9; v += cstep){ const y = YC(v); q += '<text x="'+(Wd-MR+5)+'" y="'+(y+4).toFixed(1)+'" font-size="11" fill="#1d4ed8">'+f0(v)+'</text>'; }
   C.days.forEach((d, i) => {
-    const cx = x0 + sw * (i + 0.5), bw = Math.min(26, sw * 0.32);
+    const cx = x0 + sw * (i + 0.5), bw = C.h4 ? Math.max(1.2, sw * 0.4) : Math.min(26, sw * 0.32);
+    if(C.h4 && d.h0 === 0 && i > 0) q += '<line x1="'+(x0 + sw * i).toFixed(1)+'" x2="'+(x0 + sw * i).toFixed(1)+'" y1="'+MT+'" y2="'+bot2+'" stroke="#e3e9f0"/>';
+    if(C.h4){
+      if(ok(d.snow) && d.snow > 0) q += '<rect x="'+(cx - bw).toFixed(1)+'" y="'+YV(d.snow).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bot2 - YV(d.snow)).toFixed(1)+'" fill="#3b82c4"/>';
+      if(ok(d.rain) && d.rain > 0) q += '<rect x="'+cx.toFixed(1)+'" y="'+YV(d.rain).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bot2 - YV(d.rain)).toFixed(1)+'" fill="#2a9d8f"/>';
+      if(d.h0 === 0){
+        const many = nD > 42;
+        const lx = x0 + sw * (i + 3);
+        if(!narrow || !many || (i / 6) % 2 === 0) q += '<text x="'+lx.toFixed(1)+'" y="'+(bot2+16)+'" text-anchor="middle" font-size="'+(narrow?10:11.5)+'" font-weight="600" fill="#14283c">'+escK(narrow ? dparts(d.date).d + "." : dShort(d.date))+'</text>';
+      }
+      return;
+    }
     if(ok(d.snow)) q += '<rect x="'+(cx - bw - 1).toFixed(1)+'" y="'+YV(d.snow).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bot2 - YV(d.snow)).toFixed(1)+'" fill="#3b82c4" rx="2"/>';
     if(ok(d.rain)) q += '<rect x="'+(cx + 1).toFixed(1)+'" y="'+YV(d.rain).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bot2 - YV(d.rain)).toFixed(1)+'" fill="#2a9d8f" rx="2"/>';
     if(ok(d.snow) && d.snow >= 0.5) q += '<text x="'+(cx - bw/2 - 1).toFixed(1)+'" y="'+(YV(d.snow) - 3).toFixed(1)+'" text-anchor="middle" font-size="10" fill="#1e4f80">'+f1(d.snow)+'</text>';
@@ -2927,16 +3389,18 @@ function renderCharts(){
   q += '<path d="'+p+'" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>';
   cum.forEach((v,i) => { q += '<circle cx="'+(x0 + sw * (i + 0.5)).toFixed(1)+'" cy="'+YC(v).toFixed(1)+'" r="2.6" fill="#1d4ed8"/>'; });
   q += '</svg>';
-  $("c2").innerHTML = q;
-  $("l2").innerHTML = '<span><i class="sq" style="background:#3b82c4"></i>Neuschnee cm/Tag</span><span><i class="sq" style="background:#2a9d8f"></i>Regen mm/Tag</span><span><i style="background:#1d4ed8"></i>kumulierter Neuschnee cm (d, rechte Achse) · Summe '+f1(acc)+' cm</span>';
-  $("cap2").textContent = "Neuschnee (cm) und Regen (mm) pro Tag für " + elevLabel() + ", getrennt von der Schneehöhe. " + (K.range === "5" ? "Tagessummen aus den 2-h-Blöcken des Blends (d)." : "Tageswerte: Mittel der verfügbaren Modelle (d).");
+  $("c2").innerHTML = q + (wideScroll ? '<p class="cxhint">↔ Chart seitlich wischen für alle 14 Tage (4-h-Schritte).</p>' : '');
+  $("l2").innerHTML = '<span><i class="sq" style="background:#3b82c4"></i>Neuschnee cm/'+(C.h4 ? '4 h' : 'Tag')+'</span><span><i class="sq" style="background:#2a9d8f"></i>Regen mm/'+(C.h4 ? '4 h' : 'Tag')+'</span><span><i style="background:#1d4ed8"></i>kumulierter Neuschnee cm (d, rechte Achse) · Summe '+f1(acc)+' cm</span>';
+  $("c2t").textContent = C.h4 ? "Neuschnee & Niederschlag pro 4 Stunden" : "Neuschnee & Niederschlag pro Tag";
+  $("cap2").textContent = C.h4 ? "Neuschnee (cm) und Regen (mm) je 4-h-Schritt für " + elevLabel() + ", getrennt von der Schneehöhe. Mittel der verfügbaren Modelle aus Open-Meteo-Stundenwerten (d); Linie: kumulierter Neuschnee (d). ECMWF AIFS liefert Niederschlag in 6-h-Schritten, ECMWF IFS in 3-h- (später 6-h-)Schritten: innerhalb dieser Schritte gleichmäßig verteilt, die 4-h-Summen sind dort geglättet (d)."
+    : "Neuschnee (cm) und Regen (mm) pro Tag für " + elevLabel() + ", getrennt von der Schneehöhe. " + (K.range === "5" ? "Tagessummen aus den 2-h-Blöcken des Blends (d)." : "Tageswerte: Mittel der verfügbaren Modelle (d). " + h4Note);
 
   /* trend text */
   const tot = acc;
   const flv = C.fl.filter(ok);
   const tminAll = Math.min(...(C.t2 || C.t).filter(ok)), tmaxAll = Math.max(...C.t.filter(ok));
-  $("trend").innerHTML = "<b>" + K.range + " Tage · " + escK(LOCNAME[locId] || D.name) + " · " + escK(elevLabel()) + ":</b> Temperatur " + t1(tminAll) + " bis " + t1(tmaxAll) + ", Neuschnee gesamt " + f1(tot) + " cm (d)" + (flv.length ? ", Frostgrenze " + f0(Math.min(...flv)) + "–" + f0(Math.max(...flv)) + " m" : "") + ". " + (K.range === "5" ? "Blend der 5-Tage-Prognosedatei." : "Erweiterte Prognose aus Tageswerten mehrerer Modelle; ab Tag 8 geringere Sicherheit (U).");
-  $("rangeNote").textContent = K.range === "5" ? "5 Tage · 2-h-Blend" : K.range + " Tage · Tageswerte";
+  $("trend").innerHTML = "<b>" + K.range + " Tage · " + escK(LOCNAME[locId] || D.name) + " · " + escK(elevLabel()) + ":</b> Temperatur " + t1(tminAll) + " bis " + t1(tmaxAll) + ", Neuschnee gesamt " + f1(tot) + " cm (d)" + (flv.length ? ", Frostgrenze " + f0(Math.min(...flv)) + "–" + f0(Math.max(...flv)) + " m" : "") + ". " + (K.range === "5" ? "Blend der 5-Tage-Prognosedatei." : (C.h4 ? "Erweiterte Prognose in 4-h-Schritten, Mittel mehrerer Modelle (live Open-Meteo); ab Tag 8 geringere Sicherheit (U)." : "Erweiterte Prognose aus Tageswerten mehrerer Modelle; ab Tag 8 geringere Sicherheit (U)."));
+  $("rangeNote").textContent = K.range === "5" ? "5 Tage · 2-h-Blend" : C.h4 ? K.range + " Tage · 4-h-Schritte" : K.range + " Tage · Tageswerte";
 }
 
 /* ---------- Vorbehalte ---------- */
@@ -2945,7 +3409,9 @@ function renderKCaveats(){
   $("kCaveat").innerHTML = '<ul>' +
     '<li><b>Abschnitte 1–3 (5 Tage):</b> Blend aus ' + escK(D.models_used.join(", ")) + ' aus der Prognosedatei vom ' + escK(String(D.generated_at).slice(0,16).replace("T"," ")) + ' CET/CEST (V), im Browser bei jedem Refresh neu geladen. Hochauflösende Modelle zählen an Tag 1–2 mehr; Gewichte sind eine Heuristik, keine Bias-Korrektur (U). Modellläufe (Ortszeit, V): ' + escK(runs || "n/v") + '.</li>' +
     '<li><b>4-h-Raster (d):</b> aus den 2-h-Blöcken zusammengefasst: Temperatur/gefühlte Temperatur/Frostgrenze = Mittel, Neuschnee/Regen/Sonne = Summe, Böen = Maximum. „Nacht 20–08“ umfasst 20–24 Uhr und 00–08 Uhr des Folgetags; am letzten Tag nur 20–24 Uhr.</li>' +
-    '<li><b>7/14 Tage:</b> Tageswerte aus der erweiterten Prognose (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), Mittel der verfügbaren Modelle (d). ICON global reicht ca. 7 Tage, GEM ca. 10 Tage.</li>' +
+    '<li><b>7/14 Tage:</b> 4-h-Schritte (00/04/08/12/16/20 Uhr) aus Stundenwerten von Open-Meteo (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live im Browser geladen, Mittel der verfügbaren Modelle (d). Temperatur und Frostgrenze = Mittel der Stundenwerte im 4-h-Fenster, Neuschnee/Regen = Summe. ICON global reicht ca. 7 Tage, GEM ca. 10 Tage; danach Mittel aus den verbleibenden Modellen. Nativer Zeitschritt: ECMWF AIFS 6 h, ECMWF IFS 3 h (später 6 h), GFS 1 h (später 3 h) – Open-Meteo gibt alle als Stundenwerte aus, daher sind 4-h-Niederschlagssummen bei 3-/6-h-Modellen geglättet. Sind die Stundenwerte nicht abrufbar, zeigt die Seite die Tageswerte der Prognosedatei.</li>' +
+    '<li><b>Prognosesicherheit in den 4-h-Boxen (d):</b> aus der Streuung der im Fenster geladenen Modelle. Temperaturspanne ΔT = höchste − tiefste Modelltemperatur (Mittel im Fenster); Niederschlagsspanne ΔP = max − min der Modellsummen aus Neuschnee (cm) + Regen (mm); Übereinstimmung = Anteil der Modelle auf der Mehrheitsseite von „Niederschlag ≥ 1 mm“ bzw. „< 1 mm“. Teilwerte: sT = 1 bei ΔT ≤ 1 °C, linear auf 0 bei 6 °C; sP = 1 bei ΔP ≤ 1 mm, linear auf 0 bei 8 mm; sW = 0 bei 50 % Übereinstimmung, 1 bei 100 %. Sicherheit = 50 % sT + 30 % sP + 20 % sW (nur sT, wenn weniger als 3 Modelle Niederschlag liefern). Hoch ≥ 75 %, Mittel 50–74 %, Gering < 50 %. Modellübereinstimmung, keine kalibrierte Eintreffwahrscheinlichkeit (U); unter 3 Modellen: n/v.</li>' +
+    '<li><b>Wettersymbole über „Temperatur &amp; Frostgrenze“:</b> je 12 h (00–12 und 12–24 Uhr), ausgerichtet an den Tagen der Zeitachse. 5 Tage: aus den 2-h-Blöcken des Blends; 7/14 Tage: aus den Open-Meteo-Stundenwerten (Mittel der Modelle). Nebel, wenn mindestens ein Drittel der Blöcke/Modellstunden Nebel meldet und kaum Niederschlag fällt; sonst Schnee, Regen oder Schneeregen nach Menge und der Schneeregen-Regel der Seite; sonst bewölkt (Bewölkung ≥ 75 %), Sonne (≤ 30 %) bzw. teils sonnig. Da beide Halbtage (00–12 Vormittag, 12–24 Nachmittag) Tageslicht enthalten, werden dafür Tagessymbole gezeigt; das Mondsymbol erscheint nur, wenn ein Block gar kein Tageslicht hat.</li>' +
     '<li><b>GeoSphere Austria 1 km (live):</b> nwp-v2-1h-1km, INCA-Analyse und TAWES-10-Minuten-Stationen, direkt im Browser geladen. GeoSphere wird immer für den Talpunkt abgefragt (die API liefert keine Höhe und keinen Höhenparameter). Auf der Talhöhe zeigt GeoSphere die Roh-Temperatur der 1-km-Gitterzelle; auf höheren Höhenstufen wird nur die Temperatur mit dem Standardgradienten −0,65 °C / 100 m von der Tal-Gitterzelle auf die gewählte Höhe umgerechnet (d) – echte Inversionen können davon abweichen. Schneefallgrenze, Wind und Niederschlag von GeoSphere werden nicht höhenkorrigiert. Schnee cm ≈ mm Wasseräquivalent des Schneefalls (1 kg/m² ≈ 1 cm, d).</li>' +
     '<li><b>Neuschnee vs. Schneehöhe:</b> Neuschnee ist nur der neu gefallene Schnee; Schneehöhen (TAWES, Open-Meteo) sind die vorhandene Schneedecke und werden getrennt ausgewiesen.</li>' +
     '<li><b>Höhen:</b> Werte auf die gewählte Höhe bezogen (Open-Meteo). Kufstein SkiWelt 1.650 m liegt bei 47,48°N/12,22°E.</li>' +
@@ -2980,6 +3446,7 @@ gsRefreshAll = async function(manual){
     if(locId === "thalwil") await omCurrent(true);
     if(manual && window.Globe && typeof Globe.reload === "function"){ try{ await Globe.reload(); }catch(e){ /* Weltkugel behält den bisherigen Stand */ } }
     if(manual && window.PV && typeof PV.reload === "function"){ try{ await PV.reload(); }catch(e){ /* Polarvortex behält den bisherigen Stand */ } }
+    try{ await h4Ensure(true); }catch(e){ /* Charts behalten Tageswerte mit Hinweis */ }
   } finally {
     UX.refreshing = false;
     UX.doneAt = new Date();
@@ -2993,8 +3460,8 @@ gsRefreshAll = async function(manual){
 $("locPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.openKey = null; K.daySel = "all"; setLocation(b.dataset.loc); });
 $("elevPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; elev = b.dataset.e; K.openKey = null; renderAll(); if(locId === "thalwil") omCurrent(true); });
 $("dayTabs").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.daySel = b.dataset.d; K.openKey = null; renderBoxes(); });
-$("p4wrap").addEventListener("click", ev => { const b = ev.target.closest(".p4"); if(!b || !b.dataset.k) return; K.openKey = K.openKey === b.dataset.k ? null : b.dataset.k; renderBoxes(); });
-$("rangeSeg").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.range = b.dataset.r; renderCharts(); });
+$("p4wrap").addEventListener("click", ev => { const b = ev.target.closest(".p4"); if(!b || !b.dataset.k) return; K.openKey = K.openKey === b.dataset.k ? null : b.dataset.k; renderBoxes(); if(K.openKey) h4Ensure(false); });
+$("rangeSeg").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.range = b.dataset.r; renderCharts(); h4Ensure(false); });
 let rt = null;
 window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if(D && elev) renderCharts(); }, 150); });
 const links = document.querySelectorAll("#jump a");
@@ -3028,6 +3495,172 @@ tabs.addEventListener("click", function(ev){
   document.getElementById("globeSnapCap").textContent = d[1];
   document.getElementById("globeSnapText").textContent = d[2];
 });
+})();
+</script>
+
+
+<script>
+(function(){
+  const GS_WARN = {
+    lech: "https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=10.1419&lat=47.21&lang=de",
+    kufstein: "https://warnungen.zamg.at/wsapp/api/getWarningsForCoords?lon=12.1667&lat=47.5833&lang=de"
+  };
+  const GS_LINK = "https://warnungen.zamg.at/";
+  const CH_LINK = "https://www.meteoswiss.admin.ch/wetter/gefahren/warnkarte.html";
+  const TYPE = {1:"Wind", 2:"Regen", 3:"Schnee", 4:"Glatteis", 5:"Gewitter", 6:"Hitze", 7:"Kälte"};
+  const LEVEL = {1:{label:"Gelb", cls:"lv1"}, 2:{label:"Orange", cls:"lv3"}, 3:{label:"Rot", cls:"lv4"}};
+  const cache = {};
+  let seq = 0;
+
+  function esc(v){
+    return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  }
+  function locNow(){
+    const b = document.querySelector("#locPills button.on");
+    return (b && b.dataset.loc) || "lech";
+  }
+  function hm(d){
+    if(!d || isNaN(d.getTime())) return "–";
+    return new Intl.DateTimeFormat("de-CH", {hour:"2-digit", minute:"2-digit", hour12:false, timeZone:"Europe/Zurich"}).format(d);
+  }
+  function when(v){
+    if(!v) return "";
+    let d = null;
+    const m = String(v).match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})/);
+    if(m) d = new Date(m[3] + "-" + m[2] + "-" + m[1] + "T" + m[4] + ":" + m[5] + ":00");
+    else d = new Date(v);
+    if(!d || isNaN(d.getTime())) return String(v);
+    return new Intl.DateTimeFormat("de-CH", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false, timeZone:"Europe/Zurich"}).format(d);
+  }
+  function shortText(s, n){
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    if(s.length <= n) return s;
+    return s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…";
+  }
+  function quiet(source, at, link, note){
+    return '<div class="quiet"><span>' + esc(note || "Keine aktiven Unwetterwarnungen") + ' · ' + esc(source) + ' · Stand ' + esc(hm(at)) + '</span><a href="' + esc(link) + '" target="_blank" rel="noopener">amtliche Warnkarte</a></div>';
+  }
+  function card(items, source, link, at){
+    const top = Math.max.apply(null, items.map(x => x.rank || 1));
+    const cls = top >= 4 ? "lv4" : top === 3 ? "lv3" : "";
+    let h = '<div class="active ' + cls + '"><div class="whead"><span>Unwetterwarnung' + (items.length > 1 ? "en" : "") + '</span><span class="wtime">' + esc(source) + ' · Stand ' + esc(hm(at)) + '</span></div>';
+    items.forEach(it => {
+      h += '<div class="witem"><span class="badge ' + esc(it.cls || "") + '">' + esc(it.level) + '</span> <span class="wevent">' + esc(it.event) + '</span>';
+      if(it.window) h += '<div class="wtime">' + esc(it.window) + '</div>';
+      if(it.desc) h += '<p class="wdesc">' + esc(it.desc) + '</p>';
+      h += '</div>';
+    });
+    h += '<div class="wfoot"><a class="wlink" href="' + esc(link) + '" target="_blank" rel="noopener">Offizielle Warnungen: ' + esc(source) + '</a></div></div>';
+    return h;
+  }
+  function parseLocalWarn(v){
+    if(!v) return NaN;
+    const m = String(v).match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})/);
+    if(m){
+      const guess = Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4], +m[5]);
+      const parts = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/Zurich", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false}).formatToParts(new Date(guess));
+      const g = {};
+      parts.forEach(p => { g[p.type] = p.value; });
+      const asUTC = Date.UTC(+g.year, +g.month - 1, +g.day, +g.hour % 24, +g.minute, +g.second);
+      return guess - (asUTC - guess);
+    }
+    const t = Date.parse(v);
+    return isFinite(t) ? t : NaN;
+  }
+  function gsItems(list){
+    const now = Date.now();
+    return (list || []).map(w => w && w.properties ? w.properties : w).filter(p => {
+      if(!p) return false;
+      const end = p.rawinfo && p.rawinfo.end ? Number(p.rawinfo.end) * 1000 : parseLocalWarn(p.end);
+      return !isFinite(end) || end > now;
+    }).map(p => {
+      const lv = LEVEL[p.warnstufeid] || {label: "Warnung", cls: ""};
+      const event = TYPE[p.warntypid] ? TYPE[p.warntypid] + "warnung" : (p.text || "Unwetterwarnung");
+      const a = when(p.begin), b = when(p.end);
+      const desc = shortText(p.meteotext || p.auswirkungen || p.text || "", 220);
+      const start = p.rawinfo && p.rawinfo.start ? Number(p.rawinfo.start) * 1000 : parseLocalWarn(p.begin);
+      const end = p.rawinfo && p.rawinfo.end ? Number(p.rawinfo.end) * 1000 : parseLocalWarn(p.end);
+      return {level: lv.label, cls: lv.cls, rank: p.warnstufeid === 3 ? 4 : p.warnstufeid === 2 ? 3 : 2, event: event, window: (a || b) ? ("Gültig " + a + " – " + b + " Uhr") : "", desc: desc, start: start, end: end};
+    });
+  }
+  function chItems(list){
+    return (list || []).map(w => {
+      const lvl = w.level || 2;
+      const rank = lvl >= 4 ? 4 : lvl === 3 ? 3 : 2;
+      const label = w.level_label || ({2:"Gelb", 3:"Orange", 4:"Rot", 5:"Dunkelrot"}[lvl] || "Warnung");
+      const cls = lvl >= 4 ? "lv4" : lvl === 3 ? "lv3" : "";
+      const a = when(w.onset), b = when(w.expires);
+      const desc = shortText(w.impacts || w.description || w.headline || "", 220);
+      const start = w.onset ? Date.parse(w.onset) : NaN;
+      const end = w.expires ? Date.parse(w.expires) : NaN;
+      return {level: label, cls: cls, rank: rank, event: w.event || w.headline || "Unwetterwarnung", window: (a || b) ? ("Gültig " + a + " – " + b + " Uhr") : "", desc: desc, start: start, end: end};
+    });
+  }
+  function paint(html){
+    const el = document.getElementById("wxWarn");
+    if(el) el.innerHTML = html;
+  }
+  async function loadAustria(id, bust){
+    const url = GS_WARN[id] + (bust ? "&v=" + Date.now() : "");
+    const r = await fetch(url, {cache: "no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const list = (j.properties && j.properties.warnings) || [];
+    return {at: new Date(), items: gsItems(list), source: "GeoSphere Austria", link: GS_LINK};
+  }
+  async function loadSwiss(bust){
+    const url = "data/warnings_ch.json" + (bust ? "?v=" + Date.now() : "?v=" + Date.now());
+    const r = await fetch(url, {cache: "no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const at = j.generated_at ? new Date(j.generated_at) : new Date();
+    if(j.ok === false) return {at: at, error: true, source: "MeteoAlarm / MeteoSchweiz", link: j.official_link || CH_LINK};
+    return {at: at, items: chItems(j.warnings || []), source: "MeteoAlarm / MeteoSchweiz", link: j.official_link || CH_LINK};
+  }
+  async function show(bust){
+    const id = locNow();
+    const my = ++seq;
+    const el = document.getElementById("wxWarn");
+    if(el && !cache[id]) paint('<div class="quiet">Unwetterwarnungen werden geladen…</div>');
+    try{
+      const res = id === "thalwil" ? await loadSwiss(bust) : await loadAustria(id, bust);
+      if(my !== seq || locNow() !== id) return;
+      cache[id] = res;
+      window.__wxWarnBox = {loc: id, items: res.error ? [] : (res.items || [])};
+      if(typeof window.__wxRenderBoxes === "function") window.__wxRenderBoxes();
+      if(res.error) paint(quiet(res.source, res.at, res.link, "Unwetterwarnungen derzeit nicht abrufbar"));
+      else if(!res.items.length) paint(quiet(res.source, res.at, res.link));
+      else paint(card(res.items, res.source, res.link, res.at));
+    }catch(e){
+      if(my !== seq || locNow() !== id) return;
+      const src = id === "thalwil" ? "MeteoAlarm / MeteoSchweiz" : "GeoSphere Austria";
+      const link = id === "thalwil" ? CH_LINK : GS_LINK;
+      paint(quiet(src, new Date(), link, "Unwetterwarnungen derzeit nicht abrufbar"));
+    }
+  }
+  window.__wxWarnShow = show;
+  window.__wxWarnPaint = function(kind, payload){
+    const id = locNow();
+    if(kind === "gs"){
+      const items = gsItems(payload.warnings || []);
+      window.__wxWarnBox = {loc: id, items: items};
+      paint(items.length ? card(items, "GeoSphere Austria", GS_LINK, new Date()) : quiet("GeoSphere Austria", new Date(), GS_LINK));
+    } else {
+      const items = chItems(payload.warnings || []);
+      window.__wxWarnBox = {loc: id, items: items};
+      paint(items.length ? card(items, "MeteoAlarm / MeteoSchweiz", CH_LINK, new Date()) : quiet("MeteoAlarm / MeteoSchweiz", new Date(), CH_LINK));
+    }
+    if(typeof window.__wxRenderBoxes === "function") window.__wxRenderBoxes();
+  };
+  const pills = document.getElementById("locPills");
+  if(pills){
+    pills.addEventListener("click", () => setTimeout(() => show(false), 0));
+    new MutationObserver(() => show(false)).observe(pills, {subtree: true, attributes: true, attributeFilter: ["class"]});
+  }
+  const btn = document.getElementById("refreshBtn");
+  if(btn) btn.addEventListener("click", () => show(true));
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => show(false));
+  else show(false);
 })();
 </script>
 
