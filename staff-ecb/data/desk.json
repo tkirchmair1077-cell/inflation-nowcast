@@ -48,7 +48,7 @@
       "prior": "–",
       "source": "Eurostat GDP main components and employment release, 7 Dec 2026",
       "as_of": "7 Dec 2026",
-      "rationale": "The 7 Dec regular estimate confirmed the 13 Nov t+45 estimate: +0.4% q/q, 1.3% y/y (V); Q2 revised to +0.7% from +0.6%. Member states (7 Dec, V): DE +0.1, FR −0.2, IT +0.1, ES +0.6, IE +5.9 (earlier flash detail: DE 0.2 p, FR −0.1, IT 0.0, ES 0.6 p, IE 5.5 e). Contributions to q/q growth (V): inventories +0.4 pp, net exports −0.2 pp, household consumption +0.1 pp, government +0.1 pp."
+      "rationale": "The 7 Dec regular estimate confirmed the 13 Nov t+45 estimate: +0.4% q/q, 1.3% y/y (V); Q2 revised to +0.7% from +0.6%. Member states (7 Dec, V): DE +0.1, FR −0.2, IT +0.1, ES +0.7 (Eurostat dataset update 23 Dec 2026; +0.6 in the 7 Dec release), IE +5.9 (earlier flash detail: DE 0.2 p, FR −0.1, IT 0.0, ES 0.6 p, IE 5.5 e). Contributions to q/q growth (V): inventories +0.4 pp, net exports −0.2 pp, household consumption +0.1 pp, government +0.1 pp."
     },
     {
       "id": "gdp-ex-ie",
@@ -95,7 +95,7 @@
       "interval": "–",
       "prior": "1.1 (4 Nov note)",
       "source": "Staff baseline, recomputed 14 Dec 2026 from Eurostat namq_10_gdp (updated 9 Dec); Eurosystem staff projections 17 Dec 2026: 1.1",
-      "as_of": "14 Dec 2026",
+      "as_of": "14 Dec 2026; compared with Eurostat GDP dataset update of 23 Dec 2026",
       "rationale": "Own baseline, compared with the Eurosystem staff projections of 17 Dec 2026 of 1.1 for 2026 (official ECB staff projections, V). Derived (d): Eurostat seasonally adjusted chain-linked levels give Q1 0.0, Q2 +0.7 and Q3 +0.4% q/q; with Q4 at +0.2 to +0.3% q/q, annual average growth is 1.08 to 1.11%, i.e. 1.1. The Q3 level is already 1.4% above the 2025 average (d)."
     },
     {
@@ -221,7 +221,7 @@
       "official": "0.3 (Dec 2026 projections)",
       "quality": "d",
       "source": "Staff, 4 Nov; re-validated 14 Dec (Eurostat GDP update 9 Dec, EC survey Nov); Eurosystem staff projections 17 Dec 2026",
-      "as_of": "14 Dec 2026"
+      "as_of": "14 Dec 2026; compared with Eurostat GDP dataset update of 23 Dec 2026"
     },
     {
       "variable": "GDP 2026",
@@ -231,7 +231,7 @@
       "official": "1.1 (Dec 2026 projections)",
       "quality": "d",
       "source": "Staff, recomputed 14 Dec from Eurostat namq_10_gdp (updated 9 Dec); Eurosystem staff projections 17 Dec 2026",
-      "as_of": "14 Dec 2026"
+      "as_of": "14 Dec 2026; compared with Eurostat GDP dataset update of 23 Dec 2026"
     },
     {
       "variable": "Q4 2026 HICP, y/y",
@@ -240,8 +240,8 @@
       "change": "−0.2",
       "official": "3.8 (Q4 2026; Dec 2026 projections)",
       "quality": "d",
-      "source": "Staff, Eurostat October final and November flash (1 Dec); Eurosystem staff projections 17 Dec 2026",
-      "as_of": "14 Dec 2026"
+      "source": "Staff, Eurostat October final and November final (17 Dec; headline 3.7% and core 2.4% confirmed vs the 1 Dec flash); Eurosystem staff projections 17 Dec 2026",
+      "as_of": "14 Dec 2026; compared with Eurostat HICP final of 17 Dec 2026"
     },
     {
       "variable": "HICP 2026 / 2027",
@@ -250,8 +250,8 @@
       "change": "−0.1 / ~0",
       "official": "3.1 / 3.1 (then 2.3 in 2028 and 2.0 in 2029, Dec 2026 projections)",
       "quality": "d",
-      "source": "Staff, Eurostat HICP (flash 1 Dec), EIA STEO (8 Dec); Eurosystem staff projections 17 Dec 2026",
-      "as_of": "14 Dec 2026"
+      "source": "Staff, Eurostat HICP (November final 17 Dec; headline 3.7% confirmed vs the 1 Dec flash), EIA STEO (8 Dec); Eurosystem staff projections 17 Dec 2026",
+      "as_of": "14 Dec 2026; compared with Eurostat HICP final of 17 Dec 2026"
     },
     {
       "variable": "HICPX 2026 / 2027",
@@ -260,8 +260,8 @@
       "change": "0",
       "official": "2.4 / 2.8 (then 2.4 in 2028 and 2.3 in 2029, Dec 2026 projections)",
       "quality": "d",
-      "source": "Staff, Eurostat HICP (flash 1 Dec); Eurosystem staff projections 17 Dec 2026",
-      "as_of": "14 Dec 2026"
+      "source": "Staff, Eurostat HICP (November final 17 Dec; core 2.4% confirmed vs the 1 Dec flash); Eurosystem staff projections 17 Dec 2026",
+      "as_of": "14 Dec 2026; compared with Eurostat HICP final of 17 Dec 2026"
     }
   ],
   "recent_hint": "Releases since 12 Nov that are in the Staff Desk files. Survey forecasts are omitted; none was on file for these releases.",
@@ -271,7 +271,7 @@
       "release": "Euro-area GDP and employment, Q3: main components and regular estimate",
       "date": "7 Dec 2026",
       "quality": "V",
-      "actual": "GDP +0.4% q/q, 1.3% y/y (confirmed). Employment 0.0% q/q, +0.4% y/y; hours worked +0.1% q/q. Contributions to q/q growth: inventories +0.4 pp, net exports −0.2 pp, household consumption +0.1 pp, government +0.1 pp, investment negligible. Member states: IE +5.9%, FR −0.2%, DE +0.1%, IT +0.1%, ES +0.6%.",
+      "actual": "GDP +0.4% q/q, 1.3% y/y (confirmed). Employment 0.0% q/q, +0.4% y/y; hours worked +0.1% q/q. Contributions to q/q growth: inventories +0.4 pp, net exports −0.2 pp, household consumption +0.1 pp, government +0.1 pp, investment negligible. Member states: IE +5.9%, FR −0.2%, DE +0.1%, IT +0.1%, ES +0.7% (Eurostat dataset update 23 Dec 2026; +0.6% in the 7 Dec release).",
       "prior": "13 Nov: GDP +0.4% q/q, 1.3% y/y; Q2 +0.6%; employment 0.0% q/q, +0.4% y/y. Q2 GDP now +0.7%.",
       "why": "Headline growth and employment confirmed; Q2 revised up 0.1 pp. Inventories contributed +0.4 pp of the +0.4% and Ireland grew +5.9%; euro area excluding Ireland +0.17% q/q (d)."
     },

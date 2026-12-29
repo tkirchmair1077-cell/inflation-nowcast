@@ -180,7 +180,7 @@
       "official": "Q4 2026: 2.2%; Q4 2027: 1.0%",
       "quality": "V",
       "source": "November MPR, 5 Nov 2026",
-      "as_of": "5 Nov 2026 (MPR); compared with ONS data to 11 Dec 2026, see note"
+      "as_of": "5 Nov 2026 (MPR); compared with ONS quarterly national accounts of 22 Dec 2026 (Q3), see note"
     },
     {
       "variable": "Unemployment",
@@ -190,7 +190,7 @@
       "official": "Q4 2026: 4.8%; Q4 2027: 5.0%",
       "quality": "V",
       "source": "November MPR, 5 Nov 2026",
-      "as_of": "5 Nov 2026 (MPR); compared with ONS data to 11 Dec 2026, see note"
+      "as_of": "5 Nov 2026 (MPR); compared with ONS labour market release of 15 Dec 2026 (Aug–Oct), see note"
     },
     {
       "variable": "CPI, y/y",
@@ -200,7 +200,7 @@
       "official": "Q4 2026: 3.8%; Q4 2027: 4.0%",
       "quality": "V",
       "source": "November MPR, 5 Nov 2026",
-      "as_of": "5 Nov 2026 (MPR); compared with ONS data to 11 Dec 2026, see note"
+      "as_of": "5 Nov 2026 (MPR); compared with ONS CPI of 16 Dec 2026 (November), see note"
     },
     {
       "variable": "Core CPI",
@@ -210,7 +210,7 @@
       "official": "n/a in the MPR table used",
       "quality": "U",
       "source": "November MPR, 5 Nov 2026",
-      "as_of": "5 Nov 2026 (MPR); compared with ONS data to 11 Dec 2026, see note"
+      "as_of": "5 Nov 2026 (MPR); compared with ONS CPI of 16 Dec 2026 (November), see note"
     },
     {
       "variable": "Bank Rate, market-path assumption",
@@ -563,6 +563,11 @@
     }
   },
   "change_log": [
+    {
+      "date": "2026-12-29",
+      "by": "BoE Staff Desk",
+      "summary": "Baseline rows: comparison-date stamps updated to the ONS releases already used in the note (15, 16 and 22 Dec); no values changed."
+    },
     {
       "date": "2026-12-23",
       "by": "BoE Staff Desk",
