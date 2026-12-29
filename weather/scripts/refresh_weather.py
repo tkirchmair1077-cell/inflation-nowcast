@@ -463,6 +463,9 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
             blocks.append(rec)
         out_blocks[p["id"]] = blocks
 
+    # Layout-Update 29.12.2026: hourly values for today (1-h chart below "Heute").
+    hourly_today = build_hourly_today(loc, raw, pts, models, M, start_date)
+
     # freezing level (GeoSphere 1 km excluded: its snowlmt is the snow line, not the 0 °C level)
     fl_out, fl_models = [], []
     fl_models_list = [m for m in models if m != GEO]
@@ -554,6 +557,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
                         "ridge": bool(p.get("ridge"))} for p in pts],
         "default_elev": loc["default_elev"],
         "blocks": out_blocks,
+        "hourly_today": hourly_today,
         "fl": fl_out, "fl_models": fl_models,
         "fl_sources": {LAB[m]: M[m]["fl_src"] for m in fl_models_list},
         "ridge": ridge,
@@ -567,6 +571,128 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
         "model_runs": runs,
     }
 
+
+
+def _hourly_series(h, k, axis_len):
+    return series(h, k, axis_len)
+
+
+def build_hourly_today(loc, raw, pts, models, M, start_date):
+    """Hourly blend for today (24 periods h..h+1, Europe/Zurich), same models and day-1/2 weights as the 2-h blocks.
+
+    Instantaneous fields (temperature, cloud, low cloud, humidity, gusts) = value at the stamp h:00.
+    Preceding-hour amounts (snowfall, precipitation, sunshine) = value at the stamp (h+1):00.
+    Snowfall fallback and rain = precipitation - snowfall as for the 2-h blocks. Symbol rules as for the
+    2-h blocks, with the sunshine thresholds halved for the 1-h period (sun >= 42 min, partly >= 18 min).
+    """
+    NP = len(pts)
+    date = start_date.isoformat()
+    nxt = (start_date + dt.timedelta(days=1)).isoformat()
+    H = {}
+    for m in models:
+        J = raw.get(m)
+        if not J or len(J) < NP:
+            continue
+        H[m] = {}
+        for pi in range(NP):
+            h = J[pi].get("hourly", {}) or {}
+            times = h.get("time", []) or []
+            ix = {t: i for i, t in enumerate(times)}
+            n = len(times)
+
+            def at(k, stamp, h=h, ix=ix, n=n):
+                a = h.get(k)
+                i = ix.get(stamp)
+                if a is None or i is None or i >= len(a) or a[i] is None:
+                    return np.nan
+                return float(a[i])
+
+            d = {k: [] for k in ("t", "feels", "c", "cl", "rh", "g", "sn", "pr", "sun")}
+            for hh in range(24):
+                s0 = date + "T%02d:00" % hh
+                s1 = (date + "T%02d:00" % (hh + 1)) if hh < 23 else (nxt + "T00:00")
+                d["t"].append(at("temperature_2m", s0))
+                d["feels"].append(at("apparent_temperature", s0))
+                d["c"].append(at("cloud_cover", s0))
+                d["cl"].append(at("cloud_cover_low", s0))
+                d["rh"].append(at("relative_humidity_2m", s0))
+                d["g"].append(at("wind_gusts_10m", s0))
+                d["sn"].append(at("snowfall", s1))
+                d["pr"].append(at("precipitation", s1))
+                d["sun"].append(at("sunshine_duration", s1))
+            d = {k: np.array(v, dtype=float) for k, v in d.items()}
+            if m == "meteofrance_arome_france_hd" or np.all(np.isnan(d["sn"])):
+                sf = np.clip((1.5 - d["t"]) / 1.5, 0, 1)
+                d["sn"] = np.where(np.isnan(d["pr"]) | np.isnan(d["t"]), np.nan, d["pr"] * sf)
+            d["rn"] = np.where(np.isnan(d["pr"]), np.nan, np.maximum(0, d["pr"] - np.nan_to_num(d["sn"], nan=0.0)))
+            H[m][pi] = d
+    hm = [m for m in models if m in H]
+    out = {}
+    for pi, p in enumerate(pts):
+        rows = []
+        for hh in range(24):
+            rec = {"h": hh}
+            for key, nd in (("t", 1), ("feels", 1), ("sn", 1), ("rn", 1), ("pr", 1), ("c", 0), ("cl", 0),
+                            ("rh", 0), ("g", 0)):
+                v, _ = blend(hm, lambda m, key=key, pi=pi: H[m][pi][key], hh, 0)
+                rec[key] = r1(v, nd)
+            v, _ = blend(hm, lambda m, pi=pi: H[m][pi]["sun"], hh, 0)
+            rec["sun"] = None if (v is None or np.isnan(v)) else int(round(v / 60))
+            local = dt.datetime.combine(start_date, dt.time(0)) + dt.timedelta(hours=hh, minutes=30)
+            rec["dl"] = bool(solar_is_day(p["lat"], p["lon"], local.replace(tzinfo=TZ).astimezone(dt.UTC)))
+            tv = [H[m][pi]["t"][hh] for m in hm if not np.isnan(H[m][pi]["t"][hh])]
+            rec["nm"] = len(tv)
+            low = rec["cl"] if rec["cl"] is not None else 0
+            cld = rec["c"] if rec["c"] is not None else 0
+            rh = rec["rh"] if rec["rh"] is not None else 0
+            if low >= 85 and rh >= 90:
+                vis = "Fog/Whiteout"
+            elif low >= 65 and rh >= 85:
+                vis = "Flat Light"
+            elif low >= 35 or cld >= 85:
+                vis = "Mixed"
+            else:
+                vis = "Clear"
+            rec["vis"] = vis
+            snow = rec["sn"] or 0
+            rain = rec["rn"] or 0
+            sun = rec["sun"] or 0
+            windy = (rec["g"] or 0) >= (55 if p.get("ridge") else 50)
+            if snow >= 0.3 and windy:
+                sym = "wind_snow"
+            elif rain >= 0.2 and snow >= 0.2 and (rec["t"] is None or rec["t"] > -1.0):
+                sym = "rain_mix"
+            elif rain >= 0.2 and snow >= 0.2:
+                sym = "heavy_snow" if snow >= 1.5 else "light_snow"
+            elif rain >= 0.3 and snow < 0.2:
+                sym = "rain"
+            elif snow >= 1.5:
+                sym = "heavy_snow"
+            elif snow >= 0.3:
+                sym = "light_snow"
+            elif vis in ("Fog/Whiteout", "Flat Light"):
+                sym = "fog"
+            elif rec["dl"] and sun >= 42 and (cld < 60 or low < 25):
+                sym = "sun"
+            elif not rec["dl"] and cld < 35:
+                sym = "clear_night"
+            elif rec["dl"] and sun >= 18:
+                sym = "partly_cloudy"
+            elif not rec["dl"] and cld < 75:
+                sym = "partly_cloudy"
+            elif cld >= 75 or low >= 50:
+                sym = "cloudy"
+            else:
+                sym = "partly_cloudy"
+            rec["sym"] = sym
+            rows.append(rec)
+        out[p["id"]] = rows
+    return {
+        "date": date, "step_h": 1,
+        "models": [LAB[m] for m in hm],
+        "elev": out,
+        "note": "1-hour periods of today from the same blend as the 2-h blocks (weights days 1-2). Instantaneous fields at h:00, snowfall/precipitation/sunshine = amount in the hour h..h+1. dl = sun above horizon at h:30.",
+    }
 
 
 # ---------------------------------------------------------------- 7/14-day extended outlook
@@ -1468,8 +1594,34 @@ def fetch_geosphere(start_date, end_date):
         return None, info
 
 
+# Site navigation (same bar as the other pages, including SPX GEX). The weather layout is
+# static HTML; every refresh restores this bar if it is missing and leaves an identical page untouched.
+SITENAV_BLOCK = """<style>#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}#sitenav a:hover{background:#1e293b}#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}</style>
+<style>#sitenav{height:calc(44px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}.sticky{top:calc(44px + env(safe-area-inset-top));padding-top:0}section{scroll-margin-top:calc(162px + env(safe-area-inset-top))}html,body{overflow-x:clip}</style>
+<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a><a href="/inflation-nowcast/spx-gex/">SPX GEX</a><a href="/inflation-nowcast/fx-1m/">FX 1M Setup</a><a href="/inflation-nowcast/regimes/">Regimes</a><a href="/inflation-nowcast/weather/" class="active" aria-current="page">Weather</a></nav>
+"""
+
+
+def ensure_sitenav():
+    import re
+    path = ROOT / "index.html"
+    if not path.is_file():
+        return
+    old = path.read_bytes().decode("utf-8")
+    if old.count(SITENAV_BLOCK) == 1:
+        return
+    cleaned = re.sub(r'<style>#sitenav\{.*?</style>\n(?:<style>#sitenav\{.*?</style>\n)?<nav id="sitenav".*?</nav>\n?', '', old, flags=re.S)
+    if '<nav id="sitenav"' in cleaned:
+        cleaned = re.sub(r'<nav id="sitenav".*?</nav>\n?', '', cleaned, flags=re.S)
+    if cleaned.count("<body>\n") != 1:
+        raise RuntimeError("Cannot restore site navigation: expected one <body> in index.html")
+    new = cleaned.replace("<body>\n", "<body>\n" + SITENAV_BLOCK, 1)
+    path.write_bytes(new.encode("utf-8"))
+
+
 def main():
     t0 = time.time()
+    ensure_sitenav()
     Path(DATA).mkdir(parents=True, exist_ok=True)
     now_local = dt.datetime.now(TZ)
     start_date = now_local.date()

@@ -393,7 +393,32 @@ details.lagedrop .src{padding-bottom:8px}
 details.modeldrop{margin:0 0 10px}
 details.modeldrop .badge{display:flex;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:8px 0 10px;color:#1d6b3a}
 .tc.elapsed{opacity:.55;background:#f3f5f8;filter:grayscale(.35)}
-.tc.remain{border:2px solid #0f4c81;background:#f4f9ff;box-shadow:0 0 0 3px rgba(15,76,129,.10)}
+/* Layout-Update 29.12.2026: Heute ohne Hervorhebung "verbleibender Tag", Symbole ausgerichtet, vergangene Tagesfenster matt; Stundenchart. */
+#todayCards .tc{border:1px solid var(--line);display:flex;flex-direction:column}
+#todayCards .tc .wh{display:grid;grid-template-columns:minmax(0,1fr) 60px;align-items:start;gap:6px;min-height:64px}
+#todayCards .tc .wh .sym{width:60px;height:60px;justify-self:end}
+#todayCards .tc .cond{min-height:2.6em;line-height:1.3}
+#todayCards .tc.elapsed{opacity:.5;background:#eef1f5;filter:grayscale(.7)}
+#todayCards .tc.elapsed .kv div{background:#eceff3}
+.card.hchart{margin-top:10px;padding:10px 12px 8px}
+.hchart .hh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.hchart .hh h3{margin:0;font-size:15px}
+.hchart .hh .sub{font-size:12px;color:var(--mut);font-weight:600}
+.hchart .hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hchart svg{display:block;width:100%;height:auto}
+.hchart .hleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--mut);margin-top:4px}
+.hchart .hleg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px;border-radius:2px}
+.hchart .hleg i.sq{height:9px;width:9px}
+.hchart .hnote{font-size:11.5px;color:var(--mut);margin:4px 0 0;line-height:1.4}
+@media(max-width:759px){
+ #todayCards .tc .wh{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;justify-items:start;min-height:0}
+ #todayCards .tc .wh .sym{width:38px;height:38px;justify-self:start;grid-row:1;margin-bottom:3px}
+ #todayCards .tc .wh>div{grid-row:2}
+ #todayCards .tc .cond{min-height:3.9em}
+ .hchart svg{width:100%}
+ .hchart .hscroll{overflow-x:auto}
+ .hchart .hscroll > svg{min-width:640px}
+}
 .tc .remtag{display:inline-block;margin:0 0 6px;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:750;background:#0f4c81;color:#fff}
 .tc .remtag.later{background:#dbeafe;color:#0f4c81}
 .tc .remtag.done{background:#e5e7eb;color:#4b5563}
@@ -406,6 +431,9 @@ details.modeldrop .badge{display:flex;margin:0;border:0;border-top:1px solid var
 </style>
 </head>
 <body>
+<style>#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}#sitenav a:hover{background:#1e293b}#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}</style>
+<style>#sitenav{height:calc(44px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}.sticky{top:calc(44px + env(safe-area-inset-top));padding-top:0}section{scroll-margin-top:calc(162px + env(safe-area-inset-top))}html,body{overflow-x:clip}</style>
+<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a><a href="/inflation-nowcast/spx-gex/">SPX GEX</a><a href="/inflation-nowcast/fx-1m/">FX 1M Setup</a><a href="/inflation-nowcast/regimes/">Regimes</a><a href="/inflation-nowcast/weather/" class="active" aria-current="page">Weather</a></nav>
 <div class="sticky"><div class="wrap">
 <div class="topbar">
 <div class="seg locseg" id="locPills" role="group" aria-label="Ort">
@@ -442,6 +470,7 @@ details.modeldrop .badge{display:flex;margin:0;border:0;border-top:1px solid var
 <span id="outlook"></span>
 <div class="shead"><span class="num">1</span><h2 id="heuteTitle">Heute</h2><span class="sub" id="heuteElev"></span></div>
 <div class="grid3" id="todayCards"><div class="card tc">Lade…</div></div>
+<div class="card hchart" id="todayHourly" aria-live="polite"><p class="past">Lade Stundenverlauf…</p></div>
 <p class="past" id="heuteNote"></p>
 <div class="nowhero" id="nowHero" aria-live="polite" hidden></div>
 <div class="livebar" id="liveBar">
@@ -2793,33 +2822,25 @@ const TODAY_WINS = [
   {name: "Nachmittag", label: "12–16", from: 12, to: 16},
   {name: "Abend", label: "16–22", from: 16, to: 22}
 ];
-/* Layout-Update 28.12.2026: verbleibende Vorhersageperiode des heutigen Tages (Europe/Zurich). */
-function todayRemainState(date){
+/* Layout-Update 29.12.2026: keine Hervorhebung "verbleibender Tag" mehr; ein Tagesfenster ist "vorbei",
+   sobald es nach Europe/Zurich-Zeit zu Ende ist (Ende <= jetzt), und wird dann matt dargestellt. */
+function todayWinPast(date, w){
   const n = zurichNow();
-  const nowH = n.hour + n.minute / 60;
-  let mode = "today";
-  if(n.date > date) mode = "over"; else if(n.date < date) mode = "future";
-  return { mode, nowH, state(w){
-    if(mode === "over") return "past";
-    if(mode === "future") return "next";
-    if(nowH >= w.to) return "past";
-    if(nowH >= w.from) return "now";
-    return "next";
-  } };
+  if(n.date > date) return true;
+  if(n.date < date) return false;
+  return n.hour + n.minute / 60 >= w.to;
 }
 function renderToday(){
   const date = D.days[0].date;
   $("heuteTitle").textContent = "Heute · " + dLong(date);
   $("heuteElev").textContent = (LOCNAME[locId] || D.name) + " · " + elevLabel();
   let h = "";
-  const rem = todayRemainState(date);
   TODAY_WINS.forEach(w => {
     const a = aggIdx(idxWhere(b => b.date === date && b.sh >= w.from && b.sh < w.to));
-    const st = rem.state(w);
-    const cls = st === "past" ? " elapsed" : " remain" + (st === "now" ? " nowwin" : "");
-    const tag = st === "now" ? '<div class="remtag">Ab jetzt · verbleibender Tag</div>' : st === "next" ? '<div class="remtag later">Verbleibender Tag</div>' : st === "past" ? '<div class="remtag done">vorbei</div>' : '';
-    if(!a){ h += '<div class="card tc'+cls+'" data-rem="'+st+'"><h3>'+w.name+'</h3><div class="hrs">'+w.label+' Uhr</div>'+tag+'<p class="past">n/v</p></div>'; return; }
-    h += '<div class="card tc'+(a.past?' pastwin':'')+cls+'" data-rem="'+st+'"><div class="wh"><div><h3>'+w.name+'</h3><div class="hrs">'+w.label+' Uhr</div>'+tag+'<div class="cond">'+escK(COND[daySym(a.sym, false)]||daySym(a.sym, false))+'</div></div>'+ksym(daySym(a.sym, false))+'</div>';
+    const past = todayWinPast(date, w);
+    const cls = past ? " elapsed" : "";
+    if(!a){ h += '<div class="card tc'+cls+'" data-past="'+(past?1:0)+'"><h3>'+w.name+'</h3><div class="hrs">'+w.label+' Uhr</div><p class="past">n/v</p></div>'; return; }
+    h += '<div class="card tc'+cls+'" data-past="'+(past?1:0)+'"><div class="wh"><div><h3>'+w.name+'</h3><div class="hrs">'+w.label+' Uhr</div><div class="cond">'+escK(COND[daySym(a.sym, false)]||daySym(a.sym, false))+'</div></div>'+ksym(daySym(a.sym, false))+'</div>';
     h += '<div class="kv">';
     h += '<div><span class="k">Temperatur</span><span class="v">'+t1(a.t)+' <small>gefühlt '+t1(a.feels)+'</small></span></div>';
     h += '<div><span class="k">Neuschnee</span><span class="v">'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.1 ? ' <small>Regen '+f1(a.rain)+' mm</small>' : '')+'</span></div>';
@@ -2829,21 +2850,172 @@ function renderToday(){
     h += '</div></div>';
   });
   $("todayCards").innerHTML = h;
-  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d)." + todayRemainNote(date);
+  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d)." + todayPastNote(date);
+  try{ renderHourlyToday(); }catch(e){ console.error("hourly chart", e); }
   scheduleTodayRemain();
 }
-function todayRemainNote(date){
-  const rem = todayRemainState(date);
+function todayPastNote(date){
   const n = zurichNow();
   const hm = String(n.hour).padStart(2,"0") + ":" + String(n.minute).padStart(2,"0");
-  if(rem.mode === "over") return " Stand " + hm + " Uhr: dieser Prognosetag ist vorbei.";
-  if(rem.nowH >= 22 && rem.mode === "today") return " Stand " + hm + " Uhr: die Tagesfenster bis 22 Uhr sind vorbei.";
-  return " Hervorgehoben: verbleibende Vorhersageperiode ab " + hm + " Uhr (Europe/Zurich); vergangene Zeitfenster sind abgeblendet.";
+  if(n.date > date) return " Stand " + hm + " Uhr: dieser Prognosetag ist vorbei.";
+  if(TODAY_WINS.every(w => todayWinPast(date, w))) return " Stand " + hm + " Uhr: die Tagesfenster bis 22 Uhr sind vorbei.";
+  if(TODAY_WINS.some(w => todayWinPast(date, w))) return " Matt dargestellt: bereits vergangene Tagesfenster (Stand " + hm + " Uhr, Europe/Zurich).";
+  return "";
 }
 let todayRemainTimer = null;
 function scheduleTodayRemain(){
   if(todayRemainTimer) return;
   todayRemainTimer = setInterval(() => { if(!document.hidden && typeof D !== "undefined" && D && elev) { try{ renderToday(); }catch(e){} } }, 5 * 60e3);
+}
+
+/* ---------- Layout-Update 29.12.2026: Stundenchart für heute (1-h-Perioden) ----------
+   Daten: hourly_today der Prognosedatei (gleicher Blend wie die 2-h-Blöcke, Stundenauflösung).
+   Symbole: gleiche Phasenregel (precipPhase) wie die Boxen, Tag/Nacht nach Sonnenstand (dl),
+   Stationsabgleich der Temperatur und der Regen/Schnee-Phase in der laufenden Stunde (nur Talhöhe,
+   wie boxStationAdjust). Temperatur als Abweichung Station − Modell der laufenden Stunde auf alle
+   Stunden des Tages übertragen (d). */
+function hourlyStationAdj(date, rows, nowH, isToday){
+  const res = { dt: 0, sym: null, idx: -1, note: "" };
+  try{
+    if(!isValleyElev()) return res;
+    if(NOW.om[nowOmKey()] && NOW.om[nowOmKey()].elev !== elev) return res;
+    const R = reconcileNow();
+    if(!R.station) return res;
+    let idx = -1;
+    if(isToday) idx = rows.findIndex(r => r.h === nowH);
+    const cur = idx >= 0 ? rows[idx] : null;
+    if(cur && ok(R.t) && ok(cur.t)){
+      const d = R.t - cur.t;
+      if(Math.abs(d) >= 0.3) res.dt = Math.round(d * 10) / 10;
+    }
+    if(cur && R.sym){
+      const base = hourlySym(cur, 0).raw;
+      const stWet = ok(R.station.s.rr) && R.station.s.rr >= 0.1;
+      const modelWet = R.model && ((ok(R.model.precipitation) && R.model.precipitation > 0) || (ok(R.model.rain) && R.model.rain > 0) || (ok(R.model.snowfall) && R.model.snowfall > 0) || isRainSym(R.modelRawSym) || isSnowSym(R.modelRawSym));
+      if(isDrySym(base) && (stWet || modelWet) && (isRainSym(R.sym) || isSnowSym(R.sym))) res.sym = R.sym;
+      else if(isRainSym(base) || isSnowSym(base) || isDrySym(base)){
+        if(R.symAdjusted || ((isRainSym(base) && isSnowSym(R.sym)) || (isSnowSym(base) && R.sym === "rain") || (base === "rain" && R.sym === "rain_mix"))){
+          if(base !== R.sym && !(isDrySym(R.sym) && !isDrySym(base))) res.sym = R.sym;
+        }
+      }
+    }
+    res.idx = idx;
+    if(res.dt || res.sym) res.note = "Abgleich mit " + stnLabel(R.station) + " (" + t1(R.station.s.t) + ", " + hmLocal(R.station.s.time) + " Uhr)" + (res.dt ? ": Temperatur " + (res.dt > 0 ? "+" : "−") + f1(Math.abs(res.dt)) + " °C (d)" : "") + (res.sym ? ", Phase der laufenden Stunde nach Stationsmessung" : "") + ".";
+  }catch(e){}
+  return res;
+}
+function hourlySym(r, dtAdj){
+  const t = ok(r.t) ? r.t + (dtAdj || 0) : r.t;
+  let sym = precipPhase(r.sym || "cloudy", r.sn, r.rn, t, t);
+  if((sym === "rain_mix" || sym === "rain") && ok(t) && t <= 0) sym = "light_snow";
+  const raw = sym;
+  const night = !r.dl;
+  if(night && (sym === "sun" || sym === "partly_cloudy")) sym = sym === "sun" ? "clear_night" : "partly_night";
+  if(!night) sym = daySym(sym, false);
+  return { sym, raw, night };
+}
+function renderHourlyToday(){
+  const host = $("todayHourly");
+  if(!host || !D) return;
+  const HT = D.hourly_today;
+  const date = D.days[0].date;
+  const rows = HT && HT.date === date && HT.elev ? (HT.elev[elev] || null) : null;
+  const title = '<div class="hh"><h3>Heute im Stundenverlauf</h3><span class="sub">' + escK(dLong(date)) + ' · ' + escK(elevLabel()) + ' · 1-h-Perioden</span></div>';
+  if(!rows || !rows.length){
+    host.innerHTML = title + '<p class="past">Stundenwerte für heute sind in der Prognosedatei nicht vorhanden.</p>';
+    return;
+  }
+  const n = zurichNow();
+  const isToday = n.date === date, isOver = n.date > date;
+  const adj = hourlyStationAdj(date, rows, n.hour, isToday);
+  const W = 960, Hd = 330, ML = 46, MR = 46, top = 62, bot = 236, axisY = 262;
+  const x0 = ML, x1 = W - MR, sw = (x1 - x0) / 24;
+  const tv = rows.map(r => ok(r.t) ? r.t + adj.dt : null).filter(ok);
+  let tmin = tv.length ? Math.min(...tv) : 0, tmax = tv.length ? Math.max(...tv) : 1;
+  let lo = Math.floor(tmin - 1), hi = Math.ceil(tmax + 1);
+  if(hi - lo < 4){ const m = (hi + lo) / 2; lo = Math.floor(m - 2); hi = Math.ceil(m + 2); }
+  const Y = v => bot - (v - lo) / (hi - lo) * (bot - top);
+  const pmax = Math.max(1, ...rows.map(r => Math.max(r.sn || 0, r.rn || 0)));
+  const ptop = Math.ceil(pmax * 2) / 2;
+  const PH = 64;
+  const YP = v => bot - v / ptop * PH;
+  let q = svgOpen(W, Hd, "Stundenverlauf heute: Wettersymbole, Temperatur und Niederschlag je Stunde");
+  /* night shading */
+  rows.forEach((r, i) => { if(!r.dl) q += '<rect x="'+(x0 + sw * i).toFixed(1)+'" y="'+(top - 6)+'" width="'+sw.toFixed(1)+'" height="'+(bot - top + 6)+'" fill="#eef2f8"/>'; });
+  /* current hour */
+  if(isToday){
+    const i = rows.findIndex(r => r.h === n.hour);
+    if(i >= 0){
+      q += '<rect class="nowhour" x="'+(x0 + sw * i).toFixed(1)+'" y="4" width="'+sw.toFixed(1)+'" height="'+(axisY - 4)+'" fill="#fff4d6" stroke="#e0a800" stroke-width="1.2" rx="3"/>';
+      q += '<text x="'+(x0 + sw * (i + 0.5)).toFixed(1)+'" y="'+(Hd - 4)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a6b00">jetzt</text>';
+    }
+  }
+  /* temperature grid */
+  const step = Math.max(1, Math.ceil((hi - lo) / 5));
+  for(let v = Math.ceil(lo / step) * step; v <= hi; v += step){
+    const y = Y(v);
+    q += '<line x1="'+x0+'" x2="'+x1+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+(v === 0 ? '#b8c4d1' : '#e3e9f0')+'"'+(v === 0 ? ' stroke-dasharray="3 3"' : '')+'/>';
+    q += '<text x="'+(ML - 6)+'" y="'+(y + 4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#b91c1c">'+t1(v).replace("°","")+'</text>';
+  }
+  q += '<text x="'+(ML - 6)+'" y="'+(top - 12)+'" text-anchor="end" font-size="10.5" fill="#b91c1c">°C</text>';
+  /* precipitation bars + right axis */
+  rows.forEach((r, i) => {
+    const cx = x0 + sw * (i + 0.5), bw = sw * 0.3;
+    if(ok(r.sn) && r.sn > 0) q += '<rect x="'+(cx - bw).toFixed(1)+'" y="'+YP(r.sn).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bot - YP(r.sn)).toFixed(1)+'" fill="#3b82c4" opacity=".85"/>';
+    if(ok(r.rn) && r.rn > 0) q += '<rect x="'+cx.toFixed(1)+'" y="'+YP(r.rn).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bot - YP(r.rn)).toFixed(1)+'" fill="#2a9d8f" opacity=".85"/>';
+  });
+  [0, ptop / 2, ptop].forEach(v => { const y = YP(v); q += '<text x="'+(x1 + 6)+'" y="'+(y + 4).toFixed(1)+'" font-size="10.5" fill="#1e4f80">'+f1(v)+'</text>'; });
+  q += '<text x="'+(x1 + 6)+'" y="'+(bot - PH - 8)+'" font-size="10.5" fill="#1e4f80">mm/cm</text>';
+  /* temperature line */
+  let pth = "", pen = false;
+  rows.forEach((r, i) => {
+    if(!ok(r.t)){ pen = false; return; }
+    pth += (pen ? "L" : "M") + (x0 + sw * (i + 0.5)).toFixed(1) + " " + Y(r.t + adj.dt).toFixed(1) + " ";
+    pen = true;
+  });
+  q += '<path d="'+pth+'" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/>';
+  rows.forEach((r, i) => {
+    if(!ok(r.t)) return;
+    const x = x0 + sw * (i + 0.5), y = Y(r.t + adj.dt);
+    q += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.6" fill="#dc2626"/>';
+    if(i % 3 === 0 || (isToday && r.h === n.hour)) q += '<text x="'+x.toFixed(1)+'" y="'+(y - 7).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b" stroke="#fff" stroke-width="2.5" paint-order="stroke">'+t1(r.t + adj.dt).replace("°","")+'</text>';
+  });
+  /* icons + hour labels */
+  const size = 30;
+  rows.forEach((r, i) => {
+    const x = x0 + sw * (i + 0.5);
+    let s = hourlySym(r, adj.dt);
+    if(adj.sym && i === adj.idx){
+      let sym = adj.sym;
+      if(s.night && (sym === "sun" || sym === "partly_cloudy")) sym = sym === "sun" ? "clear_night" : "partly_night";
+      if(!s.night) sym = daySym(sym, false);
+      s = { sym, night: s.night };
+    }
+    const past = isOver || (isToday && r.h < n.hour);
+    q += '<g'+(past ? ' opacity=".45"' : '')+'>' + ksymChart(s.sym, x - size / 2, 14, size) + '</g>';
+    q += '<text x="'+x.toFixed(1)+'" y="'+axisY+'" text-anchor="middle" font-size="10.5" fill="'+(past ? '#94a3b8' : '#14283c')+'">'+(i % 2 === 0 ? String(r.h).padStart(2, "0") : '')+'</text>';
+    q += '<title>'+String(r.h).padStart(2,"0")+'–'+String(r.h + 1).padStart(2,"0")+' Uhr: '+escK(COND[s.sym] || s.sym)+', '+t1(ok(r.t) ? r.t + adj.dt : null)+', Schnee '+f1(r.sn)+' cm, Regen '+f1(r.rn)+' mm</title>';
+  });
+  q += '<line x1="'+x0+'" x2="'+x1+'" y1="'+bot+'" y2="'+bot+'" stroke="#c3cfdb"/>';
+  q += '</svg>';
+  const leg = '<div class="hleg"><span><i style="background:#dc2626"></i>Temperatur °C (Stundenwert)</span><span><i class="sq" style="background:#3b82c4"></i>Neuschnee cm/h</span><span><i class="sq" style="background:#2a9d8f"></i>Regen mm/h</span><span><i class="sq" style="background:#eef2f8;border:1px solid #c3cfdb"></i>Nacht</span>'+(isToday ? '<span><i class="sq" style="background:#fff4d6;border:1px solid #e0a800"></i>aktuelle Stunde</span>' : '')+'</div>';
+  const models = (HT.models || []).join(", ");
+  const note = '<p class="hnote">Stundenwerte des Blends (' + escK(models || (D.models_used.length + " Modelle")) + '), Gewichte wie die 2-h-Blöcke. Temperatur zur vollen Stunde, Neuschnee und Regen als Summe der Stunde. Symbole: Tag/Nacht nach Sonnenstand, Regen/Schnee nach der Phasenregel der Seite.' + (adj.note ? ' ' + escK(adj.note) : '') + '</p>';
+  const prevScroll = host.querySelector(".hscroll");
+  const prevLeft = prevScroll && prevScroll.dataset.day === date ? prevScroll.scrollLeft : null;
+  host.innerHTML = title + '<div class="hscroll">' + q + '</div>' + leg + note;
+  const hs = host.querySelector(".hscroll");
+  hs.dataset.day = date;
+  if(hs.scrollWidth > hs.clientWidth){
+    const nowRect = hs.querySelector(".nowhour");
+    if(prevLeft !== null) hs.scrollLeft = prevLeft;
+    else if(nowRect){
+      const a = hs.getBoundingClientRect(), b = nowRect.getBoundingClientRect();
+      hs.scrollLeft = b.left - a.left - hs.clientWidth / 2 + b.width / 2;
+    }
+  }
+  host.dataset.dt = String(adj.dt);
+  host.dataset.symadj = adj.sym || "";
 }
 
 /* ---------- Live-Leiste ---------- */
@@ -4037,7 +4209,7 @@ function renderNow(){
 }
 function nowChanged(){
   if(!D || !elev) return;
-  try{ renderNow(); renderBoxes(); if(locId === "thalwil") renderStations(); }catch(e){ console.error("stationsabgleich", e); }
+  try{ renderNow(); renderBoxes(); renderHourlyToday(); if(locId === "thalwil") renderStations(); }catch(e){ console.error("stationsabgleich", e); }
 }
 function nowEnsure(force){
   nowOmLoad(force);
