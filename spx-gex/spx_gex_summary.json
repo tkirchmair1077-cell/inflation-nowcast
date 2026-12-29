@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-28T23:09:26.209511+00:00",
-  "generated_cet": "2026-12-29T00:09:26.209511+01:00",
+  "generated_utc": "2026-12-29T04:23:04.537801+00:00",
+  "generated_cet": "2026-12-29T05:23:04.537801+01:00",
   "mode": "postclose",
   "val_date": "2026-12-28",
   "session_date": "2026-12-29",
@@ -48,7 +48,7 @@
     "chain": {
       "source": "CBOE delayed quotes (_SPX options)",
       "url": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json",
-      "snapshot_timestamp": "2026-12-28 23:14:39",
+      "snapshot_timestamp": "2026-12-29 01:04:42",
       "close": 7418.9702,
       "current_price": 7418.9702,
       "prev_day_close": 7430.9302,
@@ -66,8 +66,8 @@
       "first": "2026-11-30",
       "last": "2026-12-28",
       "n": 20,
-      "adv_usd": 37498453866.21896,
-      "adv_usd_b": 37.498453866218966
+      "adv_usd": 37526805220.32898,
+      "adv_usd_b": 37.52680522032898
     },
     "zero_dte_expiry": "2026-12-28",
     "is_0dte": false,
@@ -77,9 +77,9 @@
     "net_gex_post_horizon_b": 0.12236502061383032,
     "net_gex_all_at_indicated_b": 65.54697202744704,
     "net_gex_0dte_at_indicated_b": 49.93263433755916,
-    "net_gex_all_pct_adv": 174.79913241568605,
-    "net_gex_le90_pct_adv": 184.60743222680154,
-    "net_gex_0dte_pct_adv": 133.1591817510687,
+    "net_gex_all_pct_adv": 174.66707235695887,
+    "net_gex_le90_pct_adv": 184.46796203604927,
+    "net_gex_0dte_pct_adv": 133.05858051169702,
     "flip_0dte": 7421.199910522536,
     "flip_0dte_crossings": [
       7421.199910522536
@@ -116,7 +116,7 @@
       {
         "expiry": "2026-12-28",
         "net_gex_b": 49.93263433755916,
-        "pct_adv": 133.1591817510687,
+        "pct_adv": 133.05858051169702,
         "flip": 7421.199910522536,
         "call_wall": 7420.0,
         "put_wall": 7415.0,
@@ -128,7 +128,7 @@
       {
         "expiry": "2026-12-29",
         "net_gex_b": 2.836656661600316,
-        "pct_adv": 7.564729659842747,
+        "pct_adv": 7.559014536264455,
         "flip": 7362.274435398015,
         "call_wall": 7450.0,
         "put_wall": 7400.0,
@@ -140,7 +140,7 @@
       {
         "expiry": "2026-12-30",
         "net_gex_b": 4.112053656738284,
-        "pct_adv": 10.96592854577049,
+        "pct_adv": 10.957643829778258,
         "flip": 7324.04662055682,
         "call_wall": 7450.0,
         "put_wall": 7400.0,
@@ -152,7 +152,7 @@
       {
         "expiry": "2026-12-31",
         "net_gex_b": 8.543262350935414,
-        "pct_adv": 22.78297228310989,
+        "pct_adv": 22.765759836937484,
         "flip": 7366.232989661642,
         "call_wall": 7500.0,
         "put_wall": 7400.0,
@@ -202,7 +202,7 @@
     "chain": {
       "source": "CBOE delayed quotes (_NDX options)",
       "url": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/_NDX.json",
-      "snapshot_timestamp": "2026-12-28 23:15:42",
+      "snapshot_timestamp": "2026-12-29 01:04:51",
       "close": 27924.6348,
       "current_price": 27924.6348,
       "prev_day_close": 28003.5,
@@ -220,13 +220,13 @@
     "net_gex_all_b": 3.498346091575122,
     "net_gex_le90_b": 3.647052989601515,
     "net_gex_0dte_b": 0.8201556695165612,
-    "net_gex_all_pct_adv": 12.150079650060999,
+    "net_gex_all_pct_adv": 12.136924735308144,
     "adv": {
       "first": "2026-11-30",
       "last": "2026-12-28",
       "n": 20,
-      "adv_usd": 28792783194.28596,
-      "adv_usd_b": 28.79278319428596
+      "adv_usd": 28823990985.11261,
+      "adv_usd_b": 28.82399098511261
     },
     "flip_all": 27461.112105811902,
     "flip_le90": 27426.209950335047,
@@ -266,9 +266,9 @@
     "chain": {
       "source": "CBOE delayed quotes (QQQ options)",
       "url": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/QQQ.json",
-      "snapshot_timestamp": "2026-12-28 23:14:45",
+      "snapshot_timestamp": "2026-12-29 01:04:48",
       "close": 678.67,
-      "current_price": 678.88,
+      "current_price": 678.99,
       "prev_day_close": 680.84,
       "last_trade_time": "2026-12-28T15:59:59",
       "high": 679.38,
@@ -284,13 +284,13 @@
     "net_gex_all_b": 0.6522149753203335,
     "net_gex_le90_b": 0.8017487887024916,
     "net_gex_0dte_b": -0.4032263679898412,
-    "net_gex_all_pct_adv": 2.265202953529578,
+    "net_gex_all_pct_adv": 2.26275041390763,
     "adv": {
       "first": "2026-11-30",
       "last": "2026-12-28",
       "n": 20,
-      "adv_usd": 28792783194.28596,
-      "adv_usd_b": 28.79278319428596
+      "adv_usd": 28823990985.11261,
+      "adv_usd_b": 28.82399098511261
     },
     "flip_all": 678.0926568412348,
     "flip_le90": 677.97517236271,
