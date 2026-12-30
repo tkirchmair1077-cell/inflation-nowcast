@@ -47,6 +47,22 @@ section{padding:22px 0 6px;scroll-margin-top:118px}
 .shead h2{margin:0;font-size:18px}
 .shead .sub{color:var(--mut);font-size:13px;margin-left:auto;text-align:right}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.radarCard{padding:12px}
+.radarTools,.radarViews,.radarLayers{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.radarTools{margin:0 0 8px}
+.radarCard button{border:1px solid var(--line);background:#fff;color:var(--acc);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.radarCard button.on,.radarCard button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.radarCard button[disabled]{opacity:.55;cursor:default}
+#radarMap{height:280px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#d9e3ee}
+@media(min-width:760px){#radarMap{height:420px}}
+.radarSlide{display:flex;align-items:center;gap:8px;margin:8px 0 4px}
+.radarSlide input{flex:1;min-width:0}
+#radarTime{font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;white-space:nowrap}
+.radarLegend{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:8px;font-size:12px;color:var(--mut)}
+.radarLegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(20,40,60,.15)}
+.radarAttr{margin:8px 0 0;font-size:12px;color:var(--mut)}
+.radarAttr a{color:var(--acc)}
+.radarFall{margin:8px 0 0;color:var(--bad);font-weight:650}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media(min-width:760px){.grid3{gap:14px}}
 .tc{padding:12px;min-width:0}
@@ -457,7 +473,7 @@ details.hdrop .hnote{padding-bottom:8px}
 </div>
 </div>
 <nav class="jump" id="jump" aria-label="Abschnitte">
-<a href="#heute">1 · Heute</a><a href="#boxen">2 · 5 Tage</a><a href="#charts">3 · Charts</a><a href="#weltkugel">4 · Weltkugel</a><a href="#polarvortex">5 · Polarvortex</a><a href="#langfrist">6 · Langfrist</a>
+<a href="#heute">1 · Heute</a><a href="#boxen">2 · 5 Tage</a><a href="#charts">3 · Charts</a><a href="#radar">Vorschau</a><a href="#weltkugel">4 · Weltkugel</a><a href="#polarvortex">5 · Polarvortex</a><a href="#langfrist">6 · Langfrist</a>
 </nav>
 </div></div>
 
@@ -514,6 +530,42 @@ details.hdrop .hnote{padding-bottom:8px}
 <p class="trend" id="trend"></p>
 <div class="chart"><h3>Temperatur &amp; Frostgrenze</h3><p class="cap" id="cap1"></p><div id="c1"></div><div class="legend" id="l1"></div></div>
 <div class="chart"><h3 id="c2t">Neuschnee &amp; Niederschlag pro Tag</h3><p class="cap" id="cap2">Neuschnee (cm) und Regen (mm) pro Tag, getrennt von der Schneehöhe. Linie: kumulierter Neuschnee (d).</p><div id="c2"></div><div class="legend" id="l2"></div></div>
+</section>
+
+<!-- Forecast map: lazy-loaded. Grid comes from weather/data/forecast_map.json, refreshed by the existing weather cron. -->
+<section id="radar">
+<div class="shead"><h2>Vorschau · Wolken und Niederschlag</h2><span class="sub" id="radarSub">nächste 48 Stunden · Alpen</span></div>
+<div class="card radarCard" id="radarCard">
+<p class="past" id="radarIdle">Die Karte lädt erst, wenn dieser Abschnitt sichtbar ist oder Sie sie öffnen.</p>
+<button type="button" id="radarLoad">Vorschaukarte laden</button>
+<div id="radarUi" hidden>
+<div class="radarTools">
+<button type="button" id="radarPlay" aria-pressed="false">Abspielen</button>
+<div class="radarViews" role="group" aria-label="Kartenausschnitt">
+<button type="button" data-view="alps" class="on" aria-pressed="true">Alpen</button>
+<button type="button" data-view="zurich" aria-pressed="false">Zürich</button>
+<button type="button" data-view="lech" aria-pressed="false">Lech</button>
+</div>
+<div class="radarLayers" role="group" aria-label="Kartenebene">
+<button type="button" class="on" data-layer="cloud" aria-pressed="true">Wolken</button>
+<button type="button" class="on" data-layer="rain" aria-pressed="true">Niederschlag</button>
+</div>
+</div>
+<div id="radarMap" role="application" aria-label="Vorschaukarte Alpen"></div>
+<div class="radarSlide">
+<input type="range" id="radarSlider" min="0" max="0" value="0" step="1" aria-label="Zeitpunkt der Vorschau">
+<span id="radarTime">–</span>
+</div>
+<div class="radarLegend" id="radarLegend">
+<span><i style="background:#485466"></i>Wolken, dunkler = dichter</span>
+<span><i style="background:#9fd4ff"></i>Niederschlag unter 0,5 mm / 2 h</span>
+<span><i style="background:#2f7de1"></i>0,5–2 mm / 2 h</span>
+<span><i style="background:#7b2cbf"></i>über 2 mm / 2 h</span>
+</div>
+<p class="radarAttr" id="radarAttr">Modell und Laufzeit werden nach dem Laden angezeigt. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>, ICON von DWD, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.</p>
+</div>
+<p class="radarFall" id="radarFall" hidden>Vorschaukarte derzeit nicht verfügbar. Bitte später erneut versuchen.</p>
+</div>
 </section>
 
 <!-- ============ 4 ============ -->
@@ -5044,7 +5096,7 @@ tabs.addEventListener("click", function(ev){
   else show(false);
 })();
 </script>
-
+<script src="radar.js" defer></script>
 
 </body>
 </html>
