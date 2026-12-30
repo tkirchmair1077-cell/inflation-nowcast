@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-30T02:56:52.020449+00:00",
-  "generated_cet": "2026-12-30T03:56:52.020449+01:00",
-  "mode": "postclose",
+  "generated_utc": "2026-12-30T20:00:40.851674+00:00",
+  "generated_cet": "2026-12-30T21:00:40.851674+01:00",
+  "mode": "intraday",
   "val_date": "2026-12-29",
   "session_date": "2026-12-30",
   "dtb3": {
@@ -36,153 +36,153 @@
     "spy_close": 736.27001953125,
     "q": 0.0125,
     "counts": {
-      "brentq_mid": 21467,
-      "brentq_last": 1865,
-      "pcp": 927,
-      "smile_interp": 14,
+      "brentq_mid": 19618,
+      "brentq_last": 2075,
+      "pcp": 2476,
+      "smile_interp": 11,
       "unsolved": 0,
-      "contracts_total": 31144,
-      "contracts_nonzero_oi": 24273,
-      "contracts_solved": 24273
+      "contracts_total": 31610,
+      "contracts_nonzero_oi": 24180,
+      "contracts_solved": 24180
     },
     "chain": {
       "source": "CBOE delayed quotes (_SPX options)",
       "url": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json",
-      "snapshot_timestamp": "2026-12-30 01:04:41",
-      "close": 7393.3999,
-      "current_price": 7393.3999,
-      "prev_day_close": 7418.9702,
-      "last_trade_time": "2026-12-29T16:14:59",
-      "high": 7418.0298,
-      "low": 7376.7402,
-      "open": 7406.8501,
-      "spot_close": 7393.3999,
+      "snapshot_timestamp": "2026-12-30 20:06:30",
+      "close": 7312.2402,
+      "current_price": 7312.2402,
+      "prev_day_close": 7393.3999,
+      "last_trade_time": "2026-12-30T14:51:29",
+      "high": 7401.7002,
+      "low": 7300.6401,
+      "open": 7397.3198,
+      "spot_close": 7312.2402,
       "provider": "CBOE",
       "notes": [],
-      "contracts_total": 31144,
-      "total_oi_nonzero": 21817876.0
+      "contracts_total": 31610,
+      "total_oi_nonzero": 22232576.0
     },
     "adv_spy": {
       "first": "2026-12-01",
       "last": "2026-12-29",
       "n": 20,
-      "adv_usd": 36536708820.47699,
-      "adv_usd_b": 36.53670882047699
+      "adv_usd": 36538254987.518005,
+      "adv_usd_b": 36.538254987518
     },
-    "zero_dte_expiry": "2026-12-29",
-    "is_0dte": false,
-    "net_gex_all_b": -8.0262642064095,
-    "net_gex_le90_b": -3.6558612976646234,
-    "net_gex_0dte_b": -9.940019556930393,
-    "net_gex_post_horizon_b": -5.143961404925841,
-    "net_gex_all_at_indicated_b": -8.0262642064095,
-    "net_gex_0dte_at_indicated_b": -9.940019556930393,
-    "net_gex_all_pct_adv": -21.96767159802632,
-    "net_gex_le90_pct_adv": -10.005995109268563,
-    "net_gex_0dte_pct_adv": -27.20556907785715,
-    "flip_0dte": 7396.646410332359,
+    "zero_dte_expiry": "2026-12-30",
+    "is_0dte": true,
+    "net_gex_all_b": 81.27176657039645,
+    "net_gex_le90_b": 78.92894728414689,
+    "net_gex_0dte_b": 25.26240922738522,
+    "net_gex_post_horizon_b": 28.73315669519905,
+    "net_gex_all_at_indicated_b": 81.27176657039645,
+    "net_gex_0dte_at_indicated_b": 25.26240922738522,
+    "net_gex_all_pct_adv": 222.42925010556763,
+    "net_gex_le90_pct_adv": 216.01728739128393,
+    "net_gex_0dte_pct_adv": 69.13961609829266,
+    "flip_0dte": 7389.485040907389,
     "flip_0dte_crossings": [
-      7396.646410332359
+      7389.485040907389
     ],
-    "flip_le90": 7393.388069382106,
-    "flip_all": 7395.056567605574,
+    "flip_le90": 7369.196106513119,
+    "flip_all": 7368.152371174247,
     "walls_0dte": {
       "call_wall": 7395.0,
-      "call_wall_gex_b": 7.237715668249933,
-      "put_wall": 7390.0,
-      "put_wall_gex_b": -2.5296918432068076
+      "call_wall_gex_b": 16.150354722626407,
+      "put_wall": 7350.0,
+      "put_wall_gex_b": -0.6771204547694256
     },
     "atm_strike": 7395.0,
-    "atm_iv_0dte": 0.0025873356727093132,
+    "atm_iv_0dte": 0.2218978066175851,
     "T0": 0.003968253968253968,
-    "sigma1_pts": 1.2050267933309258,
-    "sigma1_pct": 0.0162986827338925,
-    "atm_straddle": 1.1500000000000001,
+    "sigma1_pts": 103.346776831456,
+    "sigma1_pct": 1.3978247923353162,
+    "atm_straddle": 82.575,
     "odds": {
-      "below_lower_switch": 0.22373837897088739,
-      "between_switches": 0.7502980680680502,
-      "above_upper_switch": 0.025963552961062453,
-      "lower_switch": 7393.388069382106,
-      "upper_switch": 7396.646410332359,
+      "below_lower_switch": 0.4065849596768236,
+      "between_switches": 0.07760292425272225,
+      "above_upper_switch": 0.5158121160704541,
+      "lower_switch": 7369.196106513119,
+      "upper_switch": 7389.485040907389,
       "lower_is": "FullBoard<=90DTE",
       "upper_is": "0DTE",
       "normal": {
-        "below_lower_switch": 0.49608258267469907,
-        "between_switches": 0.5003888660948309,
-        "above_upper_switch": 0.003528551230470023
+        "below_lower_switch": 0.40741493000844864,
+        "between_switches": 0.07747641970845187,
+        "above_upper_switch": 0.5151086502830995
       }
     },
     "next4": [
       {
-        "expiry": "2026-12-29",
-        "net_gex_b": -9.940019556930393,
-        "pct_adv": -27.20556907785715,
-        "flip": 7396.646410332359,
-        "call_wall": 7395.0,
-        "put_wall": 7390.0,
-        "gross_abs_gex_b": 38.826182804298085,
-        "share_gross_all_pct": 8.406504287986676,
-        "share_gross_le90_pct": 10.965244675526147,
-        "total_oi": 228537
-      },
-      {
         "expiry": "2026-12-30",
-        "net_gex_b": 1.9490759807234812,
-        "pct_adv": 5.334569105006858,
-        "flip": 7378.145381718547,
-        "call_wall": 7400.0,
+        "net_gex_b": 25.26240922738522,
+        "pct_adv": 69.13961609829266,
+        "flip": 7389.485040907389,
+        "call_wall": 7395.0,
         "put_wall": 7350.0,
-        "gross_abs_gex_b": 16.613205345083664,
-        "share_gross_all_pct": 3.5970309694000786,
-        "share_gross_le90_pct": 4.691881825514793,
-        "total_oi": 170586
+        "gross_abs_gex_b": 37.71571252982738,
+        "share_gross_all_pct": 7.729441326403828,
+        "share_gross_le90_pct": 9.949312318166427,
+        "total_oi": 281020
       },
       {
         "expiry": "2026-12-31",
-        "net_gex_b": 5.108640774723249,
-        "pct_adv": 13.98221388747558,
-        "flip": 7368.253731736083,
+        "net_gex_b": 27.276200647812193,
+        "pct_adv": 74.65107640507227,
+        "flip": 7378.018264738202,
         "call_wall": 7400.0,
         "put_wall": 7250.0,
-        "gross_abs_gex_b": 51.648269888321124,
-        "share_gross_all_pct": 11.182696080934347,
-        "share_gross_le90_pct": 14.58644336085382,
-        "total_oi": 2013968
+        "gross_abs_gex_b": 67.53138411227985,
+        "share_gross_all_pct": 13.839851779915344,
+        "share_gross_le90_pct": 17.8146132405631,
+        "total_oi": 2113010
       },
       {
         "expiry": "2027-01-04",
-        "net_gex_b": 2.007998891916825,
-        "pct_adv": 5.495839545327199,
-        "flip": 7341.71918502932,
-        "call_wall": 7450.0,
+        "net_gex_b": 4.694563744046882,
+        "pct_adv": 12.848352351940765,
+        "flip": 7362.112338433015,
+        "call_wall": 7400.0,
         "put_wall": 7350.0,
-        "gross_abs_gex_b": 7.445019072460122,
-        "share_gross_all_pct": 1.6119685283573701,
-        "share_gross_le90_pct": 2.102613490359571,
-        "total_oi": 130561
+        "gross_abs_gex_b": 9.27409953626608,
+        "share_gross_all_pct": 1.9006298280618938,
+        "share_gross_le90_pct": 2.4464846761969943,
+        "total_oi": 150202
+      },
+      {
+        "expiry": "2027-01-05",
+        "net_gex_b": 2.042354985679636,
+        "pct_adv": 5.589634716757367,
+        "flip": 7355.499219105293,
+        "call_wall": 7400.0,
+        "put_wall": 7350.0,
+        "gross_abs_gex_b": 5.094256295592831,
+        "share_gross_all_pct": 1.0440146161180937,
+        "share_gross_le90_pct": 1.3438522969320819,
+        "total_oi": 66439
       }
     ],
-    "cum_next4_share_le90_pct": 32.34618335225433,
+    "cum_next4_share_le90_pct": 31.554262531858605,
     "call_walls_above": [
-      7500.0,
-      7600.0
+      7400.0,
+      7395.0
     ],
     "put_shelves": [
       7300.0,
-      7000.0,
       7250.0,
-      7200.0
+      7200.0,
+      6900.0
     ],
     "horizon_expiry": "2026-12-31",
     "horizon_atm_strike": 7395.0,
-    "horizon_iv": 0.09876810971515187,
+    "horizon_iv": 0.1633798930051489,
     "horizon_T": 0.007936507936507936,
-    "horizon_sigma_pts": 65.05424889194065,
+    "horizon_sigma_pts": 107.61121432969044,
     "horizon_band50": [
-      7349.521478259431,
-      7437.278326428069
+      7320.81724127222,
+      7465.98256341528
     ],
-    "horizon_straddle": 51.9
+    "horizon_straddle": 85.85
   },
   "ndx": {
     "close": 27755.76953125,
@@ -190,58 +190,58 @@
     "indicated_method": "close",
     "q": 0.007,
     "counts": {
-      "brentq_mid": 4321,
-      "brentq_last": 960,
-      "pcp": 118,
-      "smile_interp": 6,
+      "brentq_mid": 4260,
+      "brentq_last": 842,
+      "pcp": 227,
+      "smile_interp": 29,
       "unsolved": 0,
-      "contracts_total": 14894,
-      "contracts_nonzero_oi": 5405,
-      "contracts_solved": 5405
+      "contracts_total": 14796,
+      "contracts_nonzero_oi": 5358,
+      "contracts_solved": 5358
     },
     "chain": {
       "source": "CBOE delayed quotes (_NDX options)",
       "url": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/_NDX.json",
-      "snapshot_timestamp": "2026-12-30 01:04:43",
-      "close": 27755.7695,
-      "current_price": 27755.7695,
-      "prev_day_close": 27924.5996,
-      "last_trade_time": "2026-12-29T16:14:59",
-      "high": 27943.498,
-      "low": 27697.7637,
-      "open": 27924.6348,
-      "spot_close": 27755.7695,
+      "snapshot_timestamp": "2026-12-30 20:06:40",
+      "close": 27443.7637,
+      "current_price": 27443.7637,
+      "prev_day_close": 27755.8008,
+      "last_trade_time": "2026-12-30T14:51:39",
+      "high": 27887.6387,
+      "low": 27374.3516,
+      "open": 27832.7285,
+      "spot_close": 27443.7637,
       "provider": "CBOE",
       "notes": [],
-      "contracts_total": 14894,
-      "total_oi_nonzero": 184952.0
+      "contracts_total": 14796,
+      "total_oi_nonzero": 188898.0
     },
-    "zero_dte_expiry": "2026-12-29",
-    "net_gex_all_b": 2.725069665295088,
-    "net_gex_le90_b": 2.894256055813271,
-    "net_gex_0dte_b": 0.4409029425100874,
-    "net_gex_all_pct_adv": 9.728347910961672,
+    "zero_dte_expiry": "2026-12-30",
+    "net_gex_all_b": 10.059883437431683,
+    "net_gex_le90_b": 10.175290734102841,
+    "net_gex_0dte_b": 6.098766505039543,
+    "net_gex_all_pct_adv": 35.90624763006808,
     "adv": {
       "first": "2026-12-01",
       "last": "2026-12-29",
       "n": 20,
-      "adv_usd": 28011638669.136658,
-      "adv_usd_b": 28.01163866913666
+      "adv_usd": 28017083659.300232,
+      "adv_usd_b": 28.017083659300233
     },
-    "flip_all": 27497.106217755085,
-    "flip_le90": 27470.814473247792,
-    "flip_0dte": 27759.383714702835,
+    "flip_all": 27383.858009154275,
+    "flip_le90": 27361.99436052256,
+    "flip_0dte": 27730.764610312937,
     "walls_all": {
       "call_wall": 27760.0,
-      "call_wall_gex_b": 1.3993981618838456,
-      "put_wall": 27750.0,
-      "put_wall_gex_b": -0.8311609539214752
+      "call_wall_gex_b": 5.02573294688712,
+      "put_wall": 27000.0,
+      "put_wall_gex_b": -0.5037006934185125
     },
     "walls_0dte": {
       "call_wall": 27760.0,
-      "call_wall_gex_b": 1.39853261261873,
-      "put_wall": 27750.0,
-      "put_wall_gex_b": -0.7428227266673503
+      "call_wall_gex_b": 4.985124449796282,
+      "put_wall": 27600.0,
+      "put_wall_gex_b": -0.03356208362549679
     },
     "futures": {
       "futures_symbol": "NQ=F",
@@ -254,58 +254,58 @@
     "indicated_method": "close",
     "q": 0.0055,
     "counts": {
-      "brentq_mid": 6681,
-      "brentq_last": 899,
-      "pcp": 126,
+      "brentq_mid": 6046,
+      "brentq_last": 1087,
+      "pcp": 580,
       "smile_interp": 1,
       "unsolved": 0,
-      "contracts_total": 10756,
-      "contracts_nonzero_oi": 7707,
-      "contracts_solved": 7707
+      "contracts_total": 10676,
+      "contracts_nonzero_oi": 7714,
+      "contracts_solved": 7714
     },
     "chain": {
       "source": "CBOE delayed quotes (QQQ options)",
       "url": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/QQQ.json",
-      "snapshot_timestamp": "2026-12-30 01:04:49",
-      "close": 674.72,
-      "current_price": 674.79,
-      "prev_day_close": 678.67,
-      "last_trade_time": "2026-12-29T15:59:59",
-      "high": 679.33,
-      "low": 673.295,
-      "open": 676.5,
-      "spot_close": 674.72,
+      "snapshot_timestamp": "2026-12-30 20:06:37",
+      "close": 667.17,
+      "current_price": 667.17,
+      "prev_day_close": 674.72,
+      "last_trade_time": "2026-12-30T14:51:37",
+      "high": 677.92,
+      "low": 665.42,
+      "open": 676.365,
+      "spot_close": 667.17,
       "provider": "CBOE",
       "notes": [],
-      "contracts_total": 10756,
-      "total_oi_nonzero": 12463950.0
+      "contracts_total": 10676,
+      "total_oi_nonzero": 12477309.0
     },
-    "zero_dte_expiry": "2026-12-29",
-    "net_gex_all_b": 0.5533122042797882,
-    "net_gex_le90_b": 0.7464464309103696,
-    "net_gex_0dte_b": 0.1710261029680213,
-    "net_gex_all_pct_adv": 1.975293951258303,
+    "zero_dte_expiry": "2026-12-30",
+    "net_gex_all_b": 8.88518042838193,
+    "net_gex_le90_b": 8.926946515656761,
+    "net_gex_0dte_b": 4.778835945717214,
+    "net_gex_all_pct_adv": 31.71343790249384,
     "adv": {
       "first": "2026-12-01",
       "last": "2026-12-29",
       "n": 20,
-      "adv_usd": 28011638669.136658,
-      "adv_usd_b": 28.01163866913666
+      "adv_usd": 28017083659.300232,
+      "adv_usd_b": 28.017083659300233
     },
-    "flip_all": 674.6948526087133,
-    "flip_le90": 674.6650730100274,
-    "flip_0dte": 674.7559753035123,
+    "flip_all": 671.0718515186643,
+    "flip_le90": 670.9369971750798,
+    "flip_0dte": 674.2413610794579,
     "walls_all": {
       "call_wall": 675.0,
-      "call_wall_gex_b": 2.3661828046877416,
+      "call_wall_gex_b": 6.53260834933873,
       "put_wall": 670.0,
-      "put_wall_gex_b": -1.1857269023978698
+      "put_wall_gex_b": -0.9199299374254137
     },
     "walls_0dte": {
       "call_wall": 675.0,
-      "call_wall_gex_b": 1.5661671613297719,
-      "put_wall": 674.0,
-      "put_wall_gex_b": -0.4837697509345094
+      "call_wall_gex_b": 4.53631724935393,
+      "put_wall": 670.0,
+      "put_wall_gex_b": -0.06840176551309209
     },
     "premarket": {
       "symbol": "QQQ",
@@ -427,11 +427,11 @@
       1251
     ],
     "control_full": {
-      "raw_q5_minus_q1": -0.7621084906070184,
-      "controlled_q5_minus_q1": -0.49351988979505235,
+      "raw_q5_minus_q1": -0.7621084906070178,
+      "controlled_q5_minus_q1": -0.49351988979507316,
       "raw_gap_q1_minus_q5": 0.7621084906070175,
-      "controlled_gap_q1_minus_q5": 0.49351988979505235,
-      "share_of_gap_remaining": 0.6475716986199236,
+      "controlled_gap_q1_minus_q5": 0.49351988979507316,
+      "share_of_gap_remaining": 0.6475716986199509,
       "decile_adj_dev_by_fifth": [
         0.29543526158786226,
         0.04269320675239355,
@@ -448,14 +448,14 @@
       ],
       "neg_raw": 1.527463483720054,
       "neg_decile_adj_dev": 0.466568505430891,
-      "corr_pct_rv20": -0.333314841873505
+      "corr_pct_rv20": -0.33331484187350513
     },
     "control_2022": {
-      "raw_q5_minus_q1": -0.6916269181253034,
-      "controlled_q5_minus_q1": -0.47116501415650053,
+      "raw_q5_minus_q1": -0.6916269181253032,
+      "controlled_q5_minus_q1": -0.47116501415650314,
       "raw_gap_q1_minus_q5": 0.6916269181253023,
-      "controlled_gap_q1_minus_q5": 0.47116501415650053,
-      "share_of_gap_remaining": 0.6812415795406324,
+      "controlled_gap_q1_minus_q5": 0.47116501415650314,
+      "share_of_gap_remaining": 0.6812415795406361,
       "decile_adj_dev_by_fifth": [
         0.22946271360392886,
         0.024205549868074383,
@@ -3235,7 +3235,7 @@
         }
       ]
     },
-    "status": "current",
+    "status": "fallback",
     "levels": [
       [
         7395.056567605574,
@@ -3252,7 +3252,9 @@
         "Put wall",
         "#c4514c"
       ]
-    ]
+    ],
+    "reason": "cone quality gates: 18 expiries passed (need 5); the first expiry failed",
+    "run_val_date": "2026-12-29"
   },
   "cone_last_good": {
     "val_date": "2026-12-29",
@@ -6012,7 +6014,6 @@
         }
       ]
     },
-    "status": "current",
     "levels": [
       [
         7395.056567605574,
