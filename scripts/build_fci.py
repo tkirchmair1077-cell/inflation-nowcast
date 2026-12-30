@@ -14,8 +14,11 @@ Formula (same as stage1_signals.py of the 28 Dec 2026 out-of-sample backtest):
   Supportive >= +0.50 | Neutral [-0.50, +0.50) | Tight [-1.50, -0.50) | Stressed < -1.50
 
 Usage: python3 scripts/build_fci.py [--root REPO_ROOT]
-Writes fci/index.html and fci/data/fci.json. Exits non-zero (and writes nothing)
-if a required series cannot be fetched, is stale, or the latest date lacks an input.
+Writes fci/index.html and fci/data/fci.json. Live fetches retry with backoff.
+VIX falls back from FRED/ALFRED to Yahoo ^VIX and the Cboe daily CSV. If every
+live source for an input fails, the last committed observation is carried
+forward with its original date and a visible stale flag. Values are never
+invented. The process exits non-zero only when no usable payload can be built.
 Standard library + requests, pandas, numpy.
 """
 from __future__ import annotations
@@ -41,11 +44,18 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) inflation-nowcast fci build
 WINDOW = 252
 MAX_FFILL_BDAYS = 3
 CHART_DAYS = 504  # about 2 years of US trading days
-MAX_STALE_BDAYS = 5  # a required daily input older than this (vs latest completed SPY day) fails the build
+MAX_STALE_BDAYS = 5  # a required daily input older than this (vs latest completed SPY day) is flagged stale
 
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
 FRED_ALT = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={sid}"
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5y&interval=1d"
+CBOE_VIX = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+CONNECT_TIMEOUT = 8
+READ_TIMEOUT = 25
+FRED_READ_TIMEOUT = 20
+HTTP_TRIES = 4
+FRED_TRIES = 5
+CACHE_START = "2022-06-01"
 
 
 class BuildError(RuntimeError):
@@ -56,27 +66,25 @@ def log(*a):
     print(*a, flush=True)
 
 
-def get(url: str, tries: int = 3) -> requests.Response:
+def get(url: str, tries: int = HTTP_TRIES, timeout: tuple[float, float] | float = (CONNECT_TIMEOUT, READ_TIMEOUT)) -> requests.Response:
     last = None
     for i in range(tries):
         try:
-            r = requests.get(url, headers=UA, timeout=60)
+            r = requests.get(url, headers=UA, timeout=timeout)
             if r.status_code == 200 and r.content:
                 return r
             last = f"HTTP {r.status_code}"
         except Exception as e:  # network error
             last = f"{type(e).__name__}: {e}"
-        time.sleep(2 + 3 * i)
+        if i + 1 < tries:
+            delay = min(16.0, 2.0 * (2 ** i))
+            log(f"  fetch retry {i + 1}/{tries} after {last}; sleeping {delay:.0f}s")
+            time.sleep(delay)
     raise BuildError(f"fetch failed for {url}: {last}")
 
 
-def fred(sid: str) -> pd.Series:
-    try:
-        r = get(FRED.format(sid=sid))
-    except BuildError as e1:
-        log(f"  FRED {sid}: primary failed ({e1}); trying ALFRED mirror")
-        r = get(FRED_ALT.format(sid=sid))
-    d = pd.read_csv(io.StringIO(r.text))
+def parse_fred_csv(text: str, sid: str) -> pd.Series:
+    d = pd.read_csv(io.StringIO(text))
     if d.shape[1] < 2:
         raise BuildError(f"FRED {sid}: unexpected CSV shape {d.shape}")
     s = pd.Series(pd.to_numeric(d.iloc[:, 1], errors="coerce").values, index=pd.to_datetime(d.iloc[:, 0]))
@@ -85,6 +93,66 @@ def fred(sid: str) -> pd.Series:
     if s.empty:
         raise BuildError(f"FRED {sid}: no numeric observations")
     return s
+
+
+def fred(sid: str) -> pd.Series:
+    timeout = (CONNECT_TIMEOUT, FRED_READ_TIMEOUT)
+    try:
+        r = get(FRED.format(sid=sid), tries=FRED_TRIES, timeout=timeout)
+        return parse_fred_csv(r.text, sid)
+    except BuildError as e1:
+        log(f"  FRED {sid}: primary failed ({e1}); trying ALFRED mirror")
+        r = get(FRED_ALT.format(sid=sid), tries=FRED_TRIES, timeout=timeout)
+        return parse_fred_csv(r.text, sid)
+
+
+def cboe_vix(now_ny: dt.datetime) -> pd.Series:
+    """Official Cboe VIX daily history; CLOSE is the cash-session close."""
+    r = get(CBOE_VIX, tries=HTTP_TRIES, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT))
+    d = pd.read_csv(io.StringIO(r.text))
+    cols = {c.upper(): c for c in d.columns}
+    if "DATE" not in cols or "CLOSE" not in cols:
+        raise BuildError(f"Cboe VIX: unexpected columns {list(d.columns)}")
+    s = pd.Series(pd.to_numeric(d[cols["CLOSE"]], errors="coerce").values,
+                  index=pd.to_datetime(d[cols["DATE"]], format="%m/%d/%Y", errors="coerce"))
+    s = s.dropna()
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    today_ny = pd.Timestamp(now_ny.date())
+    if len(s) and s.index[-1] == today_ny and (now_ny.hour, now_ny.minute) < (16, 15):
+        s = s.iloc[:-1]
+    s = s[s.index <= today_ny]
+    if s.empty:
+        raise BuildError("Cboe VIX: no numeric CLOSE observations")
+    return s
+
+
+def series_to_cache(s: pd.Series) -> dict:
+    s = s.dropna().sort_index()
+    s = s[s.index >= CACHE_START]
+    return {"dates": [dstr(t) for t in s.index], "values": [float(v) for v in s.values]}
+
+
+def series_from_cache(prev: dict | None, key: str) -> pd.Series | None:
+    if not prev:
+        return None
+    block = ((prev.get("series_cache") or {}).get(key)
+             or (prev.get("meta") or {}).get("series_cache", {}).get(key))
+    if not block or not block.get("dates") or not block.get("values"):
+        return None
+    s = pd.Series(block["values"], index=pd.to_datetime(block["dates"]), dtype="float64").dropna().sort_index()
+    s = s[~s.index.duplicated(keep="last")]
+    return None if s.empty else s
+
+
+def load_previous(root: Path) -> dict | None:
+    path = root / "fci" / "data" / "fci.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as e:
+        log(f"  previous fci.json unreadable ({type(e).__name__}: {e})")
+        return None
 
 
 def yahoo(sym: str, now_ny: dt.datetime) -> tuple[pd.Series, list[str]]:
@@ -221,92 +289,315 @@ def plumbing(fr: dict[str, pd.Series]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- main build
+FRED_IDS = ["VIXCLS", "BAMLH0A0HYM2", "BAMLC0A0CM", "WALCL", "WTREGEN", "RRPONTSYD", "WRESBAL", "SOFR", "IORB", "DFII10"]
+YAHOO_SYMS = ["SPY", "^MOVE", "DX-Y.NYB", "^VIX"]
+CACHE_KEYS = {
+    "SPY": "SPY", "^MOVE": "MOVE", "DX-Y.NYB": "DXY", "^VIX": "VIX_YAHOO",
+    "VIXCLS": "VIXCLS", "BAMLH0A0HYM2": "HY", "BAMLC0A0CM": "IG",
+    "WALCL": "WALCL", "WTREGEN": "WTREGEN", "RRPONTSYD": "RRPONTSYD",
+    "WRESBAL": "WRESBAL", "SOFR": "SOFR", "IORB": "IORB", "DFII10": "DFII10",
+    "VIX_CBOE": "VIX_CBOE",
+}
+
+
+def carry_previous_payload(prev: dict, now_utc: dt.datetime, now_zh: dt.datetime, reasons: list[str]) -> dict:
+    """Republish the last committed readings with their original dates and stale flags."""
+    payload = json.loads(json.dumps(prev))
+    payload["built_at_zurich"] = now_zh.strftime("%Y-%m-%d %H:%M")
+    payload["built_at_utc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    payload["stale"] = True
+    payload["stale_reason"] = "; ".join(reasons) if reasons else "live sources unavailable; last committed values carried forward"
+    stale_inputs = []
+    for c in payload.get("components") or []:
+        c["stale"] = True
+        c["carried_forward"] = True
+        c["fresh"] = False
+        stale_inputs.append(c.get("key") or c.get("label"))
+        src = c.get("source") or "last committed value"
+        if "carried forward" not in src:
+            c["source"] = f"{src} (carried forward, stale)"
+    payload["stale_inputs"] = stale_inputs
+    for q in payload.get("plumbing") or []:
+        q["stale"] = True
+        q["carried_forward"] = True
+    meta = payload.setdefault("meta", {})
+    sources = meta.setdefault("sources", {})
+    for c in payload.get("components") or []:
+        sources[c["key"]] = {
+            "source": c.get("source"),
+            "obs_date": c.get("obs_date") or c.get("raw_last_date"),
+            "stale": True,
+            "carried_forward": True,
+            "fresh": False,
+            "level": c.get("level"),
+        }
+    meta["any_stale"] = True
+    meta["carried_forward_payload"] = True
+    return payload
+
+
 def build(root: Path) -> dict:
     now_utc = dt.datetime.now(dt.timezone.utc)
     now_ny = now_utc.astimezone(NY)
     now_zh = now_utc.astimezone(ZRH)
     log(f"FCI build started {now_zh:%Y-%m-%d %H:%M} Europe/Zurich ({now_ny:%H:%M} New York)")
+    prev = load_previous(root)
 
-    fr = {}
-    for sid in ["VIXCLS", "BAMLH0A0HYM2", "BAMLC0A0CM", "WALCL", "WTREGEN", "RRPONTSYD", "WRESBAL", "SOFR", "IORB", "DFII10"]:
-        fr[sid] = fred(sid)
-        log(f"  FRED {sid}: {len(fr[sid])} obs, last {dstr(fr[sid].index[-1])} = {fr[sid].iloc[-1]}")
-    yh = {}
-    dropped = {}
-    for sym in ["SPY", "^MOVE", "DX-Y.NYB", "^VIX"]:
-        yh[sym], dropped[sym] = yahoo(sym, now_ny)
-        log(f"  Yahoo {sym}: {len(yh[sym])} obs, last completed {dstr(yh[sym].index[-1])} = {yh[sym].iloc[-1]:.4f}"
-            + (f" (dropped partial {', '.join(dropped[sym])})" if dropped[sym] else ""))
+    fr, fr_meta = {}, {}
+    cache_out = {}
+    for sid in FRED_IDS:
+        live = None
+        err = None
+        try:
+            live = fred(sid)
+            log(f"  FRED {sid}: {len(live)} obs, last {dstr(live.index[-1])} = {live.iloc[-1]}")
+        except Exception as e:
+            err = str(e)
+            log(f"  FRED {sid}: live fetch failed ({err})")
+        cached = series_from_cache(prev, CACHE_KEYS[sid])
+        if live is not None:
+            fr[sid] = live
+            fr_meta[sid] = {"source": f"FRED {sid}", "url": FRED.format(sid=sid), "stale": False,
+                            "carried_forward": False, "fresh": True, "error": None}
+            cache_out[CACHE_KEYS[sid]] = series_to_cache(live)
+        elif cached is not None:
+            fr[sid] = cached
+            fr_meta[sid] = {"source": f"last committed FRED {sid}", "url": None, "stale": True,
+                            "carried_forward": True, "fresh": False, "error": err}
+            cache_out[CACHE_KEYS[sid]] = series_to_cache(cached)
+            log(f"  FRED {sid}: carrying forward last committed series, last {dstr(cached.index[-1])} = {cached.iloc[-1]}")
+        else:
+            fr_meta[sid] = {"source": None, "url": FRED.format(sid=sid), "stale": True,
+                            "carried_forward": False, "fresh": False, "error": err}
+
+    yh, yh_meta, dropped = {}, {}, {}
+    for sym in YAHOO_SYMS:
+        live = None
+        err = None
+        drop = []
+        try:
+            live, drop = yahoo(sym, now_ny)
+            log(f"  Yahoo {sym}: {len(live)} obs, last completed {dstr(live.index[-1])} = {live.iloc[-1]:.4f}"
+                + (f" (dropped partial {', '.join(drop)})" if drop else ""))
+        except Exception as e:
+            err = str(e)
+            log(f"  Yahoo {sym}: live fetch failed ({err})")
+        cached = series_from_cache(prev, CACHE_KEYS[sym])
+        if live is not None:
+            yh[sym] = live
+            dropped[sym] = drop
+            yh_meta[sym] = {"source": f"Yahoo Finance {sym}", "url": YAHOO.format(sym=requests.utils.quote(sym)),
+                            "stale": False, "carried_forward": False, "fresh": True, "error": None}
+            cache_out[CACHE_KEYS[sym]] = series_to_cache(live)
+        elif cached is not None:
+            yh[sym] = cached
+            dropped[sym] = []
+            yh_meta[sym] = {"source": f"last committed Yahoo Finance {sym}", "url": None,
+                            "stale": True, "carried_forward": True, "fresh": False, "error": err}
+            cache_out[CACHE_KEYS[sym]] = series_to_cache(cached)
+            log(f"  Yahoo {sym}: carrying forward last committed series, last {dstr(cached.index[-1])} = {cached.iloc[-1]}")
+        else:
+            yh_meta[sym] = {"source": None, "stale": True, "carried_forward": False, "fresh": False, "error": err}
+
+    vix_cboe = None
+    vix_cboe_err = None
+    try:
+        vix_cboe = cboe_vix(now_ny)
+        log(f"  Cboe VIX: {len(vix_cboe)} obs, last {dstr(vix_cboe.index[-1])} = {vix_cboe.iloc[-1]}")
+        cache_out["VIX_CBOE"] = series_to_cache(vix_cboe)
+    except Exception as e:
+        vix_cboe_err = str(e)
+        log(f"  Cboe VIX: live fetch failed ({vix_cboe_err})")
+        cached_cboe = series_from_cache(prev, "VIX_CBOE")
+        if cached_cboe is not None:
+            vix_cboe = cached_cboe
+            cache_out["VIX_CBOE"] = series_to_cache(cached_cboe)
+
+    if "SPY" not in yh:
+        if prev and prev.get("score") is not None:
+            log("  SPY calendar unavailable; republishing last committed payload as stale")
+            return carry_previous_payload(prev, now_utc, now_zh, ["SPY calendar: " + (yh_meta["SPY"].get("error") or "unavailable")])
+        raise BuildError("core build cannot produce anything: SPY calendar missing and no committed payload")
 
     cal = yh["SPY"].index
     cal = cal[cal >= "2022-06-01"]
+    if len(cal) == 0:
+        if prev and prev.get("score") is not None:
+            return carry_previous_payload(prev, now_utc, now_zh, ["SPY calendar empty after 2022-06-01"])
+        raise BuildError("core build cannot produce anything: empty SPY calendar")
     latest_day = cal[-1]
 
-    # VIX: FRED VIXCLS, or Yahoo ^VIX if its last completed close is fresher.
-    vix_fred, vix_yh = fr["VIXCLS"], yh["^VIX"]
-    if vix_yh.index[-1] > vix_fred.index[-1]:
-        vix, vix_src = vix_yh, "Yahoo Finance ^VIX (fresher than FRED VIXCLS)"
-    else:
-        vix, vix_src = vix_fred, "FRED VIXCLS"
+    vix_candidates = []
+    if "VIXCLS" in fr:
+        src = "FRED VIXCLS" if not fr_meta["VIXCLS"]["carried_forward"] else "last committed FRED VIXCLS"
+        vix_candidates.append((fr["VIXCLS"], src, FRED.format(sid="VIXCLS"), fr_meta["VIXCLS"]))
+    if "^VIX" in yh:
+        src = "Yahoo Finance ^VIX" if not yh_meta["^VIX"]["carried_forward"] else "last committed Yahoo Finance ^VIX"
+        vix_candidates.append((yh["^VIX"], src, YAHOO.format(sym="%5EVIX"), yh_meta["^VIX"]))
+    if vix_cboe is not None:
+        carried = vix_cboe_err is not None
+        src = "Cboe VIX_History CLOSE" if not carried else "last committed Cboe VIX_History CLOSE"
+        vix_candidates.append((vix_cboe, src, CBOE_VIX, {
+            "source": src, "url": None if carried else CBOE_VIX, "stale": carried,
+            "carried_forward": carried, "fresh": not carried, "error": vix_cboe_err,
+        }))
+
+    live_vix = [(s, src, url, meta) for s, src, url, meta in vix_candidates if meta.get("fresh")]
+    pool = live_vix or vix_candidates
+    chosen = None
+    for s, src, url, meta in pool:
+        if chosen is None or s.index[-1] > chosen[0].index[-1]:
+            chosen = (s, src, url, meta)
+        elif chosen is not None and s.index[-1] == chosen[0].index[-1]:
+            # Tie: keep the earlier candidate (FRED, then Yahoo, then Cboe).
+            pass
+    if chosen is None:
+        if prev and prev.get("components"):
+            log("  VIX unavailable from every source; republishing last committed payload as stale")
+            return carry_previous_payload(prev, now_utc, now_zh, ["VIX: all live sources failed and no cached series"])
+        raise BuildError("core build cannot produce anything: VIX missing and no committed payload")
+
+    vix, vix_src, vix_url, vix_meta = chosen
+    if vix_src.startswith("Yahoo Finance ^VIX") and "VIXCLS" in fr and not fr_meta["VIXCLS"]["carried_forward"] and yh["^VIX"].index[-1] > fr["VIXCLS"].index[-1]:
+        vix_src = "Yahoo Finance ^VIX (fresher than FRED VIXCLS)"
+    vixcls_live = "VIXCLS" in fr and not fr_meta.get("VIXCLS", {}).get("carried_forward")
+    if vix_src.startswith("Cboe VIX_History CLOSE") and not vixcls_live:
+        vix_src = "Cboe VIX_History CLOSE (FRED/ALFRED VIXCLS unavailable)"
+    cache_out["VIX"] = series_to_cache(vix)
+
+    def need_series(key_live, series, label, prev_comp_key):
+        if series is not None:
+            return series
+        if prev:
+            for c in prev.get("components") or []:
+                if c.get("key") == prev_comp_key and c.get("level") is not None and (c.get("obs_date") or c.get("raw_last_date")):
+                    dt_obs = pd.Timestamp(c.get("raw_last_date") or c.get("obs_date"))
+                    log(f"  {label}: carrying forward last committed value {c['level']} on {dstr(dt_obs)}")
+                    return pd.Series([float(c["level"])], index=pd.DatetimeIndex([dt_obs]))
+        return None
+
+    move = yh.get("^MOVE")
+    dxy = yh.get("DX-Y.NYB")
+    hy = fr.get("BAMLH0A0HYM2")
+    ig = fr.get("BAMLC0A0CM")
+    move = need_series("^MOVE", move, "MOVE", "MOVE")
+    dxy = need_series("DX-Y.NYB", dxy, "DXY", "DXY")
+    hy = need_series("HY", hy, "HY", "HY")
+    ig = need_series("IG", ig, "IG", "IG")
+
+    missing_inputs = [name for name, s in [("MOVE", move), ("DXY", dxy), ("HY", hy), ("IG", ig)] if s is None]
+    if missing_inputs:
+        if prev and prev.get("score") is not None:
+            log(f"  missing {missing_inputs} with no committed values; republishing last committed payload as stale")
+            return carry_previous_payload(prev, now_utc, now_zh, [f"missing inputs: {missing_inputs}"])
+        raise BuildError("core build cannot produce anything: missing " + ", ".join(missing_inputs))
 
     inputs = [
-        ("VIX", "VIX", vix, vix_src, "index"),
-        ("MOVE", "MOVE", yh["^MOVE"], "Yahoo Finance ^MOVE", "index"),
-        ("DXY", "US dollar index (DXY)", yh["DX-Y.NYB"], "Yahoo Finance DX-Y.NYB", "index"),
-        ("HY", "US HY OAS", fr["BAMLH0A0HYM2"], "FRED BAMLH0A0HYM2 (ICE BofA US High Yield OAS)", "%"),
-        ("IG", "US IG OAS", fr["BAMLC0A0CM"], "FRED BAMLC0A0CM (ICE BofA US Corporate IG OAS)", "%"),
+        ("VIX", "VIX", vix, vix_src, "index", vix_meta),
+        ("MOVE", "MOVE", move, yh_meta.get("^MOVE", {}).get("source") or "Yahoo Finance ^MOVE", "index",
+         yh_meta.get("^MOVE") or {"stale": True, "carried_forward": True, "fresh": False}),
+        ("DXY", "US dollar index (DXY)", dxy, yh_meta.get("DX-Y.NYB", {}).get("source") or "Yahoo Finance DX-Y.NYB", "index",
+         yh_meta.get("DX-Y.NYB") or {"stale": True, "carried_forward": True, "fresh": False}),
+        ("HY", "US HY OAS", hy, (fr_meta.get("BAMLH0A0HYM2") or {}).get("source") or "FRED BAMLH0A0HYM2 (ICE BofA US High Yield OAS)", "%",
+         fr_meta.get("BAMLH0A0HYM2") or {"stale": True, "carried_forward": True, "fresh": False}),
+        ("IG", "US IG OAS", ig, (fr_meta.get("BAMLC0A0CM") or {}).get("source") or "FRED BAMLC0A0CM (ICE BofA US Corporate IG OAS)", "%",
+         fr_meta.get("BAMLC0A0CM") or {"stale": True, "carried_forward": True, "fresh": False}),
     ]
+    # Keep the published HY/IG source labels when the live FRED series was used.
+    if fr_meta.get("BAMLH0A0HYM2", {}).get("fresh"):
+        inputs[3] = ("HY", "US HY OAS", hy, "FRED BAMLH0A0HYM2 (ICE BofA US High Yield OAS)", "%", fr_meta["BAMLH0A0HYM2"])
+    elif fr_meta.get("BAMLH0A0HYM2", {}).get("carried_forward"):
+        inputs[3] = ("HY", "US HY OAS", hy, "last committed FRED BAMLH0A0HYM2 (ICE BofA US High Yield OAS)", "%", fr_meta["BAMLH0A0HYM2"])
+    if fr_meta.get("BAMLC0A0CM", {}).get("fresh"):
+        inputs[4] = ("IG", "US IG OAS", ig, "FRED BAMLC0A0CM (ICE BofA US Corporate IG OAS)", "%", fr_meta["BAMLC0A0CM"])
+    elif fr_meta.get("BAMLC0A0CM", {}).get("carried_forward"):
+        inputs[4] = ("IG", "US IG OAS", ig, "last committed FRED BAMLC0A0CM (ICE BofA US Corporate IG OAS)", "%", fr_meta["BAMLC0A0CM"])
+    if yh_meta.get("^MOVE", {}).get("fresh"):
+        inputs[1] = ("MOVE", "MOVE", move, "Yahoo Finance ^MOVE", "index", yh_meta["^MOVE"])
+    if yh_meta.get("DX-Y.NYB", {}).get("fresh"):
+        inputs[2] = ("DXY", "US dollar index (DXY)", dxy, "Yahoo Finance DX-Y.NYB", "index", yh_meta["DX-Y.NYB"])
 
-    stale = []
-    for key, label, s, src, unit in inputs:
+    stale_notes = []
+    input_flags = {}
+    for key, label, s, src, unit, meta in inputs:
         age = bdays_between(s.index[-1], latest_day)
-        if age > MAX_STALE_BDAYS:
-            stale.append(f"{label} ({src}) last {dstr(s.index[-1])}, {age} business days before {dstr(latest_day)}")
-    if stale:
-        raise BuildError("stale required input(s): " + "; ".join(stale))
+        carried = bool(meta.get("carried_forward"))
+        too_old = age > MAX_STALE_BDAYS
+        stale_flag = carried or too_old
+        input_flags[key] = {"stale": stale_flag, "carried_forward": carried, "age_bdays": age, "too_old": too_old}
+        if stale_flag:
+            stale_notes.append(f"{label} ({src}) last {dstr(s.index[-1])}, {age} business days before {dstr(latest_day)}"
+                               + (" (carried forward)" if carried else ""))
+            log(f"  stale input: {stale_notes[-1]}")
 
     A, SRC, Z, M = {}, {}, {}, {}
-    for key, label, s, src, unit in inputs:
+    for key, label, s, src, unit, meta in inputs:
         A[key], SRC[key] = align(s, cal)
+        # Do not present a carried-forward last print as a filled value on a newer calendar day
+        # beyond the existing 3-day alignment rule; align() already limits ffill.
         z, m, sd = roll_z(A[key])
         Z[key] = -z
         M[key] = m
-    X = pd.DataFrame(A)
     ZZ = pd.DataFrame(Z)
     raw = ZZ.mean(axis=1, skipna=False)
     fci = raw.ewm(span=4, adjust=False).mean()
     fci[raw.isna()] = np.nan
 
-    if pd.isna(fci.iloc[-1]):
-        missing = [k for k in ZZ.columns if pd.isna(ZZ[k].iloc[-1])]
-        raise BuildError(f"latest calendar day {dstr(latest_day)} lacks all 5 inputs (missing/unfilled: {missing})")
-
     valid = fci.dropna()
+    if valid.empty:
+        if prev and prev.get("score") is not None:
+            log("  FCI could not be recomputed; republishing last committed payload as stale")
+            return carry_previous_payload(prev, now_utc, now_zh, stale_notes or ["FCI history empty after alignment"])
+        raise BuildError("core build cannot produce anything: no dates with all 5 inputs")
+
     t = valid.index[-1]
-    score = float(valid.iloc[-1])
+    if t != latest_day:
+        log(f"  latest SPY day {dstr(latest_day)} lacks a complete 5-input print; using last complete day {dstr(t)}")
+        stale_notes.append(f"as-of held at last complete day {dstr(t)} because {dstr(latest_day)} lacked all 5 inputs")
+
+    score = float(valid.loc[t])
     reg = regime(score)
 
     def chg(k):
         return r(valid.iloc[-1] - valid.iloc[-1 - k], 3) if len(valid) > k else None
 
     comps = []
-    for key, label, s, src, unit in inputs:
+    source_meta = {}
+    for key, label, s, src, unit, meta in inputs:
         raw_s = s.dropna()
-        obs_date = SRC[key].loc[t]
+        obs_date = SRC[key].loc[t] if t in SRC[key].index else raw_s.index[-1]
+        flags = input_flags[key]
+        # If the observation used on day t is older than t, it is filled by the 3-day rule.
+        filled = bool(pd.Timestamp(obs_date) != t) if not pd.isna(obs_date) else None
+        # Carried-forward values keep their original observation date and are never labelled fresh.
+        level_date = raw_s.index[-1] if flags["carried_forward"] else obs_date
+        level = float(raw_s.iloc[-1]) if flags["carried_forward"] else (None if pd.isna(A[key].loc[t]) else float(A[key].loc[t]))
+        if flags["carried_forward"]:
+            filled = False
         comps.append({
             "key": key, "label": label, "source": src, "unit": unit,
-            "level": r(A[key].loc[t], 3),
-            "obs_date": dstr(obs_date),
-            "filled": bool(pd.Timestamp(obs_date) != t) if not pd.isna(obs_date) else None,
+            "level": r(level, 3),
+            "obs_date": dstr(level_date if flags["carried_forward"] else obs_date),
+            "filled": filled,
             "raw_last_date": dstr(raw_s.index[-1]),
             "chg_1obs": r(last_obs_change(raw_s, 1), 3),
             "chg_5obs": r(last_obs_change(raw_s, 5), 3),
-            "mean_252": r(M[key].loc[t], 3),
-            "z_inverted": r(ZZ[key].loc[t], 3),
+            "mean_252": r(M[key].loc[t], 3) if t in M[key].index else None,
+            "z_inverted": r(ZZ[key].loc[t], 3) if t in ZZ[key].index else None,
+            "stale": bool(flags["stale"]),
+            "carried_forward": bool(flags["carried_forward"]),
+            "fresh": (not flags["stale"]) and (not filled),
         })
+        source_meta[key] = {
+            "source": src,
+            "url": None if flags["carried_forward"] else (vix_url if key == "VIX" else meta.get("url")),
+            "obs_date": dstr(raw_s.index[-1]),
+            "stale": bool(flags["stale"]),
+            "carried_forward": bool(flags["carried_forward"]),
+            "fresh": (not flags["stale"]) and (not bool(filled) or flags["carried_forward"]),
+            "fetch_error": meta.get("error"),
+        }
 
-    # interpretation
-    obs_dates = sorted({c["obs_date"] for c in comps})
     interp = {
         "Supportive": "Conditions are loose versus the past year: volatility and credit spreads are low relative to their 252-day averages.",
         "Neutral": "Conditions are close to their one-year average: no clear easing or tightening signal.",
@@ -314,13 +605,35 @@ def build(root: Path) -> dict:
         "Stressed": "Conditions are stressed versus the past year. Volatility in this state was very high, and it was often followed by sharp rebounds.",
     }[reg]
 
-    chart = valid.index[valid.index >= valid.index[-1] - pd.Timedelta(days=int(CHART_DAYS * 1.5))]
     chart = valid.index[-CHART_DAYS:] if len(valid) > CHART_DAYS else valid.index
     spy = yh["SPY"].reindex(chart)
     regimes = pd.Series([regime(v) for v in valid.values], index=valid.index)
-    # regime history counts over the chart window
     counts = regimes.reindex(chart).value_counts().to_dict()
 
+    plumbing_rows = None
+    plumbing_stale = False
+    needed_plumb = ["WALCL", "WTREGEN", "RRPONTSYD", "WRESBAL", "SOFR", "IORB", "DFII10"]
+    if all(sid in fr for sid in needed_plumb):
+        try:
+            plumbing_rows = plumbing(fr)
+            plumbing_stale = any(fr_meta[sid].get("carried_forward") or fr_meta[sid].get("stale") for sid in needed_plumb)
+        except Exception as e:
+            log(f"  plumbing rebuild failed ({e})")
+            plumbing_rows = None
+    if plumbing_rows is None:
+        if prev and prev.get("plumbing"):
+            plumbing_rows = json.loads(json.dumps(prev["plumbing"]))
+            plumbing_stale = True
+            log("  plumbing: carrying forward last committed diagnostic rows")
+        else:
+            plumbing_rows = []
+            plumbing_stale = True
+    if plumbing_stale:
+        for q in plumbing_rows:
+            q["stale"] = True
+            q["carried_forward"] = True
+
+    any_stale = any(c["stale"] for c in comps) or plumbing_stale or bool(yh_meta.get("SPY", {}).get("carried_forward")) or (t != latest_day)
     payload = {
         "title": "Financial Conditions",
         "internal_use_only": True,
@@ -339,7 +652,7 @@ def build(root: Path) -> dict:
         "interpretation": interp,
         "thresholds": {"Supportive": ">= +0.50", "Neutral": "[-0.50, +0.50)", "Tight": "[-1.50, -0.50)", "Stressed": "< -1.50"},
         "components": comps,
-        "plumbing": plumbing(fr),
+        "plumbing": plumbing_rows,
         "history_start": dstr(valid.index[0]),
         "chart": {
             "dates": [dstr(d) for d in chart],
@@ -348,12 +661,26 @@ def build(root: Path) -> dict:
             "regime": list(regimes.reindex(chart).values),
         },
         "chart_regime_counts": {k: int(v) for k, v in counts.items()},
+        "stale": any_stale,
+        "stale_inputs": [c["key"] for c in comps if c["stale"]],
+        "stale_reason": "; ".join(stale_notes) if stale_notes else None,
         "method": {
             "window": WINDOW, "ema_span": 4, "max_ffill_bdays": MAX_FFILL_BDAYS,
             "inputs": [c["source"] for c in comps],
             "improving_flag": "excluded",
             "plumbing_role": "separate diagnostic, not a trading gate",
         },
+        "meta": {
+            "any_stale": any_stale,
+            "sources": source_meta,
+            "fred": {sid: fr_meta[sid] for sid in FRED_IDS},
+            "yahoo": yh_meta,
+            "cboe_vix": {"url": CBOE_VIX, "ok": vix_cboe is not None and vix_cboe_err is None, "error": vix_cboe_err,
+                         "last": dstr(vix_cboe.index[-1]) if vix_cboe is not None else None},
+            "timeouts": {"connect_s": CONNECT_TIMEOUT, "read_s": READ_TIMEOUT, "fred_read_s": FRED_READ_TIMEOUT,
+                         "tries": HTTP_TRIES, "fred_tries": FRED_TRIES},
+        },
+        "series_cache": cache_out,
     }
     return payload
 
@@ -397,17 +724,18 @@ def render(p: dict) -> str:
                f'<div class="zfill" style="left:{left:.1f}%;width:{w:.1f}%;background:{col}"></div></div>')
         dec = 2 if c["key"] != "IG" else 2
         filled = ' <span class="fill">filled</span>' if c["filled"] else ""
+        stale = ' <span class="stale">stale</span>' if c.get("stale") or c.get("carried_forward") else ""
         comp_rows.append(
             f'<tr><td class="l"><b>{e(c["label"])}</b></td>'
             f'<td>{f(c["level"], dec)}</td><td>{f(c["chg_1obs"], dec, True)}</td><td>{f(c["chg_5obs"], dec, True)}</td>'
             f'<td>{f(c["mean_252"], dec)}</td><td class="z">{f(z, 2, True)}</td><td class="zb">{bar}</td>'
-            f'<td class="l src">{e(c["source"])}</td><td>{e(c["obs_date"])}{filled}</td></tr>')
+            f'<td class="l src">{e(c["source"])}</td><td>{e(c["obs_date"])}{filled}{stale}</td></tr>')
         comp_cards.append(
             f'<div class="mcard"><div class="mhead"><b>{e(c["label"])}</b><span class="z">inverted z {f(z, 2, True)}</span></div>'
             f'{bar}'
             f'<dl><dt>Latest</dt><dd>{f(c["level"], 2)}</dd><dt>1 obs chg</dt><dd>{f(c["chg_1obs"], 2, True)}</dd>'
             f'<dt>5 obs chg</dt><dd>{f(c["chg_5obs"], 2, True)}</dd><dt>252d mean</dt><dd>{f(c["mean_252"], 2)}</dd>'
-            f'<dt>Observation date</dt><dd>{e(c["obs_date"])}{filled}</dd></dl>'
+            f'<dt>Observation date</dt><dd>{e(c["obs_date"])}{filled}{stale}</dd></dl>'
             f'<div class="msrc">{e(c["source"])}</div></div>')
 
     pl_rows = []
@@ -422,20 +750,30 @@ def render(p: dict) -> str:
             ctxt = f'21-obs change {f(ch.get("21 obs"), 0, True)} bp'
         unit = q["unit"]
         val = f(q["value"], 2 if unit == "%" else 1)
+        pstale = ' <span class="stale">stale</span>' if q.get("stale") or q.get("carried_forward") else ""
         pl_rows.append(f'<tr><td class="l"><b>{e(q["name"])}</b></td><td>{val} {e(unit)}</td><td class="l">{ctxt}</td>'
-                       f'<td class="l src">{e(", ".join(q["series"]))}</td><td>{e(q["date"])}</td><td class="l note">{e(q["note"])}</td></tr>')
+                       f'<td class="l src">{e(", ".join(q["series"]))}</td><td>{e(q["date"])}{pstale}</td><td class="l note">{e(q["note"])}</td></tr>')
         pl_cards.append(
             f'<div class="mcard"><div class="mhead"><b>{e(q["name"])}</b><span>{val} {e(unit)}</span></div>'
-            f'<dl><dt>Change</dt><dd>{ctxt}</dd><dt>Observation date</dt><dd>{e(q["date"])}</dd>'
+            f'<dl><dt>Change</dt><dd>{ctxt}</dd><dt>Observation date</dt><dd>{e(q["date"])}{pstale}</dd>'
             f'<dt>FRED series</dt><dd>{e(", ".join(q["series"]))}</dd></dl>'
             f'<div class="msrc">{e(q["note"])}</div></div>')
 
     data_json = json.dumps(p, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     obs_line = " · ".join(f'{e(c["label"])} {e(c["obs_date"])}' for c in p["components"])
     partial = ""
-    if p["dropped_partial_bars"]:
+    if p.get("dropped_partial_bars"):
         syms = ", ".join(sorted(p["dropped_partial_bars"]))
         partial = f" Intraday bars for the current US session ({e(syms)}) are excluded until the US close."
+    stale_banner = ""
+    if p.get("stale") or p.get("stale_inputs"):
+        bits = []
+        for c in p.get("components") or []:
+            if c.get("stale") or c.get("carried_forward"):
+                bits.append(f'{c["label"]} last observation {c.get("obs_date") or "n/a"} ({c.get("source")})')
+        detail = "; ".join(bits) if bits else (p.get("stale_reason") or "one or more inputs were carried forward")
+        stale_banner = (f'<div class="staleban"><b>Stale data.</b> One or more inputs are not fresh. '
+                        f'Carried-forward values keep their original observation dates and are not presented as new prints. {e(detail)}</div>')
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -486,6 +824,8 @@ td.z{{font-weight:700}}
 .zmid{{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#94a3b8}}
 .zfill{{position:absolute;top:2px;bottom:2px;border-radius:4px}}
 .fill{{font-size:10px;color:#b45309;border:1px solid #fcd34d;border-radius:4px;padding:0 3px}}
+.stale{{font-size:10px;color:#9f1239;border:1px solid #fda4af;border-radius:4px;padding:0 3px;font-weight:700}}
+.staleban{{background:#fff1f2;border:1px solid #fda4af;color:#9f1239;border-radius:10px;padding:8px 12px;font-size:13px;margin:6px 0 12px}}
 .sep{{border:1px dashed #94a3b8;background:#f8fafc}}
 details.card summary{{cursor:pointer;font-weight:700;font-size:17px}}
 details.card ul{{padding-left:20px;margin:8px 0}}
@@ -512,6 +852,7 @@ details.card li{{margin:5px 0}}
 <main>
   <div class="titlerow"><h1>Financial Conditions</h1><span class="badge">Internal use only</span></div>
   <div class="internal"><b>Internal use only.</b> This page shows the exact 5-input construction with Yahoo Finance (^MOVE, DX-Y.NYB) and ICE BofA credit spreads via FRED. Not for redistribution.</div>
+  {stale_banner}
   <p class="sub">Five market inputs (VIX, MOVE, US dollar index, US high-yield and investment-grade credit spreads), each scored against its own past year and combined with equal weights. Higher = looser, more supportive conditions; lower = tighter, more stressed conditions. Latest completed US trading day: <b>{e(p["as_of"])}</b>. Built {e(p["built_at_zurich"])} Zurich time.</p>
 
   <section class="kpis" aria-label="Headline readings">
@@ -562,7 +903,7 @@ details.card li{{margin:5px 0}}
       <li><b>Plumbing kept separate.</b> Fed/repo plumbing gates did not improve equity or bond timing out of sample (they barely moved Sharpe, left max drawdown unchanged and did not fire in March 2020), so plumbing is shown only as a diagnostic.</li>
       <li><b>What the backtest covered.</b> The 2018–2026 out-of-sample test used the same formula with credit proxies (Baa spread and a duration-hedged HYG stress measure) because ICE OAS history is not available before late 2023. In that test the overlay raised SPY Sharpe from 0.64 (buy and hold) to 0.75 and cut max drawdown from −33.7% to −21.9%, but the 90% bootstrap interval for the Sharpe edge included zero. The exact OAS version shown here has not been backtested separately.</li>
       <li><b>Use.</b> Treat the regime as a risk and drawdown gauge, not as a return forecast or a standalone trading signal. Data are latest vintage and can be revised.</li>
-      <li><b>Sources (internal use only).</b> Federal Reserve Bank of St. Louis FRED; ICE BofA indices via FRED; Yahoo Finance. Built {e(p["built_at_zurich"])} Zurich time.{partial}</li>
+      <li><b>Sources (internal use only).</b> Federal Reserve Bank of St. Louis FRED; ICE BofA indices via FRED; Yahoo Finance; Cboe VIX daily history as a VIX fallback. Built {e(p["built_at_zurich"])} Zurich time.{partial}</li>
     </ul>
   </details>
   <p class="foot">Internal use only · Financial Conditions · data file: <a href="data/fci.json">fci/data/fci.json</a></p>
@@ -683,9 +1024,16 @@ def main() -> int:
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "data" / "fci.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "index.html").write_text(page, encoding="utf-8")
-    log(f"FCI {payload['score']:+.3f} {payload['regime']} as of {payload['as_of']}")
+    stale_note = " STALE" if payload.get("stale") else ""
+    log(f"FCI {payload['score']:+.3f} {payload['regime']} as of {payload['as_of']}{stale_note}")
     for c in payload["components"]:
-        log(f"  {c['label']}: {c['level']} z {c['z_inverted']} obs {c['obs_date']}")
+        flags = []
+        if c.get("stale"):
+            flags.append("stale")
+        if c.get("carried_forward"):
+            flags.append("carried_forward")
+        extra = f" [{', '.join(flags)}]" if flags else ""
+        log(f"  {c['label']}: {c['level']} z {c['z_inverted']} obs {c['obs_date']} src={c['source']}{extra}")
     for q in payload["plumbing"]:
         log(f"  {q['name']}: {q['value']} {q['unit']} {q['date']} {q['changes']}")
     log(f"wrote {out / 'index.html'} and {out / 'data' / 'fci.json'}")
