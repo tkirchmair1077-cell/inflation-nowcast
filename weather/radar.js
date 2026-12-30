@@ -281,7 +281,7 @@
         var attr = $("radarAttr");
         if(attr){
           attr.innerHTML = "Modell ICON seamless (ICON-D2, danach ICON-EU) · " + runLabel(grid.run) +
-            " · 2-h-Schritte bis +48 h · Gitter 0,25°. " +
+            " · 2-h-Schritte bis +48 h · Gitter 0,25° (403 Punkte). " +
             '<a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>, ICON von DWD, ' +
             '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. ' +
             'Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.';
