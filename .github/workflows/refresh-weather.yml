@@ -10,6 +10,11 @@ on:
     - cron: "5 23 * * *"           # 00:05 Europe/Zurich (CET) / 01:05 CEST, shortly after midnight
     - cron: "35 3 * * *"           # 04:35 Europe/Zurich (CET) / 05:35 CEST, before 06:00
   workflow_dispatch:
+    inputs:
+      force_map:
+        description: "Also refresh the forecast map grids. Default false: forecast only."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,7 +39,10 @@ jobs:
       - name: Refresh forecast map grid
         id: map
         continue-on-error: true
-        if: success() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '20 2,8,14,20 * * *')
+        if: success() && ((github.event_name == 'schedule' && github.event.schedule == '20 2,8,14,20 * * *') || (github.event_name == 'workflow_dispatch' && inputs.force_map))
+        env:
+          WEATHER_MAP_SCHEDULE: ${{ github.event.schedule }}
+          WEATHER_MAP_EVENT: ${{ github.event_name }}
         run: python3 weather/scripts/refresh_forecast_map.py
       - name: Commit data if changed
         if: always() && steps.forecast.outcome == 'success'

@@ -1,4 +1,4 @@
-/* Lazy 48 h forecast map. Draws the ICON-D2 grid from data/forecast_map.json on a Leaflet basemap. */
+/* Lazy 48 h forecast map. Draws Alps or Europe ICON grids on a Leaflet basemap. */
 (function(){
   "use strict";
 
@@ -8,9 +8,10 @@
   var LEAFLET_JS_SRI = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
   var PLAY_MS = 700;
   var VIEWS = {
-    alps: { lat: 47.05, lon: 9.4, zoom: 6 },
-    zurich: { lat: 47.376, lon: 8.541, zoom: 8 },
-    lech: { lat: 47.208, lon: 10.142, zoom: 8 }
+    alps: { lat: 47.05, lon: 9.4, zoom: 6, domain: "alps", label: "Alpen" },
+    europe: { lat: 53, lon: 14.5, zoom: 4, domain: "europe", label: "Europa" },
+    zurich: { lat: 47.376, lon: 8.541, zoom: 8, domain: "alps", label: "Zürich" },
+    lech: { lat: 47.208, lon: 10.142, zoom: 8, domain: "alps", label: "Lech" }
   };
 
   var state = {
@@ -19,6 +20,9 @@
     map: null,
     overlay: null,
     grid: null,
+    grids: { alps: null, europe: null },
+    domain: "alps",
+    view: "alps",
     index: 0,
     playing: false,
     timer: null,
@@ -83,6 +87,31 @@
     });
   }
 
+  function cleanGrid(grid){
+    if(!grid || !Array.isArray(grid.times) || !grid.times.length || !Array.isArray(grid.cloud)) throw new Error("empty");
+    var keep = [];
+    grid.times.forEach(function(t, i){
+      var c = grid.cloud[i] || [];
+      var p = (grid.precip_tenth_mm && grid.precip_tenth_mm[i]) || [];
+      var ok = c.length && p.length && c.every(function(v){ return v !== null && v !== undefined; }) && p.every(function(v){ return v !== null && v !== undefined; });
+      if(ok) keep.push(i);
+    });
+    if(!keep.length) throw new Error("empty");
+    grid.times = keep.map(function(i){ return grid.times[i]; });
+    grid.cloud = keep.map(function(i){ return grid.cloud[i]; });
+    grid.precip_tenth_mm = keep.map(function(i){ return grid.precip_tenth_mm[i]; });
+    if(grid.models) grid.models = keep.map(function(i){ return grid.models[i]; });
+    if(grid.precip_hours) grid.precip_hours = keep.map(function(i){ return grid.precip_hours[i]; });
+    return grid;
+  }
+
+  function fetchGrid(path){
+    return fetch(path + "?v=" + Date.now(), { cache: "no-store" }).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(cleanGrid);
+  }
+
   function sample(field, lat, lon){
     var g = state.grid;
     var fy = (lat - g.lat0) / g.dlat;
@@ -110,9 +139,9 @@
 
   function drawFrame(i){
     var g = state.grid;
-    var scale = 6;
-    var w = (g.nlon - 1) * scale;
-    var h = (g.nlat - 1) * scale;
+    var scale = state.domain === "europe" ? 10 : 6;
+    var w = Math.max(2, (g.nlon - 1) * scale);
+    var h = Math.max(2, (g.nlat - 1) * scale);
     var canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
@@ -128,9 +157,10 @@
         var r = 0, gc = 0, b = 0, a = 0;
         if(state.showCloud){
           var cc = sample(cloud, lat, lon);
-          if(cc !== null && cc > 4){
-            var ca = Math.min(0.62, 0.12 + cc / 100 * 0.5);
-            r = 72; gc = 84; b = 102; a = ca;
+          if(cc !== null && cc > 12){
+            // Bright cloud veil: light cover stays clear, dense cover is visible, map is not darkened.
+            var ca = Math.min(0.74, (cc - 12) / 88 * 0.74);
+            r = 255; gc = 255; b = 255; a = ca;
           }
         }
         if(state.showRain){
@@ -154,21 +184,70 @@
     return canvas.toDataURL("image/png");
   }
 
+  function gridCaption(g){
+    if(!g) return "";
+    var step = g.dlat;
+    var stepLabel = (Math.abs(step - Math.round(step)) < 1e-9) ? String(Math.round(step)) : String(step).replace(".", ",");
+    var model = g.model || "";
+    if(g.model_id === "icon_seamless") model = "ICON seamless (ICON-D2, danach ICON-EU)";
+    else if(g.model_id === "icon_eu") model = "ICON-EU";
+    return "Modell " + model + " · " + runLabel(g.run) +
+      " · 2-h-Schritte bis +48 h · Gitter " + stepLabel + "° (" + g.locations + " Punkte)";
+  }
+
+  function updateAttr(){
+    var attr = $("radarAttr");
+    if(!attr) return;
+    attr.innerHTML = gridCaption(state.grid) + ". " +
+      '<a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>, ICON von DWD, ' +
+      '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. ' +
+      'Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.';
+  }
+
   function setView(name){
     var v = VIEWS[name] || VIEWS.alps;
-    if(state.map) state.map.setView([v.lat, v.lon], v.zoom);
+    var next = state.grids[v.domain];
+    if(!next){
+      if(v.domain === "europe") showFallback("Europa-Vorschau derzeit nicht verfügbar.");
+      return;
+    }
+    var fall = $("radarFall");
+    if(fall && v.domain === "europe") fall.hidden = true;
+    if(state.domain !== v.domain){
+      stopPlay();
+      state.domain = v.domain;
+      state.grid = next;
+      state.index = Math.min(state.index, state.grid.times.length - 1);
+      if(state.overlay && state.map){
+        state.map.removeLayer(state.overlay);
+        state.overlay = null;
+      }
+      updateAttr();
+    }
+    state.view = name in VIEWS ? name : "alps";
+    if(state.map){
+      if(state.view === "europe"){
+        state.map.invalidateSize();
+        state.map.fitBounds([[state.grid.south, state.grid.west], [state.grid.north, state.grid.east]], { padding: [8, 8] });
+      }else{
+        state.map.setView([v.lat, v.lon], v.zoom);
+      }
+    }
     document.querySelectorAll("#radar .radarViews button").forEach(function(btn){
-      var on = btn.getAttribute("data-view") === name;
+      var on = btn.getAttribute("data-view") === state.view;
       btn.classList.toggle("on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     var sub = $("radarSub");
-    if(sub) sub.textContent = "nächste 48 Stunden · " + (name === "zurich" ? "Zürich" : name === "lech" ? "Lech" : "Alpen");
+    if(sub) sub.textContent = "nächste 48 Stunden · " + v.label;
+    var mapEl = $("radarMap");
+    if(mapEl) mapEl.setAttribute("aria-label", "Vorschaukarte " + v.label);
+    if(state.grid) showFrame(state.index);
   }
 
   function showFrame(i){
     var g = state.grid;
-    if(!g || !g.times.length) return;
+    if(!g || !g.times.length || !state.map) return;
     state.index = Math.max(0, Math.min(i, g.times.length - 1));
     var url = drawFrame(state.index);
     var bounds = [[g.south, g.west], [g.north, g.east]];
@@ -176,6 +255,7 @@
       state.overlay = window.L.imageOverlay(url, bounds, { opacity: 1, interactive: false }).addTo(state.map);
     }else{
       state.overlay.setUrl(url);
+      state.overlay.setBounds(bounds);
     }
     var slider = $("radarSlider");
     if(slider){
@@ -234,7 +314,7 @@
 
   function ensureMap(){
     if(state.map) return;
-    state.map = window.L.map("radarMap", { zoomControl: true, attributionControl: true, minZoom: 5, maxZoom: 10 });
+    state.map = window.L.map("radarMap", { zoomControl: true, attributionControl: true, minZoom: 2, maxZoom: 10 });
     window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 10,
       attribution: "&copy; OpenStreetMap"
@@ -253,41 +333,26 @@
       .then(loadCss)
       .then(loadScript)
       .then(function(){
-        return fetch("data/forecast_map.json?v=" + Date.now(), { cache: "no-store" }).then(function(r){
-          if(!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        });
+        return fetchGrid("data/forecast_map.json");
       })
       .then(function(grid){
-        if(!grid || !Array.isArray(grid.times) || !grid.times.length || !Array.isArray(grid.cloud)) throw new Error("empty");
-        var keep = [];
-        grid.times.forEach(function(t, i){
-          var c = grid.cloud[i] || [];
-          var p = (grid.precip_tenth_mm && grid.precip_tenth_mm[i]) || [];
-          var ok = c.length && p.length && c.every(function(v){ return v !== null && v !== undefined; }) && p.every(function(v){ return v !== null && v !== undefined; });
-          if(ok) keep.push(i);
-        });
-        if(!keep.length) throw new Error("empty");
-        grid.times = keep.map(function(i){ return grid.times[i]; });
-        grid.cloud = keep.map(function(i){ return grid.cloud[i]; });
-        grid.precip_tenth_mm = keep.map(function(i){ return grid.precip_tenth_mm[i]; });
-        if(grid.models) grid.models = keep.map(function(i){ return grid.models[i]; });
-        if(grid.precip_hours) grid.precip_hours = keep.map(function(i){ return grid.precip_hours[i]; });
+        state.grids.alps = grid;
         state.grid = grid;
+        state.domain = "alps";
+        return fetchGrid("data/forecast_map_europe.json").then(function(eu){
+          state.grids.europe = eu;
+        }).catch(function(){
+          state.grids.europe = null;
+        });
+      })
+      .then(function(){
         ensureMap();
         var ui = $("radarUi");
         if(ui) ui.hidden = false;
         var idle = $("radarIdle");
         if(idle) idle.hidden = true;
         if(loadBtn) loadBtn.hidden = true;
-        var attr = $("radarAttr");
-        if(attr){
-          attr.innerHTML = "Modell ICON seamless (ICON-D2, danach ICON-EU) · " + runLabel(grid.run) +
-            " · 2-h-Schritte bis +48 h · Gitter 0,25° (403 Punkte). " +
-            '<a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>, ICON von DWD, ' +
-            '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. ' +
-            'Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.';
-        }
+        updateAttr();
         bindUi();
         showFrame(0);
         setTimeout(function(){ if(state.map) state.map.invalidateSize(); }, 60);
@@ -328,7 +393,11 @@
       cloud: state.showCloud,
       time: state.grid && state.grid.times[state.index] ? state.grid.times[state.index] : null,
       model: state.grid ? state.grid.model : null,
-      run: state.grid ? state.grid.run : null
+      run: state.grid ? state.grid.run : null,
+      view: state.view,
+      domain: state.domain,
+      locations: state.grid ? state.grid.locations : null,
+      step: state.grid ? state.grid.dlat : null
     };
   };
 })();
