@@ -53,7 +53,9 @@ section{padding:22px 0 6px;scroll-margin-top:118px}
 .radarCard button{border:1px solid var(--line);background:#fff;color:var(--acc);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .radarCard button.on,.radarCard button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .radarCard button[disabled]{opacity:.55;cursor:default}
-#radarMap{height:280px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#d9e3ee}
+#radarMap{height:280px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#e8eef4}
+#radarMap .leaflet-tile-pane{filter:none}
+#radarMap .leaflet-overlay-pane{filter:none}
 @media(min-width:760px){#radarMap{height:420px}}
 .radarSlide{display:flex;align-items:center;gap:8px;margin:8px 0 4px}
 .radarSlide input{flex:1;min-width:0}
@@ -543,6 +545,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <button type="button" id="radarPlay" aria-pressed="false">Abspielen</button>
 <div class="radarViews" role="group" aria-label="Kartenausschnitt">
 <button type="button" data-view="alps" class="on" aria-pressed="true">Alpen</button>
+<button type="button" data-view="europe" aria-pressed="false">Europa</button>
 <button type="button" data-view="zurich" aria-pressed="false">Zürich</button>
 <button type="button" data-view="lech" aria-pressed="false">Lech</button>
 </div>
@@ -557,7 +560,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <span id="radarTime">–</span>
 </div>
 <div class="radarLegend" id="radarLegend">
-<span><i style="background:#485466"></i>Wolken, dunkler = dichter</span>
+<span><i style="background:#ffffff"></i>Wolken, heller = dichter</span>
 <span><i style="background:#9fd4ff"></i>Niederschlag unter 0,5 mm / 2 h</span>
 <span><i style="background:#2f7de1"></i>0,5–2 mm / 2 h</span>
 <span><i style="background:#7b2cbf"></i>über 2 mm / 2 h</span>
