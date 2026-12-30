@@ -1,15 +1,21 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-29T06:00:00+01:00",
+ "as_of": "2026-12-30T05:45:00+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "Overall tier remains Elevated (since 20 Nov); Critical is not confirmed, and the AM 29 Dec scan found no new verified Watch-or-higher signal. The open provisional Watch at OpenAI rests on a single-origin Financial Times report (28 Dec; U) of a Q4 2026 target miss and a pre-IPO 'crunch period', with the cited $13.5bn figure still contradictory across relays. Amazon's Q3 10-Q discloses a secured loan facility of up to about $80bn drawable from Q1 2027 to Q3 2028 with an unnamed lender (V); a short seller alleges Nvidia is the lender, which no filing or independent outlet confirms (U). Nvidia's receivables stood at $81.0bn at end-October per its 10-Q (V). The DTCC public swap tape shows Nvidia 5y CDS at 130.5bp on 28 Dec (one thin print, V), with no Oracle or CoreWeave prints after 24 Dec (latest 5y: CoreWeave 1,103.8bp on 22 Dec, Oracle 391.5bp on 4 Dec; V).",
-  "as_of": "2026-12-29T06:00:00+01:00"
+  "text": "Overall tier remains Elevated (since 20 Nov); Critical is not confirmed. The AM 30 Dec scan opened a new provisional Watch at Oracle, Broadcom and OpenAI: a single-origin report relayed by Reuters (29 Dec; U) says Broadcom is the lender behind Oracle's up-to-$15.7bn secured supplier loan for OpenAI's Jalapeño chips, with capacity leased back to OpenAI. The facilities themselves are verified: Oracle's 10-Q (15 Dec) shows an up-to-$15.7bn fixed 5.5% five-year supplier facility and Broadcom's 10-K (16 Dec) a $15.7bn secured term loan to an unnamed customer, neither naming the other; their matching terms make them likely the same facility, but a 15 Dec report named Nvidia as Oracle's lender instead, so the lender stays unconfirmed (V/U). The provisional OpenAI Watch from the 28 Dec Financial Times report of a Q4 target miss (U) stays open. On 29 Dec closes loop equities fell: Oracle -2.08%, Nebius -2.93%, CoreWeave -2.30%, Broadcom -1.52%, Nvidia -1.23% (V, (d)). The public DTCC tape still shows Nvidia 5y CDS at 130.5bp (28 Dec, thin), CoreWeave 1,103.8bp (22 Dec) and Oracle 391.5bp (4 Dec), with no newer 5y levels (V).",
+  "as_of": "2026-12-30T05:45:00+01:00"
  },
  "status": {
-  "current_user_alert": "PM 28 Dec: new provisional Watch at OpenAI. A single-origin Financial Times report (28 Dec; U) says OpenAI's Q4 2026 results missed internal targets and investors see a 'crunch period' ahead of a targeted H1 2027 IPO above $1tn; most elements extend early-December press reports, and the cited $13.5bn figure is contradictory across relays (cash burn vs operating loss including stock-based pay, quarter unnamed). Cross-node supplier equities fell intraday (Oracle -2.56%, Nebius -3.05%, Nvidia -1.15%, CoreWeave -0.39% after -4.6% premarket; V intraday). No fresh DTCC 5y CDS prints on 28 Dec (tape still ends 24 Dec; V). Overall tier remains Elevated (since 20 Nov); Critical not confirmed. Independent source check completed 28 Dec 16:29 CET.",
-  "current_user_alert_as_of": "2026-12-28T16:30:00+01:00",
+  "current_user_alert": "AM 30 Dec: new provisional Watch at Oracle / Broadcom / OpenAI. A single-origin paywalled report relayed by Reuters (29 Dec; U) names Broadcom as the lender behind Oracle's up-to-$15.7bn secured supplier facility, used to buy OpenAI's Broadcom co-designed Jalapeño chips and lease capacity back to OpenAI. Both facilities are verified in Oracle's 10-Q (15 Dec) and Broadcom's 10-K (16 Dec), which do not name each other (V). No credit confirmation: no fresh Oracle 5y CDS level on the public tape (V). Overall tier remains Elevated (since 20 Nov); Critical not confirmed. Independent source check requested, reply pending.",
+  "current_user_alert_as_of": "2026-12-30T05:45:00+01:00",
   "outstanding_watches": [
+   {
+    "date": "2026-12-30",
+    "tier": "Elevated reaffirmed (new provisional Watch at Oracle / Broadcom / OpenAI; Critical not confirmed)",
+    "headline": "Reported (U, single origin via Reuters): Broadcom is the lender of Oracle's up-to-$15.7bn secured supplier loan to buy OpenAI's Jalapeño chips, with lease-back to OpenAI. Facilities V in Oracle 10-Q and Broadcom 10-K (counterparties unnamed).",
+    "quality": "U/V"
+   },
    {
     "date": "2026-12-28",
     "tier": "Elevated reaffirmed (new provisional Watch at OpenAI; Critical not confirmed)",
@@ -223,6 +229,132 @@
   ]
  },
  "items": [
+  {
+   "id": "stevehou-sea-datacenter-glut-stranded-2026-12-30",
+   "tone": "neutral",
+   "event_time": "2026-12-30T04:50:00+01:00",
+   "as_of": "2026-12-30",
+   "node": "GPU rental / neoclouds (qualitative)",
+   "title": "Wed 30 Dec 04:50 Zurich: Steve Hou (Silicon Data research) quotes a report that Southeast Asian data centres are being sold at a discount after US chip-export licensing and Thai construction pauses. He argues this 'supply glut' does not touch US GPU rental rates, because US buyers and providers will not use the capacity for stigma and geopolitical reasons, making it effectively stranded. Post V; the quoted discount-sale report is unverified (U) and the 'no US impact' view is his analysis (U). Qualitative context only, not a Watch.",
+   "relationship": "Credit/collateral channel: regional data-centre distress (stranded assets, discounted sales) is a credit signal for those owners, but on this reading it is separate from US GPU rental pricing.",
+   "figures": [
+    {
+     "label": "Nature of the signal",
+     "value": "Vendor view that Southeast Asian capacity is stranded and does not affect US rental rates",
+     "unit": "",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "X post by @stevehou, 30 Dec 2026 04:50 Zurich",
+     "url": "https://x.com/stevehou/status/2138120497770705299"
+    }
+   ]
+  },
+  {
+   "id": "broadcom-oracle-openai-jalapeno-loan-2026-12-30",
+   "tone": "negative",
+   "event_time": "2026-12-30T03:52:00+01:00",
+   "as_of": "2026-12-30",
+   "node": "Oracle / Broadcom / OpenAI (supplier-to-intermediary vendor financing)",
+   "title": "A paywalled tech-press report relayed by Reuters via Investing.com (29 Dec, 21:52 ET; U, single origin, citing people familiar) says Broadcom is the lender behind Oracle's up-to-$15.7bn secured supplier loan, which finances Oracle's purchases of OpenAI's custom Jalapeño inference chips (co-designed by OpenAI and Broadcom); Oracle could own the chips and lease the capacity back to OpenAI, and total purchases could exceed the loan. Reuters could not verify the report; Oracle, Broadcom and OpenAI had not commented. The two facilities themselves are verified: Oracle's Q2 FY27 10-Q (15 Dec) discloses an up-to-$15.7bn supplier facility at a fixed 5.5%, five-year, secured by the financed equipment, supplier unnamed (V); Broadcom's FY26 10-K (16 Dec) discloses a $15.7bn secured delayed-draw term loan to finance a customer's AI equipment purchases, customer unnamed (V). Neither filing names the other, OpenAI or Jalapeño, and an EDGAR full-text search (1 Oct to 30 Dec) finds no Broadcom mention in Oracle filings and no Oracle mention in Broadcom filings (V). Both facilities match on amount, five-year tranches, a draw window ending 29 Mar 2029 and equipment liens (Oracle: nothing drawn at 30 Nov; Broadcom: nothing drawn at 1 Nov; V), which makes them likely the same facility (our reading, not proven). Contradiction: on 15 Dec Reuters relayed a separate press report naming Nvidia as the provider of Oracle's $15.7bn equipment financing (U). No second independent outlet and no company statement confirm either lender. If confirmed, the chip co-designer funds the intermediary that buys the chips and rents them to the chip's own sponsor: a three-node supplier-funded loop. On 29 Dec closes Oracle fell 2.08% and Broadcom 1.52% (V, Yahoo, before the report); DTCC public tape shows one Oracle swap print on 29 Dec with no 5y level, so there is no credit-market confirmation; Broadcom's last 5y tape level is 165.0bp (21 Dec) and neither name has a 30 Dec row (V).",
+   "relationship": "If Broadcom lends Oracle the money to buy chips Broadcom co-designs and supplies for OpenAI, Broadcom books chip revenue while holding a five-year loan secured on depreciating inference hardware, Oracle adds secured debt against an OpenAI lease, and OpenAI obtains capacity without upfront capex. Part of Broadcom's reported AI demand would then be supplier-funded (endogenous), and the credit risk returns to Broadcom if OpenAI's lease payments or chip resale values disappoint.",
+   "figures": [
+    {
+     "label": "Oracle supplier financing facility cap",
+     "value": "up to 15.7",
+     "unit": "USD bn (fixed 5.50%, 5-year tranches, draws to 29 Mar 2029, first-priority liens on financed equipment)",
+     "quality": "V"
+    },
+    {
+     "label": "Broadcom secured delayed-draw term loan to a customer",
+     "value": "15.7",
+     "unit": "USD bn (5-year tranches, draws 30 Oct 2026 to 29 Mar 2029, liens on AI racks; rate not disclosed)",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle share price, 29 Dec close",
+     "value": "115.26 (-2.08% d/d)",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Broadcom share price, 29 Dec close",
+     "value": "397.98 (-1.52% d/d)",
+     "unit": "USD",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips (relays a paywalled report)",
+     "url": "https://www.investing.com/news/stock-market-news/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports-5107061"
+    },
+    {
+     "title": "Oracle seeks to borrow up to $16 bln to buy OpenAI's chips",
+     "url": "https://finance.yahoo.com/technology/ai/articles/oracle-seeks-borrow-16-bln-033612825.html"
+    },
+    {
+     "title": "Oracle Form 10-Q, quarter ended 30 Nov 2026 (filed 15 Dec 2026)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm"
+    },
+    {
+     "title": "Broadcom 10-K for fiscal year ended 1 Nov 2026 (filed 16 Dec 2026)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
+    },
+    {
+     "title": "Oracle CDS tape",
+     "url": "https://irates.today/name/oracle.html"
+    }
+   ]
+  },
+  {
+   "id": "carmenli-compute-markets-financing-essay-2026-12-29",
+   "tone": "neutral",
+   "event_time": "2026-12-29T23:46:00+01:00",
+   "as_of": "2026-12-30",
+   "node": "GPU rental / compute markets (qualitative; also Token Demand)",
+   "title": "Tue 29 Dec 23:46 Zurich: Carmen Li (CEO, Silicon Data / Compute Exchange) argues in a year-end essay that compute markets will combine OTC deals with auctions, standardised contracts, spot, forward and secondary markets and derivatives. She says GPUs are fungible within categories (B200/B300 bare metal, benchmarked H100), that more liquidity can lower the cost of capital and widen institutional financing of compute, and that tokens could later become a standardisation layer. Post V; views are her analysis from a firm with a commercial interest (U). Qualitative context only, not a Watch.",
+   "relationship": "Financing channel: deeper, standardised compute markets would make GPU collateral easier to price and finance, which matters for GPU-backed debt at neoclouds; not new data.",
+   "figures": [
+    {
+     "label": "Nature of the signal",
+     "value": "Vendor view on compute-market structure and financing",
+     "unit": "",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "X post by @carmenli, 29 Dec 2026 23:46 Zurich",
+     "url": "https://x.com/carmenli/status/2138043936358674659"
+    }
+   ]
+  },
+  {
+   "id": "stevehou-year-end-oversupply-questioned-2026-12-29",
+   "tone": "neutral",
+   "event_time": "2026-12-29T14:24:00+01:00",
+   "as_of": "2026-12-30",
+   "node": "GPU rental / neoclouds (qualitative)",
+   "title": "Tue 29 Dec 14:24-15:04 Zurich: in an exchange with a seller who says many future GPU nodes on offer are making offtakers pause before signing, Steve Hou (Silicon Data research) questions whether there is real year-end oversupply. He says US rental prices have been rolling over since October but that pending future nodes cannot explain it, and agrees Southeast Asian supply looks largely stranded. Post V; the rental-price direction is Silicon Data's reading with no level given (U), and the claims about future nodes are unverified (U). Qualitative context only, not a Watch.",
+   "relationship": "Demand/utilisation channel: a softer US GPU rental trend and offtakers pausing would mean slower long-term compute contracting, which matters for neocloud revenue and financing.",
+   "figures": [
+    {
+     "label": "Nature of the signal",
+     "value": "Vendor view that US rental prices have softened since October, cause open",
+     "unit": "",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "X post by @stevehou, 29 Dec 2026 14:24 Zurich",
+     "url": "https://x.com/stevehou/status/2137910560130003253"
+    }
+   ]
+  },
   {
    "id": "amazon-80bn-vendor-financing-allegation-2026-12-29",
    "tone": "negative",
