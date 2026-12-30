@@ -184,7 +184,8 @@
     }
     var timeEl = $("radarTime");
     var model = (g.models && g.models[state.index]) ? g.models[state.index] : (g.model || "");
-    if(timeEl) timeEl.textContent = stamp(g.times[state.index]) + (model ? " · " + model : "");
+    var hours = (g.precip_hours && g.precip_hours[state.index]) ? g.precip_hours[state.index] : 2;
+    if(timeEl) timeEl.textContent = stamp(g.times[state.index]) + (model ? " · " + model : "") + (hours === 1 ? " · 1 h" : "");
   }
 
   function stopPlay(){
@@ -271,6 +272,7 @@
         grid.cloud = keep.map(function(i){ return grid.cloud[i]; });
         grid.precip_tenth_mm = keep.map(function(i){ return grid.precip_tenth_mm[i]; });
         if(grid.models) grid.models = keep.map(function(i){ return grid.models[i]; });
+        if(grid.precip_hours) grid.precip_hours = keep.map(function(i){ return grid.precip_hours[i]; });
         state.grid = grid;
         ensureMap();
         var ui = $("radarUi");
