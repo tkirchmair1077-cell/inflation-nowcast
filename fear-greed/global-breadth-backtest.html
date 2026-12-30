@@ -280,14 +280,16 @@ tr.fxrow th,tr.fxrow td{color:var(--text-2);font-style:italic}
 <script>
 function setTheme(t,persist){
   document.documentElement.setAttribute('data-theme',t);
-  document.getElementById('themeLbl').textContent=t==='dark'?'Light':'Dark';
+  var lbl=document.getElementById('themeLbl');
+  if(lbl) lbl.textContent=t==='dark'?'Light':'Dark';
   if(persist){try{localStorage.setItem('nowcast-theme',t)}catch(e){}}
 }
 (function(){
   var t='light';
   try{t=localStorage.getItem('nowcast-theme')||'light'}catch(e){}
   setTheme(t,false);
-  document.getElementById('themeBtn').addEventListener('click',function(){
+  var btn=document.getElementById('themeBtn');
+  if(btn) btn.addEventListener('click',function(){
     setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark',true);
   });
 })();
