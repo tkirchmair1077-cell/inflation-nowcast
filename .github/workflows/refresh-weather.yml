@@ -29,10 +29,15 @@ jobs:
       - name: Install dependencies
         run: pip install --quiet requests numpy
       - name: Refresh forecast JSON
+        id: forecast
         run: python3 weather/scripts/refresh_weather.py
       - name: Refresh forecast map grid
+        id: map
+        continue-on-error: true
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '20 2,8,14,20 * * *'
         run: python3 weather/scripts/refresh_forecast_map.py
       - name: Commit data if changed
+        if: always() && steps.forecast.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

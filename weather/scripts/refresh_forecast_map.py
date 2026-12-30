@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Fetch an ICON-D2 cloud and precipitation grid for the /weather/ forecast map.
+"""Fetch an ICON seamless cloud and precipitation grid for the /weather/ forecast map.
 
-Zero-token, no LLM. Called from the existing refresh-weather workflow.
-Writes weather/data/forecast_map.json: 2-hour steps from the current hour through +48 h
-over 45.5–48.5 N, 5.5–13.0 E. Grid step is 0.2 degrees so one refresh stays a modest
-Open-Meteo request (native ICON-D2 is about 2.1 km; a full native grid would be tens of
-thousands of locations).
+Zero-token, no LLM. Called from the existing refresh-weather workflow, at most in the
+02, 08, 14 and 20 UTC slots. Writes weather/data/forecast_map.json.
+
+ICON-D2 ends before +48 h, so values come from icon_seamless (ICON-D2, then ICON-EU).
+Each frame is a 2-hour precipitation sum. Frames that still lack cloud or precipitation
+are dropped. Grid step is 0.25 degrees, 45.5–48.5 N and 5.5–13.0 E inclusive.
 """
 import datetime as dt
 import json
@@ -20,29 +21,27 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 OUT = DATA / "forecast_map.json"
 API = "https://api.open-meteo.com/v1/forecast"
-META = "https://api.open-meteo.com/data/dwd_icon_d2/static/meta.json"
+META_D2 = "https://api.open-meteo.com/data/dwd_icon_d2/static/meta.json"
+META_EU = "https://api.open-meteo.com/data/dwd_icon_eu/static/meta.json"
 TZ = ZoneInfo("Europe/Zurich")
 UA = {"User-Agent": "personal-alpine-weather-page/1.0 (non-commercial)"}
 
-LAT0, LAT1, DLAT = 45.5, 48.5, 0.2
-LON0, LON1, DLON = 5.5, 13.0, 0.2
-BATCH = 80
+# Integer hundredths of a degree so the east edge is exactly 13.00.
+LAT0_C, LAT1_C, LON0_C, LON1_C, STEP_C = 4550, 4850, 550, 1300, 25
+BATCH = 100
 STEP_H = 2
 HORIZON_H = 48
 
 
-def grid_axes():
-    lats = []
-    lat = LAT0
-    while lat <= LAT1 + 1e-9:
-        lats.append(round(lat, 2))
-        lat += DLAT
-    lons = []
-    lon = LON0
-    while lon <= LON1 + 1e-9:
-        lons.append(round(lon, 2))
-        lon += DLON
-    return lats, lons
+def axis(start_c, end_c, step_c):
+    vals = []
+    x = start_c
+    while x <= end_c:
+        vals.append(x / 100)
+        x += step_c
+    if int(round(vals[-1] * 100)) != end_c:
+        vals.append(end_c / 100)
+    return vals
 
 
 def get_json(url, params=None, data=None):
@@ -56,15 +55,18 @@ def get_json(url, params=None, data=None):
             if r.status_code == 200:
                 return r.json()
             last = "HTTP %s %s" % (r.status_code, r.text[:180])
+            if r.status_code == 429:
+                time.sleep(8 * (attempt + 1))
+                continue
         except Exception as exc:
             last = str(exc)
         time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(last or "request failed")
 
 
-def model_run():
+def model_run(meta_url):
     try:
-        meta = get_json(META)
+        meta = get_json(meta_url)
     except Exception as exc:
         print("WARN model meta:", exc, file=sys.stderr)
         return None
@@ -74,7 +76,7 @@ def model_run():
     return dt.datetime.fromtimestamp(init, dt.UTC).astimezone(TZ).isoformat(timespec="minutes")
 
 
-def fetch_points(points):
+def fetch_points(points, model):
     rows = []
     for start in range(0, len(points), BATCH):
         chunk = points[start:start + BATCH]
@@ -82,8 +84,9 @@ def fetch_points(points):
             "latitude": ",".join("%.2f" % p[0] for p in chunk),
             "longitude": ",".join("%.2f" % p[1] for p in chunk),
             "hourly": "cloud_cover,precipitation",
-            "models": "icon_d2",
+            "models": model,
             "forecast_hours": str(HORIZON_H + 1),
+            "past_hours": "1",
             "timezone": "Europe/Zurich",
             "cell_selection": "nearest",
         }
@@ -93,66 +96,94 @@ def fetch_points(points):
         if not isinstance(data, list) or len(data) != len(chunk):
             raise RuntimeError("unexpected Open-Meteo response for batch %s" % start)
         rows.extend(data)
-        time.sleep(0.15)
+        time.sleep(0.2)
     return rows
 
 
+def d2_last_hour():
+    """Last ICON-D2 hour at a central Alps point. Later frames are ICON-EU."""
+    data = get_json(API, params={
+        "latitude": "47.21",
+        "longitude": "10.14",
+        "hourly": "cloud_cover",
+        "models": "icon_d2",
+        "forecast_hours": str(HORIZON_H + 1),
+        "past_hours": "1",
+        "timezone": "Europe/Zurich",
+    })
+    hourly = data.get("hourly") or {}
+    last = None
+    for t, v in zip(hourly.get("time") or [], hourly.get("cloud_cover") or []):
+        if v is not None:
+            last = t
+    return last
+
+
 def frame_indexes(times):
-    """Keep the current hour and then every 2 hours, through +48 h."""
-    if not times:
+    """Current hour and then every 2 hours, through +48 h. Index 0 is the past hour."""
+    if len(times) < 2:
         return []
-    picked = list(range(0, min(len(times), HORIZON_H + 1), STEP_H))
-    if picked[-1] != min(len(times) - 1, HORIZON_H):
-        picked.append(min(len(times) - 1, HORIZON_H))
+    # past_hours=1 puts the previous hour first; the current hour is index 1.
+    start = 1
+    end = min(len(times) - 1, start + HORIZON_H)
+    picked = list(range(start, end + 1, STEP_H))
+    if picked and picked[-1] != end:
+        picked.append(end)
     return picked
 
 
 def main():
-    lats, lons = grid_axes()
+    lats = axis(LAT0_C, LAT1_C, STEP_C)
+    lons = axis(LON0_C, LON1_C, STEP_C)
     points = [(la, lo) for la in lats for lo in lons]
-    rows = fetch_points(points)
+    rows = fetch_points(points, "icon_seamless")
+    d2_last = d2_last_hour()
     times = rows[0]["hourly"]["time"]
     idx = frame_indexes(times)
-    frames = [times[i] for i in idx]
     n = len(points)
-    cloud = []
-    precip = []
+    frames, models, cloud, precip = [], [], [], []
     for fi in idx:
-        c_row = []
-        p_row = []
+        c_row, p_row = [], []
+        complete = True
         for row in rows:
             hourly = row.get("hourly") or {}
-            cc = (hourly.get("cloud_cover") or [None])
-            pr = (hourly.get("precipitation") or [None])
+            cc = hourly.get("cloud_cover") or []
+            pr = hourly.get("precipitation") or []
             cval = cc[fi] if fi < len(cc) else None
-            # precipitation is the preceding-hour sum; a 2 h step sums this hour and the previous one
-            pval = 0.0
-            have = False
-            for k in (fi - 1, fi):
-                if 0 <= k < len(pr) and pr[k] is not None:
-                    pval += float(pr[k])
-                    have = True
-            c_row.append(None if cval is None else int(round(float(cval))))
-            p_row.append(None if not have else int(round(pval * 10)))
-        if len(c_row) != n:
-            raise RuntimeError("grid size mismatch")
+            prev = pr[fi - 1] if fi - 1 < len(pr) else None
+            cur = pr[fi] if fi < len(pr) else None
+            if cval is None or prev is None or cur is None:
+                complete = False
+                break
+            c_row.append(int(round(float(cval))))
+            p_row.append(int(round((float(prev) + float(cur)) * 10)))
+        if not complete or len(c_row) != n:
+            print("DROP frame", times[fi], "incomplete ICON data", file=sys.stderr)
+            continue
+        frames.append(times[fi])
+        models.append("ICON-EU" if d2_last and times[fi] > d2_last else "ICON-D2")
         cloud.append(c_row)
         precip.append(p_row)
 
+    if not frames:
+        raise RuntimeError("no complete forecast frames")
+
     now = dt.datetime.now(TZ)
     out = {
-        "model": "ICON-D2",
-        "model_id": "icon_d2",
+        "model": "ICON seamless",
+        "model_id": "icon_seamless",
         "source": "Open-Meteo",
-        "run": model_run(),
+        "run": model_run(META_D2),
+        "run_icon_eu": model_run(META_EU),
+        "d2_last": d2_last,
         "generated_at": now.isoformat(timespec="minutes"),
         "timezone": "Europe/Zurich",
         "step_h": STEP_H,
         "horizon_h": HORIZON_H,
         "lat0": lats[0],
         "lon0": lons[0],
-        "dlat": DLAT,
-        "dlon": DLON,
+        "dlat": STEP_C / 100,
+        "dlon": STEP_C / 100,
         "nlat": len(lats),
         "nlon": len(lons),
         "south": lats[0],
@@ -160,9 +191,11 @@ def main():
         "west": lons[0],
         "east": lons[-1],
         "times": frames,
+        "models": models,
         "cloud": cloud,
         "precip_tenth_mm": precip,
-        "note": "cloud_cover % at the valid hour; precip_tenth_mm is the 2 h sum ending at that hour, in 0.1 mm. Grid step 0.2 deg, sampled from ICON-D2 via Open-Meteo.",
+        "locations": n,
+        "note": "cloud_cover % at the valid hour; precip_tenth_mm is the 2 h sum ending at that hour, in 0.1 mm. Grid step 0.25 deg. Values from icon_seamless via Open-Meteo.",
     }
     DATA.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".json.tmp")
@@ -173,11 +206,18 @@ def main():
         "bytes": OUT.stat().st_size,
         "points": n,
         "frames": len(frames),
-        "first": frames[0] if frames else None,
-        "last": frames[-1] if frames else None,
+        "models": models,
+        "first": frames[0],
+        "last": frames[-1],
+        "east": lons[-1],
+        "d2_last": d2_last,
         "run": out["run"],
     }, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        print("forecast map refresh failed; keeping previous forecast_map.json:", exc, file=sys.stderr)
+        sys.exit(1)

@@ -183,7 +183,8 @@
       slider.value = String(state.index);
     }
     var timeEl = $("radarTime");
-    if(timeEl) timeEl.textContent = stamp(g.times[state.index]);
+    var model = (g.models && g.models[state.index]) ? g.models[state.index] : (g.model || "");
+    if(timeEl) timeEl.textContent = stamp(g.times[state.index]) + (model ? " · " + model : "");
   }
 
   function stopPlay(){
@@ -258,6 +259,18 @@
       })
       .then(function(grid){
         if(!grid || !Array.isArray(grid.times) || !grid.times.length || !Array.isArray(grid.cloud)) throw new Error("empty");
+        var keep = [];
+        grid.times.forEach(function(t, i){
+          var c = grid.cloud[i] || [];
+          var p = (grid.precip_tenth_mm && grid.precip_tenth_mm[i]) || [];
+          var ok = c.length && p.length && c.every(function(v){ return v !== null && v !== undefined; }) && p.every(function(v){ return v !== null && v !== undefined; });
+          if(ok) keep.push(i);
+        });
+        if(!keep.length) throw new Error("empty");
+        grid.times = keep.map(function(i){ return grid.times[i]; });
+        grid.cloud = keep.map(function(i){ return grid.cloud[i]; });
+        grid.precip_tenth_mm = keep.map(function(i){ return grid.precip_tenth_mm[i]; });
+        if(grid.models) grid.models = keep.map(function(i){ return grid.models[i]; });
         state.grid = grid;
         ensureMap();
         var ui = $("radarUi");
@@ -267,9 +280,10 @@
         if(loadBtn) loadBtn.hidden = true;
         var attr = $("radarAttr");
         if(attr){
-          attr.innerHTML = "Modell " + (grid.model || "ICON-D2") + " · " + runLabel(grid.run) +
-            " · 2-h-Schritte bis +48 h · Gitter 0,2°. " +
-            '<a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>, ICON-D2 von DWD, CC BY 4.0. ' +
+          attr.innerHTML = "Modell ICON seamless (ICON-D2, danach ICON-EU) · " + runLabel(grid.run) +
+            " · 2-h-Schritte bis +48 h · Gitter 0,25°. " +
+            '<a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>, ICON von DWD, ' +
+            '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. ' +
             'Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.';
         }
         bindUi();
