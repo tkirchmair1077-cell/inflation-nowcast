@@ -15,10 +15,15 @@ Formula (same as stage1_signals.py of the 28 Dec 2026 out-of-sample backtest):
 
 Usage: python3 scripts/build_fci.py [--root REPO_ROOT]
 Writes fci/index.html and fci/data/fci.json. Live fetches retry with backoff.
-VIX falls back from FRED/ALFRED to Yahoo ^VIX and the Cboe daily CSV. If every
-live source for an input fails, the last committed observation is carried
-forward with its original date and a visible stale flag. Values are never
-invented. The process exits non-zero only when no usable payload can be built.
+The first FRED or ALFRED connect/read timeout marks that host down for the rest
+of the run. A 6-minute fetch budget then carries remaining inputs forward as
+stale. If FRED_API_KEY is set, api.stlouisfed.org is tried as a separate host.
+VIX falls back from FRED/ALFRED to Yahoo ^VIX and the Cboe daily CSV. MOVE and
+DXY already come from Yahoo. HY/IG OAS stay on FRED and are carried stale if
+FRED is unavailable. If every live source for an input fails, the last
+committed observation is carried forward with its original date and a visible
+stale flag. Values are never invented. The process exits non-zero only when no
+usable payload can be built.
 Standard library + requests, pandas, numpy.
 """
 from __future__ import annotations
@@ -29,9 +34,12 @@ import html
 import io
 import json
 import math
+import os
+import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urlparse, urlunparse, parse_qsl, urlencode
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -48,6 +56,7 @@ MAX_STALE_BDAYS = 5  # a required daily input older than this (vs latest complet
 
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
 FRED_ALT = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={sid}"
+FRED_API = "https://api.stlouisfed.org/fred/series/observations"
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5y&interval=1d"
 CBOE_VIX = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
 CONNECT_TIMEOUT = 8
@@ -56,31 +65,137 @@ FRED_READ_TIMEOUT = 20
 HTTP_TRIES = 4
 FRED_TRIES = 5
 CACHE_START = "2022-06-01"
+FETCH_BUDGET_S = 6 * 60
+FRED_HOSTS = {
+    "fred.stlouisfed.org": "FRED",
+    "alfred.stlouisfed.org": "ALFRED",
+    "api.stlouisfed.org": "FRED API",
+}
+
+_fetch_t0: float | None = None
+_host_down: dict[str, bool] = {h: False for h in FRED_HOSTS}
+_timings: list[dict] = []
 
 
 class BuildError(RuntimeError):
     pass
 
 
+def redact_secrets(value) -> str:
+    """Strip FRED API keys from any string before it is logged or stored."""
+    s = "" if value is None else str(value)
+    s = re.sub(r"(?i)(api_key=)[^&\s'\"\\]+", r"\1***", s)
+    key = (os.environ.get("FRED_API_KEY") or "").strip()
+    if key:
+        s = s.replace(key, "***")
+    return s
+
+
 def log(*a):
-    print(*a, flush=True)
+    print(*(redact_secrets(x) for x in a), flush=True)
 
 
-def get(url: str, tries: int = HTTP_TRIES, timeout: tuple[float, float] | float = (CONNECT_TIMEOUT, READ_TIMEOUT)) -> requests.Response:
+def start_fetch_clock() -> None:
+    global _fetch_t0
+    _fetch_t0 = time.monotonic()
+    _timings.clear()
+    for h in _host_down:
+        _host_down[h] = False
+
+
+def fetch_elapsed() -> float:
+    return 0.0 if _fetch_t0 is None else time.monotonic() - _fetch_t0
+
+
+def budget_exceeded() -> bool:
+    return fetch_elapsed() >= FETCH_BUDGET_S
+
+
+def redact_url(url: str) -> str:
+    parts = urlparse(url)
+    q = [(k, "***" if k.lower() == "api_key" else v) for k, v in parse_qsl(parts.query, keep_blank_values=True)]
+    return redact_secrets(urlunparse(parts._replace(query=urlencode(q))))
+
+
+def host_of(url: str) -> str:
+    return urlparse(url).hostname or url
+
+
+def is_timeout_error(err) -> bool:
+    name = type(err).__name__ if not isinstance(err, str) else ""
+    msg = str(err)
+    return (
+        "Timeout" in name
+        or "Timeout" in msg
+        or "timed out" in msg.lower()
+        or "ConnectTimeout" in msg
+        or "ReadTimeout" in msg
+    )
+
+
+def mark_host_down(host: str, reason: str) -> None:
+    if host in _host_down and not _host_down[host]:
+        _host_down[host] = True
+        log(f"  circuit breaker: {FRED_HOSTS.get(host, host)} host {host} marked down after {reason}; skipping it for remaining series")
+
+
+def record_timing(source: str, host: str, seconds: float, status: str) -> None:
+    status = redact_secrets(status)
+    row = {"source": source, "host": host, "seconds": round(seconds, 3), "status": status}
+    _timings.append(row)
+    log(f"  timing {source} [{host}]: {seconds:.2f}s {status}")
+
+
+def get(url: str, tries: int = HTTP_TRIES, timeout: tuple[float, float] | float = (CONNECT_TIMEOUT, READ_TIMEOUT),
+        source: str | None = None) -> requests.Response:
+    host = host_of(url)
+    label = source or redact_url(url)
+    if _host_down.get(host):
+        record_timing(label, host, 0.0, "skipped_host_down")
+        raise BuildError(f"fetch skipped for {redact_url(url)}: {host} marked down")
+    if budget_exceeded():
+        record_timing(label, host, 0.0, "skipped_budget")
+        raise BuildError(f"fetch skipped for {redact_url(url)}: fetch budget {FETCH_BUDGET_S}s exceeded")
     last = None
+    t_all = time.monotonic()
     for i in range(tries):
+        if _host_down.get(host):
+            break
+        remaining = FETCH_BUDGET_S - fetch_elapsed()
+        if remaining <= 0.05:
+            last = f"fetch budget {FETCH_BUDGET_S}s exceeded"
+            break
+        # One overall per-request deadline: connect + read cannot exceed the remaining budget.
+        if isinstance(timeout, tuple):
+            connect_to = min(float(timeout[0]), remaining)
+            read_to = min(float(timeout[1]), max(0.05, remaining - connect_to))
+            this_timeout = (connect_to, read_to)
+        else:
+            this_timeout = min(float(timeout), remaining)
+        t0 = time.monotonic()
         try:
-            r = requests.get(url, headers=UA, timeout=timeout)
+            r = requests.get(url, headers=UA, timeout=this_timeout)
+            dt_s = time.monotonic() - t0
             if r.status_code == 200 and r.content:
+                record_timing(label, host, time.monotonic() - t_all, f"ok_try_{i + 1}")
                 return r
             last = f"HTTP {r.status_code}"
+            record_timing(label, host, dt_s, last)
         except Exception as e:  # network error
-            last = f"{type(e).__name__}: {e}"
-        if i + 1 < tries:
-            delay = min(16.0, 2.0 * (2 ** i))
-            log(f"  fetch retry {i + 1}/{tries} after {last}; sleeping {delay:.0f}s")
-            time.sleep(delay)
-    raise BuildError(f"fetch failed for {url}: {last}")
+            dt_s = time.monotonic() - t0
+            last = redact_secrets(f"{type(e).__name__}: {e}")
+            record_timing(label, host, dt_s, last)
+            if is_timeout_error(e) and host in FRED_HOSTS:
+                mark_host_down(host, last)
+                raise BuildError(redact_secrets(f"fetch failed for {redact_url(url)}: {last}"))
+        if i + 1 < tries and not _host_down.get(host) and not budget_exceeded():
+            delay = min(16.0, 2.0 * (2 ** i), max(0.0, FETCH_BUDGET_S - fetch_elapsed()))
+            if delay > 0:
+                log(f"  fetch retry {i + 1}/{tries} after {last}; sleeping {delay:.0f}s")
+                time.sleep(delay)
+    last = redact_secrets(last)
+    record_timing(label, host, time.monotonic() - t_all, f"failed: {last}")
+    raise BuildError(redact_secrets(f"fetch failed for {redact_url(url)}: {last}"))
 
 
 def parse_fred_csv(text: str, sid: str) -> pd.Series:
@@ -95,20 +210,70 @@ def parse_fred_csv(text: str, sid: str) -> pd.Series:
     return s
 
 
+def parse_fred_api(payload: dict, sid: str) -> pd.Series:
+    obs = payload.get("observations") or []
+    if not obs:
+        raise BuildError(f"FRED API {sid}: no observations")
+    idx, vals = [], []
+    for row in obs:
+        v = row.get("value")
+        if v in (None, ".", ""):
+            continue
+        idx.append(row.get("date"))
+        vals.append(v)
+    s = pd.Series(pd.to_numeric(vals, errors="coerce"), index=pd.to_datetime(idx))
+    s = s.dropna()
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    if s.empty:
+        raise BuildError(f"FRED API {sid}: no numeric observations")
+    return s
+
+
+def fred_api_key() -> str:
+    return (os.environ.get("FRED_API_KEY") or "").strip()
+
+
 def fred(sid: str) -> pd.Series:
     timeout = (CONNECT_TIMEOUT, FRED_READ_TIMEOUT)
-    try:
-        r = get(FRED.format(sid=sid), tries=FRED_TRIES, timeout=timeout)
+    errors = []
+    key = fred_api_key()
+    if key and not _host_down.get("api.stlouisfed.org") and not budget_exceeded():
+        url = f"{FRED_API}?series_id={sid}&api_key={key}&file_type=json"
+        try:
+            r = get(url, tries=FRED_TRIES, timeout=timeout, source=f"FRED API {sid}")
+            return parse_fred_api(r.json(), sid)
+        except Exception as e:
+            err = redact_secrets(e)
+            errors.append(err)
+            log(f"  FRED API {sid}: failed ({err})")
+    elif not key:
+        log(f"  FRED API {sid}: skipped (FRED_API_KEY is not set; api.stlouisfed.org would be a separate host)")
+    if not _host_down.get("fred.stlouisfed.org") and not budget_exceeded():
+        try:
+            r = get(FRED.format(sid=sid), tries=FRED_TRIES, timeout=timeout, source=f"FRED {sid}")
+            return parse_fred_csv(r.text, sid)
+        except BuildError as e1:
+            err = redact_secrets(e1)
+            errors.append(err)
+            log(f"  FRED {sid}: primary failed ({err}); trying ALFRED mirror")
+    else:
+        reason = "host down" if _host_down.get("fred.stlouisfed.org") else "fetch budget exceeded"
+        errors.append(f"FRED skipped ({reason})")
+        log(f"  FRED {sid}: skipped ({reason})")
+        record_timing(f"FRED {sid}", "fred.stlouisfed.org", 0.0, f"skipped_{reason.replace(' ', '_')}")
+    if not _host_down.get("alfred.stlouisfed.org") and not budget_exceeded():
+        r = get(FRED_ALT.format(sid=sid), tries=FRED_TRIES, timeout=timeout, source=f"ALFRED {sid}")
         return parse_fred_csv(r.text, sid)
-    except BuildError as e1:
-        log(f"  FRED {sid}: primary failed ({e1}); trying ALFRED mirror")
-        r = get(FRED_ALT.format(sid=sid), tries=FRED_TRIES, timeout=timeout)
-        return parse_fred_csv(r.text, sid)
+    reason = "host down" if _host_down.get("alfred.stlouisfed.org") else "fetch budget exceeded"
+    errors.append(f"ALFRED skipped ({reason})")
+    log(f"  ALFRED {sid}: skipped ({reason})")
+    record_timing(f"ALFRED {sid}", "alfred.stlouisfed.org", 0.0, f"skipped_{reason.replace(' ', '_')}")
+    raise BuildError(redact_secrets(f"FRED {sid}: all hosts unavailable: " + "; ".join(errors)))
 
 
 def cboe_vix(now_ny: dt.datetime) -> pd.Series:
     """Official Cboe VIX daily history; CLOSE is the cash-session close."""
-    r = get(CBOE_VIX, tries=HTTP_TRIES, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT))
+    r = get(CBOE_VIX, tries=HTTP_TRIES, timeout=(CONNECT_TIMEOUT, READ_TIMEOUT), source="Cboe VIX")
     d = pd.read_csv(io.StringIO(r.text))
     cols = {c.upper(): c for c in d.columns}
     if "DATE" not in cols or "CLOSE" not in cols:
@@ -157,7 +322,7 @@ def load_previous(root: Path) -> dict | None:
 
 def yahoo(sym: str, now_ny: dt.datetime) -> tuple[pd.Series, list[str]]:
     """Daily closes in the exchange's own time zone; drops bars of sessions not yet closed."""
-    j = get(YAHOO.format(sym=requests.utils.quote(sym))).json()
+    j = get(YAHOO.format(sym=requests.utils.quote(sym)), source=f"Yahoo {sym}").json()
     res = (j.get("chart") or {}).get("result") or []
     if not res:
         raise BuildError(f"Yahoo {sym}: empty chart result")
@@ -333,6 +498,10 @@ def carry_previous_payload(prev: dict, now_utc: dt.datetime, now_zh: dt.datetime
         }
     meta["any_stale"] = True
     meta["carried_forward_payload"] = True
+    meta["host_down"] = dict(_host_down)
+    meta["timings"] = list(_timings)
+    meta["fetch_elapsed_s"] = round(fetch_elapsed(), 3)
+    meta["fred_api_key_present"] = bool(fred_api_key())
     return payload
 
 
@@ -342,34 +511,14 @@ def build(root: Path) -> dict:
     now_zh = now_utc.astimezone(ZRH)
     log(f"FCI build started {now_zh:%Y-%m-%d %H:%M} Europe/Zurich ({now_ny:%H:%M} New York)")
     prev = load_previous(root)
+    start_fetch_clock()
+    if fred_api_key():
+        log("  FRED_API_KEY is set; api.stlouisfed.org will be tried before CSV hosts")
+    else:
+        log("  FRED_API_KEY is not set; api.stlouisfed.org will not be tried. A repo secret of that name would add a separate FRED host.")
 
-    fr, fr_meta = {}, {}
     cache_out = {}
-    for sid in FRED_IDS:
-        live = None
-        err = None
-        try:
-            live = fred(sid)
-            log(f"  FRED {sid}: {len(live)} obs, last {dstr(live.index[-1])} = {live.iloc[-1]}")
-        except Exception as e:
-            err = str(e)
-            log(f"  FRED {sid}: live fetch failed ({err})")
-        cached = series_from_cache(prev, CACHE_KEYS[sid])
-        if live is not None:
-            fr[sid] = live
-            fr_meta[sid] = {"source": f"FRED {sid}", "url": FRED.format(sid=sid), "stale": False,
-                            "carried_forward": False, "fresh": True, "error": None}
-            cache_out[CACHE_KEYS[sid]] = series_to_cache(live)
-        elif cached is not None:
-            fr[sid] = cached
-            fr_meta[sid] = {"source": f"last committed FRED {sid}", "url": None, "stale": True,
-                            "carried_forward": True, "fresh": False, "error": err}
-            cache_out[CACHE_KEYS[sid]] = series_to_cache(cached)
-            log(f"  FRED {sid}: carrying forward last committed series, last {dstr(cached.index[-1])} = {cached.iloc[-1]}")
-        else:
-            fr_meta[sid] = {"source": None, "url": FRED.format(sid=sid), "stale": True,
-                            "carried_forward": False, "fresh": False, "error": err}
-
+    # Fetch Yahoo/Cboe first so MOVE, DXY and VIX are not blocked behind FRED timeouts.
     yh, yh_meta, dropped = {}, {}, {}
     for sym in YAHOO_SYMS:
         live = None
@@ -380,7 +529,7 @@ def build(root: Path) -> dict:
             log(f"  Yahoo {sym}: {len(live)} obs, last completed {dstr(live.index[-1])} = {live.iloc[-1]:.4f}"
                 + (f" (dropped partial {', '.join(drop)})" if drop else ""))
         except Exception as e:
-            err = str(e)
+            err = redact_secrets(e)
             log(f"  Yahoo {sym}: live fetch failed ({err})")
         cached = series_from_cache(prev, CACHE_KEYS[sym])
         if live is not None:
@@ -406,12 +555,41 @@ def build(root: Path) -> dict:
         log(f"  Cboe VIX: {len(vix_cboe)} obs, last {dstr(vix_cboe.index[-1])} = {vix_cboe.iloc[-1]}")
         cache_out["VIX_CBOE"] = series_to_cache(vix_cboe)
     except Exception as e:
-        vix_cboe_err = str(e)
+        vix_cboe_err = redact_secrets(e)
         log(f"  Cboe VIX: live fetch failed ({vix_cboe_err})")
         cached_cboe = series_from_cache(prev, "VIX_CBOE")
         if cached_cboe is not None:
             vix_cboe = cached_cboe
             cache_out["VIX_CBOE"] = series_to_cache(cached_cboe)
+
+    fr, fr_meta = {}, {}
+    for sid in FRED_IDS:
+        live = None
+        err = None
+        try:
+            live = fred(sid)
+            log(f"  FRED {sid}: {len(live)} obs, last {dstr(live.index[-1])} = {live.iloc[-1]}")
+        except Exception as e:
+            err = redact_secrets(e)
+            log(f"  FRED {sid}: live fetch failed ({err})")
+        cached = series_from_cache(prev, CACHE_KEYS[sid])
+        if live is not None:
+            fr[sid] = live
+            fr_meta[sid] = {"source": f"FRED {sid}", "url": FRED.format(sid=sid), "stale": False,
+                            "carried_forward": False, "fresh": True, "error": None}
+            cache_out[CACHE_KEYS[sid]] = series_to_cache(live)
+        elif cached is not None:
+            fr[sid] = cached
+            fr_meta[sid] = {"source": f"last committed FRED {sid}", "url": None, "stale": True,
+                            "carried_forward": True, "fresh": False, "error": err}
+            cache_out[CACHE_KEYS[sid]] = series_to_cache(cached)
+            log(f"  FRED {sid}: carrying forward last committed series, last {dstr(cached.index[-1])} = {cached.iloc[-1]}")
+        else:
+            fr_meta[sid] = {"source": None, "url": FRED.format(sid=sid), "stale": True,
+                            "carried_forward": False, "fresh": False, "error": err}
+        if budget_exceeded():
+            log(f"  fetch budget {FETCH_BUDGET_S}s exceeded after FRED {sid}; remaining FRED series will be carried stale")
+    log(f"  fetch phase elapsed {fetch_elapsed():.1f}s; host_down={ {h: _host_down[h] for h in _host_down} }")
 
     if "SPY" not in yh:
         if prev and prev.get("score") is not None:
@@ -618,7 +796,7 @@ def build(root: Path) -> dict:
             plumbing_rows = plumbing(fr)
             plumbing_stale = any(fr_meta[sid].get("carried_forward") or fr_meta[sid].get("stale") for sid in needed_plumb)
         except Exception as e:
-            log(f"  plumbing rebuild failed ({e})")
+            log(f"  plumbing rebuild failed ({redact_secrets(e)})")
             plumbing_rows = None
     if plumbing_rows is None:
         if prev and prev.get("plumbing"):
@@ -678,7 +856,11 @@ def build(root: Path) -> dict:
             "cboe_vix": {"url": CBOE_VIX, "ok": vix_cboe is not None and vix_cboe_err is None, "error": vix_cboe_err,
                          "last": dstr(vix_cboe.index[-1]) if vix_cboe is not None else None},
             "timeouts": {"connect_s": CONNECT_TIMEOUT, "read_s": READ_TIMEOUT, "fred_read_s": FRED_READ_TIMEOUT,
-                         "tries": HTTP_TRIES, "fred_tries": FRED_TRIES},
+                         "tries": HTTP_TRIES, "fred_tries": FRED_TRIES, "fetch_budget_s": FETCH_BUDGET_S},
+            "host_down": dict(_host_down),
+            "timings": list(_timings),
+            "fetch_elapsed_s": round(fetch_elapsed(), 3),
+            "fred_api_key_present": bool(fred_api_key()),
         },
         "series_cache": cache_out,
     }
@@ -1018,7 +1200,7 @@ def main() -> int:
         payload = build(root)
         page = render(payload)
     except BuildError as ex:
-        print(f"ERROR: {ex}", file=sys.stderr)
+        print(redact_secrets(f"ERROR: {ex}"), file=sys.stderr)
         return 2
     out = root / "fci"
     (out / "data").mkdir(parents=True, exist_ok=True)
