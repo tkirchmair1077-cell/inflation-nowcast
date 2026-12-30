@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Fetch ICON cloud and precipitation grids for the /weather/ forecast map.
 
-Zero-token, no LLM. Called from the existing refresh-weather workflow, at most in the
-02, 08, 14 and 20 UTC slots. Writes weather/data/forecast_map.json (Alps) and, in the
+Zero-token, no LLM. The refresh-weather workflow runs this script only on the scheduled
+cron "20 2,8,14,20 * * *". A workflow_dispatch refreshes the forecast only. The map
+step is skipped on a manual dispatch unless the input force_map is true (default false).
+Writes weather/data/forecast_map.json (Alps) on each scheduled map run and, in the
 08 and 20 UTC slots, weather/data/forecast_map_europe.json (Europe).
 
 Alps: icon_seamless (ICON-D2, then ICON-EU). ICON-D2 ends before +48 h. Each normal
@@ -11,12 +13,17 @@ is stored as the ICON-EU hour only, labelled 1 h, using the seamless response al
 fetched. Frames that still lack cloud or precipitation are dropped.
 Grid step is 0.25 degrees, 403 points, 45.5–48.5 N and 5.5–13.0 E inclusive.
 
-Europe: icon_eu only. ICON-D2 does not cover 35–71 N and 11 W–40 E. Same 48 h horizon
-and 2 h steps. Grid step is 2.0 degrees, 513 points, 35–71 N and 11 W–40 E inclusive
-(19 latitudes by 27 longitudes). Refreshed twice a day, in the 08 and 20 UTC map slots,
-or when the Europe file is missing. A 1.0° grid is 1,924 points and a 1.5° grid is 875
-points; neither fits two daily runs inside the remaining budget. 3 h steps would not
-reduce the call count, because Open-Meteo charges by location, not by hour.
+Europe: icon_eu only. ICON-D2 does not cover the Europe box. Same 48 h horizon and
+2 h steps. Grid step is 2.0 degrees on both axes, 494 points: latitudes 35–71 N
+(19) and longitudes 11 W–39 E (26). The east edge is 39 E so every longitude step
+stays 2.0 degrees; 40 E would be a 1 degree step and would misplace the overlay.
+Refreshed twice a day. Europe runs when WEATHER_MAP_SCHEDULE is the map cron and the
+UTC hour is in 08–09 or 20–21. The extra hour covers a delayed start of the 08:20
+and 20:20 UTC jobs, so a late start does not skip Europe. A missing Europe file does
+not trigger an extra fetch outside those windows. A 1.0° grid is 1,924 points and a
+1.5° grid is 875 points; neither fits two daily runs inside the remaining budget.
+3 h steps would not reduce the call count, because Open-Meteo charges by location,
+not by hour.
 
 Open-Meteo call counting (https://open-meteo.com/en/pricing and
 https://github.com/open-meteo/open-meteo/blob/main/docs/api-rate-limiting.md):
@@ -28,12 +35,14 @@ keeps the request small.
 Call budget, counting one location as one call:
   Alps, per scheduled map run: 403 seamless locations + 1 ICON-D2 probe = 404
   Alps, per day: 4 runs * 404 = 1,616
-  Europe, per Europe run: 513 icon_eu locations = 513
-  Europe, per day: 2 runs * 513 = 1,026
-  map total per day: 1,616 + 1,026 = 2,642
+  Europe, per Europe run: 494 icon_eu locations = 494
+  Europe, per day: 2 runs * 494 = 988
+  map total per day: 1,616 + 988 = 2,604
   the rest of the weather refresh was counted at 6,852/day
-  whole weather page: 6,852 + 2,642 = 9,494/day
+  whole weather page: 6,852 + 2,604 = 9,456/day
   hard cap 9,500/day; free tier 10,000/day.
+  A default workflow_dispatch adds 0 map calls. force_map=true runs this script;
+  Europe is still fetched only inside the 08–09 or 20–21 UTC windows.
 The Alps step does not make a second 403-point icon_eu request.
 """
 import datetime as dt
@@ -58,9 +67,12 @@ UA = {"User-Agent": "personal-alpine-weather-page/1.0 (non-commercial)"}
 
 # Integer hundredths of a degree so the east edge is exactly 13.00.
 LAT0_C, LAT1_C, LON0_C, LON1_C, STEP_C = 4550, 4850, 550, 1300, 25
-# Europe: 35–71 N, 11 W–40 E, 2.0 degree step. 19 * 27 = 513 points.
-EU_LAT0_C, EU_LAT1_C, EU_LON0_C, EU_LON1_C, EU_STEP_C = 3500, 7100, -1100, 4000, 200
-EU_HOURS_UTC = (8, 20)
+# Europe: 35–71 N, 11 W–39 E, even 2.0 degree step. 19 * 26 = 494 points.
+# East edge is 39 E so the last step is not 1 degree. 40 E is outside this grid.
+EU_LAT0_C, EU_LAT1_C, EU_LON0_C, EU_LON1_C, EU_STEP_C = 3500, 7100, -1100, 3900, 200
+MAP_CRON = "20 2,8,14,20 * * *"
+# Map cron starts at minute 20. Hours 9 and 21 cover a delayed start.
+EU_HOURS_UTC = (8, 9, 20, 21)
 BATCH = 100
 STEP_H = 2
 HORIZON_H = 48
@@ -294,11 +306,25 @@ def refresh_alps():
 
 
 def europe_due():
+    """Europe runs in the 08 and 20 UTC map slots, including a delayed start.
+
+    The workflow passes github.event.schedule as WEATHER_MAP_SCHEDULE. That cron
+    string covers 02, 08, 14 and 20, so the UTC hour window selects the Europe
+    slots. Hours 09 and 21 keep a late 08:20 or 20:20 start from skipping Europe.
+    WEATHER_MAP_EUROPE=1 forces a fetch for a local rebuild.
+    """
     if os.environ.get("WEATHER_MAP_EUROPE") == "1":
         return True
-    if not OUT_EU.exists():
-        return True
-    return dt.datetime.now(dt.UTC).hour in EU_HOURS_UTC
+    schedule = os.environ.get("WEATHER_MAP_SCHEDULE", "")
+    event = os.environ.get("WEATHER_MAP_EVENT", "")
+    if schedule and schedule != MAP_CRON:
+        return False
+    if event == "workflow_dispatch" and not schedule:
+        # force_map dispatch: same Europe windows, no extra slot.
+        return dt.datetime.now(dt.UTC).hour in EU_HOURS_UTC
+    if schedule == MAP_CRON or not schedule:
+        return dt.datetime.now(dt.UTC).hour in EU_HOURS_UTC
+    return False
 
 
 def refresh_europe():
@@ -340,7 +366,7 @@ def refresh_europe():
         "precip_tenth_mm": precip,
         "precip_hours": precip_hours,
         "locations": n,
-        "note": "cloud_cover % at the valid hour; precip_tenth_mm is the 2 h sum in 0.1 mm. Grid step 2.0 deg, 513 points, 35-71 N and 11 W-40 E. Values from icon_eu via Open-Meteo. Refreshed twice a day.",
+        "note": "cloud_cover % at the valid hour; precip_tenth_mm is the 2 h sum in 0.1 mm. Grid step 2.0 deg, 494 points, 35-71 N and 11 W-39 E. Values from icon_eu via Open-Meteo. Refreshed twice a day.",
     }
     write_grid(OUT_EU, out)
 
@@ -350,7 +376,7 @@ def main():
     if europe_due():
         refresh_europe()
     else:
-        print("Europe grid skipped; next refresh in the 08 or 20 UTC map slot.")
+        print("Europe grid skipped; next refresh in the 08-09 or 20-21 UTC window.")
 
 
 if __name__ == "__main__":
