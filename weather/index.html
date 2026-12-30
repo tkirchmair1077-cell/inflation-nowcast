@@ -73,6 +73,7 @@ section{padding:22px 0 6px;scroll-margin-top:118px}
  .kv .v small{font-size:10.5px;display:block}
 }
 .past{font-size:12px;color:var(--mut);margin:10px 2px 0}
+.wxstale{margin:8px 0 0;padding:8px 12px;border:1px solid #e0a800;background:#fff8e6;border-radius:10px;font-weight:700;color:#7a5b00}
 .livebar{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .livebar h3{margin:0 0 6px;font-size:14px}
 .livechips{display:flex;flex-wrap:wrap;gap:6px}
@@ -464,6 +465,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <header class="top">
 <h1 id="kTitle">Alpenwetter kompakt</h1>
 <p id="kSub">Lade Vorhersage…</p>
+<p class="wxstale" id="wxStale" hidden></p>
 </header>
 <div id="err" class="err" hidden></div>
 <div class="wxwarn" id="wxWarn" aria-live="polite"><div class="quiet">Unwetterwarnungen werden geladen…</div></div>
@@ -686,8 +688,32 @@ function deForecastDate(iso){
 }
 function rememberForecastRaw(data){
   if(data._wxRaw) return data._wxRaw;
-  data._wxRaw = { days: data.days, daily: data.daily, blocks: data.blocks, extended: data.extended, cum: data.cum };
+  data._wxRaw = {
+    days: data.days, daily: data.daily, blocks: data.blocks, extended: data.extended, cum: data.cum,
+    fl: data.fl, fl_models: data.fl_models, ridge: data.ridge, hourly_today: data.hourly_today
+  };
   return data._wxRaw;
+}
+function restoreForecastRaw(data, raw){
+  data.days = raw.days;
+  data.daily = raw.daily;
+  data.blocks = raw.blocks;
+  data.extended = raw.extended;
+  data.cum = raw.cum;
+  data.fl = raw.fl;
+  data.fl_models = raw.fl_models;
+  data.ridge = raw.ridge;
+  data.hourly_today = raw.hourly_today;
+}
+function blockOffsetFrom(blocks, keepFrom){
+  const keys = Object.keys(blocks || {});
+  if(!keys.length) return 0;
+  const arr = blocks[keys[0]] || [];
+  const i = arr.findIndex(b => b && b.date >= keepFrom);
+  return i < 0 ? 0 : i;
+}
+function sliceFrom(arr, offset){
+  return Array.isArray(arr) && offset > 0 ? arr.slice(offset) : arr;
 }
 function sliceDayArrays(node, nDays, idx){
   if(Array.isArray(node)) return node.length === nDays ? node.slice(idx) : node;
@@ -731,30 +757,47 @@ function alignForecastToZurichToday(data){
   const raw = rememberForecastRaw(data);
   const today = zurichTodayISO();
   const hasToday = raw.days.some(d => d && d.date === today);
+  const startsBefore = raw.days[0] && raw.days[0].date < today;
+  const keepFromIdx = raw.days.findIndex(d => d && d.date >= today);
+  data._wxHasToday = hasToday;
   data._wxStaleNote = "";
-  if(!hasToday){
-    data.days = raw.days;
-    data.daily = raw.daily;
-    data.blocks = raw.blocks;
-    data.extended = raw.extended;
-    data.cum = raw.cum;
+  /* Hide days before Zurich today whenever any later day remains. If every day is
+     already past, keep the file window but do not call the first day Heute. */
+  if(keepFromIdx < 0){
+    restoreForecastRaw(data, raw);
     data._wxStaleNote = "Daten vom " + deForecastDate(raw.days[0].date) + ", Aktualisierung ausstehend";
     return data;
   }
-  const idx = raw.days.findIndex(d => d && d.date >= today);
-  data.days = raw.days.slice(idx);
-  data.daily = Array.isArray(raw.daily) ? raw.daily.filter(d => d && d.date >= today) : raw.daily;
+  const keepFrom = raw.days[keepFromIdx].date;
+  const offset = blockOffsetFrom(raw.blocks, keepFrom);
+  data.days = raw.days.slice(keepFromIdx);
+  data.daily = Array.isArray(raw.daily) ? raw.daily.filter(d => d && d.date >= keepFrom) : raw.daily;
   if(raw.blocks){
     const blocks = {};
     Object.keys(raw.blocks).forEach(k => {
-      blocks[k] = (raw.blocks[k] || []).filter(b => b && b.date >= today);
+      blocks[k] = (raw.blocks[k] || []).filter(b => b && b.date >= keepFrom);
     });
     data.blocks = blocks;
   }
-  data.extended = shiftExtendedToToday(raw.extended, today);
-  data.cum = idx > 0 ? recomputeCum(data) : raw.cum;
+  data.fl = sliceFrom(raw.fl, offset);
+  data.fl_models = sliceFrom(raw.fl_models, offset);
+  data.ridge = sliceFrom(raw.ridge, offset);
+  data.extended = shiftExtendedToToday(raw.extended, keepFrom);
+  data.cum = offset > 0 ? recomputeCum(data) : raw.cum;
+  data.hourly_today = raw.hourly_today;
+  if(startsBefore || !hasToday) data._wxStaleNote = "Daten vom " + deForecastDate(raw.days[0].date) + ", Aktualisierung ausstehend";
   if(typeof day !== "undefined" && day !== "all" && !data.days.some(d => d.dd === day)) day = "all";
   return data;
+}
+function forecastDayIsToday(data){
+  return !!(data && data._wxHasToday && data.days && data.days[0] && data.days[0].date === zurichTodayISO());
+}
+function paintStaleNote(data){
+  const el = document.getElementById("wxStale");
+  if(!el) return;
+  const note = data && data._wxStaleNote;
+  el.hidden = !note;
+  el.textContent = note || "";
 }
 function forecastAgeHours(data){
   if(!data || !data.generated_at) return null;
@@ -791,7 +834,7 @@ function renderOutlook(){
       if(x.rain_mm >= 0.5) p += ", " + fmt(x.rain_mm) + " mm rain";
       return p;
     });
-    let s = "<b>" + (i===0 ? "Today (" + d.label + ")" : d.label) + ":</b> " + bits.join(" · ");
+    let s = "<b>" + (i===0 && forecastDayIsToday(D) ? "Today (" + d.label + ")" : d.label) + ":</b> " + bits.join(" · ");
     if(d.fl_min!==null) s += " · freezing level " + fmt(d.fl_min,0) + "–" + fmt(d.fl_max,0) + " m";
     if(d.ridge_gust_max) s += " · ridge gusts up to " + fmt(d.ridge_gust_max,0) + " km/h";
     parts.push("<p>" + s + ".</p>");
@@ -2906,6 +2949,9 @@ function renderTop(){
   document.title = name + " · Wetter kompakt";
   const a = D.days[0], b = D.days[D.days.length-1];
   $("kSub").textContent = dShort(a.date) + " – " + dShort(b.date) + " · alle Zeiten CET/CEST · Blend aus " + D.models_used.length + " Modellen · Prognosedatei " + String(D.generated_at).slice(0,16).replace("T"," ") + (D._wxStaleNote ? " · " + D._wxStaleNote : "") + " · GeoSphere, Live-Leiste und Polarvortex live im Browser";
+  if(typeof paintStaleNote === "function") paintStaleNote(D);
+  const jumpHeute = document.querySelector('#jump a[href="#heute"]');
+  if(jumpHeute) jumpHeute.textContent = forecastDayIsToday(D) ? "1 · Heute" : ("1 · " + dShort(a.date));
   gsStandDe();
 }
 function gsStandDe(){
@@ -2938,7 +2984,8 @@ function todayWinPast(date, w){
 function renderToday(){
   if(typeof alignForecastToZurichToday === "function") alignForecastToZurichToday(D);
   const date = D.days[0].date;
-  $("heuteTitle").textContent = "Heute · " + dLong(date);
+  const isToday = typeof forecastDayIsToday === "function" ? forecastDayIsToday(D) : true;
+  $("heuteTitle").textContent = (isToday ? "Heute · " : "") + dLong(date);
   $("heuteElev").textContent = (LOCNAME[locId] || D.name) + " · " + elevLabel();
   let h = "";
   TODAY_WINS.forEach(w => {
@@ -3020,15 +3067,42 @@ function hourlySym(r, dtAdj){
   if(!night) sym = daySym(sym, false);
   return { sym, raw, night };
 }
+function hourlyTodayRows(date){
+  const HT = D.hourly_today;
+  const elevRows = HT && HT.elev ? (HT.elev[elev] || HT.elev[D.default_elev] || null) : null;
+  if(HT && HT.date === date && elevRows && elevRows.length) return { rows: elevRows, source: "hourly", models: HT.models || [] };
+  if(HT && HT.by_date && HT.by_date[date] && HT.by_date[date].elev){
+    const later = HT.by_date[date].elev[elev] || HT.by_date[date].elev[D.default_elev];
+    if(later && later.length) return { rows: later, source: "hourly", models: HT.by_date[date].models || HT.models || [] };
+  }
+  if(HT && Array.isArray(HT.days)){
+    const hit = HT.days.find(x => x && x.date === date);
+    const later = hit && hit.elev ? (hit.elev[elev] || hit.elev[D.default_elev]) : null;
+    if(later && later.length) return { rows: later, source: "hourly", models: hit.models || HT.models || [] };
+  }
+  const blocks = ((D.blocks && D.blocks[elev]) || []).filter(b => b && b.date === date);
+  if(!blocks.length) return null;
+  const rows = [];
+  blocks.forEach(b => {
+    const sn = ok(b.sn) ? Math.round((b.sn / 2) * 100) / 100 : b.sn;
+    const rn = ok(b.rn) ? Math.round((b.rn / 2) * 100) / 100 : b.rn;
+    for(let k = 0; k < 2; k++){
+      rows.push({ h: b.sh + k, t: b.t, feels: b.feels, sn: sn, rn: rn, pr: b.pr, c: b.c, cl: b.cl, rh: b.rh, g: b.g, sun: b.sun, dl: b.dl, nm: b.nm, vis: b.vis, sym: b.sym });
+    }
+  });
+  return { rows: rows, source: "blocks", models: D.models_used || [] };
+}
 function renderHourlyToday(){
   const host = $("todayHourly");
   if(!host || !D) return;
-  const HT = D.hourly_today;
   const date = D.days[0].date;
-  const rows = HT && HT.date === date && HT.elev ? (HT.elev[elev] || null) : null;
-  const title = '<div class="hh"><h3>Heute im Stundenverlauf</h3><span class="sub">' + escK(dLong(date)) + ' · ' + escK(elevLabel()) + ' · Tag 1 h · Nacht 3 h</span></div>';
+  const headingToday = typeof forecastDayIsToday === "function" ? forecastDayIsToday(D) : true;
+  const pack = hourlyTodayRows(date);
+  const rows = pack && pack.rows;
+  const fromBlocks = !!(pack && pack.source === "blocks");
+  const title = '<div class="hh"><h3>' + (headingToday ? "Heute im Stundenverlauf" : (escK(dLong(date)) + " im Stundenverlauf")) + '</h3><span class="sub">' + escK(dLong(date)) + ' · ' + escK(elevLabel()) + (fromBlocks ? ' · 2h-Blöcke, Stundenwerte folgen mit nächster Aktualisierung' : ' · Tag 1 h · Nacht 3 h') + '</span></div>';
   if(!rows || !rows.length){
-    host.innerHTML = title + '<p class="past">Stundenwerte für heute sind in der Prognosedatei nicht vorhanden.</p>';
+    host.innerHTML = title + '<p class="past">Stundenwerte für diesen Tag sind in der Prognosedatei nicht vorhanden.</p>';
     return;
   }
   const n = zurichNow();
@@ -3148,8 +3222,10 @@ function renderHourlyToday(){
   q += '<line x1="'+x0+'" x2="'+x1+'" y1="'+bot+'" y2="'+bot+'" stroke="#c3cfdb"/>';
   q += '</svg>';
   const leg = '<div class="hleg"><span><i style="background:#dc2626"></i>Temperatur °C (Tag: Stundenwert, Nacht: Mittel der Periode)</span><span><i class="sq" style="background:#3b82c4"></i>Neuschnee cm (Tag: pro Stunde, Nacht: Summe der Periode)</span><span><i class="sq" style="background:#2a9d8f"></i>Regen mm (Tag: pro Stunde, Nacht: Summe der Periode)</span><span><i class="sq" style="background:#eef2f8;border:1px solid #c3cfdb"></i>Nacht</span>'+(isToday ? '<span><i class="sq" style="background:#fff4d6;border:1px solid #e0a800"></i>aktuelle Stunde bzw. Nachtperiode</span>' : '')+'</div>';
-  const models = (HT.models || []).join(", ");
-  const note = '<p class="hnote">Stundenwerte des Blends (' + escK(models || (D.models_used.length + " Modelle")) + '), Gewichte wie die 2-h-Blöcke. Tagsüber 1-h-Perioden: Temperatur zur vollen Stunde, Neuschnee und Regen als Summe der Stunde. Nachts (Sonne unter dem Horizont, wie bei den Symbolen) 3-h-Perioden ab Beginn des Nachtabschnitts, Rest am Ende kürzer: ein Symbol je Periode, Temperatur als Mittel der Stundenwerte, Neuschnee und Regen als Summe der Periode, Symbol = häufigstes Stundensymbol. Symbole: Tag/Nacht nach Sonnenstand, Regen/Schnee nach der Phasenregel der Seite.' + (adj.note ? ' ' + escK(adj.note) : '') + '</p>';
+  const models = ((pack && pack.models) || []).join(", ");
+  const note = fromBlocks
+    ? '<p class="hnote">2h-Blöcke, Stundenwerte folgen mit nächster Aktualisierung. Gezeigt sind die 2-h-Blöcke dieses Tages, je Block auf zwei Stunden verteilt (Temperatur und Symbol des Blocks, Neuschnee und Regen je zur Hälfte). Es werden keine Stundenwerte eines anderen Tages verwendet.' + (adj.note ? ' ' + escK(adj.note) : '') + '</p>'
+    : '<p class="hnote">Stundenwerte des Blends (' + escK(models || (D.models_used.length + " Modelle")) + '), Gewichte wie die 2-h-Blöcke. Tagsüber 1-h-Perioden: Temperatur zur vollen Stunde, Neuschnee und Regen als Summe der Stunde. Nachts (Sonne unter dem Horizont, wie bei den Symbolen) 3-h-Perioden ab Beginn des Nachtabschnitts, Rest am Ende kürzer: ein Symbol je Periode, Temperatur als Mittel der Stundenwerte, Neuschnee und Regen als Summe der Periode, Symbol = häufigstes Stundensymbol. Symbole: Tag/Nacht nach Sonnenstand, Regen/Schnee nach der Phasenregel der Seite.' + (adj.note ? ' ' + escK(adj.note) : '') + '</p>';
   const prevScroll = host.querySelector(".hscroll");
   const prevLeft = prevScroll && prevScroll.dataset.day === date ? prevScroll.scrollLeft : null;
   const prevDrop = host.querySelector("details.hdrop");
@@ -3296,7 +3372,7 @@ function winIdx(w){
 function renderDayTabs(){
   let h = "";
   D.days.forEach(d => { h += '<button type="button" data-d="'+d.date+'" class="'+(K.daySel===d.date?'on':'')+'">'+dShort(d.date)+'</button>'; });
-  h += '<button type="button" data-d="all" class="'+(K.daySel==='all'?'on':'')+'">Alle 5 Tage</button>';
+  h += '<button type="button" data-d="all" class="'+(K.daySel==='all'?'on':'')+'">Alle ' + D.days.length + ' Tage</button>';
   $("dayTabs").innerHTML = h;
 }
 function gsNoteText(){
