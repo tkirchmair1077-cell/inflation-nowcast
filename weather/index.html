@@ -550,10 +550,10 @@ details.hdrop .hnote{padding-bottom:8px}
 <h3>850 hPa Großwetterlage · hochauflösende Karten (+12 h / +48 h / +96 h)</h3>
 <p class="gsnote">Statische Momentaufnahmen (Snapshot-Karten) aus dem ECMWF-IFS-Lauf vom 28.12.2026, 00 UTC – getrennt von der interaktiven 3D-Weltkugel oben, die ihre Daten live im Browser lädt.</p>
 <div class="gsnaptabs" id="globeSnapTabs" role="group" aria-label="Zeitpunkt der Karte">
-<button type="button" data-g="12" aria-pressed="true">Heute Mo 28.12.</button><button type="button" data-g="48" aria-pressed="false">Di 29.12. 13 MEZ</button><button type="button" data-g="96" aria-pressed="false">Do 31.12. 13 MEZ</button>
+<button type="button" data-g="12" data-date="2026-12-28" aria-pressed="true">Mo 28.12.</button><button type="button" data-g="48" data-date="2026-12-29" aria-pressed="false">Di 29.12. 13 MEZ</button><button type="button" data-g="96" data-date="2026-12-31" aria-pressed="false">Do 31.12. 13 MEZ</button>
 </div>
 <img id="globeSnapImg" src="data/globe_12.png" width="1066" height="1118" alt="Weltkugel Heute, Mo 28.12. · gültig 13:00 MEZ: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck">
-<p class="gsnapcap" id="globeSnapCap">Heute, Mo 28.12. · gültig 13:00 MEZ</p>
+<p class="gsnapcap" id="globeSnapCap">Mo 28.12. · gültig 13:00 MEZ</p>
 <p class="gsnaptext" id="globeSnapText">Heute Mittag (13 MEZ) liegt über Lech in 850 hPa +0,8 °C (V), bei hohem Bodendruck (1022 hPa). Das kräftigste Tief im Ausschnitt (963 hPa) liegt nördlich von Skandinavien an der Barentssee; das Hoch mit 1040 hPa liegt über dem Ostatlantik westlich der Iberischen Halbinsel. Dazwischen zieht milde, feuchte Luft zu den Alpen (Einordnung, U).</p>
 <p class="gsnapprov" id="globeSnapProv">Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 28.12.2026 00 UTC (= 01:00 MEZ, Open Data, AWS-Spiegel); Karten aus dem Lech-kompakt-Nachmittagsupdate vom 28.12.2026, ca. 17:46 MEZ. Der Lauf 12 UTC war um 17:45 MEZ noch nicht verfügbar. Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (28.12. 13 MEZ), +36 h (29.12. 13 MEZ) und +84 h (31.12. 13 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Die Einordnung ist Interpretation (U). Diese Karten werden nicht automatisch aktualisiert. Quelle: ECMWF, CC BY 4.0, bearbeitet.</p>
 </div>
@@ -672,6 +672,96 @@ async function loadLoc(id){
   if(!cache[id]) cache[id] = await getJSON("data/" + id + ".json");
   return cache[id];
 }
+/* Europe/Zurich calendar date from the browser clock. The forecast file can still
+   start on yesterday when the scheduled refresh is late, so "today" is this date. */
+function zurichTodayISO(){
+  const parts = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date());
+  const p = {};
+  parts.forEach(x => { p[x.type] = x.value; });
+  return p.year + "-" + p.month + "-" + p.day;
+}
+function deForecastDate(iso){
+  const p = String(iso || "").split("-");
+  return p.length === 3 ? (p[2] + "." + p[1] + "." + p[0]) : String(iso || "");
+}
+function rememberForecastRaw(data){
+  if(data._wxRaw) return data._wxRaw;
+  data._wxRaw = { days: data.days, daily: data.daily, blocks: data.blocks, extended: data.extended, cum: data.cum };
+  return data._wxRaw;
+}
+function sliceDayArrays(node, nDays, idx){
+  if(Array.isArray(node)) return node.length === nDays ? node.slice(idx) : node;
+  if(node && typeof node === "object"){
+    const out = {};
+    Object.keys(node).forEach(k => { out[k] = sliceDayArrays(node[k], nDays, idx); });
+    return out;
+  }
+  return node;
+}
+function shiftExtendedToToday(extended, today){
+  if(!extended || !Array.isArray(extended.days) || !extended.days.length) return extended;
+  const idx = extended.days.findIndex(d => d && d.date >= today);
+  if(idx <= 0) return extended;
+  const nDays = extended.days.length;
+  const out = sliceDayArrays(extended, nDays, idx);
+  if(extended.h6 && extended.h6.elev){
+    const elev = {};
+    Object.keys(extended.h6.elev).forEach(k => {
+      elev[k] = (extended.h6.elev[k] || []).filter(row => row && row.date >= today);
+    });
+    out.h6 = Object.assign({}, extended.h6, { elev: elev });
+  }
+  return out;
+}
+function recomputeCum(data){
+  const cum = {};
+  Object.keys(data.blocks || {}).forEach(eid => {
+    const arr = data.blocks[eid] || [];
+    let sum = 0;
+    const cumulative_cm = arr.map(b => {
+      sum += (b && b.sn) ? Number(b.sn) : 0;
+      return Math.round(sum * 10) / 10;
+    });
+    cum[eid] = { cumulative_cm: cumulative_cm, total_cm: cumulative_cm.length ? cumulative_cm[cumulative_cm.length - 1] : 0 };
+  });
+  return cum;
+}
+function alignForecastToZurichToday(data){
+  if(!data || !Array.isArray(data.days) || !data.days.length) return data;
+  const raw = rememberForecastRaw(data);
+  const today = zurichTodayISO();
+  const hasToday = raw.days.some(d => d && d.date === today);
+  data._wxStaleNote = "";
+  if(!hasToday){
+    data.days = raw.days;
+    data.daily = raw.daily;
+    data.blocks = raw.blocks;
+    data.extended = raw.extended;
+    data.cum = raw.cum;
+    data._wxStaleNote = "Daten vom " + deForecastDate(raw.days[0].date) + ", Aktualisierung ausstehend";
+    return data;
+  }
+  const idx = raw.days.findIndex(d => d && d.date >= today);
+  data.days = raw.days.slice(idx);
+  data.daily = Array.isArray(raw.daily) ? raw.daily.filter(d => d && d.date >= today) : raw.daily;
+  if(raw.blocks){
+    const blocks = {};
+    Object.keys(raw.blocks).forEach(k => {
+      blocks[k] = (raw.blocks[k] || []).filter(b => b && b.date >= today);
+    });
+    data.blocks = blocks;
+  }
+  data.extended = shiftExtendedToToday(raw.extended, today);
+  data.cum = idx > 0 ? recomputeCum(data) : raw.cum;
+  if(typeof day !== "undefined" && day !== "all" && !data.days.some(d => d.dd === day)) day = "all";
+  return data;
+}
+function forecastAgeHours(data){
+  if(!data || !data.generated_at) return null;
+  const t = new Date(data.generated_at);
+  if(isNaN(t.getTime())) return null;
+  return (Date.now() - t.getTime()) / 3600e3;
+}
 function elevs(){ return D.elevations.map(e=>[e.id, e.label]); }
 function elevObj(){ return D.elevations.find(e=>e.id===elev) || D.elevations[0]; }
 function dayName(dd){ const x = D.days.find(d=>d.dd===dd); return x ? x.short : dd; }
@@ -687,7 +777,7 @@ function renderHeader(){
   document.title = D.name + " · 5-day weather forecast";
   const runs = D.model_runs || {};
   const icon = runs["ICON-D2"] && runs["ICON-D2"].initialisation ? " · ICON-D2 run " + runs["ICON-D2"].initialisation.slice(11,16) : "";
-  $("sub").textContent = a.label + " – " + b.label + " · all times CET/CEST (Europe/Zurich) · blend of " + D.models_used.length + " models (" + D.models_used.join(", ") + ") · updated " + D.generated_at.slice(0,16).replace("T"," ") + icon;
+  $("sub").textContent = a.label + " – " + b.label + " · all times CET/CEST (Europe/Zurich) · blend of " + D.models_used.length + " models (" + D.models_used.join(", ") + ") · updated " + D.generated_at.slice(0,16).replace("T"," ") + icon + (D._wxStaleNote ? " · " + D._wxStaleNote : "");
 }
 function skyWord(sym){ return (SYMNAME[sym]||sym).toLowerCase(); }
 function renderOutlook(){
@@ -1089,6 +1179,7 @@ document.querySelectorAll("#horizon button").forEach(b=>b.addEventListener("clic
 async function setLocation(id, push){
   try{
     D = await loadLoc(id);
+    alignForecastToZurichToday(D);
   }catch(e){ showErr("Could not load forecast for " + id + ": " + e.message); return; }
   locId = id;
   $("locsel").value = id;
@@ -2814,7 +2905,7 @@ function renderTop(){
   $("kTitle").textContent = name + " · Wetter kompakt";
   document.title = name + " · Wetter kompakt";
   const a = D.days[0], b = D.days[D.days.length-1];
-  $("kSub").textContent = dShort(a.date) + " – " + dShort(b.date) + " · alle Zeiten CET/CEST · Blend aus " + D.models_used.length + " Modellen · Prognosedatei " + String(D.generated_at).slice(0,16).replace("T"," ") + " · GeoSphere, Live-Leiste und Polarvortex live im Browser";
+  $("kSub").textContent = dShort(a.date) + " – " + dShort(b.date) + " · alle Zeiten CET/CEST · Blend aus " + D.models_used.length + " Modellen · Prognosedatei " + String(D.generated_at).slice(0,16).replace("T"," ") + (D._wxStaleNote ? " · " + D._wxStaleNote : "") + " · GeoSphere, Live-Leiste und Polarvortex live im Browser";
   gsStandDe();
 }
 function gsStandDe(){
@@ -2822,6 +2913,11 @@ function gsStandDe(){
   const t = GS.fetchedAt || GS.baseAt;
   if(UX.refreshing){ el.textContent = "Aktualisiere…"; return; }
   el.textContent = t ? "Aktualisiert: " + gsHM(t.toISOString()) + " " + gsTz(t) : "Aktualisiert: –";
+  const ageH = (typeof forecastAgeHours === "function") ? forecastAgeHours(D) : null;
+  if(ageH !== null && ageH > 9){
+    const shown = ageH >= 10 ? String(Math.round(ageH)) : ageH.toFixed(1).replace(".", ",");
+    el.textContent += " · Datenalter " + shown + " h";
+  }
   el.title = "Zeitpunkt des letzten Ladens der Live-Daten (Europe/Zurich) · automatische Aktualisierung alle 2 h";
 }
 
@@ -2840,6 +2936,7 @@ function todayWinPast(date, w){
   return n.hour + n.minute / 60 >= w.to;
 }
 function renderToday(){
+  if(typeof alignForecastToZurichToday === "function") alignForecastToZurichToday(D);
   const date = D.days[0].date;
   $("heuteTitle").textContent = "Heute · " + dLong(date);
   $("heuteElev").textContent = (LOCNAME[locId] || D.name) + " · " + elevLabel();
@@ -2859,7 +2956,7 @@ function renderToday(){
     h += '</div></div>';
   });
   $("todayCards").innerHTML = h;
-  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d)." + todayPastNote(date);
+  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d)." + todayPastNote(date) + (D._wxStaleNote ? " " + D._wxStaleNote + "." : "");
   try{ renderHourlyToday(); }catch(e){ console.error("hourly chart", e); }
   scheduleTodayRemain();
 }
@@ -2874,7 +2971,7 @@ function todayPastNote(date){
 let todayRemainTimer = null;
 function scheduleTodayRemain(){
   if(todayRemainTimer) return;
-  todayRemainTimer = setInterval(() => { if(!document.hidden && typeof D !== "undefined" && D && elev) { try{ renderToday(); }catch(e){} } }, 5 * 60e3);
+  todayRemainTimer = setInterval(() => { if(!document.hidden && typeof D !== "undefined" && D && elev) { try{ if(typeof renderKompakt === "function") renderKompakt(); else renderToday(); }catch(e){} } }, 5 * 60e3);
 }
 
 /* ---------- Layout-Update 29.12.2026: Stundenchart für heute (1-h-Perioden) ----------
@@ -4306,6 +4403,8 @@ function boxStationAdjust(date, w, a){
 
 function renderKompakt(){
   if(!D || !elev) return;
+  try{ if(typeof alignForecastToZurichToday === "function") alignForecastToZurichToday(D); }catch(e){ console.error("zurich today", e); }
+  if(K.daySel !== "all" && D.days && !D.days.some(d => d.date === K.daySel)) K.daySel = "all";
   try{ renderTop(); renderToday(); renderNow(); renderLive(); renderBoxes(); renderCharts(); renderKCaveats(); }
   catch(e){ console.error("kompakt render", e); }
   if(locId === "thalwil") omCurrent(false);
@@ -4654,15 +4753,46 @@ var S = {
 };
 var tabs = document.getElementById("globeSnapTabs");
 if(!tabs) return;
-tabs.addEventListener("click", function(ev){
-  var b = ev.target.closest("button"); if(!b || !S[b.dataset.g]) return;
-  var k = b.dataset.g, d = S[k];
-  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+function zurichTodayISO(){
+  var parts = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date());
+  var p = {};
+  parts.forEach(function(x){ p[x.type] = x.value; });
+  return p.year + "-" + p.month + "-" + p.day;
+}
+function snapLabel(iso, withTime){
+  var p = String(iso || "").split("-").map(Number);
+  if(p.length !== 3 || !p[0]) return iso;
+  var wd = new Intl.DateTimeFormat("de-CH", {weekday: "short", timeZone: "UTC"}).format(new Date(Date.UTC(p[0], p[1] - 1, p[2]))).replace(".", "");
+  var dm = String(p[2]).padStart(2, "0") + "." + String(p[1]).padStart(2, "0") + ".";
+  var today = zurichTodayISO() === iso;
+  var core = (today ? "Heute " : "") + wd + " " + dm;
+  return withTime ? core + " 13 MEZ" : core;
+}
+function snapCaption(iso){
+  var lab = snapLabel(iso, false);
+  return (lab.indexOf("Heute ") === 0 ? "Heute, " + lab.slice(6) : lab) + " · gültig 13:00 MEZ";
+}
+Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(b){
+  var iso = b.getAttribute("data-date");
+  if(!iso) return;
+  b.textContent = b.dataset.g === "12" ? snapLabel(iso, false) : snapLabel(iso, true);
+});
+function showSnap(k){
+  var d = S[k]; if(!d) return;
+  var btn = tabs.querySelector('button[data-g="' + k + '"]');
+  var iso = btn ? btn.getAttribute("data-date") : "";
+  var cap = iso ? snapCaption(iso) : d[1];
+  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x.dataset.g === k ? "true" : "false"); });
   var img = document.getElementById("globeSnapImg");
   img.src = d[0];
-  img.alt = "Weltkugel " + d[1] + ": Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck";
-  document.getElementById("globeSnapCap").textContent = d[1];
+  img.alt = "Weltkugel " + cap + ": Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck";
+  document.getElementById("globeSnapCap").textContent = cap;
   document.getElementById("globeSnapText").textContent = d[2];
+}
+showSnap("12");
+tabs.addEventListener("click", function(ev){
+  var b = ev.target.closest("button"); if(!b || !S[b.dataset.g]) return;
+  showSnap(b.dataset.g);
 });
 })();
 </script>

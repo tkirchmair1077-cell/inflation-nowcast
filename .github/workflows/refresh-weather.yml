@@ -7,6 +7,8 @@ name: Refresh personal weather page
 on:
   schedule:
     - cron: "20 2,8,14,20 * * *"   # UTC, about 2 h after the 00/06/12/18 UTC model runs
+    - cron: "5 23 * * *"           # 00:05 Europe/Zurich (CET) / 01:05 CEST, shortly after midnight
+    - cron: "35 3 * * *"           # 04:35 Europe/Zurich (CET) / 05:35 CEST, before 06:00
   workflow_dispatch:
 
 permissions:
