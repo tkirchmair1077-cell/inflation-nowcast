@@ -30,6 +30,8 @@ jobs:
         run: pip install --quiet requests numpy
       - name: Refresh forecast JSON
         run: python3 weather/scripts/refresh_weather.py
+      - name: Refresh forecast map grid
+        run: python3 weather/scripts/refresh_forecast_map.py
       - name: Commit data if changed
         run: |
           git config user.name "github-actions[bot]"
