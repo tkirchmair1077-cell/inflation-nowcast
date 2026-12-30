@@ -5,8 +5,17 @@ Zero-token, no LLM. Called from the existing refresh-weather workflow, at most i
 02, 08, 14 and 20 UTC slots. Writes weather/data/forecast_map.json.
 
 ICON-D2 ends before +48 h, so values come from icon_seamless (ICON-D2, then ICON-EU).
-Each frame is a 2-hour precipitation sum. Frames that still lack cloud or precipitation
-are dropped. Grid step is 0.25 degrees, 45.5–48.5 N and 5.5–13.0 E inclusive.
+Each normal frame is a 2-hour precipitation sum. The frame whose two hours cross the
+ICON-D2 end is stored as the ICON-EU hour only, labelled 1 h, using the seamless
+response already fetched. Frames that still lack cloud or precipitation are dropped.
+Grid step is 0.25 degrees, 403 points, 45.5–48.5 N and 5.5–13.0 E inclusive.
+
+Open-Meteo call budget for this map, counting one location as one call:
+  per scheduled run: 403 seamless locations + 1 ICON-D2 probe = 404
+  per day: 4 runs * 404 = 1,616
+  the rest of the weather refresh was counted by the auditor at 6,852/day
+  total about 8,468/day, under the 9,000/day target and the 10,000/day free tier.
+The map step does not make a second 403-point icon_eu request.
 """
 import datetime as dt
 import json
@@ -141,7 +150,7 @@ def main():
     times = rows[0]["hourly"]["time"]
     idx = frame_indexes(times)
     n = len(points)
-    frames, models, cloud, precip = [], [], [], []
+    frames, models, cloud, precip, precip_hours, kept_idx = [], [], [], [], [], []
     for fi in idx:
         c_row, p_row = [], []
         complete = True
@@ -164,6 +173,36 @@ def main():
         models.append("ICON-EU" if d2_last and times[fi] > d2_last else "ICON-D2")
         cloud.append(c_row)
         precip.append(p_row)
+        precip_hours.append(2)
+        kept_idx.append(fi)
+
+    # The boundary frame would otherwise add the last ICON-D2 hour to the first ICON-EU hour.
+    # Keep only the ICON-EU hour already present in the seamless response. No second grid fetch.
+    for i, fi in enumerate(kept_idx):
+        if not (d2_last and fi - 1 >= 0 and times[fi - 1] <= d2_last < times[fi]):
+            continue
+        p_row = []
+        complete = True
+        for row in rows:
+            pr = (row.get("hourly") or {}).get("precipitation") or []
+            cur = pr[fi] if fi < len(pr) else None
+            if cur is None:
+                complete = False
+                break
+            p_row.append(int(round(float(cur) * 10)))
+        if not complete or len(p_row) != n:
+            print("DROP frame", frames[i], "ICON-EU hour missing", file=sys.stderr)
+            frames[i] = None
+            continue
+        models[i] = "ICON-EU"
+        precip[i] = p_row
+        precip_hours[i] = 1
+    kept = [i for i, t in enumerate(frames) if t]
+    frames = [frames[i] for i in kept]
+    models = [models[i] for i in kept]
+    cloud = [cloud[i] for i in kept]
+    precip = [precip[i] for i in kept]
+    precip_hours = [precip_hours[i] for i in kept]
 
     if not frames:
         raise RuntimeError("no complete forecast frames")
@@ -194,8 +233,9 @@ def main():
         "models": models,
         "cloud": cloud,
         "precip_tenth_mm": precip,
+        "precip_hours": precip_hours,
         "locations": n,
-        "note": "cloud_cover % at the valid hour; precip_tenth_mm is the 2 h sum ending at that hour, in 0.1 mm. Grid step 0.25 deg. Values from icon_seamless via Open-Meteo.",
+        "note": "cloud_cover % at the valid hour; precip_tenth_mm is in 0.1 mm. Normal frames sum 2 h. The frame that crosses the ICON-D2 end stores only that ICON-EU hour and precip_hours=1. Grid step 0.25 deg, 403 points. Values from icon_seamless via Open-Meteo.",
     }
     DATA.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".json.tmp")

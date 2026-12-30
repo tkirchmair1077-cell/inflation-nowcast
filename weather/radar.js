@@ -184,7 +184,8 @@
     }
     var timeEl = $("radarTime");
     var model = (g.models && g.models[state.index]) ? g.models[state.index] : (g.model || "");
-    if(timeEl) timeEl.textContent = stamp(g.times[state.index]) + (model ? " · " + model : "");
+    var hours = (g.precip_hours && g.precip_hours[state.index]) ? g.precip_hours[state.index] : 2;
+    if(timeEl) timeEl.textContent = stamp(g.times[state.index]) + (model ? " · " + model : "") + (hours === 1 ? " · 1 h" : "");
   }
 
   function stopPlay(){
@@ -271,6 +272,7 @@
         grid.cloud = keep.map(function(i){ return grid.cloud[i]; });
         grid.precip_tenth_mm = keep.map(function(i){ return grid.precip_tenth_mm[i]; });
         if(grid.models) grid.models = keep.map(function(i){ return grid.models[i]; });
+        if(grid.precip_hours) grid.precip_hours = keep.map(function(i){ return grid.precip_hours[i]; });
         state.grid = grid;
         ensureMap();
         var ui = $("radarUi");
@@ -281,7 +283,7 @@
         var attr = $("radarAttr");
         if(attr){
           attr.innerHTML = "Modell ICON seamless (ICON-D2, danach ICON-EU) · " + runLabel(grid.run) +
-            " · 2-h-Schritte bis +48 h · Gitter 0,25°. " +
+            " · 2-h-Schritte bis +48 h · Gitter 0,25° (403 Punkte). " +
             '<a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>, ICON von DWD, ' +
             '<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. ' +
             'Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>.';
