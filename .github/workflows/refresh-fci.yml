@@ -4,7 +4,7 @@ name: FCI daily refresh
 # 23:15 UTC Mon-Fri = 00:15 CET (winter) / 01:15 CEST (summer) the next day,
 # after the US cash close and the evening FRED updates.
 # Intraday Yahoo bars of a US session that has not closed are dropped by the builder.
-# No token beyond GITHUB_TOKEN.
+# No token beyond GITHUB_TOKEN. Optional FRED_API_KEY uses api.stlouisfed.org.
 on:
   schedule:
     - cron: "15 23 * * 1-5"
@@ -32,6 +32,8 @@ jobs:
         run: pip install --quiet "pandas>=2.2,<4" "numpy>=1.26,<3" "requests>=2.31,<3"
 
       - name: Fetch, compute and render /fci/
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 scripts/build_fci.py --root .
 
       - name: Commit only published fci files when changed
