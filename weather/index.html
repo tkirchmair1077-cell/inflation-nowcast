@@ -820,7 +820,7 @@ function renderHeader(){
   document.title = D.name + " · 5-day weather forecast";
   const runs = D.model_runs || {};
   const icon = runs["ICON-D2"] && runs["ICON-D2"].initialisation ? " · ICON-D2 run " + runs["ICON-D2"].initialisation.slice(11,16) : "";
-  $("sub").textContent = a.label + " – " + b.label + " · all times CET/CEST (Europe/Zurich) · blend of " + D.models_used.length + " models (" + D.models_used.join(", ") + ") · updated " + D.generated_at.slice(0,16).replace("T"," ") + icon + (D._wxStaleNote ? " · " + D._wxStaleNote : "");
+  $("sub").textContent = a.label + " – " + b.label + " · all times CET/CEST (Europe/Zurich) · blend of " + D.models_used.length + " models (" + D.models_used.join(", ") + ") · updated " + D.generated_at.slice(0,16).replace("T"," ") + icon;
 }
 function skyWord(sym){ return (SYMNAME[sym]||sym).toLowerCase(); }
 function renderOutlook(){
@@ -1155,12 +1155,14 @@ function renderExtended(){
   document.querySelectorAll("#horizon button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.h===horizon));
   if(short || !D.extended) return;
   const X = D.extended;
-  const n = horizon === "7" ? 7 : 14;
+  const want = horizon === "7" ? 7 : 14;
+  const n = Math.min(want, Array.isArray(X.days) ? X.days.length : 0);
   const ev = X.elev[elev] || X.elev[D.default_elev];
   $("extTitle").textContent = n + "-day outlook · " + D.name + " · " + elevObj().label;
   $("extNote").textContent = "Daily values are the mean of the available models for this elevation. ECMWF AIFS is the AI model. ICON global covers about 7 days and GEM about 10 days. Freezing level: " + (ev.fl_source || "GFS") + ".";
   let cards = "";
   for(let di=0; di<n; di++){
+    if(!X.days[di]) break;
     const b = blendDay(ev, di);
     const sym = wmoSymT(b.code, b.snow_cm, b.rain_mm, b.wind_kmh, (b.tmin!==null && b.tmax!==null && b.tmin!==undefined && b.tmax!==undefined) ? (b.tmin + b.tmax)/2 : null, b.tmax);
     const fl = (ev.fl_min && ev.fl_min[di]!==null) ? fmt(ev.fl_min[di],0) + "–" + fmt(ev.fl_max[di],0) + " m" : "n/a";
@@ -1177,6 +1179,7 @@ function renderExtended(){
   let head = "<tr><th>Day</th>" + models.map(m=>'<th>' + m.label + (m.kind==="AI" ? ' <span class="badge-ai">AI</span>' : ' <span class="badge-ph">physics</span>') + '<br>min / max °C</th>').join("") + "<th>Snow cm<br>AIFS / IFS / GFS</th></tr>";
   let body = "";
   for(let di=0; di<n; di++){
+    if(!X.days[di]) break;
     body += "<tr><td>" + X.days[di].short + "</td>";
     for(const m of models){
       const md = ev.models[m.id];
@@ -1195,7 +1198,7 @@ function renderExtended(){
   if(sp){
     const bits = [];
     for(let di=7; di<n; di++){
-      if(sp.tmax_p10[di]===null) continue;
+      if(!X.days[di] || !sp.tmax_p10 || sp.tmax_p10[di]===null) continue;
       bits.push(X.days[di].short + " max " + fmt(sp.tmax_p10[di],0) + "…" + fmt(sp.tmax_p90[di],0) + " °C");
     }
     const width = [];
@@ -2948,7 +2951,7 @@ function renderTop(){
   $("kTitle").textContent = name + " · Wetter kompakt";
   document.title = name + " · Wetter kompakt";
   const a = D.days[0], b = D.days[D.days.length-1];
-  $("kSub").textContent = dShort(a.date) + " – " + dShort(b.date) + " · alle Zeiten CET/CEST · Blend aus " + D.models_used.length + " Modellen · Prognosedatei " + String(D.generated_at).slice(0,16).replace("T"," ") + (D._wxStaleNote ? " · " + D._wxStaleNote : "") + " · GeoSphere, Live-Leiste und Polarvortex live im Browser";
+  $("kSub").textContent = dShort(a.date) + " – " + dShort(b.date) + " · alle Zeiten CET/CEST · Blend aus " + D.models_used.length + " Modellen · Prognosedatei " + String(D.generated_at).slice(0,16).replace("T"," ") + " · GeoSphere, Live-Leiste und Polarvortex live im Browser";
   if(typeof paintStaleNote === "function") paintStaleNote(D);
   const jumpHeute = document.querySelector('#jump a[href="#heute"]');
   if(jumpHeute) jumpHeute.textContent = forecastDayIsToday(D) ? "1 · Heute" : ("1 · " + dShort(a.date));
@@ -3003,7 +3006,7 @@ function renderToday(){
     h += '</div></div>';
   });
   $("todayCards").innerHTML = h;
-  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d)." + todayPastNote(date) + (D._wxStaleNote ? " " + D._wxStaleNote + "." : "");
+  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d)." + todayPastNote(date);
   try{ renderHourlyToday(); }catch(e){ console.error("hourly chart", e); }
   scheduleTodayRemain();
 }
@@ -3372,7 +3375,7 @@ function winIdx(w){
 function renderDayTabs(){
   let h = "";
   D.days.forEach(d => { h += '<button type="button" data-d="'+d.date+'" class="'+(K.daySel===d.date?'on':'')+'">'+dShort(d.date)+'</button>'; });
-  h += '<button type="button" data-d="all" class="'+(K.daySel==='all'?'on':'')+'">Alle ' + D.days.length + ' Tage</button>';
+  h += '<button type="button" data-d="all" class="'+(K.daySel==='all'?'on':'')+'">' + (D.days.length === 1 ? "1 Tag" : ("Alle " + D.days.length + " Tage")) + '</button>';
   $("dayTabs").innerHTML = h;
 }
 function gsNoteText(){
@@ -3931,7 +3934,8 @@ function chartData6h(nDays){
     const arr = h6 && h6.elev && (h6.elev[elev] || h6.elev[D.default_elev]);
     if(!arr || !arr.length) return null;
     slots = [];
-    for(let d = 0; d < nDays; d++){
+    const fileDays = (X.days && X.days.length) ? Math.min(nDays, X.days.length) : nDays;
+    for(let d = 0; d < fileDays; d++){
       const date = addDays(start, d);
       [0, 6, 12, 18].forEach(h0 => {
         const r = arr.find(x => x.date === date && x.h0 === h0);
@@ -3990,6 +3994,8 @@ function renderCharts(){
     }
   } else if(!h4Get()) { h4Ensure(false); }
   if(!C){ $("c1").innerHTML = '<p class="past">Erweiterte Prognose n/v</p>'; $("c2").innerHTML = ""; return; }
+  const shownDays = (C.h6 || C.h4) ? ((C.dayList && C.dayList.length) || +K.range) : (C.daily ? C.n : ((D.days && D.days.length) || +K.range));
+  const shownDaysLabel = shownDays === 1 ? "1 Tag" : shownDays + " Tage";
   const narrow = window.innerWidth < 600;
   /* Handy + 14 Tage: Charts breiter zeichnen und seitlich scrollbar machen, damit 4-h-Schritte und 12-h-Symbole lesbar bleiben */
   const wideScroll = narrow && (K.range === "5" || ((C.h6 || C.h4) && +K.range >= 7));
@@ -4066,9 +4072,9 @@ function renderCharts(){
     : '<span><i style="background:#dc2626"></i>Temperatur '+escK(elevLabel())+' (2-h)</span><span><i class="band" style="background:#2563eb"></i>Ensemble P10–P90</span><span><i style="background:#94a3b8"></i>Frostgrenze (rechte Achse, m)</span>') +
     '<span><i style="background:#0f4c81"></i>gewählte Höhe '+escK(elevLabel())+'</span>' +
     (useNewSym ? '<span class="sym12leg">Symbole oben: ' + (C.h6 ? 'je 6 h (00–06 / 06–12 / 12–18 / 18–24 Uhr), Tagessymbole 06–18 Uhr, Nachtsymbole 18–06 Uhr' : 'je 2 h, gleiche Symbole wie die 5-Tage-Boxen, Sonne oder Mond nach Tag/Nacht') + '; schattiert = Nacht (antippen/überfahren für Details)</span>' : '<span class="sym12leg">Symbole oben: je 12 h (00–12 / 12–24 Uhr) – Sonne, teils sonnig, bewölkt, Nebel, Schnee, Regen, Schneeregen (antippen/überfahren für Details)</span>');
-  $("cap1").textContent = C.h6 ? K.range + " Tage in 6-h-Auflösung (" + C.n + " Perioden, 00–06/06–12/12–18/18–24 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), " + (C.source6 === "live" ? "live von Open-Meteo geladen" : "aus der Prognosedatei") + ". Frostgrenze: GFS. Symbole je 6 h mit Tag/Nacht."
-    : C.h4 ? K.range + " Tage in 4-h-Auflösung (" + C.n + " Schritte, 00/04/08/12/16/20 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live von Open-Meteo geladen. Frostgrenze: GFS." + (strip.missing ? " Symbole: " + strip.missing + " Zwölf-Stunden-Blöcke ohne Daten." : "")
-    : C.daily ? K.range + " Tage, Tageswerte: Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). Frostgrenze: " + (C.flSource || "GFS") + ". " + h4Note : "5 Tage in 2-h-Auflösung, Blend aus " + D.models_used.length + " Modellen. Symbole je 2 h wie in den 5-Tage-Boxen, mit Tag/Nacht.";
+  $("cap1").textContent = C.h6 ? shownDaysLabel + " in 6-h-Auflösung (" + C.n + " Perioden, 00–06/06–12/12–18/18–24 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), " + (C.source6 === "live" ? "live von Open-Meteo geladen" : "aus der Prognosedatei") + ". Frostgrenze: GFS. Symbole je 6 h mit Tag/Nacht."
+    : C.h4 ? shownDaysLabel + " in 4-h-Auflösung (" + C.n + " Schritte, 00/04/08/12/16/20 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live von Open-Meteo geladen. Frostgrenze: GFS." + (strip.missing ? " Symbole: " + strip.missing + " Zwölf-Stunden-Blöcke ohne Daten." : "")
+    : C.daily ? shownDaysLabel + ", Tageswerte: Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). Frostgrenze: " + (C.flSource || "GFS") + ". " + h4Note : shownDaysLabel + " in 2-h-Auflösung, Blend aus " + D.models_used.length + " Modellen. Symbole je 2 h wie in den 5-Tage-Boxen, mit Tag/Nacht.";
 
   /* chart 2 */
   const Hd2 = narrow ? 220 : 260, bot2 = Hd2 - MB;
@@ -4108,7 +4114,7 @@ function renderCharts(){
   q += '<path d="'+p+'" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>';
   cum.forEach((v,i) => { q += '<circle cx="'+(x0 + sw * (i + 0.5)).toFixed(1)+'" cy="'+YC(v).toFixed(1)+'" r="2.6" fill="#1d4ed8"/>'; });
   q += '</svg>';
-  $("c2").innerHTML = q + (wideScroll ? '<p class="cxhint">↔ Chart seitlich wischen für alle ' + K.range + ' Tage.</p>' : '');
+  $("c2").innerHTML = q + (wideScroll ? '<p class="cxhint">↔ Chart seitlich wischen für alle ' + shownDays + ' Tage.</p>' : '');
   $("l2").innerHTML = '<span><i class="sq" style="background:#3b82c4"></i>Neuschnee cm/'+(C.h6 ? '6 h' : C.h4 ? '4 h' : 'Tag')+'</span><span><i class="sq" style="background:#2a9d8f"></i>Regen mm/'+(C.h6 ? '6 h' : C.h4 ? '4 h' : 'Tag')+'</span><span><i style="background:#1d4ed8"></i>kumulierter Neuschnee cm (d, rechte Achse) · Summe '+f1(acc)+' cm</span>';
   $("c2t").textContent = C.h6 ? "Neuschnee & Niederschlag pro 6 Stunden" : C.h4 ? "Neuschnee & Niederschlag pro 4 Stunden" : "Neuschnee & Niederschlag pro Tag";
   $("cap2").textContent = C.h6 ? "Neuschnee (cm) und Regen (mm) je 6-h-Periode für " + elevLabel() + ", getrennt von der Schneehöhe. Mittel der verfügbaren Modelle (d); Linie: kumulierter Neuschnee (d)."
@@ -4119,8 +4125,8 @@ function renderCharts(){
   const tot = acc;
   const flv = C.fl.filter(ok);
   const tminAll = Math.min(...(C.t2 || C.t).filter(ok)), tmaxAll = Math.max(...C.t.filter(ok));
-  $("trend").innerHTML = "<b>" + K.range + " Tage · " + escK(LOCNAME[locId] || D.name) + " · " + escK(elevLabel()) + ":</b> Temperatur " + t1(tminAll) + " bis " + t1(tmaxAll) + ", Neuschnee gesamt " + f1(tot) + " cm (d)" + (flv.length ? ", Frostgrenze " + f0(Math.min(...flv)) + "–" + f0(Math.max(...flv)) + " m" : "") + ". " + (K.range === "5" ? "Blend der 5-Tage-Prognosedatei." : (C.h6 ? "Erweiterte Prognose in 6-h-Perioden, Mittel mehrerer Modelle" + (C.source6 === "live" ? " (live Open-Meteo)" : " (Prognosedatei)") + "; ab Tag 8 geringere Sicherheit (U)." : C.h4 ? "Erweiterte Prognose in 4-h-Schritten, Mittel mehrerer Modelle (live Open-Meteo); ab Tag 8 geringere Sicherheit (U)." : "Erweiterte Prognose aus Tageswerten mehrerer Modelle; ab Tag 8 geringere Sicherheit (U)."));
-  $("rangeNote").textContent = K.range === "5" ? "5 Tage · 2-h-Blend" : C.h6 ? K.range + " Tage · 6-h-Perioden" : C.h4 ? K.range + " Tage · 4-h-Schritte" : K.range + " Tage · Tageswerte";
+  $("trend").innerHTML = "<b>" + shownDaysLabel + " · " + escK(LOCNAME[locId] || D.name) + " · " + escK(elevLabel()) + ":</b> Temperatur " + t1(tminAll) + " bis " + t1(tmaxAll) + ", Neuschnee gesamt " + f1(tot) + " cm (d)" + (flv.length ? ", Frostgrenze " + f0(Math.min(...flv)) + "–" + f0(Math.max(...flv)) + " m" : "") + ". " + (K.range === "5" ? "Blend der 5-Tage-Prognosedatei." : (C.h6 ? "Erweiterte Prognose in 6-h-Perioden, Mittel mehrerer Modelle" + (C.source6 === "live" ? " (live Open-Meteo)" : " (Prognosedatei)") + "; ab Tag 8 geringere Sicherheit (U)." : C.h4 ? "Erweiterte Prognose in 4-h-Schritten, Mittel mehrerer Modelle (live Open-Meteo); ab Tag 8 geringere Sicherheit (U)." : "Erweiterte Prognose aus Tageswerten mehrerer Modelle; ab Tag 8 geringere Sicherheit (U)."));
+  $("rangeNote").textContent = K.range === "5" ? shownDaysLabel + " · 2-h-Blend" : C.h6 ? shownDaysLabel + " · 6-h-Perioden" : C.h4 ? shownDaysLabel + " · 4-h-Schritte" : shownDaysLabel + " · Tageswerte";
 }
 
 /* ---------- Vorbehalte ---------- */
