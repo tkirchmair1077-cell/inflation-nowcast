@@ -2007,8 +2007,10 @@ const Globe = (()=>{
       const [x,y,c] = project(pin.lat, pin.lon);
       if(c <= 0.05) continue;
       const on = pin.id === activePin;
-      const mob = Wd < 480; // narrow phone canvas: larger pins/labels (drawing only)
-      const ps = mob ? 1.35 : 1, fs = mob ? 15 : 12, lh = mob ? 11.5 : 9;
+      const mob = Wd < 480; // narrow phone canvas: larger pins (drawing only)
+      const ps = mob ? 1.35 : 1;
+      // City labels at about 60% of the previous size. Mobile stays at least 9px.
+      const fs = mob ? 9 : 7.2, lh = mob ? 6.9 : 5.4, pad = mob ? 3 : 2.5;
       ctx.beginPath(); ctx.arc(x, y, (on ? 7 : 5.5) * ps, 0, Math.PI*2);
       ctx.fillStyle = on ? "#fbbf24" : "#f8fafc"; ctx.fill();
       ctx.lineWidth = mob ? 2.5 : 2; ctx.strokeStyle = "#0b1220"; ctx.stroke();
@@ -2017,7 +2019,7 @@ const Globe = (()=>{
       ctx.fillStyle = mob ? "rgba(8,12,22,.85)" : "rgba(8,12,22,.7)";
       ctx.beginPath();
       const lx = x + (labelDx[pin.id]||0), ly = y + (labelDy[pin.id]||-16) * (mob ? 1.2 : 1);
-      ctx.roundRect ? ctx.roundRect(lx - tw/2 - 5, ly - lh, tw + 10, 2*lh, 6) : ctx.rect(lx - tw/2 - 5, ly - lh, tw + 10, 2*lh);
+      ctx.roundRect ? ctx.roundRect(lx - tw/2 - pad, ly - lh, tw + 2*pad, 2*lh, 4) : ctx.rect(lx - tw/2 - pad, ly - lh, tw + 2*pad, 2*lh);
       ctx.fill();
       ctx.fillStyle = on ? "#fde68a" : "#f8fafc";
       ctx.fillText(pin.name, lx, ly);
