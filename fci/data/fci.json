@@ -1,8 +1,8 @@
 {
   "title": "Financial Conditions",
   "internal_use_only": true,
-  "built_at_zurich": "2026-12-28 18:22",
-  "built_at_utc": "2026-12-28T17:22:26Z",
+  "built_at_zurich": "2026-12-30 08:01",
+  "built_at_utc": "2026-12-30T07:01:43Z",
   "as_of": "2026-12-24",
   "calendar_last_completed_spy_day": "2026-12-24",
   "dropped_partial_bars": {
@@ -37,7 +37,7 @@
     {
       "key": "VIX",
       "label": "VIX",
-      "source": "FRED VIXCLS",
+      "source": "FRED VIXCLS (carried forward, stale)",
       "unit": "index",
       "level": 14.82,
       "obs_date": "2026-12-24",
@@ -46,12 +46,15 @@
       "chg_1obs": -0.86,
       "chg_5obs": -5.56,
       "mean_252": 18.64,
-      "z_inverted": 1.003
+      "z_inverted": 1.003,
+      "stale": true,
+      "carried_forward": true,
+      "fresh": false
     },
     {
       "key": "MOVE",
       "label": "MOVE",
-      "source": "Yahoo Finance ^MOVE",
+      "source": "Yahoo Finance ^MOVE (carried forward, stale)",
       "unit": "index",
       "level": 82.73,
       "obs_date": "2026-12-24",
@@ -60,12 +63,15 @@
       "chg_1obs": -2.32,
       "chg_5obs": -5.11,
       "mean_252": 79.238,
-      "z_inverted": -0.248
+      "z_inverted": -0.248,
+      "stale": true,
+      "carried_forward": true,
+      "fresh": false
     },
     {
       "key": "DXY",
       "label": "US dollar index (DXY)",
-      "source": "Yahoo Finance DX-Y.NYB",
+      "source": "Yahoo Finance DX-Y.NYB (carried forward, stale)",
       "unit": "index",
       "level": 106.06,
       "obs_date": "2026-12-24",
@@ -74,12 +80,15 @@
       "chg_1obs": -0.31,
       "chg_5obs": 0.01,
       "mean_252": 100.267,
-      "z_inverted": -2.616
+      "z_inverted": -2.616,
+      "stale": true,
+      "carried_forward": true,
+      "fresh": false
     },
     {
       "key": "HY",
       "label": "US HY OAS",
-      "source": "FRED BAMLH0A0HYM2 (ICE BofA US High Yield OAS)",
+      "source": "FRED BAMLH0A0HYM2 (ICE BofA US High Yield OAS) (carried forward, stale)",
       "unit": "%",
       "level": 3.53,
       "obs_date": "2026-12-24",
@@ -88,12 +97,15 @@
       "chg_1obs": -0.02,
       "chg_5obs": -0.18,
       "mean_252": 2.974,
-      "z_inverted": -1.761
+      "z_inverted": -1.761,
+      "stale": true,
+      "carried_forward": true,
+      "fresh": false
     },
     {
       "key": "IG",
       "label": "US IG OAS",
-      "source": "FRED BAMLC0A0CM (ICE BofA US Corporate IG OAS)",
+      "source": "FRED BAMLC0A0CM (ICE BofA US Corporate IG OAS) (carried forward, stale)",
       "unit": "%",
       "level": 0.96,
       "obs_date": "2026-12-24",
@@ -102,7 +114,10 @@
       "chg_1obs": 0.0,
       "chg_5obs": -0.03,
       "mean_252": 0.823,
-      "z_inverted": -1.935
+      "z_inverted": -1.935,
+      "stale": true,
+      "carried_forward": true,
+      "fresh": false
     }
   ],
   "plumbing": [
@@ -120,7 +135,9 @@
         "4w": 65.6,
         "13w": 26.0
       },
-      "note": "H.4.1 Wednesday levels; RRPONTSYD on 2026-12-16 = 9.871 USD bn. H.4.1 is released Thursday afternoon."
+      "note": "H.4.1 Wednesday levels; RRPONTSYD on 2026-12-16 = 9.871 USD bn. H.4.1 is released Thursday afternoon.",
+      "stale": true,
+      "carried_forward": true
     },
     {
       "name": "Treasury General Account (TGA)",
@@ -133,7 +150,9 @@
       "changes": {
         "4w": -66.9
       },
-      "note": "H.4.1 Wednesday level, released Thursday afternoon."
+      "note": "H.4.1 Wednesday level, released Thursday afternoon.",
+      "stale": true,
+      "carried_forward": true
     },
     {
       "name": "Bank Reserves",
@@ -146,7 +165,9 @@
       "changes": {
         "4w": 16.1
       },
-      "note": "H.4.1 Wednesday level, released Thursday afternoon."
+      "note": "H.4.1 Wednesday level, released Thursday afternoon.",
+      "stale": true,
+      "carried_forward": true
     },
     {
       "name": "SOFR - IORB spread",
@@ -166,7 +187,9 @@
         "SOFR_date": "2026-12-24",
         "IORB": 4.15,
         "IORB_date": "2026-12-28"
-      }
+      },
+      "stale": true,
+      "carried_forward": true
     },
     {
       "name": "10Y US real yield (TIPS)",
@@ -179,7 +202,9 @@
       "changes": {
         "21 obs": 9.0
       },
-      "note": "H.15 daily; FRED usually posts it the next business day."
+      "note": "H.15 daily; FRED usually posts it the next business day.",
+      "stale": true,
+      "carried_forward": true
     }
   ],
   "history_start": "2024-12-30",
@@ -2208,5 +2233,219 @@
     ],
     "improving_flag": "excluded",
     "plumbing_role": "separate diagnostic, not a trading gate"
+  },
+  "stale": true,
+  "stale_reason": "FCI history empty after alignment",
+  "stale_inputs": [
+    "VIX",
+    "MOVE",
+    "DXY",
+    "HY",
+    "IG"
+  ],
+  "meta": {
+    "sources": {
+      "VIX": {
+        "source": "FRED VIXCLS (carried forward, stale)",
+        "obs_date": "2026-12-24",
+        "stale": true,
+        "carried_forward": true,
+        "fresh": false,
+        "level": 14.82
+      },
+      "MOVE": {
+        "source": "Yahoo Finance ^MOVE (carried forward, stale)",
+        "obs_date": "2026-12-24",
+        "stale": true,
+        "carried_forward": true,
+        "fresh": false,
+        "level": 82.73
+      },
+      "DXY": {
+        "source": "Yahoo Finance DX-Y.NYB (carried forward, stale)",
+        "obs_date": "2026-12-24",
+        "stale": true,
+        "carried_forward": true,
+        "fresh": false,
+        "level": 106.06
+      },
+      "HY": {
+        "source": "FRED BAMLH0A0HYM2 (ICE BofA US High Yield OAS) (carried forward, stale)",
+        "obs_date": "2026-12-24",
+        "stale": true,
+        "carried_forward": true,
+        "fresh": false,
+        "level": 3.53
+      },
+      "IG": {
+        "source": "FRED BAMLC0A0CM (ICE BofA US Corporate IG OAS) (carried forward, stale)",
+        "obs_date": "2026-12-24",
+        "stale": true,
+        "carried_forward": true,
+        "fresh": false,
+        "level": 0.96
+      }
+    },
+    "any_stale": true,
+    "carried_forward_payload": true,
+    "host_down": {
+      "fred.stlouisfed.org": true,
+      "alfred.stlouisfed.org": true,
+      "api.stlouisfed.org": false
+    },
+    "timings": [
+      {
+        "source": "Yahoo SPY",
+        "host": "query1.finance.yahoo.com",
+        "seconds": 0.148,
+        "status": "ok_try_1"
+      },
+      {
+        "source": "Yahoo ^MOVE",
+        "host": "query1.finance.yahoo.com",
+        "seconds": 0.077,
+        "status": "ok_try_1"
+      },
+      {
+        "source": "Yahoo DX-Y.NYB",
+        "host": "query1.finance.yahoo.com",
+        "seconds": 0.091,
+        "status": "ok_try_1"
+      },
+      {
+        "source": "Yahoo ^VIX",
+        "host": "query1.finance.yahoo.com",
+        "seconds": 0.084,
+        "status": "ok_try_1"
+      },
+      {
+        "source": "Cboe VIX",
+        "host": "cdn.cboe.com",
+        "seconds": 0.151,
+        "status": "ok_try_1"
+      },
+      {
+        "source": "FRED VIXCLS",
+        "host": "fred.stlouisfed.org",
+        "seconds": 20.043,
+        "status": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=20.0)"
+      },
+      {
+        "source": "ALFRED VIXCLS",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 20.096,
+        "status": "ReadTimeout: HTTPSConnectionPool(host='alfred.stlouisfed.org', port=443): Read timed out. (read timeout=20.0)"
+      },
+      {
+        "source": "FRED BAMLH0A0HYM2",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED BAMLH0A0HYM2",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "FRED BAMLC0A0CM",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED BAMLC0A0CM",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "FRED WALCL",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED WALCL",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "FRED WTREGEN",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED WTREGEN",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "FRED RRPONTSYD",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED RRPONTSYD",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "FRED WRESBAL",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED WRESBAL",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "FRED SOFR",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED SOFR",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "FRED IORB",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED IORB",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "FRED DFII10",
+        "host": "fred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      },
+      {
+        "source": "ALFRED DFII10",
+        "host": "alfred.stlouisfed.org",
+        "seconds": 0.0,
+        "status": "skipped_host_down"
+      }
+    ],
+    "fetch_elapsed_s": 40.8,
+    "fred_api_key_present": false
   }
 }
