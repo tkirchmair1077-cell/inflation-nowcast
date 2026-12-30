@@ -73,6 +73,7 @@ section{padding:22px 0 6px;scroll-margin-top:118px}
  .kv .v small{font-size:10.5px;display:block}
 }
 .past{font-size:12px;color:var(--mut);margin:10px 2px 0}
+.wxstale{margin:8px 0 0;padding:8px 12px;border:1px solid #e0a800;background:#fff8e6;border-radius:10px;font-weight:700;color:#7a5b00}
 .livebar{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .livebar h3{margin:0 0 6px;font-size:14px}
 .livechips{display:flex;flex-wrap:wrap;gap:6px}
@@ -464,6 +465,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <header class="top">
 <h1 id="kTitle">Alpenwetter kompakt</h1>
 <p id="kSub">Lade Vorhersage…</p>
+<p class="wxstale" id="wxStale" hidden></p>
 </header>
 <div id="err" class="err" hidden></div>
 <div class="wxwarn" id="wxWarn" aria-live="polite"><div class="quiet">Unwetterwarnungen werden geladen…</div></div>
@@ -550,10 +552,10 @@ details.hdrop .hnote{padding-bottom:8px}
 <h3>850 hPa Großwetterlage · hochauflösende Karten (+12 h / +48 h / +96 h)</h3>
 <p class="gsnote">Statische Momentaufnahmen (Snapshot-Karten) aus dem ECMWF-IFS-Lauf vom 28.12.2026, 00 UTC – getrennt von der interaktiven 3D-Weltkugel oben, die ihre Daten live im Browser lädt.</p>
 <div class="gsnaptabs" id="globeSnapTabs" role="group" aria-label="Zeitpunkt der Karte">
-<button type="button" data-g="12" aria-pressed="true">Heute Mo 28.12.</button><button type="button" data-g="48" aria-pressed="false">Di 29.12. 13 MEZ</button><button type="button" data-g="96" aria-pressed="false">Do 31.12. 13 MEZ</button>
+<button type="button" data-g="12" data-date="2026-12-28" aria-pressed="true">Mo 28.12.</button><button type="button" data-g="48" data-date="2026-12-29" aria-pressed="false">Di 29.12. 13 MEZ</button><button type="button" data-g="96" data-date="2026-12-31" aria-pressed="false">Do 31.12. 13 MEZ</button>
 </div>
 <img id="globeSnapImg" src="data/globe_12.png" width="1066" height="1118" alt="Weltkugel Heute, Mo 28.12. · gültig 13:00 MEZ: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck">
-<p class="gsnapcap" id="globeSnapCap">Heute, Mo 28.12. · gültig 13:00 MEZ</p>
+<p class="gsnapcap" id="globeSnapCap">Mo 28.12. · gültig 13:00 MEZ</p>
 <p class="gsnaptext" id="globeSnapText">Heute Mittag (13 MEZ) liegt über Lech in 850 hPa +0,8 °C (V), bei hohem Bodendruck (1022 hPa). Das kräftigste Tief im Ausschnitt (963 hPa) liegt nördlich von Skandinavien an der Barentssee; das Hoch mit 1040 hPa liegt über dem Ostatlantik westlich der Iberischen Halbinsel. Dazwischen zieht milde, feuchte Luft zu den Alpen (Einordnung, U).</p>
 <p class="gsnapprov" id="globeSnapProv">Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 28.12.2026 00 UTC (= 01:00 MEZ, Open Data, AWS-Spiegel); Karten aus dem Lech-kompakt-Nachmittagsupdate vom 28.12.2026, ca. 17:46 MEZ. Der Lauf 12 UTC war um 17:45 MEZ noch nicht verfügbar. Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (28.12. 13 MEZ), +36 h (29.12. 13 MEZ) und +84 h (31.12. 13 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Die Einordnung ist Interpretation (U). Diese Karten werden nicht automatisch aktualisiert. Quelle: ECMWF, CC BY 4.0, bearbeitet.</p>
 </div>
@@ -672,6 +674,137 @@ async function loadLoc(id){
   if(!cache[id]) cache[id] = await getJSON("data/" + id + ".json");
   return cache[id];
 }
+/* Europe/Zurich calendar date from the browser clock. The forecast file can still
+   start on yesterday when the scheduled refresh is late, so "today" is this date. */
+function zurichTodayISO(){
+  const parts = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date());
+  const p = {};
+  parts.forEach(x => { p[x.type] = x.value; });
+  return p.year + "-" + p.month + "-" + p.day;
+}
+function deForecastDate(iso){
+  const p = String(iso || "").split("-");
+  return p.length === 3 ? (p[2] + "." + p[1] + "." + p[0]) : String(iso || "");
+}
+function rememberForecastRaw(data){
+  if(data._wxRaw) return data._wxRaw;
+  data._wxRaw = {
+    days: data.days, daily: data.daily, blocks: data.blocks, extended: data.extended, cum: data.cum,
+    fl: data.fl, fl_models: data.fl_models, ridge: data.ridge, hourly_today: data.hourly_today
+  };
+  return data._wxRaw;
+}
+function restoreForecastRaw(data, raw){
+  data.days = raw.days;
+  data.daily = raw.daily;
+  data.blocks = raw.blocks;
+  data.extended = raw.extended;
+  data.cum = raw.cum;
+  data.fl = raw.fl;
+  data.fl_models = raw.fl_models;
+  data.ridge = raw.ridge;
+  data.hourly_today = raw.hourly_today;
+}
+function blockOffsetFrom(blocks, keepFrom){
+  const keys = Object.keys(blocks || {});
+  if(!keys.length) return 0;
+  const arr = blocks[keys[0]] || [];
+  const i = arr.findIndex(b => b && b.date >= keepFrom);
+  return i < 0 ? 0 : i;
+}
+function sliceFrom(arr, offset){
+  return Array.isArray(arr) && offset > 0 ? arr.slice(offset) : arr;
+}
+function sliceDayArrays(node, nDays, idx){
+  if(Array.isArray(node)) return node.length === nDays ? node.slice(idx) : node;
+  if(node && typeof node === "object"){
+    const out = {};
+    Object.keys(node).forEach(k => { out[k] = sliceDayArrays(node[k], nDays, idx); });
+    return out;
+  }
+  return node;
+}
+function shiftExtendedToToday(extended, today){
+  if(!extended || !Array.isArray(extended.days) || !extended.days.length) return extended;
+  const idx = extended.days.findIndex(d => d && d.date >= today);
+  if(idx <= 0) return extended;
+  const nDays = extended.days.length;
+  const out = sliceDayArrays(extended, nDays, idx);
+  if(extended.h6 && extended.h6.elev){
+    const elev = {};
+    Object.keys(extended.h6.elev).forEach(k => {
+      elev[k] = (extended.h6.elev[k] || []).filter(row => row && row.date >= today);
+    });
+    out.h6 = Object.assign({}, extended.h6, { elev: elev });
+  }
+  return out;
+}
+function recomputeCum(data){
+  const cum = {};
+  Object.keys(data.blocks || {}).forEach(eid => {
+    const arr = data.blocks[eid] || [];
+    let sum = 0;
+    const cumulative_cm = arr.map(b => {
+      sum += (b && b.sn) ? Number(b.sn) : 0;
+      return Math.round(sum * 10) / 10;
+    });
+    cum[eid] = { cumulative_cm: cumulative_cm, total_cm: cumulative_cm.length ? cumulative_cm[cumulative_cm.length - 1] : 0 };
+  });
+  return cum;
+}
+function alignForecastToZurichToday(data){
+  if(!data || !Array.isArray(data.days) || !data.days.length) return data;
+  const raw = rememberForecastRaw(data);
+  const today = zurichTodayISO();
+  const hasToday = raw.days.some(d => d && d.date === today);
+  const startsBefore = raw.days[0] && raw.days[0].date < today;
+  const keepFromIdx = raw.days.findIndex(d => d && d.date >= today);
+  data._wxHasToday = hasToday;
+  data._wxStaleNote = "";
+  /* Hide days before Zurich today whenever any later day remains. If every day is
+     already past, keep the file window but do not call the first day Heute. */
+  if(keepFromIdx < 0){
+    restoreForecastRaw(data, raw);
+    data._wxStaleNote = "Daten vom " + deForecastDate(raw.days[0].date) + ", Aktualisierung ausstehend";
+    return data;
+  }
+  const keepFrom = raw.days[keepFromIdx].date;
+  const offset = blockOffsetFrom(raw.blocks, keepFrom);
+  data.days = raw.days.slice(keepFromIdx);
+  data.daily = Array.isArray(raw.daily) ? raw.daily.filter(d => d && d.date >= keepFrom) : raw.daily;
+  if(raw.blocks){
+    const blocks = {};
+    Object.keys(raw.blocks).forEach(k => {
+      blocks[k] = (raw.blocks[k] || []).filter(b => b && b.date >= keepFrom);
+    });
+    data.blocks = blocks;
+  }
+  data.fl = sliceFrom(raw.fl, offset);
+  data.fl_models = sliceFrom(raw.fl_models, offset);
+  data.ridge = sliceFrom(raw.ridge, offset);
+  data.extended = shiftExtendedToToday(raw.extended, keepFrom);
+  data.cum = offset > 0 ? recomputeCum(data) : raw.cum;
+  data.hourly_today = raw.hourly_today;
+  if(startsBefore || !hasToday) data._wxStaleNote = "Daten vom " + deForecastDate(raw.days[0].date) + ", Aktualisierung ausstehend";
+  if(typeof day !== "undefined" && day !== "all" && !data.days.some(d => d.dd === day)) day = "all";
+  return data;
+}
+function forecastDayIsToday(data){
+  return !!(data && data._wxHasToday && data.days && data.days[0] && data.days[0].date === zurichTodayISO());
+}
+function paintStaleNote(data){
+  const el = document.getElementById("wxStale");
+  if(!el) return;
+  const note = data && data._wxStaleNote;
+  el.hidden = !note;
+  el.textContent = note || "";
+}
+function forecastAgeHours(data){
+  if(!data || !data.generated_at) return null;
+  const t = new Date(data.generated_at);
+  if(isNaN(t.getTime())) return null;
+  return (Date.now() - t.getTime()) / 3600e3;
+}
 function elevs(){ return D.elevations.map(e=>[e.id, e.label]); }
 function elevObj(){ return D.elevations.find(e=>e.id===elev) || D.elevations[0]; }
 function dayName(dd){ const x = D.days.find(d=>d.dd===dd); return x ? x.short : dd; }
@@ -701,7 +834,7 @@ function renderOutlook(){
       if(x.rain_mm >= 0.5) p += ", " + fmt(x.rain_mm) + " mm rain";
       return p;
     });
-    let s = "<b>" + (i===0 ? "Today (" + d.label + ")" : d.label) + ":</b> " + bits.join(" · ");
+    let s = "<b>" + (i===0 && forecastDayIsToday(D) ? "Today (" + d.label + ")" : d.label) + ":</b> " + bits.join(" · ");
     if(d.fl_min!==null) s += " · freezing level " + fmt(d.fl_min,0) + "–" + fmt(d.fl_max,0) + " m";
     if(d.ridge_gust_max) s += " · ridge gusts up to " + fmt(d.ridge_gust_max,0) + " km/h";
     parts.push("<p>" + s + ".</p>");
@@ -1022,12 +1155,14 @@ function renderExtended(){
   document.querySelectorAll("#horizon button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.h===horizon));
   if(short || !D.extended) return;
   const X = D.extended;
-  const n = horizon === "7" ? 7 : 14;
+  const want = horizon === "7" ? 7 : 14;
+  const n = Math.min(want, Array.isArray(X.days) ? X.days.length : 0);
   const ev = X.elev[elev] || X.elev[D.default_elev];
   $("extTitle").textContent = n + "-day outlook · " + D.name + " · " + elevObj().label;
   $("extNote").textContent = "Daily values are the mean of the available models for this elevation. ECMWF AIFS is the AI model. ICON global covers about 7 days and GEM about 10 days. Freezing level: " + (ev.fl_source || "GFS") + ".";
   let cards = "";
   for(let di=0; di<n; di++){
+    if(!X.days[di]) break;
     const b = blendDay(ev, di);
     const sym = wmoSymT(b.code, b.snow_cm, b.rain_mm, b.wind_kmh, (b.tmin!==null && b.tmax!==null && b.tmin!==undefined && b.tmax!==undefined) ? (b.tmin + b.tmax)/2 : null, b.tmax);
     const fl = (ev.fl_min && ev.fl_min[di]!==null) ? fmt(ev.fl_min[di],0) + "–" + fmt(ev.fl_max[di],0) + " m" : "n/a";
@@ -1044,6 +1179,7 @@ function renderExtended(){
   let head = "<tr><th>Day</th>" + models.map(m=>'<th>' + m.label + (m.kind==="AI" ? ' <span class="badge-ai">AI</span>' : ' <span class="badge-ph">physics</span>') + '<br>min / max °C</th>').join("") + "<th>Snow cm<br>AIFS / IFS / GFS</th></tr>";
   let body = "";
   for(let di=0; di<n; di++){
+    if(!X.days[di]) break;
     body += "<tr><td>" + X.days[di].short + "</td>";
     for(const m of models){
       const md = ev.models[m.id];
@@ -1062,7 +1198,7 @@ function renderExtended(){
   if(sp){
     const bits = [];
     for(let di=7; di<n; di++){
-      if(sp.tmax_p10[di]===null) continue;
+      if(!X.days[di] || !sp.tmax_p10 || sp.tmax_p10[di]===null) continue;
       bits.push(X.days[di].short + " max " + fmt(sp.tmax_p10[di],0) + "…" + fmt(sp.tmax_p90[di],0) + " °C");
     }
     const width = [];
@@ -1089,6 +1225,7 @@ document.querySelectorAll("#horizon button").forEach(b=>b.addEventListener("clic
 async function setLocation(id, push){
   try{
     D = await loadLoc(id);
+    alignForecastToZurichToday(D);
   }catch(e){ showErr("Could not load forecast for " + id + ": " + e.message); return; }
   locId = id;
   $("locsel").value = id;
@@ -2815,6 +2952,9 @@ function renderTop(){
   document.title = name + " · Wetter kompakt";
   const a = D.days[0], b = D.days[D.days.length-1];
   $("kSub").textContent = dShort(a.date) + " – " + dShort(b.date) + " · alle Zeiten CET/CEST · Blend aus " + D.models_used.length + " Modellen · Prognosedatei " + String(D.generated_at).slice(0,16).replace("T"," ") + " · GeoSphere, Live-Leiste und Polarvortex live im Browser";
+  if(typeof paintStaleNote === "function") paintStaleNote(D);
+  const jumpHeute = document.querySelector('#jump a[href="#heute"]');
+  if(jumpHeute) jumpHeute.textContent = forecastDayIsToday(D) ? "1 · Heute" : ("1 · " + dShort(a.date));
   gsStandDe();
 }
 function gsStandDe(){
@@ -2822,6 +2962,11 @@ function gsStandDe(){
   const t = GS.fetchedAt || GS.baseAt;
   if(UX.refreshing){ el.textContent = "Aktualisiere…"; return; }
   el.textContent = t ? "Aktualisiert: " + gsHM(t.toISOString()) + " " + gsTz(t) : "Aktualisiert: –";
+  const ageH = (typeof forecastAgeHours === "function") ? forecastAgeHours(D) : null;
+  if(ageH !== null && ageH > 9){
+    const shown = ageH >= 10 ? String(Math.round(ageH)) : ageH.toFixed(1).replace(".", ",");
+    el.textContent += " · Datenalter " + shown + " h";
+  }
   el.title = "Zeitpunkt des letzten Ladens der Live-Daten (Europe/Zurich) · automatische Aktualisierung alle 2 h";
 }
 
@@ -2840,8 +2985,10 @@ function todayWinPast(date, w){
   return n.hour + n.minute / 60 >= w.to;
 }
 function renderToday(){
+  if(typeof alignForecastToZurichToday === "function") alignForecastToZurichToday(D);
   const date = D.days[0].date;
-  $("heuteTitle").textContent = "Heute · " + dLong(date);
+  const isToday = typeof forecastDayIsToday === "function" ? forecastDayIsToday(D) : true;
+  $("heuteTitle").textContent = (isToday ? "Heute · " : "") + dLong(date);
   $("heuteElev").textContent = (LOCNAME[locId] || D.name) + " · " + elevLabel();
   let h = "";
   TODAY_WINS.forEach(w => {
@@ -2874,7 +3021,7 @@ function todayPastNote(date){
 let todayRemainTimer = null;
 function scheduleTodayRemain(){
   if(todayRemainTimer) return;
-  todayRemainTimer = setInterval(() => { if(!document.hidden && typeof D !== "undefined" && D && elev) { try{ renderToday(); }catch(e){} } }, 5 * 60e3);
+  todayRemainTimer = setInterval(() => { if(!document.hidden && typeof D !== "undefined" && D && elev) { try{ if(typeof renderKompakt === "function") renderKompakt(); else renderToday(); }catch(e){} } }, 5 * 60e3);
 }
 
 /* ---------- Layout-Update 29.12.2026: Stundenchart für heute (1-h-Perioden) ----------
@@ -2923,15 +3070,42 @@ function hourlySym(r, dtAdj){
   if(!night) sym = daySym(sym, false);
   return { sym, raw, night };
 }
+function hourlyTodayRows(date){
+  const HT = D.hourly_today;
+  const elevRows = HT && HT.elev ? (HT.elev[elev] || HT.elev[D.default_elev] || null) : null;
+  if(HT && HT.date === date && elevRows && elevRows.length) return { rows: elevRows, source: "hourly", models: HT.models || [] };
+  if(HT && HT.by_date && HT.by_date[date] && HT.by_date[date].elev){
+    const later = HT.by_date[date].elev[elev] || HT.by_date[date].elev[D.default_elev];
+    if(later && later.length) return { rows: later, source: "hourly", models: HT.by_date[date].models || HT.models || [] };
+  }
+  if(HT && Array.isArray(HT.days)){
+    const hit = HT.days.find(x => x && x.date === date);
+    const later = hit && hit.elev ? (hit.elev[elev] || hit.elev[D.default_elev]) : null;
+    if(later && later.length) return { rows: later, source: "hourly", models: hit.models || HT.models || [] };
+  }
+  const blocks = ((D.blocks && D.blocks[elev]) || []).filter(b => b && b.date === date);
+  if(!blocks.length) return null;
+  const rows = [];
+  blocks.forEach(b => {
+    const sn = ok(b.sn) ? Math.round((b.sn / 2) * 100) / 100 : b.sn;
+    const rn = ok(b.rn) ? Math.round((b.rn / 2) * 100) / 100 : b.rn;
+    for(let k = 0; k < 2; k++){
+      rows.push({ h: b.sh + k, t: b.t, feels: b.feels, sn: sn, rn: rn, pr: b.pr, c: b.c, cl: b.cl, rh: b.rh, g: b.g, sun: b.sun, dl: b.dl, nm: b.nm, vis: b.vis, sym: b.sym });
+    }
+  });
+  return { rows: rows, source: "blocks", models: D.models_used || [] };
+}
 function renderHourlyToday(){
   const host = $("todayHourly");
   if(!host || !D) return;
-  const HT = D.hourly_today;
   const date = D.days[0].date;
-  const rows = HT && HT.date === date && HT.elev ? (HT.elev[elev] || null) : null;
-  const title = '<div class="hh"><h3>Heute im Stundenverlauf</h3><span class="sub">' + escK(dLong(date)) + ' · ' + escK(elevLabel()) + ' · Tag 1 h · Nacht 3 h</span></div>';
+  const headingToday = typeof forecastDayIsToday === "function" ? forecastDayIsToday(D) : true;
+  const pack = hourlyTodayRows(date);
+  const rows = pack && pack.rows;
+  const fromBlocks = !!(pack && pack.source === "blocks");
+  const title = '<div class="hh"><h3>' + (headingToday ? "Heute im Stundenverlauf" : (escK(dLong(date)) + " im Stundenverlauf")) + '</h3><span class="sub">' + escK(dLong(date)) + ' · ' + escK(elevLabel()) + (fromBlocks ? ' · 2h-Blöcke, Stundenwerte folgen mit nächster Aktualisierung' : ' · Tag 1 h · Nacht 3 h') + '</span></div>';
   if(!rows || !rows.length){
-    host.innerHTML = title + '<p class="past">Stundenwerte für heute sind in der Prognosedatei nicht vorhanden.</p>';
+    host.innerHTML = title + '<p class="past">Stundenwerte für diesen Tag sind in der Prognosedatei nicht vorhanden.</p>';
     return;
   }
   const n = zurichNow();
@@ -3051,8 +3225,10 @@ function renderHourlyToday(){
   q += '<line x1="'+x0+'" x2="'+x1+'" y1="'+bot+'" y2="'+bot+'" stroke="#c3cfdb"/>';
   q += '</svg>';
   const leg = '<div class="hleg"><span><i style="background:#dc2626"></i>Temperatur °C (Tag: Stundenwert, Nacht: Mittel der Periode)</span><span><i class="sq" style="background:#3b82c4"></i>Neuschnee cm (Tag: pro Stunde, Nacht: Summe der Periode)</span><span><i class="sq" style="background:#2a9d8f"></i>Regen mm (Tag: pro Stunde, Nacht: Summe der Periode)</span><span><i class="sq" style="background:#eef2f8;border:1px solid #c3cfdb"></i>Nacht</span>'+(isToday ? '<span><i class="sq" style="background:#fff4d6;border:1px solid #e0a800"></i>aktuelle Stunde bzw. Nachtperiode</span>' : '')+'</div>';
-  const models = (HT.models || []).join(", ");
-  const note = '<p class="hnote">Stundenwerte des Blends (' + escK(models || (D.models_used.length + " Modelle")) + '), Gewichte wie die 2-h-Blöcke. Tagsüber 1-h-Perioden: Temperatur zur vollen Stunde, Neuschnee und Regen als Summe der Stunde. Nachts (Sonne unter dem Horizont, wie bei den Symbolen) 3-h-Perioden ab Beginn des Nachtabschnitts, Rest am Ende kürzer: ein Symbol je Periode, Temperatur als Mittel der Stundenwerte, Neuschnee und Regen als Summe der Periode, Symbol = häufigstes Stundensymbol. Symbole: Tag/Nacht nach Sonnenstand, Regen/Schnee nach der Phasenregel der Seite.' + (adj.note ? ' ' + escK(adj.note) : '') + '</p>';
+  const models = ((pack && pack.models) || []).join(", ");
+  const note = fromBlocks
+    ? '<p class="hnote">2h-Blöcke, Stundenwerte folgen mit nächster Aktualisierung. Gezeigt sind die 2-h-Blöcke dieses Tages, je Block auf zwei Stunden verteilt (Temperatur und Symbol des Blocks, Neuschnee und Regen je zur Hälfte). Es werden keine Stundenwerte eines anderen Tages verwendet.' + (adj.note ? ' ' + escK(adj.note) : '') + '</p>'
+    : '<p class="hnote">Stundenwerte des Blends (' + escK(models || (D.models_used.length + " Modelle")) + '), Gewichte wie die 2-h-Blöcke. Tagsüber 1-h-Perioden: Temperatur zur vollen Stunde, Neuschnee und Regen als Summe der Stunde. Nachts (Sonne unter dem Horizont, wie bei den Symbolen) 3-h-Perioden ab Beginn des Nachtabschnitts, Rest am Ende kürzer: ein Symbol je Periode, Temperatur als Mittel der Stundenwerte, Neuschnee und Regen als Summe der Periode, Symbol = häufigstes Stundensymbol. Symbole: Tag/Nacht nach Sonnenstand, Regen/Schnee nach der Phasenregel der Seite.' + (adj.note ? ' ' + escK(adj.note) : '') + '</p>';
   const prevScroll = host.querySelector(".hscroll");
   const prevLeft = prevScroll && prevScroll.dataset.day === date ? prevScroll.scrollLeft : null;
   const prevDrop = host.querySelector("details.hdrop");
@@ -3199,7 +3375,7 @@ function winIdx(w){
 function renderDayTabs(){
   let h = "";
   D.days.forEach(d => { h += '<button type="button" data-d="'+d.date+'" class="'+(K.daySel===d.date?'on':'')+'">'+dShort(d.date)+'</button>'; });
-  h += '<button type="button" data-d="all" class="'+(K.daySel==='all'?'on':'')+'">Alle 5 Tage</button>';
+  h += '<button type="button" data-d="all" class="'+(K.daySel==='all'?'on':'')+'">' + (D.days.length === 1 ? "1 Tag" : ("Alle " + D.days.length + " Tage")) + '</button>';
   $("dayTabs").innerHTML = h;
 }
 function gsNoteText(){
@@ -3758,7 +3934,8 @@ function chartData6h(nDays){
     const arr = h6 && h6.elev && (h6.elev[elev] || h6.elev[D.default_elev]);
     if(!arr || !arr.length) return null;
     slots = [];
-    for(let d = 0; d < nDays; d++){
+    const fileDays = (X.days && X.days.length) ? Math.min(nDays, X.days.length) : nDays;
+    for(let d = 0; d < fileDays; d++){
       const date = addDays(start, d);
       [0, 6, 12, 18].forEach(h0 => {
         const r = arr.find(x => x.date === date && x.h0 === h0);
@@ -3817,6 +3994,8 @@ function renderCharts(){
     }
   } else if(!h4Get()) { h4Ensure(false); }
   if(!C){ $("c1").innerHTML = '<p class="past">Erweiterte Prognose n/v</p>'; $("c2").innerHTML = ""; return; }
+  const shownDays = (C.h6 || C.h4) ? ((C.dayList && C.dayList.length) || +K.range) : (C.daily ? C.n : ((D.days && D.days.length) || +K.range));
+  const shownDaysLabel = shownDays === 1 ? "1 Tag" : shownDays + " Tage";
   const narrow = window.innerWidth < 600;
   /* Handy + 14 Tage: Charts breiter zeichnen und seitlich scrollbar machen, damit 4-h-Schritte und 12-h-Symbole lesbar bleiben */
   const wideScroll = narrow && (K.range === "5" || ((C.h6 || C.h4) && +K.range >= 7));
@@ -3893,9 +4072,9 @@ function renderCharts(){
     : '<span><i style="background:#dc2626"></i>Temperatur '+escK(elevLabel())+' (2-h)</span><span><i class="band" style="background:#2563eb"></i>Ensemble P10–P90</span><span><i style="background:#94a3b8"></i>Frostgrenze (rechte Achse, m)</span>') +
     '<span><i style="background:#0f4c81"></i>gewählte Höhe '+escK(elevLabel())+'</span>' +
     (useNewSym ? '<span class="sym12leg">Symbole oben: ' + (C.h6 ? 'je 6 h (00–06 / 06–12 / 12–18 / 18–24 Uhr), Tagessymbole 06–18 Uhr, Nachtsymbole 18–06 Uhr' : 'je 2 h, gleiche Symbole wie die 5-Tage-Boxen, Sonne oder Mond nach Tag/Nacht') + '; schattiert = Nacht (antippen/überfahren für Details)</span>' : '<span class="sym12leg">Symbole oben: je 12 h (00–12 / 12–24 Uhr) – Sonne, teils sonnig, bewölkt, Nebel, Schnee, Regen, Schneeregen (antippen/überfahren für Details)</span>');
-  $("cap1").textContent = C.h6 ? K.range + " Tage in 6-h-Auflösung (" + C.n + " Perioden, 00–06/06–12/12–18/18–24 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), " + (C.source6 === "live" ? "live von Open-Meteo geladen" : "aus der Prognosedatei") + ". Frostgrenze: GFS. Symbole je 6 h mit Tag/Nacht."
-    : C.h4 ? K.range + " Tage in 4-h-Auflösung (" + C.n + " Schritte, 00/04/08/12/16/20 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live von Open-Meteo geladen. Frostgrenze: GFS." + (strip.missing ? " Symbole: " + strip.missing + " Zwölf-Stunden-Blöcke ohne Daten." : "")
-    : C.daily ? K.range + " Tage, Tageswerte: Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). Frostgrenze: " + (C.flSource || "GFS") + ". " + h4Note : "5 Tage in 2-h-Auflösung, Blend aus " + D.models_used.length + " Modellen. Symbole je 2 h wie in den 5-Tage-Boxen, mit Tag/Nacht.";
+  $("cap1").textContent = C.h6 ? shownDaysLabel + " in 6-h-Auflösung (" + C.n + " Perioden, 00–06/06–12/12–18/18–24 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), " + (C.source6 === "live" ? "live von Open-Meteo geladen" : "aus der Prognosedatei") + ". Frostgrenze: GFS. Symbole je 6 h mit Tag/Nacht."
+    : C.h4 ? shownDaysLabel + " in 4-h-Auflösung (" + C.n + " Schritte, 00/04/08/12/16/20 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live von Open-Meteo geladen. Frostgrenze: GFS." + (strip.missing ? " Symbole: " + strip.missing + " Zwölf-Stunden-Blöcke ohne Daten." : "")
+    : C.daily ? shownDaysLabel + ", Tageswerte: Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). Frostgrenze: " + (C.flSource || "GFS") + ". " + h4Note : shownDaysLabel + " in 2-h-Auflösung, Blend aus " + D.models_used.length + " Modellen. Symbole je 2 h wie in den 5-Tage-Boxen, mit Tag/Nacht.";
 
   /* chart 2 */
   const Hd2 = narrow ? 220 : 260, bot2 = Hd2 - MB;
@@ -3935,7 +4114,7 @@ function renderCharts(){
   q += '<path d="'+p+'" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>';
   cum.forEach((v,i) => { q += '<circle cx="'+(x0 + sw * (i + 0.5)).toFixed(1)+'" cy="'+YC(v).toFixed(1)+'" r="2.6" fill="#1d4ed8"/>'; });
   q += '</svg>';
-  $("c2").innerHTML = q + (wideScroll ? '<p class="cxhint">↔ Chart seitlich wischen für alle ' + K.range + ' Tage.</p>' : '');
+  $("c2").innerHTML = q + (wideScroll ? '<p class="cxhint">↔ Chart seitlich wischen für alle ' + shownDays + ' Tage.</p>' : '');
   $("l2").innerHTML = '<span><i class="sq" style="background:#3b82c4"></i>Neuschnee cm/'+(C.h6 ? '6 h' : C.h4 ? '4 h' : 'Tag')+'</span><span><i class="sq" style="background:#2a9d8f"></i>Regen mm/'+(C.h6 ? '6 h' : C.h4 ? '4 h' : 'Tag')+'</span><span><i style="background:#1d4ed8"></i>kumulierter Neuschnee cm (d, rechte Achse) · Summe '+f1(acc)+' cm</span>';
   $("c2t").textContent = C.h6 ? "Neuschnee & Niederschlag pro 6 Stunden" : C.h4 ? "Neuschnee & Niederschlag pro 4 Stunden" : "Neuschnee & Niederschlag pro Tag";
   $("cap2").textContent = C.h6 ? "Neuschnee (cm) und Regen (mm) je 6-h-Periode für " + elevLabel() + ", getrennt von der Schneehöhe. Mittel der verfügbaren Modelle (d); Linie: kumulierter Neuschnee (d)."
@@ -3946,8 +4125,8 @@ function renderCharts(){
   const tot = acc;
   const flv = C.fl.filter(ok);
   const tminAll = Math.min(...(C.t2 || C.t).filter(ok)), tmaxAll = Math.max(...C.t.filter(ok));
-  $("trend").innerHTML = "<b>" + K.range + " Tage · " + escK(LOCNAME[locId] || D.name) + " · " + escK(elevLabel()) + ":</b> Temperatur " + t1(tminAll) + " bis " + t1(tmaxAll) + ", Neuschnee gesamt " + f1(tot) + " cm (d)" + (flv.length ? ", Frostgrenze " + f0(Math.min(...flv)) + "–" + f0(Math.max(...flv)) + " m" : "") + ". " + (K.range === "5" ? "Blend der 5-Tage-Prognosedatei." : (C.h6 ? "Erweiterte Prognose in 6-h-Perioden, Mittel mehrerer Modelle" + (C.source6 === "live" ? " (live Open-Meteo)" : " (Prognosedatei)") + "; ab Tag 8 geringere Sicherheit (U)." : C.h4 ? "Erweiterte Prognose in 4-h-Schritten, Mittel mehrerer Modelle (live Open-Meteo); ab Tag 8 geringere Sicherheit (U)." : "Erweiterte Prognose aus Tageswerten mehrerer Modelle; ab Tag 8 geringere Sicherheit (U)."));
-  $("rangeNote").textContent = K.range === "5" ? "5 Tage · 2-h-Blend" : C.h6 ? K.range + " Tage · 6-h-Perioden" : C.h4 ? K.range + " Tage · 4-h-Schritte" : K.range + " Tage · Tageswerte";
+  $("trend").innerHTML = "<b>" + shownDaysLabel + " · " + escK(LOCNAME[locId] || D.name) + " · " + escK(elevLabel()) + ":</b> Temperatur " + t1(tminAll) + " bis " + t1(tmaxAll) + ", Neuschnee gesamt " + f1(tot) + " cm (d)" + (flv.length ? ", Frostgrenze " + f0(Math.min(...flv)) + "–" + f0(Math.max(...flv)) + " m" : "") + ". " + (K.range === "5" ? "Blend der 5-Tage-Prognosedatei." : (C.h6 ? "Erweiterte Prognose in 6-h-Perioden, Mittel mehrerer Modelle" + (C.source6 === "live" ? " (live Open-Meteo)" : " (Prognosedatei)") + "; ab Tag 8 geringere Sicherheit (U)." : C.h4 ? "Erweiterte Prognose in 4-h-Schritten, Mittel mehrerer Modelle (live Open-Meteo); ab Tag 8 geringere Sicherheit (U)." : "Erweiterte Prognose aus Tageswerten mehrerer Modelle; ab Tag 8 geringere Sicherheit (U)."));
+  $("rangeNote").textContent = K.range === "5" ? shownDaysLabel + " · 2-h-Blend" : C.h6 ? shownDaysLabel + " · 6-h-Perioden" : C.h4 ? shownDaysLabel + " · 4-h-Schritte" : shownDaysLabel + " · Tageswerte";
 }
 
 /* ---------- Vorbehalte ---------- */
@@ -4306,6 +4485,8 @@ function boxStationAdjust(date, w, a){
 
 function renderKompakt(){
   if(!D || !elev) return;
+  try{ if(typeof alignForecastToZurichToday === "function") alignForecastToZurichToday(D); }catch(e){ console.error("zurich today", e); }
+  if(K.daySel !== "all" && D.days && !D.days.some(d => d.date === K.daySel)) K.daySel = "all";
   try{ renderTop(); renderToday(); renderNow(); renderLive(); renderBoxes(); renderCharts(); renderKCaveats(); }
   catch(e){ console.error("kompakt render", e); }
   if(locId === "thalwil") omCurrent(false);
@@ -4654,15 +4835,46 @@ var S = {
 };
 var tabs = document.getElementById("globeSnapTabs");
 if(!tabs) return;
-tabs.addEventListener("click", function(ev){
-  var b = ev.target.closest("button"); if(!b || !S[b.dataset.g]) return;
-  var k = b.dataset.g, d = S[k];
-  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+function zurichTodayISO(){
+  var parts = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date());
+  var p = {};
+  parts.forEach(function(x){ p[x.type] = x.value; });
+  return p.year + "-" + p.month + "-" + p.day;
+}
+function snapLabel(iso, withTime){
+  var p = String(iso || "").split("-").map(Number);
+  if(p.length !== 3 || !p[0]) return iso;
+  var wd = new Intl.DateTimeFormat("de-CH", {weekday: "short", timeZone: "UTC"}).format(new Date(Date.UTC(p[0], p[1] - 1, p[2]))).replace(".", "");
+  var dm = String(p[2]).padStart(2, "0") + "." + String(p[1]).padStart(2, "0") + ".";
+  var today = zurichTodayISO() === iso;
+  var core = (today ? "Heute " : "") + wd + " " + dm;
+  return withTime ? core + " 13 MEZ" : core;
+}
+function snapCaption(iso){
+  var lab = snapLabel(iso, false);
+  return (lab.indexOf("Heute ") === 0 ? "Heute, " + lab.slice(6) : lab) + " · gültig 13:00 MEZ";
+}
+Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(b){
+  var iso = b.getAttribute("data-date");
+  if(!iso) return;
+  b.textContent = b.dataset.g === "12" ? snapLabel(iso, false) : snapLabel(iso, true);
+});
+function showSnap(k){
+  var d = S[k]; if(!d) return;
+  var btn = tabs.querySelector('button[data-g="' + k + '"]');
+  var iso = btn ? btn.getAttribute("data-date") : "";
+  var cap = iso ? snapCaption(iso) : d[1];
+  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x.dataset.g === k ? "true" : "false"); });
   var img = document.getElementById("globeSnapImg");
   img.src = d[0];
-  img.alt = "Weltkugel " + d[1] + ": Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck";
-  document.getElementById("globeSnapCap").textContent = d[1];
+  img.alt = "Weltkugel " + cap + ": Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck";
+  document.getElementById("globeSnapCap").textContent = cap;
   document.getElementById("globeSnapText").textContent = d[2];
+}
+showSnap("12");
+tabs.addEventListener("click", function(ev){
+  var b = ev.target.closest("button"); if(!b || !S[b.dataset.g]) return;
+  showSnap(b.dataset.g);
 });
 })();
 </script>
