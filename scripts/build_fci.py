@@ -20,10 +20,15 @@ of the run. A 6-minute fetch budget then carries remaining inputs forward as
 stale. If FRED_API_KEY is set, api.stlouisfed.org is tried as a separate host.
 VIX falls back from FRED/ALFRED to Yahoo ^VIX and the Cboe daily CSV. MOVE and
 DXY already come from Yahoo. When FRED is unavailable, HY/IG OAS keep their
-last committed values and inverted z-scores, with fixed 1/5 weights and a stale
-label. The FCI is recomputed whenever at least 3 of the 5 inputs are fresh.
-Plumbing rows keep their last values with a stale label when FRED is down.
-The whole payload is republished as stale only if fewer than 3 inputs are fresh.
+last committed history (series_cache, or the committed OAS history snapshot if
+the cache is absent), carry the last level forward across every later business
+day, and recompute the 252-day z-scores and the 4-day EMA on each of those days.
+Weights stay fixed at 1/5. The FCI is recomputed whenever at least 3 of the 5
+inputs are fresh; that publication is not marked stale, and carried inputs get a
+partial-carry label. Plumbing rows keep their last values with a stale label
+when FRED is down. The whole payload is republished as stale only if fewer than
+3 inputs are fresh, and that payload records this run's fresh_inputs and
+carried_share.
 Values are never invented. The process exits non-zero only when no usable
 payload can be built.
 Standard library + requests, pandas, numpy.
@@ -299,6 +304,22 @@ def series_to_cache(s: pd.Series) -> dict:
     return {"dates": [dstr(t) for t in s.index], "values": [float(v) for v in s.values]}
 
 
+def series_from_oas_history(root: Path, key: str) -> pd.Series | None:
+    """Committed HY/IG history used only when live FRED and series_cache are both missing."""
+    path = root / "fci" / "data" / "oas_history.json"
+    if not path.exists():
+        return None
+    try:
+        block = json.loads(path.read_text(encoding="utf-8")).get(key)
+    except Exception:
+        return None
+    if not block or not block.get("dates") or not block.get("values"):
+        return None
+    s = pd.Series(block["values"], index=pd.to_datetime(block["dates"]), dtype="float64").dropna().sort_index()
+    s = s[~s.index.duplicated(keep="last")]
+    return None if s.empty else s
+
+
 def series_from_cache(prev: dict | None, key: str) -> pd.Series | None:
     if not prev:
         return None
@@ -467,13 +488,24 @@ CACHE_KEYS = {
 }
 
 
-def carry_previous_payload(prev: dict, now_utc: dt.datetime, now_zh: dt.datetime, reasons: list[str]) -> dict:
+def carry_previous_payload(prev: dict, now_utc: dt.datetime, now_zh: dt.datetime, reasons: list[str],
+                          fresh_inputs: int | None = None, carried_share: float | None = None) -> dict:
     """Republish the last committed readings with their original dates and stale flags."""
     payload = json.loads(json.dumps(prev))
     payload["built_at_zurich"] = now_zh.strftime("%Y-%m-%d %H:%M")
     payload["built_at_utc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     payload["stale"] = True
-    payload["stale_reason"] = "; ".join(reasons) if reasons else "live sources unavailable; last committed values carried forward"
+    if fresh_inputs is None:
+        fresh_inputs = 0
+    if carried_share is None:
+        carried_share = (5 - fresh_inputs) / 5.0
+    payload["fresh_inputs"] = int(fresh_inputs)
+    payload["carried_share"] = round(float(carried_share), 3)
+    payload["partial_carry"] = False
+    payload["stale_reason"] = (
+        ("; ".join(reasons) if reasons else "live sources unavailable; last committed values carried forward")
+        + f"; fresh inputs {int(fresh_inputs)}/5; carried share {round(float(carried_share), 3)}"
+    )
     stale_inputs = []
     for c in payload.get("components") or []:
         c["stale"] = True
@@ -665,18 +697,39 @@ def build(root: Path) -> dict:
     dxy = yh.get("DX-Y.NYB")
     hy = fr.get("BAMLH0A0HYM2")
     ig = fr.get("BAMLC0A0CM")
+    def carried_history(key, label, sid):
+        """Full last-committed HY/IG history, truncated to the published observation."""
+        pc = prev_component(key)
+        hist = series_from_cache(prev, key)
+        origin = "series_cache"
+        if hist is None or len(hist.dropna()) < WINDOW:
+            hist = series_from_oas_history(root, key)
+            origin = "oas_history snapshot"
+        if hist is not None and pc and pc.get("level") is not None and (pc.get("obs_date") or pc.get("raw_last_date")):
+            last_dt = pd.Timestamp(pc.get("raw_last_date") or pc.get("obs_date"))
+            hist = hist[hist.index <= last_dt]
+            if len(hist) and abs(float(hist.iloc[-1]) - float(pc["level"])) <= 0.011 and len(hist.dropna()) >= WINDOW:
+                log(f"  {label}: carrying forward {origin} through {dstr(hist.index[-1])} = {float(hist.iloc[-1])}")
+                return hist
+            log(f"  {label}: {origin} does not match the last committed observation; not using it")
+        return carried_series_from_prev(key, label)
+
     if hy is None:
-        hy = carried_series_from_prev("HY", "HY")
+        hy = carried_history("HY", "HY", "BAMLH0A0HYM2")
         if hy is not None:
+            fr["BAMLH0A0HYM2"] = hy
             fr_meta["BAMLH0A0HYM2"] = {"source": "last committed FRED BAMLH0A0HYM2", "url": None, "stale": True,
                                        "carried_forward": True, "fresh": False,
                                        "error": (fr_meta.get("BAMLH0A0HYM2") or {}).get("error")}
+            cache_out["HY"] = series_to_cache(hy)
     if ig is None:
-        ig = carried_series_from_prev("IG", "IG")
+        ig = carried_history("IG", "IG", "BAMLC0A0CM")
         if ig is not None:
+            fr["BAMLC0A0CM"] = ig
             fr_meta["BAMLC0A0CM"] = {"source": "last committed FRED BAMLC0A0CM", "url": None, "stale": True,
                                      "carried_forward": True, "fresh": False,
                                      "error": (fr_meta.get("BAMLC0A0CM") or {}).get("error")}
+            cache_out["IG"] = series_to_cache(ig)
 
     missing_inputs = [name for name, s in [("MOVE", move), ("DXY", dxy), ("HY", hy), ("IG", ig)] if s is None]
     if missing_inputs:
@@ -730,7 +783,8 @@ def build(root: Path) -> dict:
     if fresh_n < 3:
         if prev and prev.get("score") is not None:
             log("  fewer than 3 fresh inputs; republishing last committed payload as stale")
-            return carry_previous_payload(prev, now_utc, now_zh, stale_notes or ["fewer than 3 of 5 inputs are fresh"])
+            return carry_previous_payload(prev, now_utc, now_zh, stale_notes or ["fewer than 3 of 5 inputs are fresh"],
+                                          fresh_inputs=fresh_n, carried_share=carried_share)
         raise BuildError("core build cannot produce anything: fewer than 3 fresh inputs and no committed payload")
 
     def align_carried(series: pd.Series, cal: pd.DatetimeIndex) -> tuple[pd.Series, pd.Series]:
@@ -769,37 +823,62 @@ def build(root: Path) -> dict:
 
     ragged = not history_ok
     if ragged:
-        log("  HY/IG history unavailable; computing latest FCI from fresh market z-scores and carried HY/IG z-scores, fixed 1/5 weights")
-        t = latest_day
-        z_now = {}
-        m_now = {}
+        log("  HY/IG history unavailable; carrying HY/IG forward and computing the EMA on every business day, fixed 1/5 weights")
+        # Fresh market inputs still have full history; compute their z-scores on the SPY calendar.
         for key, label, s, src, unit, meta in inputs:
-            if key in Z and t in Z[key].index and not pd.isna(Z[key].loc[t]):
-                z_now[key] = float(Z[key].loc[t])
-                m_now[key] = float(M[key].loc[t]) if t in M[key].index and not pd.isna(M[key].loc[t]) else None
-            else:
-                pc = prev_component(key)
-                if not pc or pc.get("z_inverted") is None:
-                    if prev and prev.get("score") is not None:
-                        return carry_previous_payload(prev, now_utc, now_zh, [f"{label}: no live history and no committed z-score"])
-                    raise BuildError(f"core build cannot produce anything: {label} z-score unavailable")
-                z_now[key] = float(pc["z_inverted"])
-                m_now[key] = pc.get("mean_252")
-                log(f"  {label}: using carried inverted z {z_now[key]} from {pc.get('obs_date')}")
-        raw_latest = float(sum(z_now[k] for k in ("VIX", "MOVE", "DXY", "HY", "IG")) / 5.0)
-        prev_score = float(prev["score"]) if prev and prev.get("score") is not None else raw_latest
+            if key in Z:
+                continue
+            if len(s.dropna()) < WINDOW:
+                continue
+            A[key], SRC[key] = align(s, cal)
+            z, m, sd = roll_z(A[key])
+            Z[key] = -z
+            M[key] = m
+        prev_asof = pd.Timestamp(prev["as_of"]) if prev and prev.get("as_of") else None
+        days = [d for d in cal if d <= latest_day and (prev_asof is None or d > prev_asof)]
+        if not days:
+            days = [latest_day]
         alpha = 2.0 / (4.0 + 1.0)
-        score = alpha * raw_latest + (1.0 - alpha) * prev_score
-        raw = pd.Series({t: raw_latest})
-        fci = pd.Series({t: score})
+        ema = float(prev["score"]) if prev and prev.get("score") is not None else None
+        # Same-day rebuild: continue from the previous chart point so the EMA is not applied twice.
+        if prev and prev.get("as_of") == dstr(latest_day) and prev.get("chart") and len(prev["chart"].get("fci") or []) >= 2:
+            ema = float(prev["chart"]["fci"][-2])
+            days = [latest_day]
+        raw_map, fci_map, z_rows = {}, {}, []
+        last_z, last_m = {}, {}
+        for tday in days:
+            z_now, m_now = {}, {}
+            for key, label, s, src, unit, meta in inputs:
+                if key in Z and tday in Z[key].index and not pd.isna(Z[key].loc[tday]):
+                    z_now[key] = float(Z[key].loc[tday])
+                    m_now[key] = float(M[key].loc[tday]) if tday in M[key].index and not pd.isna(M[key].loc[tday]) else None
+                else:
+                    pc = prev_component(key)
+                    if not pc or pc.get("z_inverted") is None:
+                        if prev and prev.get("score") is not None:
+                            return carry_previous_payload(prev, now_utc, now_zh, [f"{label}: no live history and no committed z-score"],
+                                                          fresh_inputs=fresh_n, carried_share=carried_share)
+                        raise BuildError(f"core build cannot produce anything: {label} z-score unavailable")
+                    z_now[key] = float(pc["z_inverted"])
+                    m_now[key] = pc.get("mean_252")
+            raw_v = float(sum(z_now[k] for k in ("VIX", "MOVE", "DXY", "HY", "IG")) / 5.0)
+            ema = raw_v if ema is None else (alpha * raw_v + (1.0 - alpha) * ema)
+            raw_map[tday] = raw_v
+            fci_map[tday] = ema
+            z_rows.append(z_now)
+            last_z, last_m = z_now, m_now
+            log(f"  ragged day {dstr(tday)}: raw {raw_v:.3f} EMA {ema:.3f}")
+        raw = pd.Series(raw_map)
+        fci = pd.Series(fci_map)
         valid = fci
-        ZZ = pd.DataFrame([{k: z_now[k] for k in z_now}], index=[t])
-        for key in m_now:
-            M[key] = pd.Series({t: m_now[key]})
+        t_last = valid.index[-1]
+        ZZ = pd.DataFrame([last_z], index=[t_last])
+        for key, mv in last_m.items():
+            M[key] = pd.Series({t_last: mv})
             if key not in A:
                 pc = prev_component(key)
-                A[key] = pd.Series({t: float(pc["level"])})
-                SRC[key] = pd.Series({t: pd.Timestamp(pc.get("raw_last_date") or pc.get("obs_date"))})
+                A[key] = pd.Series({t_last: float(pc["level"])})
+                SRC[key] = pd.Series({t_last: pd.Timestamp(pc.get("raw_last_date") or pc.get("obs_date"))})
     else:
         ZZ = pd.DataFrame(Z)
         raw = ZZ.mean(axis=1, skipna=False)
@@ -821,11 +900,18 @@ def build(root: Path) -> dict:
     reg = regime(score)
 
     def chg(k):
-        if ragged:
-            if k == 1 and prev and prev.get("score") is not None:
-                return r(score - float(prev["score"]), 3)
-            return None
-        return r(valid.iloc[-1] - valid.iloc[-1 - k], 3) if len(valid) > k else None
+        if len(valid) > k:
+            return r(float(valid.iloc[-1] - valid.iloc[-1 - k]), 3)
+        if ragged and prev and prev.get("chart") and prev["chart"].get("fci"):
+            hist = [float(v) for v in prev["chart"]["fci"] if v is not None]
+            # Append only days after the previous chart so a 1-day change covers one business day.
+            prev_dates = prev["chart"].get("dates") or []
+            for dt_i, val in valid.items():
+                if dstr(dt_i) not in prev_dates:
+                    hist.append(float(val))
+            if len(hist) > k:
+                return r(hist[-1] - hist[-1 - k], 3)
+        return None
 
     comps = []
     source_meta = {}
@@ -875,15 +961,20 @@ def build(root: Path) -> dict:
 
     if ragged and prev and prev.get("chart"):
         chart_payload = json.loads(json.dumps(prev["chart"]))
-        if dstr(t) not in chart_payload.get("dates", []):
-            chart_payload["dates"].append(dstr(t))
-            chart_payload["fci"].append(r(score, 3))
-            spy_last = yh["SPY"].reindex([t])
+        chart_payload.setdefault("regime", [])
+        chart_payload.setdefault("spy", [])
+        for dt_i, val in valid.items():
+            ds = dstr(dt_i)
+            if ds in chart_payload.get("dates", []):
+                continue
+            chart_payload["dates"].append(ds)
+            chart_payload["fci"].append(r(float(val), 3))
+            spy_last = yh["SPY"].reindex([dt_i])
             chart_payload["spy"].append(r(spy_last.iloc[-1], 2) if len(spy_last) and not pd.isna(spy_last.iloc[-1]) else None)
-            chart_payload.setdefault("regime", []).append(reg)
+            chart_payload["regime"].append(regime(float(val)))
         counts = prev.get("chart_regime_counts") or {}
         history_start = prev.get("history_start")
-        prev_regime = prev.get("regime")
+        prev_regime = regime(float(valid.iloc[-2])) if len(valid) > 1 else prev.get("regime")
     else:
         chart = valid.index[-CHART_DAYS:] if len(valid) > CHART_DAYS else valid.index
         spy = yh["SPY"].reindex(chart)
@@ -921,7 +1012,9 @@ def build(root: Path) -> dict:
             q["stale"] = True
             q["carried_forward"] = True
 
-    any_stale = any(c["stale"] for c in comps) or plumbing_stale or bool(yh_meta.get("SPY", {}).get("carried_forward")) or (t != latest_day)
+    # With 3 or more fresh inputs the published FCI is current; carried HY/IG are labelled partial, not stale.
+    any_stale = fresh_n < 3
+    partial_carry = (not any_stale) and carried_n > 0
     payload = {
         "title": "Financial Conditions",
         "internal_use_only": True,
@@ -945,6 +1038,7 @@ def build(root: Path) -> dict:
         "chart": chart_payload,
         "chart_regime_counts": {k: int(v) for k, v in counts.items()},
         "stale": any_stale,
+        "partial_carry": partial_carry,
         "stale_inputs": [c["key"] for c in comps if c["stale"]],
         "carried_share": r(carried_share, 3),
         "fresh_inputs": fresh_n,
@@ -1013,7 +1107,12 @@ def render(p: dict) -> str:
                f'<div class="zfill" style="left:{left:.1f}%;width:{w:.1f}%;background:{col}"></div></div>')
         dec = 2 if c["key"] != "IG" else 2
         filled = ' <span class="fill">filled</span>' if c["filled"] else ""
-        stale = ' <span class="stale">stale</span>' if c.get("stale") or c.get("carried_forward") else ""
+        if c.get("carried_forward") and not p.get("stale"):
+            stale = ' <span class="fill">carried</span>'
+        elif c.get("stale") or c.get("carried_forward"):
+            stale = ' <span class="stale">stale</span>'
+        else:
+            stale = ""
         comp_rows.append(
             f'<tr><td class="l"><b>{e(c["label"])}</b></td>'
             f'<td>{f(c["level"], dec)}</td><td>{f(c["chg_1obs"], dec, True)}</td><td>{f(c["chg_5obs"], dec, True)}</td>'
@@ -1055,7 +1154,7 @@ def render(p: dict) -> str:
         syms = ", ".join(sorted(p["dropped_partial_bars"]))
         partial = f" Intraday bars for the current US session ({e(syms)}) are excluded until the US close."
     stale_banner = ""
-    if p.get("stale") or p.get("stale_inputs"):
+    if p.get("stale"):
         bits = []
         for c in p.get("components") or []:
             if c.get("stale") or c.get("carried_forward"):
@@ -1067,6 +1166,15 @@ def render(p: dict) -> str:
             share_txt = f" Carried-forward share: {share:.0%} of the 5 inputs; weights stay 1/5 with no rescaling."
         stale_banner = (f'<div class="staleban"><b>Stale data.</b> One or more inputs are not fresh. '
                         f'Carried-forward values keep their original observation dates and are not presented as new prints.{share_txt} {e(detail)}</div>')
+    elif p.get("partial_carry") or (p.get("carried_share") or 0) > 0:
+        bits = []
+        for c in p.get("components") or []:
+            if c.get("carried_forward") or c.get("stale"):
+                bits.append(f'{c["label"]} {c.get("obs_date") or "n/a"}')
+        share = p.get("carried_share") or 0
+        stale_banner = (f'<div class="partialban"><b>Partial carry.</b> {e(", ".join(bits) or "some inputs")} '
+                        f'were carried forward ({share:.0%} of 5 inputs). Weights stay 1/5 with no rescaling. '
+                        f'The FCI itself is current because at least 3 inputs are fresh.</div>')
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1119,6 +1227,7 @@ td.z{{font-weight:700}}
 .fill{{font-size:10px;color:#b45309;border:1px solid #fcd34d;border-radius:4px;padding:0 3px}}
 .stale{{font-size:10px;color:#9f1239;border:1px solid #fda4af;border-radius:4px;padding:0 3px;font-weight:700}}
 .staleban{{background:#fff1f2;border:1px solid #fda4af;color:#9f1239;border-radius:10px;padding:8px 12px;font-size:13px;margin:6px 0 12px}}
+.partialban{{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:8px 12px;font-size:13px;margin:6px 0 12px}}
 .sep{{border:1px dashed #94a3b8;background:#f8fafc}}
 details.card summary{{cursor:pointer;font-weight:700;font-size:17px}}
 details.card ul{{padding-left:20px;margin:8px 0}}
