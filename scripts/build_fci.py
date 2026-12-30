@@ -35,6 +35,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -80,8 +81,18 @@ class BuildError(RuntimeError):
     pass
 
 
+def redact_secrets(value) -> str:
+    """Strip FRED API keys from any string before it is logged or stored."""
+    s = "" if value is None else str(value)
+    s = re.sub(r"(?i)(api_key=)[^&\s'\"\\]+", r"\1***", s)
+    key = (os.environ.get("FRED_API_KEY") or "").strip()
+    if key:
+        s = s.replace(key, "***")
+    return s
+
+
 def log(*a):
-    print(*a, flush=True)
+    print(*(redact_secrets(x) for x in a), flush=True)
 
 
 def start_fetch_clock() -> None:
@@ -103,7 +114,7 @@ def budget_exceeded() -> bool:
 def redact_url(url: str) -> str:
     parts = urlparse(url)
     q = [(k, "***" if k.lower() == "api_key" else v) for k, v in parse_qsl(parts.query, keep_blank_values=True)]
-    return urlunparse(parts._replace(query=urlencode(q)))
+    return redact_secrets(urlunparse(parts._replace(query=urlencode(q))))
 
 
 def host_of(url: str) -> str:
@@ -129,6 +140,7 @@ def mark_host_down(host: str, reason: str) -> None:
 
 
 def record_timing(source: str, host: str, seconds: float, status: str) -> None:
+    status = redact_secrets(status)
     row = {"source": source, "host": host, "seconds": round(seconds, 3), "status": status}
     _timings.append(row)
     log(f"  timing {source} [{host}]: {seconds:.2f}s {status}")
@@ -150,14 +162,16 @@ def get(url: str, tries: int = HTTP_TRIES, timeout: tuple[float, float] | float 
         if _host_down.get(host):
             break
         remaining = FETCH_BUDGET_S - fetch_elapsed()
-        if remaining <= 0.5:
+        if remaining <= 0.05:
             last = f"fetch budget {FETCH_BUDGET_S}s exceeded"
             break
-        this_timeout = timeout
+        # One overall per-request deadline: connect + read cannot exceed the remaining budget.
         if isinstance(timeout, tuple):
-            this_timeout = (min(timeout[0], max(1.0, remaining)), min(timeout[1], max(1.0, remaining)))
+            connect_to = min(float(timeout[0]), remaining)
+            read_to = min(float(timeout[1]), max(0.05, remaining - connect_to))
+            this_timeout = (connect_to, read_to)
         else:
-            this_timeout = min(float(timeout), max(1.0, remaining))
+            this_timeout = min(float(timeout), remaining)
         t0 = time.monotonic()
         try:
             r = requests.get(url, headers=UA, timeout=this_timeout)
@@ -169,18 +183,19 @@ def get(url: str, tries: int = HTTP_TRIES, timeout: tuple[float, float] | float 
             record_timing(label, host, dt_s, last)
         except Exception as e:  # network error
             dt_s = time.monotonic() - t0
-            last = f"{type(e).__name__}: {e}"
+            last = redact_secrets(f"{type(e).__name__}: {e}")
             record_timing(label, host, dt_s, last)
             if is_timeout_error(e) and host in FRED_HOSTS:
                 mark_host_down(host, last)
-                raise BuildError(f"fetch failed for {redact_url(url)}: {last}")
+                raise BuildError(redact_secrets(f"fetch failed for {redact_url(url)}: {last}"))
         if i + 1 < tries and not _host_down.get(host) and not budget_exceeded():
             delay = min(16.0, 2.0 * (2 ** i), max(0.0, FETCH_BUDGET_S - fetch_elapsed()))
             if delay > 0:
                 log(f"  fetch retry {i + 1}/{tries} after {last}; sleeping {delay:.0f}s")
                 time.sleep(delay)
+    last = redact_secrets(last)
     record_timing(label, host, time.monotonic() - t_all, f"failed: {last}")
-    raise BuildError(f"fetch failed for {redact_url(url)}: {last}")
+    raise BuildError(redact_secrets(f"fetch failed for {redact_url(url)}: {last}"))
 
 
 def parse_fred_csv(text: str, sid: str) -> pd.Series:
@@ -228,8 +243,9 @@ def fred(sid: str) -> pd.Series:
             r = get(url, tries=FRED_TRIES, timeout=timeout, source=f"FRED API {sid}")
             return parse_fred_api(r.json(), sid)
         except Exception as e:
-            errors.append(str(e))
-            log(f"  FRED API {sid}: failed ({e})")
+            err = redact_secrets(e)
+            errors.append(err)
+            log(f"  FRED API {sid}: failed ({err})")
     elif not key:
         log(f"  FRED API {sid}: skipped (FRED_API_KEY is not set; api.stlouisfed.org would be a separate host)")
     if not _host_down.get("fred.stlouisfed.org") and not budget_exceeded():
@@ -237,8 +253,9 @@ def fred(sid: str) -> pd.Series:
             r = get(FRED.format(sid=sid), tries=FRED_TRIES, timeout=timeout, source=f"FRED {sid}")
             return parse_fred_csv(r.text, sid)
         except BuildError as e1:
-            errors.append(str(e1))
-            log(f"  FRED {sid}: primary failed ({e1}); trying ALFRED mirror")
+            err = redact_secrets(e1)
+            errors.append(err)
+            log(f"  FRED {sid}: primary failed ({err}); trying ALFRED mirror")
     else:
         reason = "host down" if _host_down.get("fred.stlouisfed.org") else "fetch budget exceeded"
         errors.append(f"FRED skipped ({reason})")
@@ -251,7 +268,7 @@ def fred(sid: str) -> pd.Series:
     errors.append(f"ALFRED skipped ({reason})")
     log(f"  ALFRED {sid}: skipped ({reason})")
     record_timing(f"ALFRED {sid}", "alfred.stlouisfed.org", 0.0, f"skipped_{reason.replace(' ', '_')}")
-    raise BuildError(f"FRED {sid}: all hosts unavailable: " + "; ".join(errors))
+    raise BuildError(redact_secrets(f"FRED {sid}: all hosts unavailable: " + "; ".join(errors)))
 
 
 def cboe_vix(now_ny: dt.datetime) -> pd.Series:
@@ -512,7 +529,7 @@ def build(root: Path) -> dict:
             log(f"  Yahoo {sym}: {len(live)} obs, last completed {dstr(live.index[-1])} = {live.iloc[-1]:.4f}"
                 + (f" (dropped partial {', '.join(drop)})" if drop else ""))
         except Exception as e:
-            err = str(e)
+            err = redact_secrets(e)
             log(f"  Yahoo {sym}: live fetch failed ({err})")
         cached = series_from_cache(prev, CACHE_KEYS[sym])
         if live is not None:
@@ -538,7 +555,7 @@ def build(root: Path) -> dict:
         log(f"  Cboe VIX: {len(vix_cboe)} obs, last {dstr(vix_cboe.index[-1])} = {vix_cboe.iloc[-1]}")
         cache_out["VIX_CBOE"] = series_to_cache(vix_cboe)
     except Exception as e:
-        vix_cboe_err = str(e)
+        vix_cboe_err = redact_secrets(e)
         log(f"  Cboe VIX: live fetch failed ({vix_cboe_err})")
         cached_cboe = series_from_cache(prev, "VIX_CBOE")
         if cached_cboe is not None:
@@ -553,7 +570,7 @@ def build(root: Path) -> dict:
             live = fred(sid)
             log(f"  FRED {sid}: {len(live)} obs, last {dstr(live.index[-1])} = {live.iloc[-1]}")
         except Exception as e:
-            err = str(e)
+            err = redact_secrets(e)
             log(f"  FRED {sid}: live fetch failed ({err})")
         cached = series_from_cache(prev, CACHE_KEYS[sid])
         if live is not None:
@@ -779,7 +796,7 @@ def build(root: Path) -> dict:
             plumbing_rows = plumbing(fr)
             plumbing_stale = any(fr_meta[sid].get("carried_forward") or fr_meta[sid].get("stale") for sid in needed_plumb)
         except Exception as e:
-            log(f"  plumbing rebuild failed ({e})")
+            log(f"  plumbing rebuild failed ({redact_secrets(e)})")
             plumbing_rows = None
     if plumbing_rows is None:
         if prev and prev.get("plumbing"):
@@ -1183,7 +1200,7 @@ def main() -> int:
         payload = build(root)
         page = render(payload)
     except BuildError as ex:
-        print(f"ERROR: {ex}", file=sys.stderr)
+        print(redact_secrets(f"ERROR: {ex}"), file=sys.stderr)
         return 2
     out = root / "fci"
     (out / "data").mkdir(parents=True, exist_ok=True)
