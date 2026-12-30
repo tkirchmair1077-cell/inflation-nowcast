@@ -19,11 +19,13 @@ The first FRED or ALFRED connect/read timeout marks that host down for the rest
 of the run. A 6-minute fetch budget then carries remaining inputs forward as
 stale. If FRED_API_KEY is set, api.stlouisfed.org is tried as a separate host.
 VIX falls back from FRED/ALFRED to Yahoo ^VIX and the Cboe daily CSV. MOVE and
-DXY already come from Yahoo. HY/IG OAS stay on FRED and are carried stale if
-FRED is unavailable. If every live source for an input fails, the last
-committed observation is carried forward with its original date and a visible
-stale flag. Values are never invented. The process exits non-zero only when no
-usable payload can be built.
+DXY already come from Yahoo. When FRED is unavailable, HY/IG OAS keep their
+last committed values and inverted z-scores, with fixed 1/5 weights and a stale
+label. The FCI is recomputed whenever at least 3 of the 5 inputs are fresh.
+Plumbing rows keep their last values with a stale label when FRED is down.
+The whole payload is republished as stale only if fewer than 3 inputs are fresh.
+Values are never invented. The process exits non-zero only when no usable
+payload can be built.
 Standard library + requests, pandas, numpy.
 """
 from __future__ import annotations
@@ -643,25 +645,38 @@ def build(root: Path) -> dict:
         vix_src = "Cboe VIX_History CLOSE (FRED/ALFRED VIXCLS unavailable)"
     cache_out["VIX"] = series_to_cache(vix)
 
-    def need_series(key_live, series, label, prev_comp_key):
-        if series is not None:
-            return series
-        if prev:
-            for c in prev.get("components") or []:
-                if c.get("key") == prev_comp_key and c.get("level") is not None and (c.get("obs_date") or c.get("raw_last_date")):
-                    dt_obs = pd.Timestamp(c.get("raw_last_date") or c.get("obs_date"))
-                    log(f"  {label}: carrying forward last committed value {c['level']} on {dstr(dt_obs)}")
-                    return pd.Series([float(c["level"])], index=pd.DatetimeIndex([dt_obs]))
+    def prev_component(key):
+        if not prev:
+            return None
+        for c in prev.get("components") or []:
+            if c.get("key") == key:
+                return c
         return None
+
+    def carried_series_from_prev(key, label):
+        c = prev_component(key)
+        if not c or c.get("level") is None or not (c.get("obs_date") or c.get("raw_last_date")):
+            return None
+        dt_obs = pd.Timestamp(c.get("raw_last_date") or c.get("obs_date"))
+        log(f"  {label}: carrying forward last committed value {c['level']} on {dstr(dt_obs)}")
+        return pd.Series([float(c["level"])], index=pd.DatetimeIndex([dt_obs]))
 
     move = yh.get("^MOVE")
     dxy = yh.get("DX-Y.NYB")
     hy = fr.get("BAMLH0A0HYM2")
     ig = fr.get("BAMLC0A0CM")
-    move = need_series("^MOVE", move, "MOVE", "MOVE")
-    dxy = need_series("DX-Y.NYB", dxy, "DXY", "DXY")
-    hy = need_series("HY", hy, "HY", "HY")
-    ig = need_series("IG", ig, "IG", "IG")
+    if hy is None:
+        hy = carried_series_from_prev("HY", "HY")
+        if hy is not None:
+            fr_meta["BAMLH0A0HYM2"] = {"source": "last committed FRED BAMLH0A0HYM2", "url": None, "stale": True,
+                                       "carried_forward": True, "fresh": False,
+                                       "error": (fr_meta.get("BAMLH0A0HYM2") or {}).get("error")}
+    if ig is None:
+        ig = carried_series_from_prev("IG", "IG")
+        if ig is not None:
+            fr_meta["BAMLC0A0CM"] = {"source": "last committed FRED BAMLC0A0CM", "url": None, "stale": True,
+                                     "carried_forward": True, "fresh": False,
+                                     "error": (fr_meta.get("BAMLC0A0CM") or {}).get("error")}
 
     missing_inputs = [name for name, s in [("MOVE", move), ("DXY", dxy), ("HY", hy), ("IG", ig)] if s is None]
     if missing_inputs:
@@ -708,28 +723,97 @@ def build(root: Path) -> dict:
                                + (" (carried forward)" if carried else ""))
             log(f"  stale input: {stale_notes[-1]}")
 
+    fresh_n = sum(1 for key, *_rest in inputs if not input_flags[key]["stale"] and not input_flags[key]["carried_forward"])
+    carried_n = sum(1 for key, *_rest in inputs if input_flags[key]["carried_forward"] or input_flags[key]["stale"])
+    carried_share = carried_n / 5.0
+    log(f"  fresh inputs {fresh_n}/5; carried/stale {carried_n}/5 ({carried_share:.0%})")
+    if fresh_n < 3:
+        if prev and prev.get("score") is not None:
+            log("  fewer than 3 fresh inputs; republishing last committed payload as stale")
+            return carry_previous_payload(prev, now_utc, now_zh, stale_notes or ["fewer than 3 of 5 inputs are fresh"])
+        raise BuildError("core build cannot produce anything: fewer than 3 fresh inputs and no committed payload")
+
+    def align_carried(series: pd.Series, cal: pd.DatetimeIndex) -> tuple[pd.Series, pd.Series]:
+        """Carry a stale series forward to the latest calendar day; keep the original observation date."""
+        filled, src = align(series, cal)
+        s = series.dropna().sort_index()
+        if s.empty:
+            return filled, src
+        last_val = float(s.iloc[-1])
+        last_dt = s.index[-1]
+        filled = filled.copy()
+        src = src.copy()
+        filled.loc[filled.index >= last_dt] = filled.loc[filled.index >= last_dt].fillna(last_val)
+        src.loc[src.index >= last_dt] = src.loc[src.index >= last_dt].fillna(last_dt)
+        # Also fill calendar days after the last observation even if align() left them empty.
+        after = filled.index > last_dt
+        filled.loc[after] = filled.loc[after].fillna(last_val)
+        src.loc[after] = src.loc[after].fillna(last_dt)
+        return filled, src
+
     A, SRC, Z, M = {}, {}, {}, {}
+    history_ok = True
     for key, label, s, src, unit, meta in inputs:
-        A[key], SRC[key] = align(s, cal)
-        # Do not present a carried-forward last print as a filled value on a newer calendar day
-        # beyond the existing 3-day alignment rule; align() already limits ffill.
+        if input_flags[key]["carried_forward"] and len(s.dropna()) < WINDOW:
+            history_ok = False
+            continue
+        if input_flags[key]["carried_forward"]:
+            A[key], SRC[key] = align_carried(s, cal)
+        else:
+            A[key], SRC[key] = align(s, cal)
         z, m, sd = roll_z(A[key])
         Z[key] = -z
         M[key] = m
-    ZZ = pd.DataFrame(Z)
-    raw = ZZ.mean(axis=1, skipna=False)
-    fci = raw.ewm(span=4, adjust=False).mean()
-    fci[raw.isna()] = np.nan
+        if pd.isna(Z[key].iloc[-1]):
+            history_ok = False
 
-    valid = fci.dropna()
-    if valid.empty:
-        if prev and prev.get("score") is not None:
-            log("  FCI could not be recomputed; republishing last committed payload as stale")
-            return carry_previous_payload(prev, now_utc, now_zh, stale_notes or ["FCI history empty after alignment"])
-        raise BuildError("core build cannot produce anything: no dates with all 5 inputs")
+    ragged = not history_ok
+    if ragged:
+        log("  HY/IG history unavailable; computing latest FCI from fresh market z-scores and carried HY/IG z-scores, fixed 1/5 weights")
+        t = latest_day
+        z_now = {}
+        m_now = {}
+        for key, label, s, src, unit, meta in inputs:
+            if key in Z and t in Z[key].index and not pd.isna(Z[key].loc[t]):
+                z_now[key] = float(Z[key].loc[t])
+                m_now[key] = float(M[key].loc[t]) if t in M[key].index and not pd.isna(M[key].loc[t]) else None
+            else:
+                pc = prev_component(key)
+                if not pc or pc.get("z_inverted") is None:
+                    if prev and prev.get("score") is not None:
+                        return carry_previous_payload(prev, now_utc, now_zh, [f"{label}: no live history and no committed z-score"])
+                    raise BuildError(f"core build cannot produce anything: {label} z-score unavailable")
+                z_now[key] = float(pc["z_inverted"])
+                m_now[key] = pc.get("mean_252")
+                log(f"  {label}: using carried inverted z {z_now[key]} from {pc.get('obs_date')}")
+        raw_latest = float(sum(z_now[k] for k in ("VIX", "MOVE", "DXY", "HY", "IG")) / 5.0)
+        prev_score = float(prev["score"]) if prev and prev.get("score") is not None else raw_latest
+        alpha = 2.0 / (4.0 + 1.0)
+        score = alpha * raw_latest + (1.0 - alpha) * prev_score
+        raw = pd.Series({t: raw_latest})
+        fci = pd.Series({t: score})
+        valid = fci
+        ZZ = pd.DataFrame([{k: z_now[k] for k in z_now}], index=[t])
+        for key in m_now:
+            M[key] = pd.Series({t: m_now[key]})
+            if key not in A:
+                pc = prev_component(key)
+                A[key] = pd.Series({t: float(pc["level"])})
+                SRC[key] = pd.Series({t: pd.Timestamp(pc.get("raw_last_date") or pc.get("obs_date"))})
+    else:
+        ZZ = pd.DataFrame(Z)
+        raw = ZZ.mean(axis=1, skipna=False)
+        fci = raw.ewm(span=4, adjust=False).mean()
+        fci[raw.isna()] = np.nan
+        valid = fci.dropna()
+        if valid.empty:
+            if prev and prev.get("score") is not None:
+                log("  FCI could not be recomputed; republishing last committed payload as stale")
+                return carry_previous_payload(prev, now_utc, now_zh, stale_notes or ["FCI history empty after alignment"])
+            raise BuildError("core build cannot produce anything: no dates with all 5 inputs")
 
     t = valid.index[-1]
-    if t != latest_day:
+    if (not ragged) and t != latest_day:
         log(f"  latest SPY day {dstr(latest_day)} lacks a complete 5-input print; using last complete day {dstr(t)}")
         stale_notes.append(f"as-of held at last complete day {dstr(t)} because {dstr(latest_day)} lacked all 5 inputs")
 
@@ -737,6 +821,10 @@ def build(root: Path) -> dict:
     reg = regime(score)
 
     def chg(k):
+        if ragged:
+            if k == 1 and prev and prev.get("score") is not None:
+                return r(score - float(prev["score"]), 3)
+            return None
         return r(valid.iloc[-1] - valid.iloc[-1 - k], 3) if len(valid) > k else None
 
     comps = []
@@ -752,19 +840,21 @@ def build(root: Path) -> dict:
         level = float(raw_s.iloc[-1]) if flags["carried_forward"] else (None if pd.isna(A[key].loc[t]) else float(A[key].loc[t]))
         if flags["carried_forward"]:
             filled = False
+        pc = prev_component(key) if flags["carried_forward"] else None
         comps.append({
             "key": key, "label": label, "source": src, "unit": unit,
             "level": r(level, 3),
             "obs_date": dstr(level_date if flags["carried_forward"] else obs_date),
             "filled": filled,
             "raw_last_date": dstr(raw_s.index[-1]),
-            "chg_1obs": r(last_obs_change(raw_s, 1), 3),
-            "chg_5obs": r(last_obs_change(raw_s, 5), 3),
-            "mean_252": r(M[key].loc[t], 3) if t in M[key].index else None,
-            "z_inverted": r(ZZ[key].loc[t], 3) if t in ZZ[key].index else None,
+            "chg_1obs": r(last_obs_change(raw_s, 1), 3) if pc is None else pc.get("chg_1obs"),
+            "chg_5obs": r(last_obs_change(raw_s, 5), 3) if pc is None else pc.get("chg_5obs"),
+            "mean_252": r(M[key].loc[t], 3) if key in M and t in M[key].index and M[key].loc[t] is not None else (pc.get("mean_252") if pc else None),
+            "z_inverted": r(ZZ[key].loc[t], 3) if t in ZZ[key].index else (pc.get("z_inverted") if pc else None),
             "stale": bool(flags["stale"]),
             "carried_forward": bool(flags["carried_forward"]),
             "fresh": (not flags["stale"]) and (not filled),
+            "weight": 0.2,
         })
         source_meta[key] = {
             "source": src,
@@ -783,10 +873,30 @@ def build(root: Path) -> dict:
         "Stressed": "Conditions are stressed versus the past year. Volatility in this state was very high, and it was often followed by sharp rebounds.",
     }[reg]
 
-    chart = valid.index[-CHART_DAYS:] if len(valid) > CHART_DAYS else valid.index
-    spy = yh["SPY"].reindex(chart)
-    regimes = pd.Series([regime(v) for v in valid.values], index=valid.index)
-    counts = regimes.reindex(chart).value_counts().to_dict()
+    if ragged and prev and prev.get("chart"):
+        chart_payload = json.loads(json.dumps(prev["chart"]))
+        if dstr(t) not in chart_payload.get("dates", []):
+            chart_payload["dates"].append(dstr(t))
+            chart_payload["fci"].append(r(score, 3))
+            spy_last = yh["SPY"].reindex([t])
+            chart_payload["spy"].append(r(spy_last.iloc[-1], 2) if len(spy_last) and not pd.isna(spy_last.iloc[-1]) else None)
+            chart_payload.setdefault("regime", []).append(reg)
+        counts = prev.get("chart_regime_counts") or {}
+        history_start = prev.get("history_start")
+        prev_regime = prev.get("regime")
+    else:
+        chart = valid.index[-CHART_DAYS:] if len(valid) > CHART_DAYS else valid.index
+        spy = yh["SPY"].reindex(chart)
+        regimes = pd.Series([regime(v) for v in valid.values], index=valid.index)
+        counts = regimes.reindex(chart).value_counts().to_dict()
+        chart_payload = {
+            "dates": [dstr(d) for d in chart],
+            "fci": [r(v, 3) for v in valid.reindex(chart).values],
+            "spy": [r(v, 2) for v in spy.values],
+            "regime": list(regimes.reindex(chart).values),
+        }
+        history_start = dstr(valid.index[0])
+        prev_regime = regime(float(valid.iloc[-2])) if len(valid) > 1 else None
 
     plumbing_rows = None
     plumbing_stale = False
@@ -826,22 +936,19 @@ def build(root: Path) -> dict:
         "change_1d": chg(1),
         "change_5d": chg(5),
         "change_21d": chg(21),
-        "prev_regime": regime(float(valid.iloc[-2])) if len(valid) > 1 else None,
+        "prev_regime": prev_regime,
         "interpretation": interp,
         "thresholds": {"Supportive": ">= +0.50", "Neutral": "[-0.50, +0.50)", "Tight": "[-1.50, -0.50)", "Stressed": "< -1.50"},
         "components": comps,
         "plumbing": plumbing_rows,
-        "history_start": dstr(valid.index[0]),
-        "chart": {
-            "dates": [dstr(d) for d in chart],
-            "fci": [r(v, 3) for v in valid.reindex(chart).values],
-            "spy": [r(v, 2) for v in spy.values],
-            "regime": list(regimes.reindex(chart).values),
-        },
+        "history_start": history_start,
+        "chart": chart_payload,
         "chart_regime_counts": {k: int(v) for k, v in counts.items()},
         "stale": any_stale,
         "stale_inputs": [c["key"] for c in comps if c["stale"]],
-        "stale_reason": "; ".join(stale_notes) if stale_notes else None,
+        "carried_share": r(carried_share, 3),
+        "fresh_inputs": fresh_n,
+        "stale_reason": (("; ".join(stale_notes) + f"; carried share {carried_n}/5") if stale_notes else None),
         "method": {
             "window": WINDOW, "ema_span": 4, "max_ffill_bdays": MAX_FFILL_BDAYS,
             "inputs": [c["source"] for c in comps],
@@ -954,8 +1061,12 @@ def render(p: dict) -> str:
             if c.get("stale") or c.get("carried_forward"):
                 bits.append(f'{c["label"]} last observation {c.get("obs_date") or "n/a"} ({c.get("source")})')
         detail = "; ".join(bits) if bits else (p.get("stale_reason") or "one or more inputs were carried forward")
+        share = p.get("carried_share")
+        share_txt = ""
+        if share is not None:
+            share_txt = f" Carried-forward share: {share:.0%} of the 5 inputs; weights stay 1/5 with no rescaling."
         stale_banner = (f'<div class="staleban"><b>Stale data.</b> One or more inputs are not fresh. '
-                        f'Carried-forward values keep their original observation dates and are not presented as new prints. {e(detail)}</div>')
+                        f'Carried-forward values keep their original observation dates and are not presented as new prints.{share_txt} {e(detail)}</div>')
 
     return f"""<!DOCTYPE html>
 <html lang="en">
