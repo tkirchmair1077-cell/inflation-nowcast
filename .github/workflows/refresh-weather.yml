@@ -44,12 +44,19 @@ jobs:
           WEATHER_MAP_SCHEDULE: ${{ github.event.schedule }}
           WEATHER_MAP_EVENT: ${{ github.event_name }}
         run: python3 weather/scripts/refresh_forecast_map.py
+      - name: Refresh Großwetterlage snapshot maps
+        id: globe_snap
+        continue-on-error: true
+        if: always() && steps.forecast.outcome == 'success'
+        run: |
+          pip install --quiet matplotlib cartopy eccodes
+          python3 weather/scripts/refresh_globe_snap.py
       - name: Commit data if changed
         if: always() && steps.forecast.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add weather/data/*.json
+          git add weather/data/*.json weather/data/globe_12.png weather/data/globe_48.png weather/data/globe_96.png
           if git diff --staged --quiet; then
             echo "No data changes."
           else

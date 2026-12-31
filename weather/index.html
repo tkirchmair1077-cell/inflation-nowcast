@@ -257,7 +257,7 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 .gstage .gtools{top:auto;bottom:8px;right:8px;flex-direction:row;gap:5px}
 .gstage .gtools button{width:30px;height:30px;border-radius:9px;font-size:15px}
 }
-/* Section 4 static 850 hPa snapshot maps (Option B) */
+/* Section 4 850 hPa snapshot maps */
 .gsnap{margin-top:16px;border:1px solid rgba(148,170,205,.22);border-radius:16px;padding:12px;background:rgba(255,255,255,.04)}
 .gsnap h3{margin:0 0 4px;font-size:15.5px;color:#f1f5fb}
 .gsnap .gsnote{font-size:12px;color:#9fb0c8;margin:0 0 8px}
@@ -268,6 +268,9 @@ footer{color:var(--mut);font-size:12px;padding-bottom:24px}
 .gsnapcap{font-size:12.5px;color:#c6d3e6;margin:6px 0 0}
 .gsnaptext{font-size:13.5px;color:#e6edf8;margin:8px 0 0;line-height:1.45}
 .gsnapprov{font-size:12px;color:#9fb0c8;margin:8px 0 0;line-height:1.4}
+.gsnapstale{display:none;margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#7f1d1d;color:#fee2e2;font-size:13px;font-weight:600}
+.gsnap.stale .gsnapstale,.gsnap.missing .gsnapstale{display:block}
+.gsnap.missing img{display:none}
 
 /* UX 27.12.: Sicht in Kacheln, Stationen-Dropdown, Aktualisieren-Button */
 .refreshbar button#refreshBtn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
@@ -623,28 +626,30 @@ details.hdrop .hnote{padding-bottom:8px}
 <div class="note" style="margin-top:8px">Pins: Thalwil, Kufstein, Lech, Porto Cervo. Pin antippen wechselt den Ort oben. Windpartikel folgen dem 850-hPa-Wind (500-hPa-Wind auf der Geopotential-Ebene). Großräumiges Muster, keine Lokalprognose.</div>
 </div>
 <div class="gsnap" id="globeSnap">
-<h3>850 hPa Großwetterlage · hochauflösende Karten (+12 h / +48 h / +96 h)</h3>
-<p class="gsnote">Statische Momentaufnahmen (Snapshot-Karten) aus dem ECMWF-IFS-Lauf vom 28.12.2026, 00 UTC – getrennt von der interaktiven 3D-Weltkugel oben, die ihre Daten live im Browser lädt.</p>
+<h3 id="globeSnapTitle">850 hPa Großwetterlage · hochauflösende Karten</h3>
+<p class="gsnapstale" id="globeSnapStale" hidden>Karten veraltet.</p>
+<p class="gsnote" id="globeSnapNote">Karten werden geladen. Sie sind getrennt von der interaktiven 3D-Weltkugel oben, die ihre Daten live im Browser lädt.</p>
 <div class="gsnaptabs" id="globeSnapTabs" role="group" aria-label="Zeitpunkt der Karte">
-<button type="button" data-g="12" data-date="2026-12-28" aria-pressed="true">Mo 28.12.</button><button type="button" data-g="48" data-date="2026-12-29" aria-pressed="false">Di 29.12. 13 MEZ</button><button type="button" data-g="96" data-date="2026-12-31" aria-pressed="false">Do 31.12. 13 MEZ</button>
+<button type="button" data-g="12" aria-pressed="true">Karte 1</button><button type="button" data-g="48" aria-pressed="false">Karte 2</button><button type="button" data-g="96" aria-pressed="false">Karte 3</button>
 </div>
-<img id="globeSnapImg" src="data/globe_12.png" width="1066" height="1118" alt="Weltkugel Heute, Mo 28.12. · gültig 13:00 MEZ: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck">
-<p class="gsnapcap" id="globeSnapCap">Mo 28.12. · gültig 13:00 MEZ</p>
-<p class="gsnaptext" id="globeSnapText">Heute Mittag (13 MEZ) liegt über Lech in 850 hPa +0,8 °C (V), bei hohem Bodendruck (1022 hPa). Das kräftigste Tief im Ausschnitt (963 hPa) liegt nördlich von Skandinavien an der Barentssee; das Hoch mit 1040 hPa liegt über dem Ostatlantik westlich der Iberischen Halbinsel. Dazwischen zieht milde, feuchte Luft zu den Alpen (Einordnung, U).</p>
-<p class="gsnapprov" id="globeSnapProv">Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 28.12.2026 00 UTC (= 01:00 MEZ, Open Data, AWS-Spiegel); Karten aus dem Lech-kompakt-Nachmittagsupdate vom 28.12.2026, ca. 17:46 MEZ. Der Lauf 12 UTC war um 17:45 MEZ noch nicht verfügbar. Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (28.12. 13 MEZ), +36 h (29.12. 13 MEZ) und +84 h (31.12. 13 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Die Einordnung ist Interpretation (U). Diese Karten werden nicht automatisch aktualisiert. Quelle: ECMWF, CC BY 4.0, bearbeitet.</p>
+<img id="globeSnapImg" src="data/globe_12.png" width="1066" height="1118" alt="Weltkugel: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck">
+<p class="gsnapcap" id="globeSnapCap">Karte wird geladen…</p>
+<p class="gsnaptext" id="globeSnapText"></p>
+<p class="gsnapprov" id="globeSnapProv">Quelle der Karten: ECMWF IFS Open Data, CC BY 4.0, bearbeitet.</p>
 </div>
 </section>
 
 <!-- ============ 5 ============ -->
 <section id="polarvortex">
-<div class="shead"><span class="num">5</span><h2>Polarvortex</h2><span class="sub">Screen 28.12., 17:46 MEZ</span></div>
+<div class="shead"><span class="num">5</span><h2>Polarvortex</h2><span class="sub">Statischer Screen 28.12.2026, 17:46 MEZ</span></div>
 <div class="metrics" id="pvMetrics">
 <div class="metric"><div class="k">U10 60°N (IFS ENS, d)</div><div class="v">32,0 m/s</div><div class="s">Klimamittel 38,6 m/s · NASA-Analyse 26.12.: 36,0 m/s (V)</div></div>
 <div class="metric"><div class="k">Zustand</div><div class="v" style="font-size:15px">Stark (erholt), unter Klimamittel</div><div class="s">SSW-Tag +48 seit 10.11. · P(U10 &lt; 15 m/s in 15 Tagen) IFS 0 %, AIFS 0 %</div></div>
 <div class="metric"><div class="k">AO / NAO (GEFS)</div><div class="v">AO W2 −0,97</div><div class="s">AO Woche 1 −0,03 · P(AO &lt; −1) Woche 2: 48 % · NAO Woche 2 +0,38 · beobachtet 26.12.: AO +1,85, NAO +1,07 (V)</div></div>
 <div class="metric"><div class="k">Blocking (IFS ENS, d)</div><div class="v">Skand. 22 %</div><div class="s">Tage 11–15: Skandinavien 22 %, Ural 36 %, Grönland 0 % · Tage 1–5: Skandinavien 0 %, Ural 47 %</div></div>
 </div>
-<div class="card pv"><img id="pvImg" src="data/pv_chart.png" width="1320" height="990" alt="Polarvortex-Chart: U10 60°N gegen Klimatologie, AO/NAO"></div>
+<p class="note" id="pvStaticNote">Kennzahlen, Chart und der folgende Text sind ein statischer Screen vom 28.12.2026, 17:46 MEZ (NASA-Analyse, IFS/AIFS-Ensemble, GEFS, AO/NAO). Sie werden nicht mit dem Wetter-Refresh neu gezeichnet. Aktuelle Quelle für den Polarwirbel: die Live-Ansicht 10 hPa darunter.</p>
+<div class="card pv"><img id="pvImg" src="data/pv_chart.png" width="1320" height="990" alt="Statischer Polarvortex-Screen vom 28.12.2026: U10 60°N gegen Klimatologie, AO/NAO"></div>
 <p class="interp" id="pvText"><b>Einordnung für die Alpen / Lech:</b> Der Polarwirbel hat sich vom November-SSW erholt, liegt derzeit aber unter dem Klimamittel (32,0 vs. 38,6 m/s). Kein Signal für einen stratosphärischen Kälteeinbruch: IFS-Median bis 45,4 m/s am 5.1., am 11.1. 33,0 m/s. Für Lech zeigt das IFS-Ensemble (Lauf 28.12., 07 MEZ) in den Tagen 1–5 (29.12.–2.1.) +2,4 K gegenüber der ERA5-Norm und median 16 cm Neuschnee; in den Tagen 6–15 (3.–11.1.) liegt der Median bei +1,2 K (kalt 16 % / mild 41 %), median 26 cm Neuschnee. Das negative AO-Signal der zweiten Woche (schwächer als am Vormittag: −0,97 statt −1,29) passt eher zu hohem Druck über Skandinavien/Russland (Blocking an den Tagen 11–15: Ural 36 %, Skandinavien 22 %) als zu einer Grönland-Blockade. Föhn: Südföhn-Signal am 30.12. (bis 84 % der Mitglieder), Nordföhn-Signal am 28.12., 3.1. und 7.1.; Bise: kein Signal.</p>
 <div class="pvlive">
 <div id="pvSec" aria-labelledby="pvTitle" style="margin-top:0">
@@ -5093,56 +5098,134 @@ if(D && elev){ try{ applyBlend(); renderKompakt(); }catch(e){ console.error(e); 
 </script>
 
 <script>
-/* Section 4: static 850 hPa snapshot maps (+12 h / +48 h / +96 h), tab switch only. */
+/* Section 4: 850 hPa snapshot maps from weather/data/globe_snap.json. */
 (function(){
 "use strict";
-var S = {
- "12": ["data/globe_12.png", "Heute, Mo 28.12. · gültig 13:00 MEZ", "Heute Mittag (13 MEZ) liegt über Lech in 850 hPa +0,8 °C (V), bei hohem Bodendruck (1022 hPa). Das kräftigste Tief im Ausschnitt (963 hPa) liegt nördlich von Skandinavien an der Barentssee; das Hoch mit 1040 hPa liegt über dem Ostatlantik westlich der Iberischen Halbinsel. Dazwischen zieht milde, feuchte Luft zu den Alpen (Einordnung, U)."],
- "48": ["data/globe_48.png", "Di 29.12. · gültig 13:00 MEZ", "Am Dienstagmittag (13 MEZ) liegt die 850-hPa-Temperatur über Lech bei +2,0 °C, das 500-hPa-Geopotential bei 564 gpdam und der Bodendruck bei 1024 hPa (V): hoher Druck, passend zum sonnigen, trockenen Dienstag im Blend. Das Tief (969 hPa) liegt weit im Nordosten über der Barentssee."],
- "96": ["data/globe_96.png", "Do 31.12. · gültig 13:00 MEZ", "Am 31.12. (13 MEZ) ist der Bodendruck über Lech auf 1005 hPa gefallen; ein Tief mit 978 hPa liegt über der Nordsee (V). Die 850-hPa-Temperatur über Lech beträgt −0,2 °C, das 500-hPa-Geopotential ist auf 539 gpdam gesunken. Das passt zum Schneefall und zur Abkühlung am 31.12./1.1. (Einordnung, U)."]
-};
 var tabs = document.getElementById("globeSnapTabs");
 if(!tabs) return;
+var SNAP = null;
+var current = "12";
 function zurichTodayISO(){
   var parts = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date());
   var p = {};
   parts.forEach(function(x){ p[x.type] = x.value; });
   return p.year + "-" + p.month + "-" + p.day;
 }
-function snapLabel(iso, withTime){
+function addDaysISO(iso, n){
+  var p = String(iso).split("-").map(Number);
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+  return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+}
+function snapLabel(iso){
   var p = String(iso || "").split("-").map(Number);
-  if(p.length !== 3 || !p[0]) return iso;
+  if(p.length !== 3 || !p[0]) return iso || "";
   var wd = new Intl.DateTimeFormat("de-CH", {weekday: "short", timeZone: "UTC"}).format(new Date(Date.UTC(p[0], p[1] - 1, p[2]))).replace(".", "");
   var dm = String(p[2]).padStart(2, "0") + "." + String(p[1]).padStart(2, "0") + ".";
-  var today = zurichTodayISO() === iso;
-  var core = (today ? "Heute " : "") + wd + " " + dm;
-  return withTime ? core + " 13 MEZ" : core;
+  var today = zurichTodayISO();
+  if(iso === today) return "Heute " + wd + " " + dm;
+  if(iso === addDaysISO(today, 1)) return "Morgen " + wd + " " + dm;
+  return wd + " " + dm;
 }
-function snapCaption(iso){
-  var lab = snapLabel(iso, false);
-  return (lab.indexOf("Heute ") === 0 ? "Heute, " + lab.slice(6) : lab) + " · gültig 13:00 MEZ";
+function snapCaption(map){
+  var lab = snapLabel(map.valid_date);
+  var hm = map.valid_hm_local || "";
+  var head = lab.indexOf("Heute ") === 0 ? "Heute, " + lab.slice(6) : (lab.indexOf("Morgen ") === 0 ? "Morgen, " + lab.slice(7) : lab);
+  return head + (hm ? " · gültig " + hm + " MEZ" : "");
 }
-Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(b){
-  var iso = b.getAttribute("data-date");
-  if(!iso) return;
-  b.textContent = b.dataset.g === "12" ? snapLabel(iso, false) : snapLabel(iso, true);
-});
-function showSnap(k){
-  var d = S[k]; if(!d) return;
-  var btn = tabs.querySelector('button[data-g="' + k + '"]');
-  var iso = btn ? btn.getAttribute("data-date") : "";
-  var cap = iso ? snapCaption(iso) : d[1];
-  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x.dataset.g === k ? "true" : "false"); });
+function validTimesText(){
+  var seen = [];
+  ["12", "48", "96"].forEach(function(k){
+    var m = SNAP && SNAP.maps && SNAP.maps[k];
+    var hm = m && m.valid_hm_local;
+    if(hm && seen.indexOf(hm) < 0) seen.push(hm);
+  });
+  if(!seen.length) return "zu den angegebenen Zeiten";
+  return "gültig um " + seen.join(" / ") + " MEZ";
+}
+function runLabel(){
+  var runTxt = (SNAP && (SNAP.run_init_local || SNAP.run_init_utc)) || "";
+  var rp = String(runTxt).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if(rp) return rp[3] + "." + rp[2] + "." + rp[1] + ", " + rp[4] + ":" + rp[5] + " MEZ";
+  return runTxt || "unbekannt";
+}
+function setStaleNotice(text, missing){
+  var box = document.getElementById("globeSnap");
+  var banner = document.getElementById("globeSnapStale");
+  if(box){
+    box.classList.toggle("stale", !missing && !!text);
+    box.classList.toggle("missing", !!missing);
+  }
+  if(banner){
+    banner.hidden = !text;
+    banner.textContent = text || "";
+  }
+}
+function showUnavailable(){
+  setStaleNotice("Karten veraltet oder nicht verfügbar: globe_snap.json konnte nicht geladen werden.", true);
+  document.getElementById("globeSnapCap").textContent = "Kartendaten nicht verfügbar.";
+  document.getElementById("globeSnapText").textContent = "";
+  document.getElementById("globeSnapProv").textContent = "Die zuletzt eingebundene Karte wird nicht als aktueller Stand gezeigt.";
+  var note = document.getElementById("globeSnapNote");
+  if(note) note.textContent = "Kartendaten nicht verfügbar. Bitte später erneut laden.";
   var img = document.getElementById("globeSnapImg");
-  img.src = d[0];
+  if(img){ img.removeAttribute("src"); img.alt = "Kartendaten nicht verfügbar"; }
+}
+function cacheTag(){
+  return encodeURIComponent((SNAP && (SNAP.generated_at || SNAP.run_init_utc)) || String(Date.now()));
+}
+function showSnap(k){
+  if(!SNAP || !SNAP.maps || !SNAP.maps[k]) return;
+  current = k;
+  var map = SNAP.maps[k];
+  var cap = snapCaption(map);
+  Array.prototype.forEach.call(tabs.querySelectorAll("button"), function(x){
+    x.setAttribute("aria-pressed", x.dataset.g === k ? "true" : "false");
+    var mk = SNAP.maps[x.dataset.g];
+    if(mk) x.textContent = snapLabel(mk.valid_date);
+  });
+  var img = document.getElementById("globeSnapImg");
+  img.src = "data/" + map.file + "?v=" + cacheTag();
   img.alt = "Weltkugel " + cap + ": Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck";
   document.getElementById("globeSnapCap").textContent = cap;
-  document.getElementById("globeSnapText").textContent = d[2];
+  document.getElementById("globeSnapText").textContent = map.text || "";
+  var prov = document.getElementById("globeSnapProv");
+  var line = SNAP.provenance || "";
+  var runTxt = runLabel();
+  if(SNAP.stale){
+    setStaleNotice("Veraltet: Lauf " + runTxt + ".", false);
+    line = "Veraltet: letzter Lauf " + runTxt + ". " + line;
+  } else {
+    setStaleNotice("", false);
+  }
+  prov.textContent = line;
+  var title = document.getElementById("globeSnapTitle");
+  if(title){
+    var steps = ["12", "48", "96"].map(function(key){
+      var m = SNAP.maps[key];
+      return m && m.step_h != null ? "+" + m.step_h + " h" : "";
+    }).filter(Boolean);
+    title.textContent = "850 hPa Großwetterlage · hochauflösende Karten" + (steps.length ? " (" + steps.join(" / ") + ")" : "");
+  }
+  var note = document.getElementById("globeSnapNote");
+  if(note){
+    note.textContent = SNAP.stale
+      ? "Kartenstand veraltet (Lauf " + runTxt + "). Die vorherigen Bilder bleiben stehen, bis ein neuerer ECMWF-Lauf geladen werden kann."
+      : "Karten aus dem ECMWF-IFS-Lauf " + runTxt + ", " + validTimesText() + " – getrennt von der interaktiven 3D-Weltkugel oben, die ihre Daten live im Browser lädt.";
+  }
 }
-showSnap("12");
 tabs.addEventListener("click", function(ev){
-  var b = ev.target.closest("button"); if(!b || !S[b.dataset.g]) return;
+  var b = ev.target.closest("button"); if(!b) return;
   showSnap(b.dataset.g);
+});
+fetch("data/globe_snap.json?v=" + Date.now(), {cache: "no-store"}).then(function(r){
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}).then(function(j){
+  SNAP = j;
+  if(!SNAP || !SNAP.maps || !SNAP.maps[current]) throw new Error("maps missing");
+  showSnap(current);
+}).catch(function(){
+  showUnavailable();
 });
 })();
 </script>
