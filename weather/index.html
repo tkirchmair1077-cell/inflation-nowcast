@@ -2224,13 +2224,18 @@ const Globe = (()=>{
         const rect = cv.getBoundingClientRect();
         const x = e.clientX - rect.left, y = e.clientY - rect.top;
         let best = null, bestD = 1e9;
+        // Nearest pin within 22 CSS px. A 44 px target stays usable when the
+        // small dots sit only a few pixels apart. The active label is a fallback
+        // only when the tap is not already inside a pin target.
         for(const p of pinPos){
           const dPin = Math.hypot(p.x-x, p.y-y);
-          const onLabel = Math.abs(p.lx-x) < p.tw/2+6 && Math.abs(p.ly-y) < 11;
-          const dLab = Math.hypot(p.lx-x, p.ly-y);
-          if(dPin < 16 || onLabel){
-            const d = onLabel ? dLab * 0.5 : dPin;
-            if(d < bestD){ bestD = d; best = p; }
+          if(dPin <= 22 && dPin < bestD){ bestD = dPin; best = p; }
+        }
+        if(!best){
+          for(const p of pinPos){
+            if(!p.tw) continue;
+            const onLabel = Math.abs(p.lx-x) < p.tw/2+6 && Math.abs(p.ly-y) < 11;
+            if(onLabel){ best = p; break; }
           }
         }
         if(best){
