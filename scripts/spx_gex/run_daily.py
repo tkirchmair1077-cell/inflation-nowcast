@@ -3161,7 +3161,7 @@ def _order_head_styles(page: str, css: str) -> str:
 def preserve_html_additions(page: str, prev_html: str) -> str:
     """Keep the 27 Dec HTML-only additions on a freshly rendered SPX GEX page."""
     prev_html = prev_html or ""
-    nav_now = re.search(r'<nav id="sitenav".*?<a href="/inflation-nowcast/fair-value/">Fair Value</a></nav>', page, re.S)
+    nav_now = re.search(r'<nav id="sitenav".*?</nav>', page, re.S)
     if nav_now and '/inflation-nowcast/regimes/' not in nav_now.group(0):
         fixed = nav_now.group(0).replace('</nav>', '<a href="/inflation-nowcast/regimes/">Regimes</a></nav>', 1)
         page = page[:nav_now.start()] + fixed + page[nav_now.end():]
@@ -3296,7 +3296,7 @@ def sanity_checks(out_dir: Path, res):
                    "tail-odds-1y:start", "strategy-fund-strikes", "levels-map-overlay"):
         if needle not in h:
             raise SystemExit(f"Sanity check failed: index.html missing {needle!r}")
-    nav = re.search(r'<nav id="sitenav".*?<a href="/inflation-nowcast/fair-value/">Fair Value</a></nav>', h, re.S).group(0)
+    nav = re.search(r'<nav id="sitenav".*?</nav>', h, re.S).group(0)
     if len(re.findall(r"<a ", nav)) != 13:
         raise SystemExit("Sanity check failed: sitenav link count")
     if len(re.findall(r"<svg", h)) != 7 + h.count('class="cg-svg') + h.count('class="gx-mini"'):

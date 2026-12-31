@@ -139,8 +139,8 @@ def svg_yield_fv(daily, monthly, title, ylab_daily):
     parts.append("</svg>")
     legend = (
         f'<p class="legend"><span class="k y"></span>{esc(ylab_daily)}'
-        '<span class="k fv"></span>Fair value (month-end, carried forward)'
-        '<span class="k b1"></span>±1σ<span class="k b2"></span>±2σ</p>'
+        '<span class="k fv"></span>Fair value (d) (month-end, carried forward)'
+        '<span class="k b1"></span>±1σ (d)<span class="k b2"></span>±2σ (d)</p>'
     )
     return "\n".join(parts) + legend
 
@@ -180,23 +180,25 @@ def svg_decomp(monthly, title):
         parts.append(f'<text x="{X(tt):.1f}" y="{H-12}" text-anchor="middle" font-size="10" fill="#8391a6">{yr}</text>')
     parts.append("</svg>")
     legend = (
-        '<p class="legend"><span class="k y"></span>Fitted 10Y'
-        '<span class="k fv"></span>Expected short-rate path'
-        '<span class="k tp"></span>Term premium</p>'
+        '<p class="legend"><span class="k y"></span>Fitted 10Y (d)'
+        '<span class="k fv"></span>Expected short-rate path (d)'
+        '<span class="k tp"></span>Term premium (d)</p>'
     )
     return "\n".join(parts) + legend
 
 
-def tiles(label, y, y_asof, fv, fv_asof, gap_bp, pos, extra):
+def tiles(label, y, y_asof, y_note, fv, fv_asof, gap_bp, pos, sigma, secondary):
+    sec = "".join(f'<p class="secondary">{esc(line)}</p>' for line in secondary)
     return f"""
 <section class="mkt">
   <h2>{esc(label)}</h2>
   <div class="kpis">
-    <div class="kpi"><span class="l">Yield</span><span class="v">{fmt_pct(y)}</span><span class="s">as of {esc(y_asof)}</span></div>
-    <div class="kpi"><span class="l">Fair value</span><span class="v">{fmt_pct(fv)}</span><span class="s">as of {esc(fv_asof)}</span></div>
-    <div class="kpi"><span class="l">Gap (yield − FV)</span><span class="v">{fmt_bp(gap_bp)}</span><span class="s">{esc(extra)}</span></div>
-    <div class="kpi"><span class="l">Band position</span><span class="v" style="font-size:18px">{esc(pos)}</span><span class="s">σ = sd of previous 60 OOS residuals</span></div>
+    <div class="kpi"><span class="l">Yield</span><span class="v">{fmt_pct(y)}</span><span class="s">{esc(y_note)} · as of {esc(y_asof)}</span></div>
+    <div class="kpi"><span class="l">Fair value (d)</span><span class="v">{fmt_pct(fv)} (d)</span><span class="s">as of {esc(fv_asof)}</span></div>
+    <div class="kpi"><span class="l">Gap (yield − FV) (d)</span><span class="v">{fmt_bp(gap_bp)} (d)</span><span class="s">model yield minus FV (d)</span></div>
+    <div class="kpi"><span class="l">Band position (d)</span><span class="v" style="font-size:18px">{esc(pos)} (d)</span><span class="s">σ (d) = {sigma:.2f}; sd of previous 60 OOS residuals</span></div>
   </div>
+  {sec}
 </section>"""
 
 
@@ -215,8 +217,8 @@ def table_monthly(F, n=18):
         )
     return (
         '<div class="tblwrap"><table><thead><tr>'
-        "<th class='l'>Origin</th><th>Yield</th><th>FV</th><th>Gap bp</th>"
-        "<th>σ</th><th class='l'>±1σ</th><th>E path</th><th>TP</th>"
+        "<th class='l'>Origin</th><th>Yield</th><th>FV (d)</th><th>Gap bp (d)</th>"
+        "<th>σ (d)</th><th class='l'>±1σ (d)</th><th>E path (d)</th><th>TP (d)</th>"
         "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
     )
 
@@ -237,20 +239,22 @@ def render():
     de_y_daily = de_d["R10XX"].dropna()
     dgs = us_d["DGS10"].dropna() if "DGS10" in us_d.columns else pd.Series(dtype=float)
 
-    us_yield = float(us_y_daily.iloc[-1])
-    us_yield_asof = str(us_y_daily.index[-1].date())
-    de_yield = float(de_y_daily.iloc[-1])
-    de_yield_asof = str(de_y_daily.index[-1].date())
+    # Headline yield is the model yield used by FV, so the tile matches the table.
+    us_yield = float(us_last.y)
+    us_yield_asof = str(us.index[-1].date())
+    de_yield = float(de_last.y)
+    de_yield_asof = str(de.index[-1].date())
     dgs_last = float(dgs.iloc[-1]) if len(dgs) else None
     dgs_asof = str(dgs.index[-1].date()) if len(dgs) else "–"
+    us_daily_last = float(us_y_daily.iloc[-1])
+    us_daily_asof = str(us_y_daily.index[-1].date())
+    de_r10 = float(de_y_daily.iloc[-1])
+    de_r10_asof = str(de_y_daily.index[-1].date())
 
-    # gap vs latest daily model/curve yield and last FV
     us_gap = (us_yield - float(us_last.FV)) * 100
     de_gap = (de_yield - float(de_last.FV)) * 100
-    # band position uses the Phase 1 gap at the last FV origin when the daily date equals that origin;
-    # otherwise the daily yield minus carried FV, in the same σ.
-    us_g_for_band = us_yield - float(us_last.FV)
-    de_g_for_band = de_yield - float(de_last.FV)
+    us_g_for_band = float(us_last.G)
+    de_g_for_band = float(de_last.G)
 
     stale = status.get("stale") or []
     stale_html = ""
@@ -264,23 +268,24 @@ def render():
     us_chart = svg_yield_fv(
         us_y_daily[us_y_daily.index >= us.index.min()],
         us,
-        "UST 10Y: daily ACM fitted yield vs fair value",
+        "UST 10Y: daily ACM fitted yield vs fair value (d)",
         "Daily ACMY10",
     )
     de_chart = svg_yield_fv(
         de_y_daily[de_y_daily.index >= de.index.min()],
         de,
-        "Bund 10Y: daily Bundesbank 10Y zero vs fair value",
+        "Bund 10Y: daily Bundesbank 10Y zero vs fair value (d)",
         "Daily R10XX",
     )
-    us_dec = svg_decomp(us, "UST 10Y decomposition: expected short-rate path vs term premium")
-    de_dec = svg_decomp(de, "Bund 10Y decomposition: expected short-rate path vs term premium")
+    us_dec = svg_decomp(us, "UST 10Y decomposition (d): expected short-rate path vs term premium")
+    de_dec = svg_decomp(de, "Bund 10Y decomposition (d): expected short-rate path vs term premium")
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>10Y fair value · UST and Bund</title>
 <meta name="description" content="Internal context chart: US 10Y and Bund 10Y yield versus fair value with rolling bands. Not a trading signal.">
 <style>
@@ -318,6 +323,7 @@ table{{width:100%;border-collapse:collapse;font-size:12.5px}}
 th,td{{padding:7px 8px;border-bottom:1px solid #e8ecf2;text-align:right;white-space:nowrap}}
 th{{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}}
 th.l,td.l{{text-align:left}}
+.secondary{{margin:8px 0 0;font-size:12.5px;color:var(--text-2)}}
 .method{{font-size:13px;color:var(--text-2)}}
 .method p{{margin:0 0 8px}}
 @media (max-width:900px){{.kpis{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
@@ -338,20 +344,20 @@ th.l,td.l{{text-align:left}}
 <h1>UST 10Y and Bund 10Y fair value</h1>
 <p class="sub">Yield versus fair value with ±1σ / ±2σ bands. OOS month-end origins from 2010-02. Daily yield lines update on each weekday refresh; FV and bands refresh when new driver or curve data arrive. Monthly drivers carry forward. Page built {esc(status.get("built_utc", datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")))}.</p>
 
-{tiles("UST 10Y", us_yield, us_yield_asof, float(us_last.FV), str(us.index[-1].date()), us_gap, band_label(us_g_for_band, float(us_last.sigma)), f"model yield at FV origin {fmt_pct(float(us_last.y))} as of {us.index[-1].date()}; DGS10 {fmt_pct(dgs_last)} as of {dgs_asof}")}
+{tiles("UST 10Y", us_yield, us_yield_asof, "ACM fitted 10Y, continuously compounded", float(us_last.FV), str(us.index[-1].date()), us_gap, band_label(us_g_for_band, float(us_last.sigma)), float(us_last.sigma), [f"Daily ACMY10 close {fmt_pct(us_daily_last)} as of {us_daily_asof}, same continuously compounded convention.", f"FRED DGS10 close {fmt_pct(dgs_last)} as of {dgs_asof}, par-yield convention, not comparable to FV."])}
 <div class="card">{us_chart}</div>
 <div class="card">{us_dec}</div>
 {table_monthly(us)}
 
-{tiles("Bund 10Y", de_yield, de_yield_asof, float(de_last.FV), str(de.index[-1].date()), de_gap, band_label(de_g_for_band, float(de_last.sigma)), f"recursive ACM fitted yield at FV origin {fmt_pct(float(de_last.y))} as of {de.index[-1].date()}")}
+{tiles("Bund 10Y", de_yield, de_yield_asof, "recursive ACM fitted 10Y, continuously compounded", float(de_last.FV), str(de.index[-1].date()), de_gap, band_label(de_g_for_band, float(de_last.sigma)), float(de_last.sigma), [f"Bundesbank R10XX close, annual-discrete convention, not comparable to FV: {fmt_pct(de_r10)} as of {de_r10_asof}."])}
 <div class="card">{de_chart}</div>
 <div class="card">{de_dec}</div>
 {table_monthly(de)}
 
 <section class="method card">
 <h2>Method note</h2>
-<p>Fair value is the ACM expected short-rate path plus a normal term premium. The normal term premium is an expanding OLS fit on four drivers: inflation-forecast dispersion, debt/GDP, a supply proxy, and 63-day realised 10Y volatility. Bands are FV ± k·σ, k = 1 and 2, where σ is the sample standard deviation of the previous 60 out-of-sample residuals. US decomposition uses the NY Fed ACM file (revised history, pseudo-real-time). Bund decomposition is our recursive ACM on the Bundesbank Svensson curve (real-time). No driver, window or threshold was changed from the sealed Phase 1 spec.</p>
-<p>The US decomposition history is revised (pseudo-real-time). ACM term premia: Federal Reserve Bank of New York. GSW curve and DGS10: Federal Reserve Board / FRED. Bund curve and yields: Deutsche Bundesbank. SPF and Eurosystem assets: ECB. Debt and GDP: Eurostat. Marketable debt and bill share: US Treasury. These data do not represent official estimates of those institutions. Shown without endorsement.</p>
+<p>Fair value (d) is the ACM expected short-rate path (d) plus a normal term premium (d). The normal term premium is an expanding OLS fit on four drivers: inflation-forecast dispersion, debt/GDP, a supply proxy, and 63-day realised 10Y volatility. Bands (d) are FV ± k·σ, k = 1 and 2, where σ (d) is the sample standard deviation of the previous 60 out-of-sample residuals. US decomposition (d) uses the NY Fed ACM file (revised history, pseudo-real-time). Bund decomposition (d) is our recursive ACM on the Bundesbank Svensson curve (real-time). No driver, window or threshold was changed from the sealed Phase 1 spec. Values marked (d) are derived.</p>
+<p>The US decomposition history is revised (pseudo-real-time). ACM term premia: Federal Reserve Bank of New York. GSW curve and DGS10: Federal Reserve Board / FRED. Bund curve and yields: Deutsche Bundesbank. US SPF dispersion: Federal Reserve Bank of Philadelphia. EA SPF and Eurosystem assets: ECB. US debt vintages: ALFRED, Federal Reserve Bank of St. Louis. Debt and GDP: Eurostat. Marketable debt and bill share: US Treasury. These data do not represent official estimates of those institutions. Shown without endorsement.</p>
 </section>
 </main>
 </body>

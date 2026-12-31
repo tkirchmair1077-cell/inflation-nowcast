@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>10Y fair value · UST and Bund</title>
 <meta name="description" content="Internal context chart: US 10Y and Bund 10Y yield versus fair value with rolling bands. Not a trading signal.">
 <style>
@@ -40,6 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}
 th,td{padding:7px 8px;border-bottom:1px solid #e8ecf2;text-align:right;white-space:nowrap}
 th{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
 th.l,td.l{text-align:left}
+.secondary{margin:8px 0 0;font-size:12.5px;color:var(--text-2)}
 .method{font-size:13px;color:var(--text-2)}
 .method p{margin:0 0 8px}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -64,15 +66,16 @@ th.l,td.l{text-align:left}
 <section class="mkt">
   <h2>UST 10Y</h2>
   <div class="kpis">
-    <div class="kpi"><span class="l">Yield</span><span class="v">5.08%</span><span class="s">as of 2026-12-30</span></div>
-    <div class="kpi"><span class="l">Fair value</span><span class="v">4.29%</span><span class="s">as of 2026-12-30</span></div>
-    <div class="kpi"><span class="l">Gap (yield − FV)</span><span class="v">+79 bp</span><span class="s">model yield at FV origin 5.08% as of 2026-12-30; DGS10 5.07% as of 2026-12-29</span></div>
-    <div class="kpi"><span class="l">Band position</span><span class="v" style="font-size:18px">above +1σ</span><span class="s">σ = sd of previous 60 OOS residuals</span></div>
+    <div class="kpi"><span class="l">Yield</span><span class="v">5.08%</span><span class="s">ACM fitted 10Y, continuously compounded · as of 2026-12-30</span></div>
+    <div class="kpi"><span class="l">Fair value (d)</span><span class="v">4.29% (d)</span><span class="s">as of 2026-12-30</span></div>
+    <div class="kpi"><span class="l">Gap (yield − FV) (d)</span><span class="v">+79 bp (d)</span><span class="s">model yield minus FV (d)</span></div>
+    <div class="kpi"><span class="l">Band position (d)</span><span class="v" style="font-size:18px">above +1σ (d)</span><span class="s">σ (d) = 0.69; sd of previous 60 OOS residuals</span></div>
   </div>
+  <p class="secondary">Daily ACMY10 close 5.08% as of 2026-12-30, same continuously compounded convention.</p><p class="secondary">FRED DGS10 close 5.07% as of 2026-12-29, par-yield convention, not comparable to FV.</p>
 </section>
-<div class="card"><svg class="chart" viewBox="0 0 720 280" role="img" aria-label="UST 10Y: daily ACM fitted yield vs fair value">
+<div class="card"><svg class="chart" viewBox="0 0 720 280" role="img" aria-label="UST 10Y: daily ACM fitted yield vs fair value (d)">
 <rect x="0" y="0" width="720" height="280" fill="#fff"/>
-<text x="48" y="18" font-size="13" font-weight="650" fill="#14305a">UST 10Y: daily ACM fitted yield vs fair value</text>
+<text x="48" y="18" font-size="13" font-weight="650" fill="#14305a">UST 10Y: daily ACM fitted yield vs fair value (d)</text>
 <line x1="48" x2="704" y1="244.0" y2="244.0" stroke="#e8ecf2"/>
 <text x="42" y="248.0" text-anchor="end" font-size="10" fill="#8391a6">-0.9</text>
 <line x1="48" x2="704" y1="190.0" y2="190.0" stroke="#e8ecf2"/>
@@ -98,10 +101,10 @@ th.l,td.l{text-align:left}
 <text x="587.3" y="268" text-anchor="middle" font-size="10" fill="#8391a6">2024</text>
 <text x="665.3" y="268" text-anchor="middle" font-size="10" fill="#8391a6">2026</text>
 <text x="12" y="140" transform="rotate(-90 12 140)" font-size="10" fill="#8391a6">percent</text>
-</svg><p class="legend"><span class="k y"></span>Daily ACMY10<span class="k fv"></span>Fair value (month-end, carried forward)<span class="k b1"></span>±1σ<span class="k b2"></span>±2σ</p></div>
-<div class="card"><svg class="chart" viewBox="0 0 720 240" role="img" aria-label="UST 10Y decomposition: expected short-rate path vs term premium">
+</svg><p class="legend"><span class="k y"></span>Daily ACMY10<span class="k fv"></span>Fair value (d) (month-end, carried forward)<span class="k b1"></span>±1σ (d)<span class="k b2"></span>±2σ (d)</p></div>
+<div class="card"><svg class="chart" viewBox="0 0 720 240" role="img" aria-label="UST 10Y decomposition (d): expected short-rate path vs term premium">
 <rect x="0" y="0" width="720" height="240" fill="#fff"/>
-<text x="48" y="18" font-size="13" font-weight="650" fill="#14305a">UST 10Y decomposition: expected short-rate path vs term premium</text>
+<text x="48" y="18" font-size="13" font-weight="650" fill="#14305a">UST 10Y decomposition (d): expected short-rate path vs term premium</text>
 <line x1="48" x2="704" y1="204.0" y2="204.0" stroke="#e8ecf2"/>
 <text x="42" y="208.0" text-anchor="end" font-size="10" fill="#8391a6">-1.9</text>
 <line x1="48" x2="704" y1="160.0" y2="160.0" stroke="#e8ecf2"/>
@@ -123,22 +126,23 @@ th.l,td.l{text-align:left}
 <text x="509.5" y="228" text-anchor="middle" font-size="10" fill="#8391a6">2022</text>
 <text x="587.3" y="228" text-anchor="middle" font-size="10" fill="#8391a6">2024</text>
 <text x="665.3" y="228" text-anchor="middle" font-size="10" fill="#8391a6">2026</text>
-</svg><p class="legend"><span class="k y"></span>Fitted 10Y<span class="k fv"></span>Expected short-rate path<span class="k tp"></span>Term premium</p></div>
-<div class="tblwrap"><table><thead><tr><th class='l'>Origin</th><th>Yield</th><th>FV</th><th>Gap bp</th><th>σ</th><th class='l'>±1σ</th><th>E path</th><th>TP</th></tr></thead><tbody><tr><td class='l'>2025-07-31</td><td>4.40</td><td>3.20</td><td>120</td><td>0.65</td><td class='l'>rich</td><td>3.77</td><td>0.62</td></tr><tr><td class='l'>2025-08-29</td><td>4.27</td><td>3.23</td><td>104</td><td>0.64</td><td class='l'>rich</td><td>3.51</td><td>0.77</td></tr><tr><td class='l'>2025-09-30</td><td>4.20</td><td>3.37</td><td>83</td><td>0.64</td><td class='l'>rich</td><td>3.59</td><td>0.61</td></tr><tr><td class='l'>2025-10-31</td><td>4.15</td><td>3.34</td><td>81</td><td>0.64</td><td class='l'>rich</td><td>3.60</td><td>0.56</td></tr><tr><td class='l'>2025-11-28</td><td>4.08</td><td>3.10</td><td>99</td><td>0.65</td><td class='l'>rich</td><td>3.51</td><td>0.58</td></tr><tr><td class='l'>2025-12-31</td><td>4.24</td><td>3.06</td><td>118</td><td>0.65</td><td class='l'>rich</td><td>3.50</td><td>0.75</td></tr><tr><td class='l'>2026-01-30</td><td>4.31</td><td>3.11</td><td>120</td><td>0.67</td><td class='l'>rich</td><td>3.55</td><td>0.76</td></tr><tr><td class='l'>2026-02-27</td><td>4.03</td><td>3.03</td><td>100</td><td>0.68</td><td class='l'>rich</td><td>3.44</td><td>0.59</td></tr><tr><td class='l'>2026-03-31</td><td>4.35</td><td>3.40</td><td>95</td><td>0.68</td><td class='l'>rich</td><td>3.70</td><td>0.65</td></tr><tr><td class='l'>2026-04-30</td><td>4.45</td><td>3.45</td><td>100</td><td>0.68</td><td class='l'>rich</td><td>3.73</td><td>0.71</td></tr><tr><td class='l'>2026-05-29</td><td>4.51</td><td>3.80</td><td>71</td><td>0.68</td><td class='l'>rich</td><td>3.85</td><td>0.66</td></tr><tr><td class='l'>2026-06-30</td><td>4.48</td><td>3.91</td><td>57</td><td>0.68</td><td class='l'>inside</td><td>3.97</td><td>0.51</td></tr><tr><td class='l'>2026-07-31</td><td>4.82</td><td>3.94</td><td>89</td><td>0.68</td><td class='l'>rich</td><td>3.99</td><td>0.83</td></tr><tr><td class='l'>2026-08-31</td><td>4.82</td><td>3.82</td><td>99</td><td>0.68</td><td class='l'>rich</td><td>4.06</td><td>0.76</td></tr><tr><td class='l'>2026-09-30</td><td>5.26</td><td>4.20</td><td>106</td><td>0.69</td><td class='l'>rich</td><td>4.37</td><td>0.89</td></tr><tr><td class='l'>2026-10-30</td><td>4.91</td><td>4.10</td><td>81</td><td>0.69</td><td class='l'>rich</td><td>4.23</td><td>0.68</td></tr><tr><td class='l'>2026-11-30</td><td>4.96</td><td>4.25</td><td>71</td><td>0.70</td><td class='l'>rich</td><td>4.33</td><td>0.63</td></tr><tr><td class='l'>2026-12-30</td><td>5.08</td><td>4.29</td><td>79</td><td>0.69</td><td class='l'>rich</td><td>4.37</td><td>0.71</td></tr></tbody></table></div>
+</svg><p class="legend"><span class="k y"></span>Fitted 10Y (d)<span class="k fv"></span>Expected short-rate path (d)<span class="k tp"></span>Term premium (d)</p></div>
+<div class="tblwrap"><table><thead><tr><th class='l'>Origin</th><th>Yield</th><th>FV (d)</th><th>Gap bp (d)</th><th>σ (d)</th><th class='l'>±1σ (d)</th><th>E path (d)</th><th>TP (d)</th></tr></thead><tbody><tr><td class='l'>2025-07-31</td><td>4.40</td><td>3.20</td><td>120</td><td>0.65</td><td class='l'>rich</td><td>3.77</td><td>0.62</td></tr><tr><td class='l'>2025-08-29</td><td>4.27</td><td>3.23</td><td>104</td><td>0.64</td><td class='l'>rich</td><td>3.51</td><td>0.77</td></tr><tr><td class='l'>2025-09-30</td><td>4.20</td><td>3.37</td><td>83</td><td>0.64</td><td class='l'>rich</td><td>3.59</td><td>0.61</td></tr><tr><td class='l'>2025-10-31</td><td>4.15</td><td>3.34</td><td>81</td><td>0.64</td><td class='l'>rich</td><td>3.60</td><td>0.56</td></tr><tr><td class='l'>2025-11-28</td><td>4.08</td><td>3.10</td><td>99</td><td>0.65</td><td class='l'>rich</td><td>3.51</td><td>0.58</td></tr><tr><td class='l'>2025-12-31</td><td>4.24</td><td>3.06</td><td>118</td><td>0.65</td><td class='l'>rich</td><td>3.50</td><td>0.75</td></tr><tr><td class='l'>2026-01-30</td><td>4.31</td><td>3.11</td><td>120</td><td>0.67</td><td class='l'>rich</td><td>3.55</td><td>0.76</td></tr><tr><td class='l'>2026-02-27</td><td>4.03</td><td>3.03</td><td>100</td><td>0.68</td><td class='l'>rich</td><td>3.44</td><td>0.59</td></tr><tr><td class='l'>2026-03-31</td><td>4.35</td><td>3.40</td><td>95</td><td>0.68</td><td class='l'>rich</td><td>3.70</td><td>0.65</td></tr><tr><td class='l'>2026-04-30</td><td>4.45</td><td>3.45</td><td>100</td><td>0.68</td><td class='l'>rich</td><td>3.73</td><td>0.71</td></tr><tr><td class='l'>2026-05-29</td><td>4.51</td><td>3.80</td><td>71</td><td>0.68</td><td class='l'>rich</td><td>3.85</td><td>0.66</td></tr><tr><td class='l'>2026-06-30</td><td>4.48</td><td>3.91</td><td>57</td><td>0.68</td><td class='l'>inside</td><td>3.97</td><td>0.51</td></tr><tr><td class='l'>2026-07-31</td><td>4.82</td><td>3.94</td><td>89</td><td>0.68</td><td class='l'>rich</td><td>3.99</td><td>0.83</td></tr><tr><td class='l'>2026-08-31</td><td>4.82</td><td>3.82</td><td>99</td><td>0.68</td><td class='l'>rich</td><td>4.06</td><td>0.76</td></tr><tr><td class='l'>2026-09-30</td><td>5.26</td><td>4.20</td><td>106</td><td>0.69</td><td class='l'>rich</td><td>4.37</td><td>0.89</td></tr><tr><td class='l'>2026-10-30</td><td>4.91</td><td>4.10</td><td>81</td><td>0.69</td><td class='l'>rich</td><td>4.23</td><td>0.68</td></tr><tr><td class='l'>2026-11-30</td><td>4.96</td><td>4.25</td><td>71</td><td>0.70</td><td class='l'>rich</td><td>4.33</td><td>0.63</td></tr><tr><td class='l'>2026-12-30</td><td>5.08</td><td>4.29</td><td>79</td><td>0.69</td><td class='l'>rich</td><td>4.37</td><td>0.71</td></tr></tbody></table></div>
 
 
 <section class="mkt">
   <h2>Bund 10Y</h2>
   <div class="kpis">
-    <div class="kpi"><span class="l">Yield</span><span class="v">3.38%</span><span class="s">as of 2026-12-30</span></div>
-    <div class="kpi"><span class="l">Fair value</span><span class="v">2.98%</span><span class="s">as of 2026-12-30</span></div>
-    <div class="kpi"><span class="l">Gap (yield − FV)</span><span class="v">+40 bp</span><span class="s">recursive ACM fitted yield at FV origin 3.31% as of 2026-12-30</span></div>
-    <div class="kpi"><span class="l">Band position</span><span class="v" style="font-size:18px">inside ±1σ</span><span class="s">σ = sd of previous 60 OOS residuals</span></div>
+    <div class="kpi"><span class="l">Yield</span><span class="v">3.31%</span><span class="s">recursive ACM fitted 10Y, continuously compounded · as of 2026-12-30</span></div>
+    <div class="kpi"><span class="l">Fair value (d)</span><span class="v">2.98% (d)</span><span class="s">as of 2026-12-30</span></div>
+    <div class="kpi"><span class="l">Gap (yield − FV) (d)</span><span class="v">+33 bp (d)</span><span class="s">model yield minus FV (d)</span></div>
+    <div class="kpi"><span class="l">Band position (d)</span><span class="v" style="font-size:18px">inside ±1σ (d)</span><span class="s">σ (d) = 0.42; sd of previous 60 OOS residuals</span></div>
   </div>
+  <p class="secondary">Bundesbank R10XX close, annual-discrete convention, not comparable to FV: 3.38% as of 2026-12-30.</p>
 </section>
-<div class="card"><svg class="chart" viewBox="0 0 720 280" role="img" aria-label="Bund 10Y: daily Bundesbank 10Y zero vs fair value">
+<div class="card"><svg class="chart" viewBox="0 0 720 280" role="img" aria-label="Bund 10Y: daily Bundesbank 10Y zero vs fair value (d)">
 <rect x="0" y="0" width="720" height="280" fill="#fff"/>
-<text x="48" y="18" font-size="13" font-weight="650" fill="#14305a">Bund 10Y: daily Bundesbank 10Y zero vs fair value</text>
+<text x="48" y="18" font-size="13" font-weight="650" fill="#14305a">Bund 10Y: daily Bundesbank 10Y zero vs fair value (d)</text>
 <line x1="48" x2="704" y1="244.0" y2="244.0" stroke="#e8ecf2"/>
 <text x="42" y="248.0" text-anchor="end" font-size="10" fill="#8391a6">-1.6</text>
 <line x1="48" x2="704" y1="190.0" y2="190.0" stroke="#e8ecf2"/>
@@ -164,10 +168,10 @@ th.l,td.l{text-align:left}
 <text x="587.3" y="268" text-anchor="middle" font-size="10" fill="#8391a6">2024</text>
 <text x="665.3" y="268" text-anchor="middle" font-size="10" fill="#8391a6">2026</text>
 <text x="12" y="140" transform="rotate(-90 12 140)" font-size="10" fill="#8391a6">percent</text>
-</svg><p class="legend"><span class="k y"></span>Daily R10XX<span class="k fv"></span>Fair value (month-end, carried forward)<span class="k b1"></span>±1σ<span class="k b2"></span>±2σ</p></div>
-<div class="card"><svg class="chart" viewBox="0 0 720 240" role="img" aria-label="Bund 10Y decomposition: expected short-rate path vs term premium">
+</svg><p class="legend"><span class="k y"></span>Daily R10XX<span class="k fv"></span>Fair value (d) (month-end, carried forward)<span class="k b1"></span>±1σ (d)<span class="k b2"></span>±2σ (d)</p></div>
+<div class="card"><svg class="chart" viewBox="0 0 720 240" role="img" aria-label="Bund 10Y decomposition (d): expected short-rate path vs term premium">
 <rect x="0" y="0" width="720" height="240" fill="#fff"/>
-<text x="48" y="18" font-size="13" font-weight="650" fill="#14305a">Bund 10Y decomposition: expected short-rate path vs term premium</text>
+<text x="48" y="18" font-size="13" font-weight="650" fill="#14305a">Bund 10Y decomposition (d): expected short-rate path vs term premium</text>
 <line x1="48" x2="704" y1="204.0" y2="204.0" stroke="#e8ecf2"/>
 <text x="42" y="208.0" text-anchor="end" font-size="10" fill="#8391a6">-2.1</text>
 <line x1="48" x2="704" y1="160.0" y2="160.0" stroke="#e8ecf2"/>
@@ -189,13 +193,13 @@ th.l,td.l{text-align:left}
 <text x="509.5" y="228" text-anchor="middle" font-size="10" fill="#8391a6">2022</text>
 <text x="587.3" y="228" text-anchor="middle" font-size="10" fill="#8391a6">2024</text>
 <text x="665.3" y="228" text-anchor="middle" font-size="10" fill="#8391a6">2026</text>
-</svg><p class="legend"><span class="k y"></span>Fitted 10Y<span class="k fv"></span>Expected short-rate path<span class="k tp"></span>Term premium</p></div>
-<div class="tblwrap"><table><thead><tr><th class='l'>Origin</th><th>Yield</th><th>FV</th><th>Gap bp</th><th>σ</th><th class='l'>±1σ</th><th>E path</th><th>TP</th></tr></thead><tbody><tr><td class='l'>2025-07-31</td><td>2.70</td><td>2.05</td><td>65</td><td>0.41</td><td class='l'>rich</td><td>1.37</td><td>1.33</td></tr><tr><td class='l'>2025-08-29</td><td>2.72</td><td>1.95</td><td>77</td><td>0.42</td><td class='l'>rich</td><td>1.29</td><td>1.42</td></tr><tr><td class='l'>2025-09-30</td><td>2.73</td><td>2.07</td><td>66</td><td>0.44</td><td class='l'>rich</td><td>1.40</td><td>1.33</td></tr><tr><td class='l'>2025-10-31</td><td>2.67</td><td>2.04</td><td>62</td><td>0.44</td><td class='l'>rich</td><td>1.39</td><td>1.27</td></tr><tr><td class='l'>2025-11-28</td><td>2.72</td><td>2.06</td><td>66</td><td>0.44</td><td class='l'>rich</td><td>1.41</td><td>1.31</td></tr><tr><td class='l'>2025-12-30</td><td>2.89</td><td>2.18</td><td>70</td><td>0.44</td><td class='l'>rich</td><td>1.48</td><td>1.41</td></tr><tr><td class='l'>2026-01-30</td><td>2.86</td><td>2.12</td><td>74</td><td>0.44</td><td class='l'>rich</td><td>1.41</td><td>1.45</td></tr><tr><td class='l'>2026-02-27</td><td>2.71</td><td>2.10</td><td>60</td><td>0.44</td><td class='l'>rich</td><td>1.38</td><td>1.33</td></tr><tr><td class='l'>2026-03-31</td><td>3.05</td><td>2.48</td><td>57</td><td>0.44</td><td class='l'>rich</td><td>1.68</td><td>1.38</td></tr><tr><td class='l'>2026-04-30</td><td>3.13</td><td>2.57</td><td>56</td><td>0.44</td><td class='l'>rich</td><td>1.75</td><td>1.38</td></tr><tr><td class='l'>2026-05-29</td><td>2.98</td><td>2.52</td><td>46</td><td>0.44</td><td class='l'>rich</td><td>1.68</td><td>1.30</td></tr><tr><td class='l'>2026-06-30</td><td>2.87</td><td>2.56</td><td>31</td><td>0.45</td><td class='l'>inside</td><td>1.69</td><td>1.18</td></tr><tr><td class='l'>2026-07-31</td><td>3.15</td><td>2.73</td><td>42</td><td>0.44</td><td class='l'>inside</td><td>1.86</td><td>1.28</td></tr><tr><td class='l'>2026-08-31</td><td>3.30</td><td>2.81</td><td>48</td><td>0.44</td><td class='l'>rich</td><td>1.95</td><td>1.35</td></tr><tr><td class='l'>2026-09-30</td><td>3.56</td><td>3.10</td><td>47</td><td>0.43</td><td class='l'>rich</td><td>2.22</td><td>1.34</td></tr><tr><td class='l'>2026-10-30</td><td>3.34</td><td>3.02</td><td>32</td><td>0.43</td><td class='l'>inside</td><td>2.12</td><td>1.21</td></tr><tr><td class='l'>2026-11-30</td><td>3.27</td><td>3.02</td><td>24</td><td>0.43</td><td class='l'>inside</td><td>2.10</td><td>1.17</td></tr><tr><td class='l'>2026-12-30</td><td>3.31</td><td>2.98</td><td>33</td><td>0.42</td><td class='l'>inside</td><td>2.06</td><td>1.25</td></tr></tbody></table></div>
+</svg><p class="legend"><span class="k y"></span>Fitted 10Y (d)<span class="k fv"></span>Expected short-rate path (d)<span class="k tp"></span>Term premium (d)</p></div>
+<div class="tblwrap"><table><thead><tr><th class='l'>Origin</th><th>Yield</th><th>FV (d)</th><th>Gap bp (d)</th><th>σ (d)</th><th class='l'>±1σ (d)</th><th>E path (d)</th><th>TP (d)</th></tr></thead><tbody><tr><td class='l'>2025-07-31</td><td>2.70</td><td>2.05</td><td>65</td><td>0.41</td><td class='l'>rich</td><td>1.37</td><td>1.33</td></tr><tr><td class='l'>2025-08-29</td><td>2.72</td><td>1.95</td><td>77</td><td>0.42</td><td class='l'>rich</td><td>1.29</td><td>1.42</td></tr><tr><td class='l'>2025-09-30</td><td>2.73</td><td>2.07</td><td>66</td><td>0.44</td><td class='l'>rich</td><td>1.40</td><td>1.33</td></tr><tr><td class='l'>2025-10-31</td><td>2.67</td><td>2.04</td><td>62</td><td>0.44</td><td class='l'>rich</td><td>1.39</td><td>1.27</td></tr><tr><td class='l'>2025-11-28</td><td>2.72</td><td>2.06</td><td>66</td><td>0.44</td><td class='l'>rich</td><td>1.41</td><td>1.31</td></tr><tr><td class='l'>2025-12-30</td><td>2.89</td><td>2.18</td><td>70</td><td>0.44</td><td class='l'>rich</td><td>1.48</td><td>1.41</td></tr><tr><td class='l'>2026-01-30</td><td>2.86</td><td>2.12</td><td>74</td><td>0.44</td><td class='l'>rich</td><td>1.41</td><td>1.45</td></tr><tr><td class='l'>2026-02-27</td><td>2.71</td><td>2.10</td><td>60</td><td>0.44</td><td class='l'>rich</td><td>1.38</td><td>1.33</td></tr><tr><td class='l'>2026-03-31</td><td>3.05</td><td>2.48</td><td>57</td><td>0.44</td><td class='l'>rich</td><td>1.68</td><td>1.38</td></tr><tr><td class='l'>2026-04-30</td><td>3.13</td><td>2.57</td><td>56</td><td>0.44</td><td class='l'>rich</td><td>1.75</td><td>1.38</td></tr><tr><td class='l'>2026-05-29</td><td>2.98</td><td>2.52</td><td>46</td><td>0.44</td><td class='l'>rich</td><td>1.68</td><td>1.30</td></tr><tr><td class='l'>2026-06-30</td><td>2.87</td><td>2.56</td><td>31</td><td>0.45</td><td class='l'>inside</td><td>1.69</td><td>1.18</td></tr><tr><td class='l'>2026-07-31</td><td>3.15</td><td>2.73</td><td>42</td><td>0.44</td><td class='l'>inside</td><td>1.86</td><td>1.28</td></tr><tr><td class='l'>2026-08-31</td><td>3.30</td><td>2.81</td><td>48</td><td>0.44</td><td class='l'>rich</td><td>1.95</td><td>1.35</td></tr><tr><td class='l'>2026-09-30</td><td>3.56</td><td>3.10</td><td>47</td><td>0.43</td><td class='l'>rich</td><td>2.22</td><td>1.34</td></tr><tr><td class='l'>2026-10-30</td><td>3.34</td><td>3.02</td><td>32</td><td>0.43</td><td class='l'>inside</td><td>2.12</td><td>1.21</td></tr><tr><td class='l'>2026-11-30</td><td>3.27</td><td>3.02</td><td>24</td><td>0.43</td><td class='l'>inside</td><td>2.10</td><td>1.17</td></tr><tr><td class='l'>2026-12-30</td><td>3.31</td><td>2.98</td><td>33</td><td>0.42</td><td class='l'>inside</td><td>2.06</td><td>1.25</td></tr></tbody></table></div>
 
 <section class="method card">
 <h2>Method note</h2>
-<p>Fair value is the ACM expected short-rate path plus a normal term premium. The normal term premium is an expanding OLS fit on four drivers: inflation-forecast dispersion, debt/GDP, a supply proxy, and 63-day realised 10Y volatility. Bands are FV ± k·σ, k = 1 and 2, where σ is the sample standard deviation of the previous 60 out-of-sample residuals. US decomposition uses the NY Fed ACM file (revised history, pseudo-real-time). Bund decomposition is our recursive ACM on the Bundesbank Svensson curve (real-time). No driver, window or threshold was changed from the sealed Phase 1 spec.</p>
-<p>The US decomposition history is revised (pseudo-real-time). ACM term premia: Federal Reserve Bank of New York. GSW curve and DGS10: Federal Reserve Board / FRED. Bund curve and yields: Deutsche Bundesbank. SPF and Eurosystem assets: ECB. Debt and GDP: Eurostat. Marketable debt and bill share: US Treasury. These data do not represent official estimates of those institutions. Shown without endorsement.</p>
+<p>Fair value (d) is the ACM expected short-rate path (d) plus a normal term premium (d). The normal term premium is an expanding OLS fit on four drivers: inflation-forecast dispersion, debt/GDP, a supply proxy, and 63-day realised 10Y volatility. Bands (d) are FV ± k·σ, k = 1 and 2, where σ (d) is the sample standard deviation of the previous 60 out-of-sample residuals. US decomposition (d) uses the NY Fed ACM file (revised history, pseudo-real-time). Bund decomposition (d) is our recursive ACM on the Bundesbank Svensson curve (real-time). No driver, window or threshold was changed from the sealed Phase 1 spec. Values marked (d) are derived.</p>
+<p>The US decomposition history is revised (pseudo-real-time). ACM term premia: Federal Reserve Bank of New York. GSW curve and DGS10: Federal Reserve Board / FRED. Bund curve and yields: Deutsche Bundesbank. US SPF dispersion: Federal Reserve Bank of Philadelphia. EA SPF and Eurosystem assets: ECB. US debt vintages: ALFRED, Federal Reserve Bank of St. Louis. Debt and GDP: Eurostat. Marketable debt and bill share: US Treasury. These data do not represent official estimates of those institutions. Shown without endorsement.</p>
 </section>
 </main>
 </body>

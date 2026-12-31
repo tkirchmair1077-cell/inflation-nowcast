@@ -1713,9 +1713,9 @@ def ensure_sitenav():
     old = path.read_bytes().decode("utf-8")
     if old.count(SITENAV_BLOCK) == 1:
         return
-    cleaned = re.sub(r'<style>#sitenav\{.*?</style>\n(?:<style>#sitenav\{.*?</style>\n)?<nav id="sitenav".*?<a href="/inflation-nowcast/fair-value/">Fair Value</a></nav>\n?', '', old, flags=re.S)
+    cleaned = re.sub(r'<style>#sitenav\{.*?</style>\n(?:<style>#sitenav\{.*?</style>\n)?<nav id="sitenav".*?</nav>\n?', '', old, flags=re.S)
     if '<nav id="sitenav"' in cleaned:
-        cleaned = re.sub(r'<nav id="sitenav".*?<a href="/inflation-nowcast/fair-value/">Fair Value</a></nav>\n?', '', cleaned, flags=re.S)
+        cleaned = re.sub(r'<nav id="sitenav".*?</nav>\n?', '', cleaned, flags=re.S)
     if cleaned.count("<body>\n") != 1:
         raise RuntimeError("Cannot restore site navigation: expected one <body> in index.html")
     new = cleaned.replace("<body>\n", "<body>\n" + SITENAV_BLOCK, 1)
