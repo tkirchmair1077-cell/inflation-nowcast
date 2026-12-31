@@ -21,16 +21,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
 
       - name: Install dependencies
         run: pip install --quiet requests numpy
+
+      - name: Seed today's committed snapshot if present
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ext_forecasts
+          day="$(date -u +%F)"
+          if git ls-remote --exit-code --heads origin weather-archive >/dev/null 2>&1; then
+            git fetch origin weather-archive
+            if git cat-file -e "origin/weather-archive:archive/ext_forecasts/${day}.json.gz" 2>/dev/null; then
+              git show "origin/weather-archive:archive/ext_forecasts/${day}.json.gz" > "/tmp/ext_forecasts/${day}.json.gz"
+              echo "Seeded committed snapshot for ${day}."
+            else
+              echo "No committed snapshot yet for ${day}."
+            fi
+          else
+            echo "weather-archive does not exist yet."
+          fi
 
       - name: Fetch extended-range forecasts
         id: fetch
@@ -46,8 +63,11 @@ jobs:
           else
             echo "have_file=0" >> "$GITHUB_OUTPUT"
           fi
-          # Partial model failures still write a file; keep going so the
-          # snapshot can be committed. A missing file is handled below.
+          if [ "$rc" -eq 2 ]; then
+            echo "::warning title=Partial weather archive::One or more models or locations failed. The better same-day snapshot was kept."
+          elif [ "$rc" -ne 0 ]; then
+            echo "::error title=Weather archive failed::No usable forecast rows were stored."
+          fi
           exit 0
 
       - name: Commit snapshot to weather-archive only
@@ -73,7 +93,33 @@ jobs:
           fi
 
           mkdir -p archive/ext_forecasts
-          cp /tmp/archive_payload/archive/ext_forecasts/* archive/ext_forecasts/
+          # Copy README always. Copy a day file only when it is new or has at
+          # least as many non-empty rows as the committed snapshot.
+          cp /tmp/archive_payload/archive/ext_forecasts/README.md archive/ext_forecasts/README.md
+          python3 - <<'PY'
+          import gzip, json, shutil
+          from pathlib import Path
+
+          src_dir = Path("/tmp/archive_payload/archive/ext_forecasts")
+          dst_dir = Path("archive/ext_forecasts")
+          dst_dir.mkdir(parents=True, exist_ok=True)
+
+          def nonempty(path):
+              with gzip.open(path, "rt", encoding="utf-8") as fh:
+                  snap = json.load(fh)
+              return sum(1 for row in snap.get("rows") or [] if row.get("has_values"))
+
+          for src in sorted(src_dir.glob("*.json.gz")):
+              dst = dst_dir / src.name
+              new_n = nonempty(src)
+              if dst.exists():
+                  old_n = nonempty(dst)
+                  if new_n < old_n:
+                      print(f"KEEP committed {dst}: nonempty {old_n} > new {new_n}")
+                      continue
+              shutil.copy2(src, dst)
+              print(f"STORE {dst}: nonempty {new_n}")
+          PY
           git add archive/ext_forecasts
           if git diff --staged --quiet; then
             echo "No archive changes."
@@ -85,8 +131,14 @@ jobs:
       - name: Report fetch status
         if: always()
         run: |
-          echo "fetch rc=${{ steps.fetch.outputs.rc }} have_file=${{ steps.fetch.outputs.have_file }}"
-          if [ "${{ steps.fetch.outputs.have_file }}" != "1" ]; then
-            echo "No snapshot file was written."
+          rc="${{ steps.fetch.outputs.rc }}"
+          have="${{ steps.fetch.outputs.have_file }}"
+          echo "fetch rc=${rc} have_file=${have}"
+          if [ "$rc" = "2" ]; then
+            echo "::warning title=Partial weather archive::Partial run finished with exit code 2."
+            exit 0
+          fi
+          if [ "$rc" != "0" ] || [ "$have" != "1" ]; then
+            echo "Weather archive total failure (rc=${rc}, have_file=${have})."
             exit 1
           fi

@@ -7,7 +7,9 @@ snapshot per UTC run date so those lead times can be scored later.
 
 Locations and extended-range model ids come from refresh_weather.py.
 A failed model is logged and skipped. Partial data is still written.
-Re-running the same UTC date overwrites that day's file.
+A same-day re-run never replaces an existing file with fewer non-empty rows.
+
+Exit codes: 0 complete, 2 partial, 1 total failure (no usable rows).
 """
 from __future__ import annotations
 
@@ -56,6 +58,9 @@ ATTRIBUTION = (
     "licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)."
 )
 DEFAULT_OUT = HERE.parent.parent / "archive" / "ext_forecasts"
+EXIT_OK = 0
+EXIT_TOTAL = 1
+EXIT_PARTIAL = 2
 
 
 def log(msg):
@@ -81,6 +86,15 @@ def archive_locations():
 
 def archive_models():
     return [m["id"] for m in rw.EXT_MODELS]
+
+
+def nonempty_rows(snapshot):
+    return sum(1 for row in (snapshot or {}).get("rows") or [] if row.get("has_values"))
+
+
+def load_snapshot(path):
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def _round(var, value):
@@ -260,9 +274,11 @@ def lead_rows(run_date, model, location, hourly, init_date):
     return rows
 
 
-def build_snapshot(run_date):
+def build_snapshot(run_date, fail_models=None):
     locations = archive_locations()
     models = archive_models()
+    fail_models = set(fail_models or [])
+    fail_all = "all" in fail_models
     fetched_at = dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat()
     snapshot = {
         "schema": "ext_forecasts_v1",
@@ -300,6 +316,11 @@ def build_snapshot(run_date):
             init_date = run_date.isoformat()
             meta["init_date"] = init_date
         snapshot["models"][model] = meta or {"init_date": init_date, "meta": "unavailable"}
+        if fail_all or model in fail_models:
+            err = "forced failure for local/testing skip"
+            snapshot["failures"].append({"model": model, "error": err})
+            log(f"SKIP model {model}: {err}")
+            continue
         rows, err, source = fetch_model(model, locations)
         if source:
             snapshot["models"][model]["source_api"] = source
@@ -331,19 +352,41 @@ def build_snapshot(run_date):
         time.sleep(0.4)
 
     snapshot["n_rows"] = len(snapshot["rows"])
+    snapshot["n_nonempty_rows"] = nonempty_rows(snapshot)
     snapshot["n_failures"] = len(snapshot["failures"])
+    snapshot["partial"] = bool(snapshot["failures"]) and snapshot["n_rows"] > 0
     return snapshot
 
 
-def write_snapshot(snapshot, out_dir):
-    out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{snapshot['run_date']}.json.gz"
+def write_snapshot(snapshot, path):
     raw = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     tmp = path.with_suffix(".json.gz.tmp")
     with gzip.open(tmp, "wb", compresslevel=9) as fh:
         fh.write(raw)
     tmp.replace(path)
-    return path, len(raw), path.stat().st_size
+    return len(raw), path.stat().st_size
+
+
+def write_keeping_better(snapshot, out_dir):
+    """Write snapshot unless an existing day file has more non-empty rows."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{snapshot['run_date']}.json.gz"
+    new_n = snapshot["n_nonempty_rows"]
+    kept_existing = False
+    existing_n = None
+    if path.exists():
+        try:
+            existing = load_snapshot(path)
+            existing_n = nonempty_rows(existing)
+        except Exception as exc:
+            log(f"WARN could not read existing {path}: {exc}")
+            existing = None
+        if existing is not None and new_n < existing_n:
+            log(f"KEEP existing {path}: nonempty {existing_n} > new {new_n}")
+            kept_existing = True
+            return path, True, existing_n, path.stat().st_size, 0
+    raw_n, gz_n = write_snapshot(snapshot, path)
+    return path, kept_existing, new_n, gz_n, raw_n
 
 
 def parse_args(argv=None):
@@ -352,6 +395,8 @@ def parse_args(argv=None):
                    help="Directory for YYYY-MM-DD.json.gz (created if missing)")
     p.add_argument("--date", default="",
                    help="UTC run date YYYY-MM-DD. Empty uses today in UTC.")
+    p.add_argument("--fail-models", default="",
+                   help="Comma-separated model ids to skip, or 'all'. Used to test partial/total failure.")
     return p.parse_args(argv)
 
 
@@ -361,25 +406,47 @@ def main(argv=None):
         run_date = dt.date.fromisoformat(args.date)
     else:
         run_date = dt.datetime.now(dt.UTC).date()
+    fail_models = [m.strip() for m in args.fail_models.split(",") if m.strip()]
 
     log(f"archive run_date={run_date.isoformat()} out={args.out_dir}")
-    snapshot = build_snapshot(run_date)
-    path, raw_n, gz_n = write_snapshot(snapshot, args.out_dir)
-    log(f"wrote {path} rows={snapshot['n_rows']} failures={snapshot['n_failures']} "
-        f"json_bytes={raw_n} gzip_bytes={gz_n}")
+    snapshot = build_snapshot(run_date, fail_models=fail_models)
+    path = args.out_dir / f"{run_date.isoformat()}.json.gz"
+    kept = False
+    stored_n = 0
+    gz_n = 0
+    raw_n = 0
+    if snapshot["n_nonempty_rows"] == 0:
+        if path.exists():
+            kept = True
+            stored_n = nonempty_rows(load_snapshot(path))
+            gz_n = path.stat().st_size
+            log(f"KEEP existing {path}: total failure, nonempty {stored_n}")
+        else:
+            log("ERROR: no forecast rows stored and no existing day file")
+    else:
+        path, kept, stored_n, gz_n, raw_n = write_keeping_better(snapshot, args.out_dir)
+        log(f"{'kept' if kept else 'wrote'} {path} rows={snapshot['n_rows']} "
+            f"nonempty={snapshot['n_nonempty_rows']} stored_nonempty={stored_n} "
+            f"failures={snapshot['n_failures']} json_bytes={raw_n} gzip_bytes={gz_n}")
     print(json.dumps({
-        "path": str(path),
+        "path": str(path) if path.exists() else None,
         "run_date": snapshot["run_date"],
         "rows": snapshot["n_rows"],
+        "nonempty_rows": snapshot["n_nonempty_rows"],
+        "stored_nonempty_rows": stored_n,
+        "kept_existing": kept,
+        "partial": snapshot["partial"],
         "failures": snapshot["failures"],
         "json_bytes": raw_n,
         "gzip_bytes": gz_n,
     }, ensure_ascii=False))
-    # Partial data is success. Fail only when nothing usable was stored.
-    if snapshot["n_rows"] == 0:
+    if snapshot["n_rows"] == 0 or snapshot["n_nonempty_rows"] == 0:
         log("ERROR: no forecast rows stored")
-        return 1
-    return 0
+        return EXIT_TOTAL
+    if snapshot["partial"] or snapshot["failures"]:
+        log("WARN: partial archive run")
+        return EXIT_PARTIAL
+    return EXIT_OK
 
 
 if __name__ == "__main__":

@@ -10,9 +10,18 @@ extended-range models used by the page's day-7 / day-14 blocks:
 - `icon_global`
 - `gem_global`
 
-Each file `YYYY-MM-DD.json.gz` is one UTC run date. A re-run on the same date
-overwrites that file. Rows carry init date, model, location, lead day, and
-hourly `temperature_2m`, `precipitation`, `snowfall`, and `wind_speed_10m`.
+Each file `YYYY-MM-DD.json.gz` is one UTC run date. Rows carry init date,
+model, location, lead day, and hourly `temperature_2m`, `precipitation`,
+`snowfall`, and `wind_speed_10m`.
+
+A same-day re-run never replaces an existing file with fewer non-empty rows.
+The snapshot with more usable hourly values is kept. A partial file is stored
+only when that day has no file yet, or when the new file is at least as
+complete as the committed one.
+
+`icon_global` is empty from about lead day 9, and `gem_global` is empty from
+about lead day 12. That is expected: those models do not cover the full
+16-day request range.
 
 These snapshots exist because the Open-Meteo Previous Runs API only reaches
 `previous_day7`. After about three months they can be used to backtest the
