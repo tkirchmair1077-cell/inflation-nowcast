@@ -535,7 +535,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <!-- ============ 2 ============ -->
 <section id="boxen">
 <div class="shead"><span class="num">2</span><h2>5 Tage im 4-Stunden-Raster</h2><span class="sub" id="boxenSub"></span></div>
-<details class="gsdrop modeldrop" id="modelDrop"><summary>Modellanalyse <span class="gsbadge">Blend · Gewichte je Ort</span></summary><div class="badge" id="blendBadge">✓ Blend mit ortsbezogenen Backtest-Gewichten vom 31.12.2026 (OOS 21.11.–30.12.). Tage 8–14 und GeoSphere 1 km nicht backtestbar (U). Keine Bias-Korrektur.</div></details>
+<details class="gsdrop modeldrop" id="modelDrop"><summary>Modellanalyse <span class="gsbadge">Blend · Gewichte je Ort</span></summary><div class="badge" id="blendBadge">✓ Blend mit ortsbezogenen Backtest-Gewichten vom 31.12.2026 (OOS 21.11.–30.12.). Tage 8–14 und GeoSphere 1 km nicht backtestbar (U). Keine Bias-Korrektur. Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback. Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used).</div></details>
 <details class="gsdrop" id="gsDrop"><summary>GeoSphere Austria 1 km · Erklärung &amp; Höhenkorrektur <span class="gsbadge" id="gsBadge"></span></summary><div class="gsline" id="gsLine">GeoSphere Austria 1 km: lade…</div></details>
 <div class="toolbar">
 <div class="tabs" id="dayTabs"></div>
@@ -1150,7 +1150,7 @@ function renderCaveats(){
   const runs = Object.entries((manifest && manifest.model_runs) || D.model_runs || {}).filter(x=>x[1] && x[1].initialisation).map(x=>x[0]+" "+x[1].initialisation.slice(5,16).replace("T"," ")).join(" · ");
   const fls = Object.entries(D.fl_sources||{}).map(x=>x[0]+": "+x[1]).join("; ");
   $("cav").innerHTML = '<ul>'+
-   '<li><b>Blend:</b> lead-weighted mean of '+D.models_used.join(", ")+'. backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U). No bias correction.</li>'+
+   '<li><b>Blend:</b> lead-weighted mean of '+D.models_used.join(", ")+'. backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U). Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback. Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used). No bias correction.</li>'+
    '<li><b>Model runs (local time):</b> '+esc(runs||"n/v")+'.</li>'+
    '<li><b>Spread / confidence:</b> '+esc(D.ensemble.note)+'. Confidence High / Med / Low combines ensemble spread and the deterministic model range; not calibrated.</li>'+
    '<li><b>Freezing level:</b> '+esc(fls)+'.</li>'+
@@ -4364,7 +4364,7 @@ function renderCharts(){
 function renderKCaveats(){
   const runs = Object.entries((manifest && manifest.model_runs) || D.model_runs || {}).filter(x => x[1] && x[1].initialisation).map(x => x[0] + " " + x[1].initialisation.slice(5,16).replace("T"," ")).join(" · ");
   $("kCaveat").innerHTML = '<ul>' +
-    '<li><b>Abschnitte 1–3 (5 Tage):</b> Blend aus ' + escK(D.models_used.join(", ")) + ' aus der Prognosedatei vom ' + escK(String(D.generated_at).slice(0,16).replace("T"," ")) + ' CET/CEST (V), im Browser bei jedem Refresh neu geladen. backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U). Gewichte je Ort, renormalisiert über die in jedem Block verfügbaren Modelle. Fehlt GeoSphere in der Prognosedatei, rechnet die Seite es nach dem Laden der Live-GeoSphere-Daten mit denselben ortsbezogenen Gewichten ein (d). Keine Bias-Korrektur. Freie Orte: Übernahme-Schwellen 150 km / 100 km und die Höhengrenzen sind (U); Distanz zum Meer über eine grobe Küstenpunktliste, sonst unbekannt und nicht med_coast. Modellläufe (Ortszeit, V): ' + escK(runs || "n/v") + '.</li>' +
+    '<li><b>Abschnitte 1–3 (5 Tage):</b> Blend aus ' + escK(D.models_used.join(", ")) + ' aus der Prognosedatei vom ' + escK(String(D.generated_at).slice(0,16).replace("T"," ")) + ' CET/CEST (V), im Browser bei jedem Refresh neu geladen. backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U). Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback. Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used). Gewichte je Ort, renormalisiert über die in jedem Block verfügbaren Modelle. Fehlt GeoSphere in der Prognosedatei, rechnet die Seite es nach dem Laden der Live-GeoSphere-Daten mit denselben ortsbezogenen Gewichten ein (d). Keine Bias-Korrektur. Freie Orte: Übernahme-Schwellen 150 km / 100 km und die Höhengrenzen sind (U); Distanz zum Meer über eine grobe Küstenpunktliste, sonst unbekannt und nicht med_coast. Modellläufe (Ortszeit, V): ' + escK(runs || "n/v") + '.</li>' +
     '<li><b>4-h-Raster (d):</b> aus den 2-h-Blöcken zusammengefasst: Temperatur/gefühlte Temperatur/Frostgrenze = Mittel, Neuschnee/Regen/Sonne = Summe, Böen = Maximum. „Nacht 20–08“ umfasst 20–24 Uhr und 00–08 Uhr des Folgetags; am letzten Tag nur 20–24 Uhr.</li>' +
     '<li><b>7/14 Tage:</b> 6-h-Perioden (00–06, 06–12, 12–18, 18–24 Uhr) aus Stundenwerten von Open-Meteo (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live im Browser geladen. Zentralwert = d7-Gewichte an Tagen 1–7 und d14-Gewichte an Tagen 8–14, renormalisiert über verfügbare Modelle (d). Die Spanne bleibt das AIFS-Ensemble p10–p90. Temperatur und Frostgrenze = Mittel der Stundenwerte in der 6-h-Periode, Neuschnee/Regen = Summe. ICON global reicht ca. 7 Tage, GEM ca. 10 Tage; danach gewichtetes Mittel aus den verbleibenden Modellen. Nativer Zeitschritt: ECMWF AIFS 6 h, ECMWF IFS 3 h (später 6 h), GFS 1 h (später 3 h) – Open-Meteo gibt alle als Stundenwerte aus, daher sind Niederschlagssummen bei 3-h-Modellen innerhalb der 6-h-Periode geglättet. Sind die Stundenwerte nicht abrufbar, zeigt die Seite die 6-h-Perioden aus der Prognosedatei (extended.h6), sonst deren Tageswerte. Tage 8–14 nicht backtestbar (U).</li>' +
     '<li><b>Prognosesicherheit in den 4-h-Boxen (d):</b> aus der Streuung der im Fenster geladenen Modelle. Temperaturspanne ΔT = höchste − tiefste Modelltemperatur (Mittel im Fenster); Niederschlagsspanne ΔP = max − min der Modellsummen aus Neuschnee (cm) + Regen (mm); Übereinstimmung = Anteil der Modelle auf der Mehrheitsseite von „Niederschlag ≥ 1 mm“ bzw. „< 1 mm“. Teilwerte: sT = 1 bei ΔT ≤ 1 °C, linear auf 0 bei 6 °C; sP = 1 bei ΔP ≤ 1 mm, linear auf 0 bei 8 mm; sW = 0 bei 50 % Übereinstimmung, 1 bei 100 %. Sicherheit = 50 % sT + 30 % sP + 20 % sW (nur sT, wenn weniger als 3 Modelle Niederschlag liefern). Hoch ≥ 75 %, Mittel 50–74 %, Gering < 50 %. Modellübereinstimmung, keine kalibrierte Eintreffwahrscheinlichkeit (U); unter 3 Modellen: n/v.</li>' +
@@ -4802,9 +4802,19 @@ function currentBlockWeights(dayIdx){
   return (window.WX_WEIGHTS && window.WX_WEIGHTS.default && window.WX_WEIGHTS.default[block]) || {};
 }
 window.wxBlendWeights = {note: "per-location 31 Dec 2026"};
-function wt(name, dayIdx){
-  const W = currentBlockWeights(dayIdx);
+function lechD12FallbackWeights(){
+  const pack = window.WX_WEIGHTS && window.WX_WEIGHTS.locations && window.WX_WEIGHTS.locations.lech;
+  return (pack && pack.d12_fallback) || {};
+}
+function wt(name, dayIdx, rows){
   const id = LAB_TO_ID[name] || name;
+  if(locId === "lech" && dayIdx <= 1){
+    const iconOk = !rows || rows.some(r => r[0] === "ICON-D2" && ok(r[1]));
+    if(iconOk) return id === "icon_d2" ? 1 : 0;
+    const F = lechD12FallbackWeights();
+    return F[id] != null ? Number(F[id]) : 0;
+  }
+  const W = currentBlockWeights(dayIdx);
   return W[id] != null ? Number(W[id]) : 0;
 }
 function wavg(pairs){ let s = 0, w = 0; pairs.forEach(([v, ww]) => { if(ok(v)){ s += v * ww; w += ww; } }); return w ? s / w : null; }
@@ -4864,16 +4874,17 @@ function applyBlend(){
         }
       }
       b.m = rows;
-      if(!added){
-        /* file blend already uses the backtest weights (refresh script / verified Lech run) */
+      const lechIconOnly = locId === "lech" && di <= 1 && rows.some(r => r[0] === "ICON-D2" && ok(r[1]));
+      if(!added || lechIconOnly){
+        /* file blend already uses the backtest weights; Lech days 1-2 stay ICON-D2 only when that model has data */
         b.t = o.t; b.feels = o.feels; b.sn = o.sn; b.rn = o.rn; b.pr = o.pr; b.g = o.g; b.nm = o.nm; b.sym = o.sym;
         b.blendSrc = hasGS ? "file-10" : "file";
         return;
       }
-      const t = wavg(rows.map(r => [r[1], wt(r[0], di)]));
-      const sn = wavg(rows.map(r => [r[2], wt(r[0], di)]));
-      const rn = wavg(rows.map(r => [r[3], wt(r[0], di)]));
-      const gg = wavg(rows.map(r => [r[4], wt(r[0], di)]));
+      const t = wavg(rows.map(r => [r[1], wt(r[0], di, rows)]));
+      const sn = wavg(rows.map(r => [r[2], wt(r[0], di, rows)]));
+      const rn = wavg(rows.map(r => [r[3], wt(r[0], di, rows)]));
+      const gg = wavg(rows.map(r => [r[4], wt(r[0], di, rows)]));
       if(ok(t)){
         if(ok(o.t) && ok(o.feels)) b.feels = r1(o.feels + (t - o.t));
         b.t = r1(t);

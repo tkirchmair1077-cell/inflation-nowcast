@@ -88,7 +88,9 @@ META_DET = {"icon_d2": "dwd_icon_d2", "meteoswiss_icon_ch1": "meteoswiss_icon_ch
             "ecmwf_ifs025": "ecmwf_ifs025"}
 GEO_BBOX = (43.002, 5.0317, 51.498, 22.568)  # lat_min, lon_min, lat_max, lon_max
 BLEND_NOTE = ("backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); "
-              "days 8–14 and GeoSphere 1 km not backtestable (U)")
+              "days 8–14 and GeoSphere 1 km not backtestable (U). "
+              "Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback. "
+              "Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used)")
 WEIGHTS_PATH = DATA / "blend_weights.json"
 WEIGHTS = json.loads(WEIGHTS_PATH.read_text(encoding="utf-8"))
 BLEND_LOC = "lech"
@@ -258,10 +260,14 @@ def loc_weight_table(loc_id, block):
     return table
 
 
-def weight(m, day, loc_id=None):
+def weight(m, day, loc_id=None, fallback=False):
     """Per-location d12 (days 1-2) / d35 (days 3-5). Missing or zero weights drop out; blend renormalises."""
-    block = "d12" if day <= 1 else "d35"
-    table = loc_weight_table(loc_id or BLEND_LOC, block)
+    loc_id = loc_id or BLEND_LOC
+    if fallback and day <= 1 and loc_id == "lech":
+        table = ((WEIGHTS.get("locations") or {}).get("lech") or {}).get("d12_fallback") or {}
+    else:
+        block = "d12" if day <= 1 else "d35"
+        table = loc_weight_table(loc_id, block)
     w = table.get(m)
     return 0.0 if w is None else float(w)
 
@@ -293,7 +299,7 @@ def wavg(vals, ws):
 
 
 def blend(models, getter, b, day, circ=False):
-    vals, ws, used = [], [], []
+    available = []
     for m in models:
         g = getter(m)
         if g is None:
@@ -301,7 +307,17 @@ def blend(models, getter, b, day, circ=False):
         v = g[b]
         if v is None or np.isnan(v):
             continue
-        w = weight(m, day)
+        available.append((m, v))
+    # Lech days 1-2: ICON-D2 alone when that block has data; otherwise the previous d12 blend.
+    use_fallback = False
+    if BLEND_LOC == "lech" and day <= 1:
+        icon = next((v for m, v in available if m == "icon_d2"), None)
+        if icon is not None:
+            return float(icon), ["icon_d2"]
+        use_fallback = True
+    vals, ws, used = [], [], []
+    for m, v in available:
+        w = weight(m, day, fallback=use_fallback)
         if w <= 0:
             continue
         vals.append(v)
@@ -389,7 +405,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
                     fl = np.nanmedian(np.vstack(est), axis=0)
             M[m]["fl"] = np.maximum(fl, 0)
             M[m]["fl_src"] = "derived from surface T (6.5 K/km)"
-    models = [m for m in DET + [GEO] if m in M and (weight(m, 0) > 0 or weight(m, 2) > 0)]
+    models = [m for m in DET + [GEO] if m in M and (weight(m, 0) > 0 or weight(m, 2) > 0 or weight(m, 0, fallback=True) > 0)]
 
     # ensemble spread at anchor
     a = loc["anchor"]
@@ -631,6 +647,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
         "models_missing": [LAB[m] for m in DET + [GEO] if m not in M],
         "blend_weights": {"days_1_2": labelled_weights(loc["id"], "d12"), "days_3_5": labelled_weights(loc["id"], "d35"),
                           "days_1_7": labelled_weights(loc["id"], "d7"), "days_8_14": labelled_weights(loc["id"], "d14"),
+                          **({"days_1_2_fallback": {LAB.get(k, k): v for k, v in (((WEIGHTS.get("locations") or {}).get("lech") or {}).get("d12_fallback") or {}).items()}} if loc["id"] == "lech" else {}),
                           "note": BLEND_NOTE + "; renormalised over models available in each block; no bias correction"},
         "ensemble": {"model": "ICON-D2-EPS", "members": int(ens_t.shape[0]), "anchor": pts[a]["label"],
                      "note": "spread (p10-p90) from ICON-D2-EPS at the anchor point, centred on the blend; ICON-D2-EPS reaches ~48 h, later blocks use fewer members or none"},

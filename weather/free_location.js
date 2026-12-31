@@ -370,6 +370,11 @@
   function blendBlock(models, choice, day, getter, circ){
     var block = day <= 1 ? "d12" : "d35";
     var W = wtab(choice, block);
+    if(day <= 1 && choice && choice.from === "lech"){
+      var icon = getter("icon_d2");
+      if(ok(icon)) return icon;
+      W = (choice.weights && choice.weights.d12_fallback) || W;
+    }
     var pairs = [];
     models.forEach(function(m){
       var v = getter(m);
@@ -642,6 +647,7 @@
     /* drop models with no positive weight in d12 or d35 */
     Object.keys(raw).forEach(function(m){
       var w12 = wtab(choice, "d12")[m] || 0, w35 = wtab(choice, "d35")[m] || 0;
+      if(choice.from === "lech") w12 = Math.max(w12, ((choice.weights && choice.weights.d12_fallback) || {})[m] || 0);
       if(!(w12 > 0 || w35 > 0)) delete raw[m];
     });
     if(!Object.keys(raw).length) throw new Error("no model returned data at these coordinates");

@@ -3,7 +3,7 @@
   "generated_at": "2026-12-31",
   "status": "APPLIED_31_DEC_2026",
   "note": "Builder-compatible relative weights (renormalised over available models per block, matching refresh_weather.py). Unarchived models (geosphere_nwp_1km, meteoswiss_icon_ch1 d1+) and d14 are marked (U). Applied live 31 Dec 2026 after approval. No bias correction.",
-  "page_note": "backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U)",
+  "page_note": "backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U). Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback. Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used)",
   "bias_correction": {
     "enabled": false,
     "reason": "Train-to-Test T2m bias flipped sign across Oct-Nov to Nov-Dec at Lech, Kufstein, and Thalwil; static bias subtraction degraded OOS RMSE by +0.01 to +0.09C."
@@ -22,6 +22,9 @@
         "GeoSphere TAWES 11110 Galzig (2079m)"
       ],
       "d12": {
+        "icon_d2": 1.0
+      },
+      "d12_fallback": {
         "icon_d2": 3.0,
         "meteofrance_arome_france_hd": 2.5,
         "meteoswiss_icon_ch2": 1.5,
@@ -33,6 +36,7 @@
         "meteoswiss_icon_ch1": 2.75,
         "geosphere_nwp_1km": 2.75
       },
+      "d12_rule": "Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback",
       "d35": {
         "meteoswiss_icon_ch2": 3.0,
         "icon_eu": 3.0,
@@ -77,24 +81,24 @@
         "GeoSphere TAWES 11130 Kufstein (490m)"
       ],
       "d12": {
-        "ecmwf_aifs025_single": 1.25,
-        "ecmwf_ifs": 1.5,
-        "gfs_seamless": 0.75,
-        "icon_d2": 3.0,
-        "icon_eu": 2.5,
-        "meteofrance_arome_france_hd": 2.0,
-        "meteofrance_arpege_europe": 0.0,
-        "meteoswiss_icon_ch2": 1.75,
-        "meteoswiss_icon_ch1": 2.75,
-        "geosphere_nwp_1km": 2.5
+        "ecmwf_aifs025_single": 1.0,
+        "ecmwf_ifs": 1.0,
+        "gfs_seamless": 1.0,
+        "icon_d2": 1.0,
+        "icon_eu": 1.0,
+        "meteofrance_arome_france_hd": 1.0,
+        "meteofrance_arpege_europe": 1.0,
+        "meteoswiss_icon_ch2": 1.0,
+        "meteoswiss_icon_ch1": 1.0,
+        "geosphere_nwp_1km": 1.0
       },
       "d35": {
-        "ecmwf_aifs025_single": 1.75,
-        "ecmwf_ifs": 1.75,
-        "gfs_seamless": 1.25,
-        "icon_eu": 2.5,
+        "ecmwf_aifs025_single": 1.0,
+        "ecmwf_ifs": 1.0,
+        "gfs_seamless": 1.0,
+        "icon_eu": 1.0,
         "meteofrance_arpege_europe": 1.0,
-        "meteoswiss_icon_ch2": 3.0,
+        "meteoswiss_icon_ch2": 1.0,
         "icon_d2": 1.0,
         "meteoswiss_icon_ch1": 1.0,
         "meteofrance_arome_france_hd": 1.0,
@@ -114,7 +118,7 @@
         "icon_global": 2.25,
         "gem_global": 3.0
       },
-      "note": "50/50 blend of Lech Alpine-optimised weights and Kufstein raw fit because Kufstein local CV shrunk to equal while Lech transfer beat equal by -0.15C OOS (p<0.0001).",
+      "note": "Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used)",
       "unverified_keys": [
         "geosphere_nwp_1km",
         "meteoswiss_icon_ch1 (d1+)",
