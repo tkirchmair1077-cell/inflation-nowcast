@@ -4066,16 +4066,36 @@ function sym12Strip(C, geo){
   return { svg: s, h: size + 6, missing, size };
 }
 
+/* Section-3 charts follow Europe/Zurich now: completed periods of today are dropped
+   so the axis starts at the current 2-h / 6-h slot, matching the hourly today chart. */
+function chartPeriodOpen(date, h0, len, now){
+  now = now || zurichNow();
+  if(!date) return true;
+  if(date > now.date) return true;
+  if(date < now.date) return false;
+  return (Number(h0) + Number(len)) > now.hour;
+}
+function chartNowHourLabel(now){
+  now = now || zurichNow();
+  return String(now.hour).padStart(2, "0");
+}
 function chartData(){
   const r = K.range;
   if(r === "5"){
-    const arr = blocksOf();
-    return { daily: false, n: arr.length,
+    const full = blocksOf();
+    const now = zurichNow();
+    const keep = [];
+    full.forEach((b, i) => { if(chartPeriodOpen(b.date, b.sh, 2, now)) keep.push(i); });
+    const arr = keep.map(i => full[i]);
+    const dayDates = [];
+    arr.forEach(b => { if(!dayDates.length || dayDates[dayDates.length - 1] !== b.date) dayDates.push(b.date); });
+    return { daily: false, n: arr.length, blocks: arr, fromHour: now.hour,
       t: arr.map(b => b.t), t2: null,
       band: arr.map(b => [b.tp10, b.tp90]),
-      fl: arr.map((b,i) => D.fl && D.fl[i] ? D.fl[i][0] : null), flBand: null,
-      days: D.days.map(d => ({date: d.date, snow: sum(idxWhere(b => b.date === d.date).map(i => arr[i].sn)), rain: sum(idxWhere(b => b.date === d.date).map(i => arr[i].rn))})),
-      dayStarts: D.days.map(d => arr.findIndex(b => b.date === d.date)) };
+      fl: keep.map(i => D.fl && D.fl[i] ? D.fl[i][0] : null), flBand: null,
+      days: dayDates.map(date => ({date: date, snow: sum(full.filter(b => b.date === date).map(b => b.sn)), rain: sum(full.filter(b => b.date === date).map(b => b.rn))})),
+      dayStarts: dayDates.map(date => arr.findIndex(b => b.date === date)),
+      dayDates: dayDates };
   }
   const X = D.extended, n = +r;
   const ev = X && (X.elev[elev] || X.elev[D.default_elev]);
@@ -4181,10 +4201,12 @@ function chartData6h(nDays){
     source = "file";
     if(!slots.some(s => ok(s.t))) return null;
   }
+  const now6 = zurichNow();
+  slots = slots.filter(s => chartPeriodOpen(s.date, s.h0, 6, now6));
   const days = [];
-  slots.forEach((s, i) => { if(s.h0 === 0) days.push({ date: s.date, i0: i }); });
+  slots.forEach((s, i) => { if(!days.length || days[days.length - 1].date !== s.date) days.push({ date: s.date, i0: i }); });
   slots.forEach(s => { const q = sym6h(s); s.sym = q.sym; s.night = q.night; });
-  return { daily: false, h4: false, h6: true, source6: source, n: slots.length,
+  return { daily: false, h4: false, h6: true, source6: source, n: slots.length, fromHour: now6.hour,
     t: slots.map(s => s.t), t2: null,
     band: slots.map(s => (s.n == null || s.n >= 2) && ok(s.tmin) && ok(s.tmax) ? [s.tmin, s.tmax] : null),
     fl: slots.map(s => s.fl), flBand: null, slots,
@@ -4197,7 +4219,7 @@ function chartSymStrip(C, geo){
   if(C.h6){
     C.slots.forEach((s, i) => items.push({ i, sym: s.sym, night: s.night, label: dShort(s.date) + " " + String(s.h0).padStart(2, "0") + "–" + String(s.h0 + 6).padStart(2, "0") + " Uhr: " + (COND[s.sym] || s.sym) + (s.night ? " (Nacht)" : " (Tag)") }));
   } else {
-    const arr = blocksOf();
+    const arr = (C.blocks && C.blocks.length) ? C.blocks : blocksOf();
     arr.forEach((b, i) => { const q = sym2hBlock(b, b.date); items.push({ i, sym: q.sym, night: q.night, label: dShort(b.date) + " " + b.b + " Uhr: " + (COND[q.sym] || q.sym) + (q.night ? " (Nacht)" : " (Tag)") }); });
   }
   const n = C.n, slot = (geo.x1 - geo.x0) / n;
@@ -4237,7 +4259,7 @@ function renderCharts(){
   const wideScroll = narrow && (K.range === "5" || ((C.h6 || C.h4) && +K.range >= 7));
   const Wd = wideScroll ? 860 : narrow ? 420 : 960, Hd0 = narrow ? 250 : 300, ML = 40, MR = 46, MB = 40;
   const symTop = 2;
-  const dayListSym = (C.h4 || C.h6) ? C.dayList : (C.daily ? C.days.map((d,i) => ({date: d.date, i0: i})) : C.dayStarts.map((s0, k) => ({date: D.days[k].date, i0: s0})));
+  const dayListSym = (C.h4 || C.h6) ? C.dayList : (C.daily ? C.days.map((d,i) => ({date: d.date, i0: i})) : C.dayStarts.map((s0, k) => ({date: (C.dayDates && C.dayDates[k]) || (D.days[k] && D.days[k].date), i0: s0})));
   const useNewSym = (K.range === "5" && !C.daily) || !!C.h6;
   const strip = useNewSym ? chartSymStrip(C, { x0: ML, x1: Wd - MR, top: symTop }) : sym12Strip(C, { x0: ML, x1: Wd - MR, dayList: dayListSym, top: symTop });
   const MT = Math.ceil(symTop + strip.h + 4), Hd = Hd0 + MT - 12;
@@ -4245,16 +4267,22 @@ function renderCharts(){
   const slot = (x1 - x0) / C.n;
   const X = i => C.daily ? x0 + slot * (i + 0.5) : x0 + slot * i + (C.n > 1 ? 0 : 0);
   const Xend = C.daily ? x1 : x0 + slot * (C.n - 1);
-  const dayMarks = (C.h4 || C.h6) ? C.dayList.map(d => ({i: d.i0, date: d.date})) : C.daily ? C.days.map((d,i) => ({i, date: d.date})) : C.dayStarts.map((s, k) => ({i: s, date: D.days[k].date}));
+  const dayMarks = (C.h4 || C.h6) ? C.dayList.map(d => ({i: d.i0, date: d.date})) : C.daily ? C.days.map((d,i) => ({i, date: d.date})) : C.dayStarts.map((s, k) => ({i: s, date: (C.dayDates && C.dayDates[k]) || (D.days[k] && D.days[k].date)}));
   function xAxis(){
     let s = '<line x1="'+x0+'" x2="'+x1+'" y1="'+bot+'" y2="'+bot+'" stroke="#c3cfdb"/>';
+    const now = zurichNow();
     dayMarks.forEach(m => {
+      if(m.i < 0 || !m.date) return;
       const x = C.daily ? X(m.i) : x0 + slot * m.i;
       if(!C.daily) s += '<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+top+'" y2="'+bot+'" stroke="#e3e9f0"/>';
       const many = dayMarks.length > 7;
-      const lab = dShort(m.date).replace(/^\S+ /, narrow && many ? "" : "");
+      let lab = dShort(m.date).replace(/^\S+ /, narrow && many ? "" : "");
+      if(!C.daily && m.date === now.date){
+        const h0 = C.h6 && C.slots && C.slots[m.i] ? C.slots[m.i].h0 : (C.blocks && C.blocks[m.i] ? C.blocks[m.i].sh : now.hour);
+        lab = (narrow && many ? dparts(m.date).d + "." : lab) + " " + String(h0).padStart(2, "0") + "h";
+      }
       const tx = C.daily ? x : x0 + slot * (m.i + (C.h6 ? 2 : C.h4 ? 3 : 6));
-      if(!narrow || !many || dayMarks.indexOf(m) % 2 === 0) s += '<text x="'+Math.min(tx, x1 - 4).toFixed(1)+'" y="'+(bot+16)+'" text-anchor="middle" font-size="'+(narrow?10:11.5)+'" font-weight="600" fill="#14283c">'+escK(narrow && many ? dparts(m.date).d + "." : lab)+'</text>';
+      if(!narrow || !many || dayMarks.indexOf(m) % 2 === 0) s += '<text x="'+Math.min(tx, x1 - 4).toFixed(1)+'" y="'+(bot+16)+'" text-anchor="middle" font-size="'+(narrow?10:11.5)+'" font-weight="600" fill="#14283c">'+escK(lab)+'</text>';
     });
     return s;
   }
@@ -4278,7 +4306,7 @@ function renderCharts(){
   const YF = v => bot - v / fmax * (bot - top);
   let s = svgOpen(Wd, Hd, useNewSym ? (C.h6 ? "Temperatur und Frostgrenze mit Wettersymbolen je 6 Stunden" : "Temperatur und Frostgrenze mit Wettersymbolen je 2 Stunden") : "Temperatur und Frostgrenze mit Wettersymbolen je 12 Stunden");
   if(useNewSym){
-    const nn = C.h6 ? C.slots.map(q => !!q.night) : blocksOf().map(b => !b.dl);
+    const nn = C.h6 ? C.slots.map(q => !!q.night) : ((C.blocks && C.blocks.length) ? C.blocks : blocksOf()).map(b => !b.dl);
     nn.forEach((isN, i) => { if(isN){ const xa = x0 + slot * i; s += '<rect class="nightshade" x="' + xa.toFixed(1) + '" y="' + top + '" width="' + slot.toFixed(1) + '" height="' + (bot - top).toFixed(1) + '" fill="#e8edf6" opacity=".55"/>'; } });
   }
   s += strip.svg;
@@ -4308,9 +4336,11 @@ function renderCharts(){
     : '<span><i style="background:#dc2626"></i>Temperatur '+escK(elevLabel())+' (2-h)</span><span><i class="band" style="background:#2563eb"></i>Ensemble P10–P90</span><span><i style="background:#94a3b8"></i>Frostgrenze (rechte Achse, m)</span>') +
     '<span><i style="background:#0f4c81"></i>gewählte Höhe '+escK(elevLabel())+'</span>' +
     (useNewSym ? '<span class="sym12leg">Symbole oben: ' + (C.h6 ? 'je 6 h (00–06 / 06–12 / 12–18 / 18–24 Uhr), Tagessymbole 06–18 Uhr, Nachtsymbole 18–06 Uhr' : 'je 2 h, gleiche Symbole wie die 5-Tage-Boxen, Sonne oder Mond nach Tag/Nacht') + '; schattiert = Nacht (antippen/überfahren für Details)</span>' : '<span class="sym12leg">Symbole oben: je 12 h (00–12 / 12–24 Uhr) – Sonne, teils sonnig, bewölkt, Nebel, Schnee, Regen, Schneeregen (antippen/überfahren für Details)</span>');
-  $("cap1").textContent = C.h6 ? shownDaysLabel + " in 6-h-Auflösung (" + C.n + " Perioden, 00–06/06–12/12–18/18–24 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), " + (C.source6 === "live" ? "live von Open-Meteo geladen" : "aus der Prognosedatei") + ". Frostgrenze: GFS. Symbole je 6 h mit Tag/Nacht."
+  const startH = C.h6 && C.slots && C.slots[0] ? C.slots[0].h0 : (C.blocks && C.blocks[0] ? C.blocks[0].sh : null);
+  const fromNow = (C.h6 || (!C.daily && !C.h4)) && forecastDayIsToday(D) && startH !== null ? " Ab " + String(startH).padStart(2, "0") + " Uhr (laufender Block, Europe/Zurich); vergangene Perioden von heute sind ausgeblendet." : "";
+  $("cap1").textContent = C.h6 ? shownDaysLabel + " in 6-h-Auflösung (" + C.n + " Perioden, 00–06/06–12/12–18/18–24 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), " + (C.source6 === "live" ? "live von Open-Meteo geladen" : "aus der Prognosedatei") + ". Frostgrenze: GFS. Symbole je 6 h mit Tag/Nacht." + fromNow
     : C.h4 ? shownDaysLabel + " in 4-h-Auflösung (" + C.n + " Schritte, 00/04/08/12/16/20 Uhr): Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live von Open-Meteo geladen. Frostgrenze: GFS." + (strip.missing ? " Symbole: " + strip.missing + " Zwölf-Stunden-Blöcke ohne Daten." : "")
-    : C.daily ? shownDaysLabel + ", Tageswerte: Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). Frostgrenze: " + (C.flSource || "GFS") + ". " + h4Note : shownDaysLabel + " in 2-h-Auflösung, Blend aus " + D.models_used.length + " Modellen. Symbole je 2 h wie in den 5-Tage-Boxen, mit Tag/Nacht.";
+    : C.daily ? shownDaysLabel + ", Tageswerte: Mittel der verfügbaren Modelle (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). Frostgrenze: " + (C.flSource || "GFS") + ". " + h4Note : shownDaysLabel + " in 2-h-Auflösung, Blend aus " + D.models_used.length + " Modellen. Symbole je 2 h wie in den 5-Tage-Boxen, mit Tag/Nacht." + fromNow;
 
   /* chart 2 */
   const Hd2 = narrow ? 220 : 260, bot2 = Hd2 - MB;
@@ -4328,14 +4358,16 @@ function renderCharts(){
   for(let v = 0; v <= ctop + 1e-9; v += cstep){ const y = YC(v); q += '<text x="'+(Wd-MR+5)+'" y="'+(y+4).toFixed(1)+'" font-size="11" fill="#1d4ed8">'+f0(v)+'</text>'; }
   C.days.forEach((d, i) => {
     const cx = x0 + sw * (i + 0.5), bw = (C.h4 || C.h6) ? Math.max(1.2, sw * 0.4) : Math.min(26, sw * 0.32);
-    if((C.h4 || C.h6) && d.h0 === 0 && i > 0) q += '<line x1="'+(x0 + sw * i).toFixed(1)+'" x2="'+(x0 + sw * i).toFixed(1)+'" y1="'+MT+'" y2="'+bot2+'" stroke="#e3e9f0"/>';
+    if((C.h4 || C.h6) && i > 0 && C.days[i - 1] && C.days[i - 1].date !== d.date) q += '<line x1="'+(x0 + sw * i).toFixed(1)+'" x2="'+(x0 + sw * i).toFixed(1)+'" y1="'+MT+'" y2="'+bot2+'" stroke="#e3e9f0"/>';
     if(C.h4 || C.h6){
       if(ok(d.snow) && d.snow > 0) q += '<rect x="'+(cx - bw).toFixed(1)+'" y="'+YV(d.snow).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bot2 - YV(d.snow)).toFixed(1)+'" fill="#3b82c4"/>';
       if(ok(d.rain) && d.rain > 0) q += '<rect x="'+cx.toFixed(1)+'" y="'+YV(d.rain).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(bot2 - YV(d.rain)).toFixed(1)+'" fill="#2a9d8f"/>';
-      if(d.h0 === 0){
+      if(i === 0 || (C.days[i - 1] && C.days[i - 1].date !== d.date)){
         const many = nD > 42;
         const lx = x0 + sw * (i + (C.h6 ? 2 : 3));
-        if(!narrow || !many || (i / (C.h6 ? 4 : 6)) % 2 === 0) q += '<text x="'+lx.toFixed(1)+'" y="'+(bot2+16)+'" text-anchor="middle" font-size="'+(narrow?10:11.5)+'" font-weight="600" fill="#14283c">'+escK(narrow ? dparts(d.date).d + "." : dShort(d.date))+'</text>';
+        const nowZ = zurichNow();
+        const dayLab = (narrow ? dparts(d.date).d + "." : dShort(d.date)) + (d.date === nowZ.date ? " " + String(d.h0).padStart(2, "0") + "h" : "");
+        if(!narrow || !many || (i / (C.h6 ? 4 : 6)) % 2 === 0) q += '<text x="'+lx.toFixed(1)+'" y="'+(bot2+16)+'" text-anchor="middle" font-size="'+(narrow?10:11.5)+'" font-weight="600" fill="#14283c">'+escK(dayLab)+'</text>';
       }
       return;
     }
@@ -4772,7 +4804,10 @@ gsRefreshAll = async function(manual){
     UX.doneAt = new Date();
     GS.fetchedAt = UX.doneAt;
     if(b){ b.disabled = false; b.textContent = "⟳ Aktualisieren"; }
-    if(D && elev) renderLive();
+    if(D && elev){
+      try{ renderKompakt(); }catch(e){ console.error("charts refresh", e); }
+      renderLive();
+    }
     gsStandDe();
   }
 };
