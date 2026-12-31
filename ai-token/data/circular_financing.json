@@ -1,10 +1,10 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-30T05:45:00+01:00",
+ "as_of": "2026-12-31T05:50:00+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "Overall tier remains Elevated (since 20 Nov); Critical is not confirmed. The AM 30 Dec scan opened a new provisional Watch at Oracle, Broadcom and OpenAI: a single-origin report relayed by Reuters (29 Dec; U) says Broadcom is the lender behind Oracle's up-to-$15.7bn secured supplier loan for OpenAI's Jalapeño chips, with capacity leased back to OpenAI. The facilities themselves are verified: Oracle's 10-Q (15 Dec) shows an up-to-$15.7bn fixed 5.5% five-year supplier facility and Broadcom's 10-K (16 Dec) a $15.7bn secured term loan to an unnamed customer, neither naming the other; their matching terms make them likely the same facility, but a 15 Dec report named Nvidia as Oracle's lender instead, so the lender stays unconfirmed (V/U). The provisional OpenAI Watch from the 28 Dec Financial Times report of a Q4 target miss (U) stays open. On 29 Dec closes loop equities fell: Oracle -2.08%, Nebius -2.93%, CoreWeave -2.30%, Broadcom -1.52%, Nvidia -1.23% (V, (d)). The public DTCC tape still shows Nvidia 5y CDS at 130.5bp (28 Dec, thin), CoreWeave 1,103.8bp (22 Dec) and Oracle 391.5bp (4 Dec), with no newer 5y levels (V).",
-  "as_of": "2026-12-30T05:45:00+01:00"
+  "text": "Overall tier remains Elevated (since 20 Nov); Critical is not confirmed, and the 31 Dec morning scan found no new Watch-or-higher signal. On 30 Dec the loop closed lower in a broad tech decline: CoreWeave 53.82 (-4.68%), Nebius 88.20 (-3.19%), Nvidia 136.67 (-2.46%), Oracle 113.42 (-1.60%) and Broadcom 393.69 (-1.08%) (V, changes (d)). The provisional Watch at Oracle, Broadcom and OpenAI stays open: a single-origin report relayed by Reuters (29 Dec; U) names Broadcom as lender of Oracle's up-to-$15.7bn supplier facility for OpenAI's Jalapeño chips, while the facilities themselves are verified in Oracle's 10-Q and Broadcom's 10-K without naming each other (V); no company has confirmed the link. The public DTCC tape still shows no newer 5y CDS levels than Nvidia 130.5bp (28 Dec), CoreWeave 1,103.8bp (22 Dec) and Oracle 391.5bp (4 Dec) (V). The provisional OpenAI Watch from the 28 Dec Financial Times report of a Q4 target miss (U) also stays open.",
+  "as_of": "2026-12-31T05:50:00+01:00"
  },
  "status": {
   "current_user_alert": "AM 30 Dec: new provisional Watch at Oracle / Broadcom / OpenAI. A single-origin paywalled report relayed by Reuters (29 Dec; U) names Broadcom as the lender behind Oracle's up-to-$15.7bn secured supplier facility, used to buy OpenAI's Broadcom co-designed Jalapeño chips and lease capacity back to OpenAI. Both facilities are verified in Oracle's 10-Q (15 Dec) and Broadcom's 10-K (16 Dec), which do not name each other (V). No credit confirmation: no fresh Oracle 5y CDS level on the public tape (V). Overall tier remains Elevated (since 20 Nov); Critical not confirmed. Independent source check requested, reply pending.",
@@ -229,6 +229,166 @@
   ]
  },
  "items": [
+  {
+   "id": "us-close-2026-12-30-am-2026-12-31",
+   "tone": "neutral",
+   "event_time": "2026-12-30T22:00:00+01:00",
+   "as_of": "2026-12-31",
+   "node": "Nvidia / Oracle / CoreWeave / Nebius / Broadcom / AMD / Microsoft / Amazon / Alphabet",
+   "title": "AM scan 31 Dec (window since 30 Dec 16:24 CET, incl. US close and Asia session): no new Watch-or-higher signal. 30 Dec US closes (Yahoo Finance history, V; changes d vs 29 Dec closes) were lower across the loop in a third straight Nasdaq decline: CoreWeave 53.82 -4.68%, Nebius 88.20 -3.19%, Nvidia 136.67 -2.46%, Oracle 113.42 -1.60%, Alphabet 282.05 -1.23%, Broadcom 393.69 -1.08%, AMD 473.05 -0.82%, Amazon 271.84 -0.78%, Microsoft 462.17 +0.07%. A StreetInsider headline (30 Dec; U, headline only) attributes CoreWeave's fall to the reported OpenAI Q4 target miss and debt concerns, i.e. the already-open 28 Dec OpenAI Watch, not a new signal. The public DTCC tape (irates.today, checked 31 Dec AM; V, thin) has no new 5y levels: Nvidia 130.5bp (28 Dec), CoreWeave 1,103.8bp (22 Dec), Oracle 391.5bp (4 Dec); Broadcom had 2 prints ($10m) on 30 Dec without a 5y level. Overnight coverage of the reported Broadcom-to-Oracle $15.7bn chip loan was commentary only; no company confirmation.",
+   "relationship": "US cash-close and DTCC public-tape CDS check across supplier, intermediary, hyperscaler and neocloud nodes.",
+   "figures": [
+    {
+     "label": "CoreWeave close 30 Dec",
+     "value": "53.82",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius close 30 Dec",
+     "value": "88.20",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia close 30 Dec",
+     "value": "136.67",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle close 30 Dec",
+     "value": "113.42",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Broadcom close 30 Dec",
+     "value": "393.69",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia 5y CDS (latest public print)",
+     "value": "130.5",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave 5y CDS (latest public print)",
+     "value": "1103.8",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle 5y CDS (latest public level)",
+     "value": "391.5",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": null,
+     "url": "https://finance.yahoo.com/quote/CRWV/history/"
+    },
+    {
+     "title": null,
+     "url": "https://irates.today/name/coreweave.html"
+    }
+   ]
+  },
+  {
+   "id": "us-intraday-2026-12-30",
+   "tone": "neutral",
+   "event_time": "2026-12-30T16:26:00+01:00",
+   "as_of": "2026-12-30",
+   "node": "Oracle / Broadcom / OpenAI / Nvidia / CoreWeave / Nebius / AMD / Microsoft / Amazon / Alphabet",
+   "title": "30 Dec US intraday (~10:26 ET / 16:26 CET, V on Yahoo Finance as secondary vendor; changes d vs 29 Dec closes) and DTCC 5y CDS (irates.today, checked 16:33 CET; V, thin): no new Watch-or-higher signal in the PM scan. The reported Broadcom-to-Oracle $15.7bn chip loan (AM Watch, U lender identity) was widely relayed but no company confirmed it; the market reaction was muted (Oracle 115.73 +0.40%, Broadcom 399.48 +0.38%). Neoclouds and Nvidia were weaker (CoreWeave 55.18 -2.27%, Nebius 89.80 -1.44%, Nvidia 138.03 -1.48%), while AMD 482.98 +1.26%, Microsoft 466.34 +0.97%, Amazon 274.91 +0.34% and Alphabet 283.85 -0.60% were mixed. The public DTCC tape has no new 5y levels: Nvidia 130.5bp (28 Dec, 1 print), CoreWeave 1,103.8bp (22 Dec), Oracle 391.5bp (4 Dec). Context only: per MLive (30 Dec; U), a Michigan circuit judge on 29 Dec stayed the 12-year 50% property-tax abatement for Oracle's $43bn Saline Township data centre for OpenAI pending a landowner's appeal; and a Reuters report (29 Dec; U, one unnamed industry executive, relayed by 24/7 Wall St.) says some Nvidia distributors are seeing more order cancellations, citing leadership upheaval, China-diversion scrutiny and tighter financing.",
+   "relationship": "Intraday US equity and DTCC public-tape CDS check across supplier, intermediary, hyperscaler and neocloud nodes during the US cash session, plus two single-origin context reports (Oracle/OpenAI site tax abatement; Nvidia distributor cancellations).",
+   "figures": [
+    {
+     "label": "Oracle intraday (10:26 ET)",
+     "value": "115.73",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Broadcom intraday",
+     "value": "399.48",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave intraday",
+     "value": "55.18",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius intraday",
+     "value": "89.80",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia intraday",
+     "value": "138.03",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia 5y CDS (latest public print)",
+     "value": "130.5",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave 5y CDS (latest public print)",
+     "value": "1103.8",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle 5y CDS (latest public print)",
+     "value": "391.5",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Saline Township data centre (Oracle / OpenAI)",
+     "value": "43",
+     "unit": "USD bn",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance quotes (ORCL, AVGO, CRWV, NBIS, NVDA, AMD, MSFT, AMZN, GOOGL), 30 Dec ~10:26 ET",
+     "url": "https://finance.yahoo.com/quote/ORCL/"
+    },
+    {
+     "title": "irates.today DTCC public CDS tape: Nvidia",
+     "url": "https://irates.today/name/nvidia.html"
+    },
+    {
+     "title": "irates.today DTCC public CDS tape: CoreWeave",
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": "irates.today DTCC public CDS tape: Oracle",
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "MLive: Judge temporarily freezes tax break for $43B Oracle, OpenAI data center near Saline (30 Dec 2026)",
+     "url": "https://www.mlive.com/news/ann-arbor/2026/12/judge-temporarily-freezes-tax-break-for-43b-oracle-openai-data-center-near-saline.html"
+    },
+    {
+     "title": "24/7 Wall St.: Nvidia distributors seeing cancellations (30 Dec 2026, relaying Reuters 29 Dec)",
+     "url": "https://247wallst.com/investing/2026/12/30/nvidia-stock-is-still-down-25-in-2026-and-now-its-distributors-are-seeing-cancellations/"
+    }
+   ]
+  },
   {
    "id": "stevehou-sea-datacenter-glut-stranded-2026-12-30",
    "tone": "neutral",
@@ -9035,6 +9195,7 @@
   }
  ],
  "caveats": [
+  "30 Dec PM scan (16:24-16:30 CET): no new Watch-or-higher signal, so no independent source check was requested. Reuters originals return 401 from this box; the Nvidia distributor-cancellation report rests on one unnamed executive (U). The Saline tax-abatement stay is known from local press only (U); the court order was not read. No fresh public 5y CDS levels for Oracle, CoreWeave or Nvidia; Broadcom's tape was not re-checked.",
   "28 Dec pre-08:00 fix: three qualitative Silicon Data items added from its public alerts file (28 Dec 00:13, 26 Dec 20:51 and 25 Dec 18:44 Zurich); context only, no tier change. Post texts V; the regulatory dates and index directions are as stated by the author (U). Licensed index figures and percentages are not shown.",
   "25 Dec AM independent source check (completed 05:52 CET; tier remains Elevated, Critical not confirmed). The SB Energy IPO pause is U: every version found traces back to one press origin, the original was not readable, and no company statement or second independently sourced report was found. S-1/A figures are V as company disclosure; its exhibits, including the Nvidia share agreements, were not read. The operating status of SB Energy's Austin-area site after 19 Nov was not established. The federal permit notice describes two buildings against 17 leases in the S-1/A, so it may cover only part of the campus. No current public SoftBank 5y CDS level was found. The SoftBank share price is intraday, not a close.",
   "24 Dec PM independent source check (completed 24 Dec 16:33 CET; tier remains Elevated, Critical not confirmed). Megaspeed: the 28 Dec court date and the inspector appointment are V from Singapore primary sources; the number of charges is U, from press citing the same court records, which counts as one origin. The Reuters original was not readable; a Reuters copy on Kyodo News was read instead. No police or Attorney-General's Chambers statement on the charges was found. CDS: press-reported 23 Dec moves are U with a single origin, and no public 5y level was found for that day. No new filing on EDGAR for the ten SEC registrants checked at 16:31 CET (V). OpenAI and SoftBank are not covered by that check. Moody's, Fitch and S&P rating pages could not be read, so new rating actions are only covered through news. US share prices are intraday: the session closes early at 19:00 CET.",
