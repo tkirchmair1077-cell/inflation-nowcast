@@ -1,0 +1,47 @@
+name: Fair value daily refresh
+
+# 22:30 UTC Mon-Fri = after the US cash close. Public data only.
+# No LLM, no paid API, no token beyond GITHUB_TOKEN.
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fair-value-daily
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install numerics libraries
+        run: pip install --quiet "pandas>=2.2,<4" "numpy>=1.26,<3" "openpyxl>=3.1" "xlrd>=2.0" "requests>=2.31"
+
+      - name: Fetch public data, rebuild FV, render /fair-value/
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python3 fair-value/code/refresh.py
+
+      - name: Commit only fair-value data and page files
+        run: |
+          git add fair-value/index.html fair-value/data
+          if git diff --cached --quiet; then
+            echo "No change. No commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fair value daily refresh"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

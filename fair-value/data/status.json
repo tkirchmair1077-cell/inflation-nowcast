@@ -1,0 +1,14 @@
+{
+ "built_utc": "2026-12-31 19:58 UTC",
+ "pull_utc": "2026-12-31T19:56:22Z",
+ "stale": [],
+ "missing": [],
+ "notes": [
+  "ALFRED vintages reused from the committed public vintage file (no FRED API key). Latest FRED debt CSV was fetched."
+ ],
+ "any_stale": false,
+ "rebuilt": true,
+ "page_asof": "2026-12-30",
+ "us_acm_last": "2026-12-30",
+ "de_curve_last": "2026-12-30"
+}
