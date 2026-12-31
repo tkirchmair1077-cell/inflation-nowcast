@@ -299,6 +299,29 @@
    ]
   },
   {
+   "id": "silicondata-lab-margins-scarcity-premium-2026-12-30",
+   "tone": "neutral",
+   "event_time": "2026-12-30T19:45:00+01:00",
+   "as_of": "2026-12-31",
+   "node": "GPU rental / token pricing (qualitative; also Token Demand)",
+   "title": "Wed 30 Dec 19:45 Zurich: Silicon Data restated that it has been bearish at the margin on frontier AI labs' margins and pricing power, and rejected the claim that it talks up a GPU 'scarcity premium'. Answering a critic, it pointed to its earlier analysis that open-weight token prices have not kept pace with GPU rents, so inference providers that rent GPUs are squeezed while GPU owners capture the gain. Post V (the firm's own statement); the bearish reading is its own analysis from a vendor with a commercial interest in its index (U). Qualitative context only, not a Watch.",
+   "relationship": "Revenue-quality channel: if token prices lag GPU rents, value shifts from model labs and inference resellers to GPU owners, which matters for lab pricing power and for neocloud and inference-provider margins.",
+   "figures": [
+    {
+     "label": "Nature of the signal",
+     "value": "Vendor view that token prices lag GPU rents, squeezing GPU renters",
+     "unit": "",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "X post by @silicondata, 30 Dec 2026 19:45 Zurich",
+     "url": "https://x.com/silicondata/status/2138345669853372897"
+    }
+   ]
+  },
+  {
    "id": "us-intraday-2026-12-30",
    "tone": "neutral",
    "event_time": "2026-12-30T16:26:00+01:00",
@@ -386,6 +409,33 @@
     {
      "title": "24/7 Wall St.: Nvidia distributors seeing cancellations (30 Dec 2026, relaying Reuters 29 Dec)",
      "url": "https://247wallst.com/investing/2026/12/30/nvidia-stock-is-still-down-25-in-2026-and-now-its-distributors-are-seeing-cancellations/"
+    }
+   ]
+  },
+  {
+   "id": "stevehou-hyperscaler-neocloud-premium-2026-12-30",
+   "tone": "neutral",
+   "event_time": "2026-12-30T15:59:00+01:00",
+   "as_of": "2026-12-31",
+   "node": "GPU rental / neoclouds (qualitative)",
+   "title": "Wed 30 Dec 15:59 Zurich: Steve Hou (Silicon Data research) endorsed, with an emoji reply, a third-party analyst's correction that credited him. The correction says GPU rental indices are noisy and should not be compared one-to-one with AWS Capacity Blocks; the relevant comparison is hyperscaler versus neocloud on-demand pricing, and the hyperscaler premium looks more durable than assumed because of enterprise lock-in, software and compliance. It notes Silicon Data's neocloud benchmark excludes hyperscalers. Reply V (endorsement implied); the analysis and any premium figures are the third party's (U). Qualitative context only, not a Watch.",
+   "relationship": "Demand/pricing channel: if hyperscaler and neocloud compute behave like separate products, a durable price gap supports hyperscaler pricing power and limits how far neocloud rental rates can rise toward it.",
+   "figures": [
+    {
+     "label": "Nature of the signal",
+     "value": "Third-party view that the hyperscaler premium over neoclouds is durable",
+     "unit": "",
+     "quality": "U"
+    }
+   ],
+   "sources": [
+    {
+     "title": "X post by @stevehou, 30 Dec 2026 15:59 Zurich",
+     "url": "https://x.com/stevehou/status/2138288795078599146"
+    },
+    {
+     "title": "X post by @ShanuMathew93 (third-party analysis)",
+     "url": "https://x.com/ShanuMathew93/status/2138287742010167802"
     }
    ]
   },
