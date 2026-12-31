@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Zero-token refresh for the personal Alpine weather page (Lech, Kufstein/SkiWelt, Thalwil) + Europe 850 hPa globe.
+"""Zero-token refresh for the personal weather page (Lech, Kufstein/SkiWelt, Thalwil, Porto Cervo) + Europe 850 hPa globe.
 
 Pure Python (requests + numpy). No AI involved. Pulls multi-model forecasts from the free
 Open-Meteo API and writes compact JSON for the static index.html:
-  data/lech.json, data/kufstein.json, data/thalwil.json, data/europe_globe.json, data/manifest.json
+  data/lech.json, data/kufstein.json, data/thalwil.json, data/porto_cervo.json,
+  data/europe_globe.json, data/manifest.json
 
 Method (carried over from the Lech 2-hourly ski forecast, generalised):
   * 2-hour blocks, 5 rolling days starting today (Europe/Zurich).
   * Block sums (snowfall, rain, precipitation, sunshine) use the two preceding-hour stamps;
     instantaneous fields are the mean of the three stamps around the block; gusts are the block max.
-  * Blend = weighted mean of up to 10 deterministic models (9 Open-Meteo + GeoSphere Austria NWP 1 km),
-    with the backtest-adjusted weights of 28 Dec 2026 (W_D12 / W_D35).
+  * Blend = weighted mean of the deterministic models available at each location
+    (Open-Meteo regional/global models, ItaliaMeteo ARPAE ICON-2I where it covers the point,
+    and GeoSphere Austria NWP 1 km inside the Austrian domain), with the per-location
+    backtest-adjusted weights of 31 Dec 2026 (d12 / d35). Extended outlook days 1–7 use d7
+    and days 8–14 use d14. Weights are renormalised over models with non-null data. No bias correction.
   * Rain = max(0, precipitation - snowfall)  [snowfall cm is ~1:1 with mm water equivalent in Open-Meteo].
   * Freezing level: native where the model provides it, otherwise derived from the model's own
     near-surface temperature at the location points with a 6.5 K/km lapse rate (median across points).
@@ -58,20 +62,36 @@ LOCATIONS = [
          {"id": "435", "elev": 435, "label": "435 m Lake/Town", "short": "Lake/Town", "lat": 47.2953, "lon": 8.5647},
          {"id": "870", "elev": 870, "label": "870 m Uetliberg/Zimmerberg", "short": "Uetliberg", "lat": 47.2953, "lon": 8.5647},
      ], "default_elev": "435"},
+    {"id": "porto_cervo", "name": "Porto Cervo · Liscia Ruja", "short": "Porto Cervo", "lat": 41.0705, "lon": 9.5285, "ski": False,
+     "anchor": 0,
+     "points": [
+         {"id": "5", "elev": 5, "label": "5 m Liscia Ruja", "short": "Liscia Ruja", "lat": 41.0705, "lon": 9.5285},
+     ], "default_elev": "5"},
 ]
 
 DET = ["icon_d2", "meteoswiss_icon_ch1", "meteofrance_arome_france_hd", "meteoswiss_icon_ch2", "icon_eu",
-       "ecmwf_ifs", "ecmwf_aifs025_single", "meteofrance_arpege_europe", "gfs_seamless"]
+       "ecmwf_ifs", "ecmwf_aifs025_single", "meteofrance_arpege_europe", "gfs_seamless",
+       "italia_meteo_arpae_icon_2i"]
 LAB = {"icon_d2": "ICON-D2", "meteoswiss_icon_ch1": "ICON-CH1", "meteofrance_arome_france_hd": "AROME-HD",
        "meteoswiss_icon_ch2": "ICON-CH2", "icon_eu": "ICON-EU", "ecmwf_ifs": "ECMWF IFS",
        "ecmwf_aifs025_single": "AIFS", "meteofrance_arpege_europe": "ARPEGE-EU", "gfs_seamless": "GFS",
-       "ecmwf_ifs025": "ECMWF IFS 0.25", "geosphere_nwp_1km": "GeoSphere 1 km"}
+       "italia_meteo_arpae_icon_2i": "ICON-2I",
+       "ecmwf_ifs025": "ECMWF IFS 0.25", "icon_global": "ICON global", "gem_global": "GEM",
+       "geosphere_nwp_1km": "GeoSphere 1 km"}
 GEO = "geosphere_nwp_1km"
+ICON2I = "italia_meteo_arpae_icon_2i"
 META_DET = {"icon_d2": "dwd_icon_d2", "meteoswiss_icon_ch1": "meteoswiss_icon_ch1",
             "meteofrance_arome_france_hd": "meteofrance_arome_france_hd", "meteoswiss_icon_ch2": "meteoswiss_icon_ch2",
             "icon_eu": "dwd_icon_eu", "ecmwf_ifs": "ecmwf_ifs", "ecmwf_aifs025_single": "ecmwf_aifs025_single",
             "meteofrance_arpege_europe": "meteofrance_arpege_europe", "gfs_seamless": "ncep_gfs013",
+            "italia_meteo_arpae_icon_2i": "italia_meteo_arpae_icon_2i",
             "ecmwf_ifs025": "ecmwf_ifs025"}
+GEO_BBOX = (43.002, 5.0317, 51.498, 22.568)  # lat_min, lon_min, lat_max, lon_max
+BLEND_NOTE = ("backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); "
+              "days 8–14 and GeoSphere 1 km not backtestable (U)")
+WEIGHTS_PATH = DATA / "blend_weights.json"
+WEIGHTS = json.loads(WEIGHTS_PATH.read_text(encoding="utf-8"))
+BLEND_LOC = "lech"
 SHORT = {"icon_d2", "meteoswiss_icon_ch1", "meteofrance_arome_france_hd"}
 RIDGE_MODELS = ["icon_d2", "meteoswiss_icon_ch1", "meteoswiss_icon_ch2", "icon_eu"]
 SURF = ("temperature_2m,apparent_temperature,snowfall,precipitation,freezing_level_height,cloud_cover,cloud_cover_low,"
@@ -130,6 +150,29 @@ def get(url, tag, params):
         else:
             return None
     return None
+
+
+def fetch_points(url, tag, params, n_expect):
+    """Batch fetch; if a regional model rejects a mixed-domain batch, retry each point."""
+    J = get(url, tag, params)
+    if J and len(J) >= n_expect and all(row is not None for row in J[:n_expect]):
+        return J
+    out = []
+    lats_l = str(params["latitude"]).split(",")
+    lons_l = str(params["longitude"]).split(",")
+    elev_l = str(params.get("elevation") or "").split(",") if params.get("elevation") else [None] * n_expect
+    for i in range(n_expect):
+        one = dict(params)
+        one["latitude"] = lats_l[i]
+        one["longitude"] = lons_l[i]
+        if elev_l[i] is not None:
+            one["elevation"] = elev_l[i]
+        row = get(url, tag + ":" + str(i), one)
+        if not row:
+            out.append(None)
+        else:
+            out.append(row[0] if isinstance(row, list) else row)
+    return out if any(x is not None for x in out) else None
 
 
 def meta(folder):
@@ -207,20 +250,37 @@ def agg_blocks(arr, mode):
     return out
 
 
-# Backtest-adjusted weights (28 Dec 2026, Lech blend vs GeoSphere stations Warth/Galzig).
-# day 0..4; day <= 1 = forecast days 1-2, day >= 2 = forecast days 3-5.
-# GeoSphere 1 km was not part of the backtest (no forecast archive); its weight 3 / 1 follows the
-# other km-scale Alpine models (U). Renormalised over the models available in each block.
-W_D12 = {"icon_d2": 3.0, "meteoswiss_icon_ch1": 3.0, "meteoswiss_icon_ch2": 3.0, "geosphere_nwp_1km": 3.0,
-         "meteofrance_arome_france_hd": 2.0, "icon_eu": 2.0, "ecmwf_aifs025_single": 2.0, "ecmwf_ifs": 2.0,
-         "meteofrance_arpege_europe": 1.5, "gfs_seamless": 1.0}
-W_D35 = {"meteoswiss_icon_ch2": 3.0, "ecmwf_aifs025_single": 2.5, "icon_eu": 2.0, "ecmwf_ifs": 1.5,
-         "meteofrance_arpege_europe": 1.5, "icon_d2": 1.0, "meteoswiss_icon_ch1": 1.0,
-         "meteofrance_arome_france_hd": 1.0, "geosphere_nwp_1km": 1.0, "gfs_seamless": 0.5}
+def loc_weight_table(loc_id, block):
+    loc = (WEIGHTS.get("locations") or {}).get(loc_id) or {}
+    table = loc.get(block)
+    if not table:
+        table = (WEIGHTS.get("default") or {}).get(block) or {}
+    return table
 
 
-def weight(m, day):  # backtest-adjusted 10-model weights (28 Dec 2026)
-    return (W_D12 if day <= 1 else W_D35).get(m, 1.0)
+def weight(m, day, loc_id=None):
+    """Per-location d12 (days 1-2) / d35 (days 3-5). Missing or zero weights drop out; blend renormalises."""
+    block = "d12" if day <= 1 else "d35"
+    table = loc_weight_table(loc_id or BLEND_LOC, block)
+    w = table.get(m)
+    return 0.0 if w is None else float(w)
+
+
+def ext_weight(m, day_index, loc_id=None):
+    """Extended outlook: d7 for days 1-7 (index 0-6), d14 for days 8-14 (index 7-13)."""
+    block = "d7" if day_index < 7 else "d14"
+    table = loc_weight_table(loc_id or BLEND_LOC, block)
+    w = table.get(m)
+    return 0.0 if w is None else float(w)
+
+
+def labelled_weights(loc_id, block):
+    table = loc_weight_table(loc_id, block)
+    return {LAB.get(k, k): v for k, v in table.items()}
+
+
+def in_geo_domain(lat, lon):
+    return GEO_BBOX[0] <= lat <= GEO_BBOX[2] and GEO_BBOX[1] <= lon <= GEO_BBOX[3]
 
 
 def wavg(vals, ws):
@@ -241,8 +301,11 @@ def blend(models, getter, b, day, circ=False):
         v = g[b]
         if v is None or np.isnan(v):
             continue
+        w = weight(m, day)
+        if w <= 0:
+            continue
         vals.append(v)
-        ws.append(weight(m, day))
+        ws.append(w)
         used.append(m)
     if not vals:
         return np.nan, used
@@ -279,6 +342,8 @@ def daylight_blocks(lat, lon, start_date):
 
 # ---------------------------------------------------------------- locations
 def build_location(loc, raw, ens, start_date, now_local, runs):
+    global BLEND_LOC
+    BLEND_LOC = loc["id"]
     pts = loc["points"]
     NP = len(pts)
     days = [start_date + dt.timedelta(days=i) for i in range(5)]
@@ -324,7 +389,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
                     fl = np.nanmedian(np.vstack(est), axis=0)
             M[m]["fl"] = np.maximum(fl, 0)
             M[m]["fl_src"] = "derived from surface T (6.5 K/km)"
-    models = [m for m in DET + [GEO] if m in M]
+    models = [m for m in DET + [GEO] if m in M and (weight(m, 0) > 0 or weight(m, 2) > 0)]
 
     # ensemble spread at anchor
     a = loc["anchor"]
@@ -564,8 +629,9 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
         "daily": day_sum, "cum": cum,
         "models_used": [LAB[m] for m in models],
         "models_missing": [LAB[m] for m in DET + [GEO] if m not in M],
-        "blend_weights": {"days_1_2": {LAB[k]: v for k, v in W_D12.items()}, "days_3_5": {LAB[k]: v for k, v in W_D35.items()},
-                          "note": "backtest-adjusted 28 Dec 2026 (Warth/Galzig); GeoSphere 1 km weight set by analogy to km-scale Alpine models, not backtested (U); renormalised over models available in each block"},
+        "blend_weights": {"days_1_2": labelled_weights(loc["id"], "d12"), "days_3_5": labelled_weights(loc["id"], "d35"),
+                          "days_1_7": labelled_weights(loc["id"], "d7"), "days_8_14": labelled_weights(loc["id"], "d14"),
+                          "note": BLEND_NOTE + "; renormalised over models available in each block; no bias correction"},
         "ensemble": {"model": "ICON-D2-EPS", "members": int(ens_t.shape[0]), "anchor": pts[a]["label"],
                      "note": "spread (p10-p90) from ICON-D2-EPS at the anchor point, centred on the blend; ICON-D2-EPS reaches ~48 h, later blocks use fewer members or none"},
         "model_runs": runs,
@@ -578,6 +644,8 @@ def _hourly_series(h, k, axis_len):
 
 
 def build_hourly_today(loc, raw, pts, models, M, start_date):
+    global BLEND_LOC
+    BLEND_LOC = loc["id"]
     """Hourly blend for today (24 periods h..h+1, Europe/Zurich), same models and day-1/2 weights as the 2-h blocks.
 
     Instantaneous fields (temperature, cloud, low cloud, humidity, gusts) = value at the stamp h:00.
@@ -742,9 +810,9 @@ def fetch_extended(start_date):
     sd, ed = start_date.isoformat(), end.isoformat()
     by_model = {}
     for m in EXT_MODELS:
-        J = get(API, "ext:" + m["id"], dict(
+        J = fetch_points(API, "ext:" + m["id"], dict(
             latitude=lats, longitude=lons, elevation=elevs, daily=EXT_DAILY, models=m["id"],
-            timezone="Europe/Zurich", start_date=sd, end_date=ed, wind_speed_unit="kmh"))
+            timezone="Europe/Zurich", start_date=sd, end_date=ed, wind_speed_unit="kmh"), len(flat))
         if J and len(J) >= len(flat):
             by_model[m["id"]] = J
         else:
@@ -753,12 +821,12 @@ def fetch_extended(start_date):
         latitude=lats, longitude=lons, elevation=elevs, hourly="freezing_level_height",
         models="gfs_seamless", timezone="Europe/Zurich", start_date=sd, end_date=ed))
     anchors = [loc["points"][loc["anchor"]] for loc in LOCATIONS]
-    ENS = get(ENS_API, "ext:ens_aifs", dict(
+    ENS = fetch_points(ENS_API, "ext:ens_aifs", dict(
         latitude=",".join(str(p["lat"]) for p in anchors),
         longitude=",".join(str(p["lon"]) for p in anchors),
         elevation=",".join(str(p["elev"]) for p in anchors),
         daily="temperature_2m_min,temperature_2m_max,precipitation_sum,snowfall_sum",
-        models="ecmwf_aifs025", timezone="Europe/Zurich", start_date=sd, end_date=ed))
+        models="ecmwf_aifs025", timezone="Europe/Zurich", start_date=sd, end_date=ed), len(anchors))
     days = [start_date + dt.timedelta(days=i) for i in range(EXT_DAYS)]
     day_meta = [{"date": d.isoformat(), "label": d.strftime("%a ") + str(d.day) + d.strftime(" %b"),
                  "short": d.strftime("%a ") + str(d.day)} for d in days]
@@ -811,6 +879,8 @@ def fetch_extended(start_date):
                 if not rows:
                     continue
                 row = rows[offset + pi]
+                if not row:
+                    continue
                 models[m["id"]] = {
                     "tmin": _daily_list(row, "temperature_2m_min", EXT_DAYS),
                     "tmax": _daily_list(row, "temperature_2m_max", EXT_DAYS),
@@ -832,7 +902,7 @@ def fetch_extended(start_date):
             elev[p["id"]] = {"models": models, "fl_min": flmin, "fl_max": flmax,
                              "fl_source": "GFS hourly freezing level, daily min–max"}
         spread = None
-        if ENS and len(ENS) > li:
+        if ENS and len(ENS) > li and ENS[li]:
             spread = ens_spread(ENS[li])
         result[loc["id"]] = {
             "days": day_meta,
@@ -841,7 +911,9 @@ def fetch_extended(start_date):
             "spread": spread,
             "spread_model": "ECMWF AIFS ensemble",
             "spread_anchor": loc["points"][loc["anchor"]]["label"],
-            "note": "Days 1–14 from daily model output. AI = ECMWF AIFS. ICON global reaches about 7 days and GEM about 10 days; later days are empty for those models. Freezing level is from GFS. Spread is the AIFS ensemble p10–p90 at the anchor elevation.",
+            "note": "Days 1–14 from daily model output. Central values use the per-location d7 weights on days 1–7 and d14 weights on days 8–14, renormalised over models with data. AI = ECMWF AIFS. ICON global reaches about 7 days and GEM about 10 days; later days are empty for those models. Freezing level is from GFS. Spread is the AIFS ensemble p10–p90 at the anchor elevation.",
+            "blend_weights": {"days_1_7": labelled_weights(loc["id"], "d7"), "days_8_14": labelled_weights(loc["id"], "d14"),
+                              "note": BLEND_NOTE},
         }
         offset += n
     return result
@@ -857,7 +929,7 @@ def fetch_extended_6h(start_date, extended):
 
     Stored as extended[loc]["h6"]. Means of instantaneous values at the stamps inside the bucket
     (h0..h0+6, like the 2-h blocks); sums of preceding-hour amounts at stamps h0+1..h0+6.
-    Values are the mean across the models that deliver the bucket. Does not touch the 5-day blocks.
+    Values are the d7/d14 weighted mean across the models that deliver the bucket. Does not touch the 5-day blocks.
     """
     if not extended:
         return
@@ -866,10 +938,10 @@ def fetch_extended_6h(start_date, extended):
     lons = ",".join(str(p["lon"]) for p in flat)
     elevs = ",".join(str(p["elev"]) for p in flat)
     end = start_date + dt.timedelta(days=EXT_DAYS - 1)
-    J = get(API, "ext:hourly6h", dict(
+    J = fetch_points(API, "ext:hourly6h", dict(
         latitude=lats, longitude=lons, elevation=elevs, hourly=EXT_HOURLY,
         models=",".join(m["id"] for m in EXT_MODELS), timezone="Europe/Zurich",
-        start_date=start_date.isoformat(), end_date=end.isoformat(), wind_speed_unit="kmh"))
+        start_date=start_date.isoformat(), end_date=end.isoformat(), wind_speed_unit="kmh"), len(flat))
     if not J or len(J) < len(flat):
         print("WARN extended 6h hourly failed; keeping daily-only extended outlook", file=sys.stderr)
         return
@@ -888,7 +960,7 @@ def fetch_extended_6h(start_date, extended):
     for loc in LOCATIONS:
         out = {}
         for pi, p in enumerate(loc["points"]):
-            h = (J[offset + pi] or {}).get("hourly") or {}
+            h = ((J[offset + pi] or {}) if J[offset + pi] else {}).get("hourly") or {}
             times = h.get("time") or []
             ix = {t: i for i, t in enumerate(times)}
 
@@ -896,12 +968,16 @@ def fetch_extended_6h(start_date, extended):
                 d = dt.date.fromisoformat(date) + dt.timedelta(days=hour // 24)
                 return d.isoformat() + "T%02d:00" % (hour % 24)
 
-            def vals(date, h0, base, mode, models):
+            def vals(date, h0, base, mode, models, day_index):
                 res = []
                 for m in models:
                     a = series(h, base, m)
                     if not a:
                         continue
+                    w = ext_weight(m, day_index, loc["id"]) if m in [x["id"] for x in EXT_MODELS] else 1.0
+                    if m != "gfs_seamless" or base != "freezing_level_height":
+                        if m in [x["id"] for x in EXT_MODELS] and w <= 0:
+                            continue
                     rng = range(h0, h0 + 7) if mode == "mean" else range(h0 + 1, h0 + 7)
                     v = []
                     for s in rng:
@@ -910,20 +986,26 @@ def fetch_extended_6h(start_date, extended):
                             v.append(float(a[i]))
                     need = len(list(rng))
                     if v and len(v) >= (need + 1) // 2:
-                        res.append(sum(v) / len(v) if mode == "mean" else sum(v))
+                        res.append((sum(v) / len(v) if mode == "mean" else sum(v), w if w > 0 else 1.0))
                 return res
+
+            def wmean(pairs):
+                if not pairs:
+                    return None
+                sw = sum(w for _, w in pairs)
+                return None if sw <= 0 else sum(v * w for v, w in pairs) / sw
 
             slots = []
             mids = [m["id"] for m in EXT_MODELS]
-            for date in days:
+            for di, date in enumerate(days):
                 for h0 in (0, 6, 12, 18):
-                    tm = vals(date, h0, "temperature_2m", "mean", mids)
-                    pr = vals(date, h0, "precipitation", "sum", mids)
-                    sf = vals(date, h0, "snowfall", "sum", mids)
-                    cc = vals(date, h0, "cloud_cover", "mean", mids)
-                    cl = vals(date, h0, "cloud_cover_low", "mean", mids)
-                    gu = vals(date, h0, "wind_gusts_10m", "mean", mids)
-                    fl = vals(date, h0, "freezing_level_height", "mean", ["gfs_seamless"])
+                    tm = vals(date, h0, "temperature_2m", "mean", mids, di)
+                    pr = vals(date, h0, "precipitation", "sum", mids, di)
+                    sf = vals(date, h0, "snowfall", "sum", mids, di)
+                    cc = vals(date, h0, "cloud_cover", "mean", mids, di)
+                    cl = vals(date, h0, "cloud_cover_low", "mean", mids, di)
+                    gu = vals(date, h0, "wind_gusts_10m", "mean", mids, di)
+                    fl = vals(date, h0, "freezing_level_height", "mean", ["gfs_seamless"], di)
                     fog_n = fog_d = 0
                     for m in mids:
                         wc = series(h, "weather_code", m)
@@ -943,20 +1025,21 @@ def fetch_extended_6h(start_date, extended):
                             if i is not None and i < len(isd) and isd[i] is not None:
                                 day_d += 1
                                 day_n += 1 if isd[i] else 0
-                    snow = sum(sf) / len(sf) if sf else None
-                    prec = sum(pr) / len(pr) if pr else None
+                    snow = wmean(sf)
+                    prec = wmean(pr)
                     rain = max(0.0, prec - (snow or 0.0)) if prec is not None else None
+                    tvals = [v for v, _ in tm]
                     slots.append({
                         "date": date, "h0": h0,
-                        "t": r1(sum(tm) / len(tm)) if tm else None,
-                        "tmin": r1(min(tm)) if tm else None,
-                        "tmax": r1(max(tm)) if tm else None,
+                        "t": r1(wmean(tm)) if tm else None,
+                        "tmin": r1(min(tvals)) if tvals else None,
+                        "tmax": r1(max(tvals)) if tvals else None,
                         "n": len(tm),
                         "snow": r1(snow), "rain": r1(rain),
-                        "cloud": r1(sum(cc) / len(cc), 0) if cc else None,
-                        "low": r1(sum(cl) / len(cl), 0) if cl else None,
-                        "gust": r1(max(gu), 0) if gu else None,
-                        "fl": r1(sum(fl) / len(fl), 0) if fl else None,
+                        "cloud": r1(wmean(cc), 0) if cc else None,
+                        "low": r1(wmean(cl), 0) if cl else None,
+                        "gust": r1(max(v for v, _ in gu), 0) if gu else None,
+                        "fl": r1(wmean(fl), 0) if fl else None,
                         "fog": r1(fog_n / fog_d, 2) if fog_d else None,
                         "day": r1(day_n / day_d, 2) if day_d else None,
                     })
@@ -968,7 +1051,7 @@ def fetch_extended_6h(start_date, extended):
                 "buckets": ["00-06", "06-12", "12-18", "18-24"],
                 "models": [m["id"] for m in EXT_MODELS],
                 "elev": out,
-                "note": "6-hour buckets from Open-Meteo hourly output, mean of the available models (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). t = mean, snow/rain = bucket sum, fl = GFS freezing level mean.",
+                "note": "6-hour buckets from Open-Meteo hourly output, d7/d14 weighted mean of the available models (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM). t = weighted mean, snow/rain = bucket sum, fl = GFS freezing level mean. Spread stays the AIFS ensemble p10–p90.",
             }
 
 # ---------------------------------------------------------------- globe
@@ -1472,9 +1555,13 @@ GEO_PARAMS = "2t,sf,rain,snowlmt,10fg,10u,10v,sund,tcc,2r,tp"
 GEO_URL = "https://dataset.api.hub.geosphere.at/v1/timeseries/forecast/nwp-v2-1h-1km"
 
 
+def geo_locations():
+    return [loc for loc in LOCATIONS if in_geo_domain(loc["lat"], loc["lon"])]
+
+
 def _geo_points():
     pts = []
-    for loc in LOCATIONS:
+    for loc in geo_locations():
         for p in loc["points"]:
             if loc["id"] == "lech" and int(p["elev"]) in GEO_LECH_CELLS:
                 pts.append(GEO_LECH_CELLS[int(p["elev"])])
@@ -1527,10 +1614,9 @@ def fetch_geosphere(start_date, end_date):
         while t <= t_end:
             axis.append(t.strftime("%Y-%m-%dT%H:%M"))
             t += dt.timedelta(hours=1)
-        flat = [p for loc in LOCATIONS for p in loc["points"]]
         conv, k = {}, 0
         cell_info = {}
-        for loc in LOCATIONS:
+        for loc in geo_locations():
             conv[loc["id"]] = []
             for p in loc["points"]:
                 P = feats[k]["properties"]["parameters"]
@@ -1590,7 +1676,7 @@ def fetch_geosphere(start_date, end_date):
     except Exception as e:
         info = {"status": "failed", "error": str(e)[:300]}
         STATS["health"].append(["det:geosphere_nwp_1km", "failed", 0.0, str(e)[:200]])
-        print("WARN GeoSphere nwp-v2-1h-1km unavailable, blend uses the 9 Open-Meteo models:", str(e)[:200], file=sys.stderr)
+        print("WARN GeoSphere nwp-v2-1h-1km unavailable, blend uses the Open-Meteo models:", str(e)[:200], file=sys.stderr)
         return None, info
 
 
@@ -1673,33 +1759,41 @@ def main():
 
     runs = {}
     raw_by_loc = {loc["id"]: {} for loc in LOCATIONS}
+
     for m in DET:
         runs[LAB[m]] = meta(META_DET[m])
-        J = get(API, "det:" + m, dict(latitude=lats, longitude=lons, elevation=elevs, hourly=SURF, models=m,
-                                      timezone="Europe/Zurich", start_date=sd, end_date=ed, wind_speed_unit="kmh"))
+        J = fetch_points(API, "det:" + m, dict(latitude=lats, longitude=lons, elevation=elevs, hourly=SURF, models=m,
+                                               timezone="Europe/Zurich", start_date=sd, end_date=ed, wind_speed_unit="kmh"),
+                         len(flat))
         if not J:
             print("WARN deterministic model failed:", m, file=sys.stderr)
             continue
         off = 0
         for loc in LOCATIONS:
             n = len(loc["points"])
-            raw_by_loc[loc["id"]][m] = J[off:off + n]
+            chunk = J[off:off + n]
+            if chunk and all(row is not None and (row.get("hourly") or {}).get("temperature_2m") for row in chunk):
+                # Keep the model only when at least one hourly temperature is non-null.
+                if any(any(v is not None for v in ((row.get("hourly") or {}).get("temperature_2m") or [])) for row in chunk):
+                    raw_by_loc[loc["id"]][m] = chunk
             off += n
 
     geo, geo_info = fetch_geosphere(start_date, end_date)
     if geo:
-        for loc in LOCATIONS:
+        for loc in geo_locations():
             raw_by_loc[loc["id"]][GEO] = geo[loc["id"]]
         runs["GeoSphere 1 km"] = {"initialisation": geo_info.get("reference_time_cet"), "availability": None,
                                  "last_timestamp": geo_info.get("last_timestamp_cet")}
 
-    # ensemble: anchor points only
-    anchors = [loc["points"][loc["anchor"]] for loc in LOCATIONS]
-    E = get(ENS_API, "ens:icon_d2", dict(latitude=",".join(str(p["lat"]) for p in anchors),
-                                        longitude=",".join(str(p["lon"]) for p in anchors),
-                                        elevation=",".join(str(p["elev"]) for p in anchors),
-                                        hourly="temperature_2m,snowfall,precipitation", models="icon_d2",
-                                        timezone="Europe/Zurich", start_date=sd, end_date=ed))
+    # ensemble: one ICON-D2-EPS request per location so an out-of-domain anchor cannot fail the others
+    E = []
+    for loc in LOCATIONS:
+        p = loc["points"][loc["anchor"]]
+        one = get(ENS_API, "ens:icon_d2:" + loc["id"], dict(
+            latitude=p["lat"], longitude=p["lon"], elevation=p["elev"],
+            hourly="temperature_2m,snowfall,precipitation", models="icon_d2",
+            timezone="Europe/Zurich", start_date=sd, end_date=ed))
+        E.append(one[0] if one else None)
     runs["ICON-D2-EPS"] = None
     try:
         r = requests.get("https://ensemble-api.open-meteo.com/data/dwd_icon_d2_eps/static/meta.json", headers=UA, timeout=30)
@@ -1724,7 +1818,7 @@ def main():
             print("ERROR no deterministic data for", loc["id"], file=sys.stderr)
             continue
         ens = None
-        if E and len(E) > li:
+        if E and li < len(E) and E[li]:
             ens = [E[li]] * len(loc["points"])
         obj = build_location(loc, raw_by_loc[loc["id"]], ens, start_date, now_local, runs)
         if extended and loc["id"] in extended:
@@ -1755,7 +1849,13 @@ def main():
         "runtime_s": round(time.time() - t0, 1),
         "health": STATS["health"],
         "geosphere_nwp_1km": geo_info,
-        "blend_weights": {"days_1_2": {LAB[k]: v for k, v in W_D12.items()}, "days_3_5": {LAB[k]: v for k, v in W_D35.items()}},
+        "blend_weights": {
+            "note": BLEND_NOTE,
+            "by_location": {loc["id"]: {"days_1_2": labelled_weights(loc["id"], "d12"),
+                                        "days_3_5": labelled_weights(loc["id"], "d35"),
+                                        "days_1_7": labelled_weights(loc["id"], "d7"),
+                                        "days_8_14": labelled_weights(loc["id"], "d14")} for loc in LOCATIONS},
+        },
     }
     sizes["manifest.json"] = write_json("manifest.json", manifest)
     try:

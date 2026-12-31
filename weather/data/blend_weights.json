@@ -1,0 +1,386 @@
+{
+  "schema_version": "2.0-proposal",
+  "generated_at": "2026-12-31",
+  "status": "APPLIED_31_DEC_2026",
+  "note": "Builder-compatible relative weights (renormalised over available models per block, matching refresh_weather.py). Unarchived models (geosphere_nwp_1km, meteoswiss_icon_ch1 d1+) and d14 are marked (U). Applied live 31 Dec 2026 after approval. No bias correction.",
+  "page_note": "backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U)",
+  "bias_correction": {
+    "enabled": false,
+    "reason": "Train-to-Test T2m bias flipped sign across Oct-Nov to Nov-Dec at Lech, Kufstein, and Thalwil; static bias subtraction degraded OOS RMSE by +0.01 to +0.09C."
+  },
+  "locations": {
+    "lech": {
+      "coords": {
+        "lat": 47.21,
+        "lon": 10.1419,
+        "elev_m": 1450
+      },
+      "terrain_class": "alpine_high",
+      "domain": "dach_alps",
+      "stations_backtested": [
+        "GeoSphere TAWES 11308 Warth (1478m)",
+        "GeoSphere TAWES 11110 Galzig (2079m)"
+      ],
+      "d12": {
+        "icon_d2": 3.0,
+        "meteofrance_arome_france_hd": 2.5,
+        "meteoswiss_icon_ch2": 1.5,
+        "icon_eu": 2.25,
+        "ecmwf_ifs": 1.0,
+        "ecmwf_aifs025_single": 0.75,
+        "meteofrance_arpege_europe": 0.5,
+        "gfs_seamless": 0.5,
+        "meteoswiss_icon_ch1": 2.75,
+        "geosphere_nwp_1km": 2.75
+      },
+      "d35": {
+        "meteoswiss_icon_ch2": 3.0,
+        "icon_eu": 3.0,
+        "ecmwf_ifs": 1.25,
+        "ecmwf_aifs025_single": 1.5,
+        "meteofrance_arpege_europe": 0.75,
+        "gfs_seamless": 1.0,
+        "icon_d2": 1.0,
+        "meteoswiss_icon_ch1": 1.0,
+        "meteofrance_arome_france_hd": 1.0,
+        "geosphere_nwp_1km": 1.0
+      },
+      "d7": {
+        "ecmwf_aifs025_single": 2.5,
+        "ecmwf_ifs025": 1.25,
+        "gfs_seamless": 1.5,
+        "icon_global": 3.0,
+        "gem_global": 2.25
+      },
+      "d14": {
+        "ecmwf_aifs025_single": 2.75,
+        "ecmwf_ifs025": 2.0,
+        "gfs_seamless": 2.25,
+        "icon_global": 3.0,
+        "gem_global": 2.75
+      },
+      "unverified_keys": [
+        "geosphere_nwp_1km",
+        "meteoswiss_icon_ch1 (d1+)",
+        "d14"
+      ]
+    },
+    "kufstein": {
+      "coords": {
+        "lat": 47.5833,
+        "lon": 12.1667,
+        "elev_m": 500
+      },
+      "terrain_class": "alpine_valley",
+      "domain": "dach_alps",
+      "stations_backtested": [
+        "GeoSphere TAWES 11130 Kufstein (490m)"
+      ],
+      "d12": {
+        "ecmwf_aifs025_single": 1.25,
+        "ecmwf_ifs": 1.5,
+        "gfs_seamless": 0.75,
+        "icon_d2": 3.0,
+        "icon_eu": 2.5,
+        "meteofrance_arome_france_hd": 2.0,
+        "meteofrance_arpege_europe": 0.0,
+        "meteoswiss_icon_ch2": 1.75,
+        "meteoswiss_icon_ch1": 2.75,
+        "geosphere_nwp_1km": 2.5
+      },
+      "d35": {
+        "ecmwf_aifs025_single": 1.75,
+        "ecmwf_ifs": 1.75,
+        "gfs_seamless": 1.25,
+        "icon_eu": 2.5,
+        "meteofrance_arpege_europe": 1.0,
+        "meteoswiss_icon_ch2": 3.0,
+        "icon_d2": 1.0,
+        "meteoswiss_icon_ch1": 1.0,
+        "meteofrance_arome_france_hd": 1.0,
+        "geosphere_nwp_1km": 1.0
+      },
+      "d7": {
+        "ecmwf_aifs025_single": 2.75,
+        "ecmwf_ifs025": 1.5,
+        "gfs_seamless": 1.75,
+        "icon_global": 1.5,
+        "gem_global": 3.0
+      },
+      "d14": {
+        "ecmwf_aifs025_single": 3.0,
+        "ecmwf_ifs025": 2.25,
+        "gfs_seamless": 2.25,
+        "icon_global": 2.25,
+        "gem_global": 3.0
+      },
+      "note": "50/50 blend of Lech Alpine-optimised weights and Kufstein raw fit because Kufstein local CV shrunk to equal while Lech transfer beat equal by -0.15C OOS (p<0.0001).",
+      "unverified_keys": [
+        "geosphere_nwp_1km",
+        "meteoswiss_icon_ch1 (d1+)",
+        "d14"
+      ]
+    },
+    "thalwil": {
+      "coords": {
+        "lat": 47.2953,
+        "lon": 8.5647,
+        "elev_m": 435
+      },
+      "terrain_class": "lowland_lake",
+      "domain": "dach_prealps",
+      "stations_backtested": [
+        "MeteoSwiss SMN WAE Waedenswil (485m)"
+      ],
+      "d12": {
+        "icon_d2": 2.5,
+        "meteofrance_arome_france_hd": 2.25,
+        "meteoswiss_icon_ch2": 2.0,
+        "icon_eu": 3.0,
+        "ecmwf_ifs": 1.5,
+        "ecmwf_aifs025_single": 1.5,
+        "meteofrance_arpege_europe": 0.5,
+        "gfs_seamless": 0.75,
+        "meteoswiss_icon_ch1": 3.0,
+        "geosphere_nwp_1km": 2.0
+      },
+      "d35": {
+        "meteoswiss_icon_ch2": 2.25,
+        "icon_eu": 3.0,
+        "ecmwf_ifs": 1.5,
+        "ecmwf_aifs025_single": 1.5,
+        "meteofrance_arpege_europe": 0.5,
+        "gfs_seamless": 0.75,
+        "icon_d2": 1.0,
+        "meteoswiss_icon_ch1": 1.0,
+        "meteofrance_arome_france_hd": 1.0,
+        "geosphere_nwp_1km": 1.0
+      },
+      "d7": {
+        "ecmwf_aifs025_single": 2.0,
+        "ecmwf_ifs025": 2.0,
+        "gfs_seamless": 1.5,
+        "icon_global": 3.0,
+        "gem_global": 2.5
+      },
+      "d14": {
+        "ecmwf_aifs025_single": 2.5,
+        "ecmwf_ifs025": 2.5,
+        "gfs_seamless": 2.25,
+        "icon_global": 3.0,
+        "gem_global": 2.75
+      },
+      "unverified_keys": [
+        "geosphere_nwp_1km",
+        "meteoswiss_icon_ch1 (d1+)",
+        "d14"
+      ]
+    },
+    "porto_cervo": {
+      "coords": {
+        "lat": 41.0705,
+        "lon": 9.5285,
+        "elev_m": 5,
+        "target_spot": "Spiaggia Liscia Ruja, Arzachena (verified OSM Nominatim)"
+      },
+      "terrain_class": "med_coast",
+      "domain": "italy_med",
+      "stations_backtested": [
+        "IEM ASOS/METAR LIEO Olbia Costa Smeralda (40.8986N, 9.5178E, 13m, 19.1 km S; integer-C temp & wx-code precip occurrence only)"
+      ],
+      "d12": {
+        "ecmwf_aifs025_single": 0.5,
+        "ecmwf_ifs": 0.0,
+        "gfs_seamless": 0.75,
+        "icon_eu": 0.5,
+        "italia_meteo_arpae_icon_2i": 2.75,
+        "meteofrance_arome_france_hd": 3.0,
+        "meteofrance_arpege_europe": 0.5
+      },
+      "d35": {
+        "ecmwf_aifs025_single": 0.5,
+        "ecmwf_ifs": 1.0,
+        "gfs_seamless": 1.0,
+        "icon_eu": 1.25,
+        "italia_meteo_arpae_icon_2i": 3.0,
+        "meteofrance_arpege_europe": 0.75
+      },
+      "d7": {
+        "ecmwf_aifs025_single": 2.25,
+        "ecmwf_ifs025": 2.5,
+        "gem_global": 2.5,
+        "gfs_seamless": 2.25,
+        "icon_global": 3.0
+      },
+      "d14": {
+        "ecmwf_aifs025_single": 1.0,
+        "ecmwf_ifs025": 1.0,
+        "gfs_seamless": 1.0,
+        "icon_global": 1.0,
+        "gem_global": 1.0
+      },
+      "seasonal_profiles": {
+        "summer_jun_sep": {
+          "d12": {
+            "italia_meteo_arpae_icon_2i": 3.0,
+            "meteofrance_arome_france_hd": 2.5,
+            "icon_eu": 0.5,
+            "ecmwf_ifs": 0.0,
+            "ecmwf_aifs025_single": 0.5,
+            "meteofrance_arpege_europe": 0.0,
+            "gfs_seamless": 0.5
+          },
+          "d35": {
+            "italia_meteo_arpae_icon_2i": 3.0,
+            "icon_eu": 1.5,
+            "ecmwf_ifs": 0.75,
+            "ecmwf_aifs025_single": 1.0,
+            "meteofrance_arpege_europe": 0.75,
+            "gfs_seamless": 1.25
+          },
+          "d7": {
+            "ecmwf_aifs025_single": 3.0,
+            "ecmwf_ifs025": 3.0,
+            "gfs_seamless": 3.0,
+            "icon_global": 3.0,
+            "gem_global": 3.0
+          },
+          "d14": {
+            "ecmwf_aifs025_single": 1.0,
+            "ecmwf_ifs025": 1.0,
+            "gfs_seamless": 1.0,
+            "icon_global": 1.0,
+            "gem_global": 1.0
+          }
+        },
+        "winter_oct_dec": {
+          "d12": {
+            "italia_meteo_arpae_icon_2i": 2.0,
+            "meteofrance_arome_france_hd": 3.0,
+            "icon_eu": 0.5,
+            "ecmwf_ifs": 0.0,
+            "ecmwf_aifs025_single": 0.0,
+            "meteofrance_arpege_europe": 0.5,
+            "gfs_seamless": 0.75
+          },
+          "d35": {
+            "italia_meteo_arpae_icon_2i": 3.0,
+            "icon_eu": 1.0,
+            "ecmwf_ifs": 1.25,
+            "ecmwf_aifs025_single": 0.5,
+            "meteofrance_arpege_europe": 1.0,
+            "gfs_seamless": 1.0
+          },
+          "d7": {
+            "ecmwf_aifs025_single": 1.75,
+            "ecmwf_ifs025": 2.25,
+            "gfs_seamless": 1.75,
+            "icon_global": 3.0,
+            "gem_global": 2.0
+          },
+          "d14": {
+            "ecmwf_aifs025_single": 1.0,
+            "ecmwf_ifs025": 1.0,
+            "gfs_seamless": 1.0,
+            "icon_global": 1.0,
+            "gem_global": 1.0
+          }
+        }
+      },
+      "note": "Combined year-round profile is 50/50 average of Summer 2026 and Winter 2026 fits (Winter weights on Summer OOS differ by +0.014C at d12 p=0.224 and 0.000C at d35 p=0.994). AT/CH/DE km-scale models do not cover Sardinia. Live page uses the year-round weights, not the seasonal profiles.",
+      "unverified_keys": [
+        "d14",
+        "precip_amount_mm (METAR occurrence only)",
+        "summer_precip_weights (only 9 wet hours in Jun-Sep 2026)"
+      ]
+    }
+  },
+  "default": {
+    "note": "Fallback weight set for any free-location outside inheritance thresholds; builder renormalises over models returning non-null data at typed coordinates.",
+    "d12": {
+      "icon_d2": 2.5,
+      "meteoswiss_icon_ch1": 2.5,
+      "geosphere_nwp_1km": 2.5,
+      "italia_meteo_arpae_icon_2i": 2.5,
+      "meteofrance_arome_france_hd": 2.5,
+      "meteoswiss_icon_ch2": 2.5,
+      "icon_eu": 2.5,
+      "ecmwf_ifs": 1.5,
+      "ecmwf_aifs025_single": 1.5,
+      "meteofrance_arpege_europe": 1.0,
+      "gfs_seamless": 1.0
+    },
+    "d35": {
+      "meteoswiss_icon_ch2": 3.0,
+      "italia_meteo_arpae_icon_2i": 3.0,
+      "icon_eu": 3.0,
+      "ecmwf_aifs025_single": 2.0,
+      "ecmwf_ifs": 2.0,
+      "meteofrance_arpege_europe": 1.0,
+      "gfs_seamless": 1.0,
+      "icon_d2": 1.0,
+      "meteoswiss_icon_ch1": 1.0,
+      "meteofrance_arome_france_hd": 1.0,
+      "geosphere_nwp_1km": 1.0
+    },
+    "d7": {
+      "icon_global": 2.5,
+      "ecmwf_aifs025_single": 2.5,
+      "gem_global": 2.0,
+      "ecmwf_ifs025": 1.5,
+      "gfs_seamless": 1.5
+    },
+    "d14": {
+      "ecmwf_aifs025_single": 1.25,
+      "gem_global": 1.0,
+      "ecmwf_ifs025": 1.0,
+      "gfs_seamless": 1.0,
+      "icon_global": 1.0
+    }
+  },
+  "free_location_rules": {
+    "evidence_status": "empirical_for_dach_and_sardinia_boundaries; numeric_cutoffs_marked_(U)",
+    "steps": [
+      {
+        "priority": 1,
+        "name": "same_terrain_and_domain_match",
+        "condition": "typed location shares terrain_class AND regional km-model domain with a backtested site",
+        "max_distance_km": {
+          "alpine_high": 150,
+          "alpine_valley": 150,
+          "lowland_lake": 150,
+          "med_coast": 150
+        },
+        "max_abs_elev_diff_m": {
+          "alpine_high": 600,
+          "alpine_valley": 600,
+          "lowland_lake": 300,
+          "med_coast": 300
+        },
+        "action": "inherit nearest matching backtested location weights"
+      },
+      {
+        "priority": 2,
+        "name": "dach_cross_terrain_transfer",
+        "condition": "typed location inside DACH km-model domain (45.8-48.5N, 5.9-16.5E) but differs in terrain_class from nearest site",
+        "max_distance_km": 100,
+        "max_abs_elev_diff_m": 500,
+        "action": "inherit nearest DACH backtested location weights"
+      },
+      {
+        "priority": 3,
+        "name": "fallback_default",
+        "condition": "no priority 1 or 2 match",
+        "action": "use default weight set, renormalised over non-null models at typed coordinates"
+      }
+    ],
+    "terrain_class_heuristics": {
+      "alpine_high": "within Alps bounding box (45.5-48.0N, 5.5-16.0E) and elev >= 1200 m",
+      "alpine_valley": "within Alps bounding box and elev < 1200 m",
+      "lowland_lake": "Central/Western Europe outside Alps, elev < 900 m, distance_to_sea_km > 30",
+      "med_coast": "Mediterranean basin (35.0-44.5N, -1.0-20.0E), elev < 300 m, distance_to_sea_km <= 30"
+    },
+    "distance_to_sea": "Coarse coastline check: minimum haversine distance to a fixed set of Mediterranean, Atlantic, North Sea and Baltic sample points. If the check cannot be evaluated, distance is treated as unknown and the place is not classed as med_coast. Central/Western Europe for lowland_lake is taken as 42-55N, 5W-20E outside the Alps box (U).",
+    "italy_med_domain": "Priority-1 domain for Porto Cervo is a coarse ICON-2I / southern-Europe box 35.0-47.8N, 6.0-19.0E (U)."
+  }
+}
