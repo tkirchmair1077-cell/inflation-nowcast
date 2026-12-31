@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T12:32+01:00",
+  "generated_at": "2026-12-31T12:47+01:00",
   "stale": false,
   "source": "ECMWF IFS HRES open data",
   "resolution_deg": 0.25,
@@ -10,6 +10,16 @@
   "centre": {
     "lat": 50,
     "lon": 10
+  },
+  "frame": {
+    "lat_min": 28.0,
+    "lat_max": 80.0,
+    "lon_min": -45.0,
+    "lon_max": 70.0,
+    "min_cos": 0.35,
+    "centre_lat": 50.0,
+    "centre_lon": 10.0,
+    "label": "Kartenausschnitt: orthografische Scheibe um 50°N/10°E, 28–80°N und 45°W–70°E"
   },
   "lech": {
     "lat": 47.21,
@@ -40,18 +50,18 @@
         "lon": 10.25
       },
       "low": {
-        "hpa": 982.4,
-        "lat": 55.0,
-        "lon": 2.5,
-        "where": "über der nördlichen Nordsee"
+        "hpa": 979.8,
+        "lat": 79.5,
+        "lon": 67.25,
+        "where": "in der Karasee östlich von Nowaja Semlja"
       },
       "high": {
         "hpa": 1046.9,
-        "lat": 54.5,
+        "lat": 54.25,
         "lon": 70.0,
         "where": "über dem Westen Russlands"
       },
-      "text": "Heute Mittag (13 MEZ) liegt über Lech in 850 hPa +0,7 °C (d), bei Bodendruck 1004 hPa (d). Das kräftigste Tief im Ausschnitt (982 hPa, d) liegt über der nördlichen Nordsee; das kräftigste Hoch (1047 hPa, d) liegt über dem Westen Russlands."
+      "text": "Heute um 13:00 MEZ liegt über Lech in 850 hPa +0,7 °C (d), bei Bodendruck 1004 hPa (d). Das kräftigste Tief im Kartenausschnitt (orthografische Scheibe um 50°N/10°E, 28–80°N und 45°W–70°E; 979,8 hPa, d) liegt in der Karasee östlich von Nowaja Semlja; das kräftigste Hoch (1046,9 hPa, d) liegt über dem Westen Russlands."
     },
     "48": {
       "file": "globe_48.png",
@@ -83,7 +93,7 @@
         "lon": 70.0,
         "where": "über dem Westen Russlands"
       },
-      "text": "Am Sa 02.01. um 13 MEZ liegt über Lech in 850 hPa -2,3 °C (d), bei Bodendruck 998 hPa (d). Das kräftigste Tief im Ausschnitt (982 hPa, d) liegt über der Ostsee; das kräftigste Hoch (1041 hPa, d) liegt über dem Westen Russlands."
+      "text": "Am Sa 02.01. um 13:00 MEZ liegt über Lech in 850 hPa -2,3 °C (d), bei Bodendruck 998 hPa (d). Das kräftigste Tief im Kartenausschnitt (orthografische Scheibe um 50°N/10°E, 28–80°N und 45°W–70°E; 981,9 hPa, d) liegt über der Ostsee; das kräftigste Hoch (1040,9 hPa, d) liegt über dem Westen Russlands."
     },
     "96": {
       "file": "globe_96.png",
@@ -104,10 +114,10 @@
         "lon": 10.25
       },
       "low": {
-        "hpa": 997.6,
-        "lat": 42.5,
-        "lon": 16.5,
-        "where": "über dem westlichen Mittelmeer"
+        "hpa": 981.1,
+        "lat": 58.0,
+        "lon": -22.25,
+        "where": "über dem Nordatlantik westlich von Irland und Schottland"
       },
       "high": {
         "hpa": 1044.6,
@@ -115,9 +125,10 @@
         "lon": 62.0,
         "where": "über dem Westen Russlands"
       },
-      "text": "Am Mo 04.01. um 13 MEZ liegt über Lech in 850 hPa -8,1 °C (d), bei Bodendruck 1019 hPa (d). Das kräftigste Tief im Ausschnitt (998 hPa, d) liegt über dem westlichen Mittelmeer; das kräftigste Hoch (1045 hPa, d) liegt über dem Westen Russlands."
+      "text": "Am Mo 04.01. um 13:00 MEZ liegt über Lech in 850 hPa -8,1 °C (d), bei Bodendruck 1019 hPa (d). Das kräftigste Tief im Kartenausschnitt (orthografische Scheibe um 50°N/10°E, 28–80°N und 45°W–70°E; 981,1 hPa, d) liegt über dem Nordatlantik westlich von Irland und Schottland; das kräftigste Hoch (1044,6 hPa, d) liegt über dem Westen Russlands."
     }
   },
-  "provenance": "Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 31.12.2026 00 UTC (= 01:00 MEZ, Open Data). Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (31.12. 13:00 MEZ), +60 h (02.01. 13:00 MEZ), +108 h (04.01. 13:00 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Kurztexte aus den Gitterwerten (d), ohne freie Einordnung. Quelle: ECMWF, CC BY 4.0, bearbeitet.",
-  "note": "Regelbasierte Kurztexte aus Gitterwerten (d). Keine freie Einordnung."
+  "provenance": "Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 31.12.2026 00 UTC (= 01:00 MEZ, Open Data). Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (31.12. 13:00 MEZ), +60 h (02.01. 13:00 MEZ), +108 h (04.01. 13:00 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Tief und Hoch gelten für den Kartenausschnitt: orthografische Scheibe um 50°N/10°E, 28–80°N und 45°W–70°E. Kurztexte aus den Gitterwerten (d), ohne freie Einordnung. Quelle: ECMWF, CC BY 4.0, bearbeitet.",
+  "note": "Regelbasierte Kurztexte aus Gitterwerten (d). Keine freie Einordnung. Ausschnitt = Kartenausschnitt: orthografische Scheibe um 50°N/10°E, 28–80°N und 45°W–70°E.",
+  "run_age_h": 11.8
 }

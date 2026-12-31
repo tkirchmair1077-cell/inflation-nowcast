@@ -44,11 +44,24 @@ HORIZONS = (12, 48, 96)
 FILES = {12: "globe_12.png", 48: "globe_48.png", 96: "globe_96.png"}
 LECH_LAT, LECH_LON = 47.2100, 10.1419
 G0 = 9.80665
+STALE_AFTER_H = 30
+# "im Ausschnitt" is the plotted map frame, not the whole orthographic disk.
+FRAME = {
+    "lat_min": 28.0,
+    "lat_max": 80.0,
+    "lon_min": -45.0,
+    "lon_max": 70.0,
+    "min_cos": 0.35,
+    "centre_lat": 50.0,
+    "centre_lon": 10.0,
+    "label": "Kartenausschnitt: orthografische Scheibe um 50°N/10°E, 28–80°N und 45°W–70°E",
+}
 
 # Coarse German place names for lows and highs inside the Europe disk.
 REGIONS = (
     (70, 82, -10, 40, "im Nordpolarmeer nördlich von Skandinavien"),
     (68, 78, 30, 60, "an der Barentssee"),
+    (74, 82, 55, 80, "in der Karasee östlich von Nowaja Semlja"),
     (64, 72, -5, 30, "über Nordskandinavien"),
     (58, 66, 4, 30, "über Skandinavien"),
     (54, 60, -2, 12, "über der nördlichen Nordsee"),
@@ -269,14 +282,19 @@ def nearest(field, lat, lon):
     return float(vals[i, j]), float(lats[i]), float(lons[j])
 
 
-def visible_mask(lats, lons, lat0=50.0, lon0=10.0, min_cos=0.35):
-    """Interior of the orthographic disk, plus the Europe/Atlantic frame of the old maps."""
+def visible_mask(lats, lons):
+    """Every grid point inside the map frame used for 'im Ausschnitt'."""
+    lat0 = FRAME["centre_lat"]
+    lon0 = FRAME["centre_lon"]
     lat = np.deg2rad(lats)[:, None]
     lon = np.deg2rad(lons)[None, :]
     lat0r, lon0r = np.deg2rad(lat0), np.deg2rad(lon0)
     cos_c = np.sin(lat0r) * np.sin(lat) + np.cos(lat0r) * np.cos(lat) * np.cos(lon - lon0r)
-    in_frame = (lats[:, None] >= 28.0) & (lats[:, None] <= 80.0) & (lons[None, :] >= -45.0) & (lons[None, :] <= 70.0)
-    return (cos_c >= min_cos) & in_frame
+    in_box = (
+        (lats[:, None] >= FRAME["lat_min"]) & (lats[:, None] <= FRAME["lat_max"])
+        & (lons[None, :] >= FRAME["lon_min"]) & (lons[None, :] <= FRAME["lon_max"])
+    )
+    return (cos_c >= FRAME["min_cos"]) & in_box
 
 
 def region_name(lat, lon):
@@ -288,40 +306,46 @@ def region_name(lat, lon):
     return f"{ns} und {ew} von Mitteleuropa ({lat:.0f}°N/{abs(lon):.0f}°{'E' if lon >= 0 else 'W'})"
 
 
+def frame_extreme(msl, lats, lons, vis, kind):
+    """Strongest low or high: extreme MSLP on every grid point inside the map frame."""
+    masked = np.where(vis, msl, np.nan)
+    if not np.isfinite(masked).any():
+        raise RuntimeError("map frame contains no MSLP points")
+    idx = np.nanargmin(masked) if kind == "low" else np.nanargmax(masked)
+    i, j = np.unravel_index(int(idx), msl.shape)
+    return float(msl[i, j]), float(lats[i]), float(lons[j])
+
+
 def extrema(msl, lats, lons, vis, kind, window=10, limit=4):
-    """Local min (low) or max (high) on the visible disk, strongest first."""
+    """Local min (low) or max (high) on every frame grid point, strongest first."""
     fill = 1e9 if kind == "low" else -1e9
     work = np.where(vis, msl, fill)
     nj, ni = work.shape
+    rows = np.where(vis.any(axis=1))[0]
+    cols = np.where(vis.any(axis=0))[0]
     found = []
-    for i in range(window, nj - window, 2):
-        for j in range(0, ni, 2):
-            if not vis[i, j]:
-                continue
-            jj = [(j + d) % ni for d in range(-window, window + 1)]
-            patch = work[i - window:i + window + 1][:, jj]
-            v = work[i, j]
-            if kind == "low" and v <= np.min(patch) + 1e-6:
-                found.append((v, float(lats[i]), float(lons[j])))
-            elif kind == "high" and v >= np.max(patch) - 1e-6:
-                found.append((v, float(lats[i]), float(lons[j])))
+    if rows.size and cols.size:
+        i0, i1 = int(rows[0]), int(rows[-1])
+        for i in range(max(window, i0), min(nj - window, i1 + 1)):
+            for j in cols:
+                if not vis[i, j]:
+                    continue
+                jj = [(int(j) + d) % ni for d in range(-window, window + 1)]
+                patch = work[i - window:i + window + 1][:, jj]
+                v = work[i, j]
+                if kind == "low" and v <= np.min(patch) + 1e-6:
+                    found.append((float(v), float(lats[i]), float(lons[j])))
+                elif kind == "high" and v >= np.max(patch) - 1e-6:
+                    found.append((float(v), float(lats[i]), float(lons[j])))
     found.sort(key=lambda x: x[0] if kind == "low" else -x[0])
-    # Drop neighbours of an already chosen centre.
     kept = []
+    # The reported strongest centre is the absolute extreme in the frame.
+    kept.append(frame_extreme(msl, lats, lons, vis, kind))
     for item in found:
         if all(abs(item[1] - k[1]) > 6 or abs(((item[2] - k[2] + 180) % 360) - 180) > 8 for k in kept):
             kept.append(item)
         if len(kept) >= limit:
             break
-    if not kept:
-        # Fallback: absolute extreme on the disk.
-        masked = np.where(vis, msl, np.nan)
-        if kind == "low":
-            idx = np.nanargmin(masked)
-        else:
-            idx = np.nanargmax(masked)
-        i, j = np.unravel_index(idx, msl.shape)
-        kept.append((float(msl[i, j]), float(lats[i]), float(lons[j])))
     return kept
 
 
@@ -352,20 +376,61 @@ def relative_label(valid_local, today):
 
 def build_text(horizon, valid_local, today, t850, msl, low, high):
     d = valid_local.date()
+    hm = valid_local.strftime("%H:%M")
     if d == today:
-        when = "Heute Mittag (13 MEZ)"
+        when = f"Heute um {hm} MEZ"
     elif d == today + dt.timedelta(days=1):
-        when = "Morgen Mittag (13 MEZ)"
+        when = f"Morgen um {hm} MEZ"
     else:
-        when = f"Am {wd_de(d)} {d:%d.%m.} um 13 MEZ"
+        when = f"Am {wd_de(d)} {d:%d.%m.} um {hm} MEZ"
     low_p, low_lat, low_lon = low
     high_p, high_lat, high_lon = high
     return (
         f"{when} liegt über Lech in 850 hPa {fmt_signed(t850)} °C (d), "
         f"bei Bodendruck {fmt_num(msl)} hPa (d). "
-        f"Das kräftigste Tief im Ausschnitt ({fmt_num(low_p)} hPa, d) liegt {region_name(low_lat, low_lon)}; "
-        f"das kräftigste Hoch ({fmt_num(high_p)} hPa, d) liegt {region_name(high_lat, high_lon)}."
+        f"Das kräftigste Tief im Kartenausschnitt ({FRAME['label'].split(': ', 1)[1]}; "
+        f"{fmt_num(low_p, 1)} hPa, d) liegt {region_name(low_lat, low_lon)}; "
+        f"das kräftigste Hoch ({fmt_num(high_p, 1)} hPa, d) liegt {region_name(high_lat, high_lon)}."
     )
+
+
+def parse_run_init(value):
+    if not value:
+        return None
+    text = str(value).replace("Z", "+00:00")
+    try:
+        ts = dt.datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if ts.tzinfo is None:
+        ts = ts.replace(tzinfo=UTC)
+    return ts.astimezone(UTC)
+
+
+def run_age_hours(init, now_utc=None):
+    now_utc = now_utc or dt.datetime.now(UTC)
+    return (now_utc - init).total_seconds() / 3600.0
+
+
+def apply_age_stale(payload, now_utc=None):
+    """Mark stale when the run init is older than STALE_AFTER_H, even if the fetch worked."""
+    now_utc = now_utc or dt.datetime.now(UTC)
+    init = parse_run_init(payload.get("run_init_utc"))
+    if init is None:
+        payload["stale"] = True
+        payload["stale_reason"] = "Laufzeit fehlt"
+        return payload
+    age_h = run_age_hours(init, now_utc)
+    payload["run_age_h"] = round(age_h, 1)
+    if age_h > STALE_AFTER_H:
+        payload["stale"] = True
+        payload["stale_reason"] = (
+            f"Lauf {init:%d.%m.%Y %H} UTC ist {age_h:.0f} h alt (Grenze {STALE_AFTER_H} h)"
+        )
+        prov = payload.get("provenance") or ""
+        if "veraltet" not in prov:
+            payload["provenance"] = prov.rstrip() + " Die Karten sind veraltet; der letzte erfolgreiche Lauf bleibt stehen."
+    return payload
 
 
 def smooth_field(a):
@@ -496,7 +561,7 @@ def mark_stale(reason, prev):
 
 
 def same_run(prev, init, chosen):
-    if not isinstance(prev, dict) or prev.get("stale"):
+    if not isinstance(prev, dict):
         return False
     if prev.get("run_init_utc") != init.strftime("%Y-%m-%dT%H:%M:%SZ"):
         return False
@@ -592,12 +657,14 @@ def refresh(force=False):
         "run_init_local": iso_local(init_local),
         "projection": "orthographic",
         "centre": {"lat": 50, "lon": 10},
+        "frame": FRAME,
         "lech": {"lat": LECH_LAT, "lon": LECH_LON},
         "fields": ["temperature_850hPa", "geopotential_height_500hPa", "pressure_msl"],
         "maps": maps,
         "provenance": provenance_text(init, init_local, maps, stale=False),
-        "note": "Regelbasierte Kurztexte aus Gitterwerten (d). Keine freie Einordnung.",
+        "note": "Regelbasierte Kurztexte aus Gitterwerten (d). Keine freie Einordnung. Ausschnitt = " + FRAME["label"] + ".",
     }
+    apply_age_stale(payload)
     OUT_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     log(f"wrote {OUT_JSON.name}")
     return payload
@@ -616,6 +683,7 @@ def provenance_text(init, init_local, maps, stale):
         f"Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für {', '.join(bits)}. "
         f"Werte über Lech am nächsten Gitterpunkt ({fmt_num(grid['lat'], 2)}°N/{fmt_num(grid['lon'], 2)}°E). "
         f"Orthografische Projektion, Zentrum 50°N/10°E. "
+        f"Tief und Hoch gelten für den {FRAME['label']}. "
         f"Kurztexte aus den Gitterwerten (d), ohne freie Einordnung."
         f"{stale_bit} Quelle: ECMWF, CC BY 4.0, bearbeitet."
     )
@@ -644,8 +712,9 @@ def rewrite_relative(prev, init, chosen):
             m["caption"] = f"{title_core} · gültig {valid_local:%H:%M} MEZ"
             m["text"] = text
             changed = True
-    if changed:
-        prev["maps"] = maps
+    prev["maps"] = maps
+    apply_age_stale(prev)
+    if changed or prev.get("stale"):
         prev["generated_at"] = iso_local(now_local())
         OUT_JSON.write_text(json.dumps(prev, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         log("updated relative labels in globe_snap.json")
