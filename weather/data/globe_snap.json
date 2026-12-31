@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:00+01:00",
+  "generated_at": "2026-12-31T13:08+01:00",
   "stale": false,
   "source": "ECMWF IFS HRES open data",
   "resolution_deg": 0.25,
@@ -63,7 +63,7 @@
         "where": "über Nordkasachstan",
         "edge_stronger": true
       },
-      "text": "Heute um 13:00 MEZ liegt über Lech in 850 hPa +0,7 °C (d), bei Bodendruck 1004 hPa (d). Das kräftigste Tief im markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E) (979,8 hPa, d) liegt in der Karasee östlich von Nowaja Semlja; das kräftigste Hoch (1046,9 hPa, d) liegt über Nordkasachstan (am Rand des Ausschnitts; ausserhalb noch stärker)."
+      "text": "Heute um 13:00 MEZ liegt über Lech in 850 hPa +0,7 °C (d), bei Bodendruck 1004 hPa (d). Das kräftigste Tief im markierten Ausschnitt (979,8 hPa, d) liegt in der Karasee östlich von Nowaja Semlja; das kräftigste Hoch im markierten Ausschnitt (1046,9 hPa, d) liegt über Nordkasachstan (am Rand des Ausschnitts; ausserhalb noch stärker)."
     },
     "48": {
       "file": "globe_48.png",
@@ -97,7 +97,7 @@
         "where": "über Westsibirien",
         "edge_stronger": true
       },
-      "text": "Am Sa 02.01. um 13:00 MEZ liegt über Lech in 850 hPa -2,3 °C (d), bei Bodendruck 998 hPa (d). Das kräftigste Tief im markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E) (981,9 hPa, d) liegt über der Ostsee; das kräftigste Hoch (1040,9 hPa, d) liegt über Westsibirien (am Rand des Ausschnitts; ausserhalb noch stärker)."
+      "text": "Am Sa 02.01. um 13:00 MEZ liegt über Lech in 850 hPa -2,3 °C (d), bei Bodendruck 998 hPa (d). Das kräftigste Tief im markierten Ausschnitt (981,9 hPa, d) liegt über der Ostsee; das kräftigste Hoch im markierten Ausschnitt (1040,9 hPa, d) liegt über Westsibirien (am Rand des Ausschnitts; ausserhalb noch stärker)."
     },
     "96": {
       "file": "globe_96.png",
@@ -131,10 +131,10 @@
         "where": "über Nordkasachstan",
         "edge_stronger": false
       },
-      "text": "Am Mo 04.01. um 13:00 MEZ liegt über Lech in 850 hPa -8,1 °C (d), bei Bodendruck 1019 hPa (d). Das kräftigste Tief im markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E) (981,1 hPa, d) liegt über dem Nordatlantik westlich von Irland und Schottland; das kräftigste Hoch (1044,6 hPa, d) liegt über Nordkasachstan."
+      "text": "Am Mo 04.01. um 13:00 MEZ liegt über Lech in 850 hPa -8,1 °C (d), bei Bodendruck 1019 hPa (d). Das kräftigste Tief im markierten Ausschnitt (981,1 hPa, d) liegt über dem Nordatlantik westlich von Irland und Schottland; das kräftigste Hoch im markierten Ausschnitt (1044,6 hPa, d) liegt über Nordkasachstan."
     }
   },
   "provenance": "Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 31.12.2026 00 UTC (= 01:00 MEZ, Open Data). Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (31.12. 13:00 MEZ), +60 h (02.01. 13:00 MEZ), +108 h (04.01. 13:00 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Tief und Hoch gelten für den markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E). Kurztexte aus den Gitterwerten (d), ohne freie Einordnung. Quelle: ECMWF, CC BY 4.0, bearbeitet.",
   "note": "Regelbasierte Kurztexte aus Gitterwerten (d). Keine freie Einordnung. Ausschnitt = markierter Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E).",
-  "run_age_h": 12.0
+  "run_age_h": 12.1
 }

@@ -429,9 +429,9 @@ def build_text(horizon, valid_local, today, t850, msl, low, high, low_edge=False
     return (
         f"{when} liegt über Lech in 850 hPa {fmt_signed(t850)} °C (d), "
         f"bei Bodendruck {fmt_num(msl)} hPa (d). "
-        f"Das kräftigste Tief im markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E) "
+        f"Das kräftigste Tief im markierten Ausschnitt "
         f"({fmt_num(low_p, 1)} hPa, d) liegt {region_name(low_lat, low_lon)}{edge_note(low_edge)}; "
-        f"das kräftigste Hoch ({fmt_num(high_p, 1)} hPa, d) liegt {region_name(high_lat, high_lon)}{edge_note(high_edge)}."
+        f"das kräftigste Hoch im markierten Ausschnitt ({fmt_num(high_p, 1)} hPa, d) liegt {region_name(high_lat, high_lon)}{edge_note(high_edge)}."
     )
 
 
