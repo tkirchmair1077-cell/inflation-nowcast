@@ -54,7 +54,7 @@ FRAME = {
     "min_cos": 0.35,
     "centre_lat": 50.0,
     "centre_lon": 10.0,
-    "label": "Kartenausschnitt: orthografische Scheibe um 50°N/10°E, 28–80°N und 45°W–70°E",
+    "label": "markierter Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E)",
 }
 
 # Coarse German place names for lows and highs inside the Europe disk.
@@ -76,7 +76,9 @@ REGIONS = (
     (42, 48, 6, 16, "über den Alpen"),
     (46, 52, 2, 16, "über Mitteleuropa"),
     (48, 55, 14, 28, "über Osteuropa"),
-    (50, 62, 28, 70, "über dem Westen Russlands"),
+    (55, 62, 62, 70, "über Westsibirien"),
+    (48, 55, 60, 70, "über Nordkasachstan"),
+    (50, 62, 28, 62, "über dem Westen Russlands"),
     (40, 50, 20, 40, "über dem Schwarzen Meer und der Ukraine"),
     (30, 38, -10, 35, "über Nordafrika"),
     (55, 66, -30, -10, "über dem Nordatlantik südlich von Island"),
@@ -306,6 +308,41 @@ def region_name(lat, lon):
     return f"{ns} und {ew} von Mitteleuropa ({lat:.0f}°N/{abs(lon):.0f}°{'E' if lon >= 0 else 'W'})"
 
 
+def on_frame_boundary(lat, lon, step=0.26):
+    return (
+        abs(lat - FRAME["lat_min"]) <= step or abs(lat - FRAME["lat_max"]) <= step
+        or abs(lon - FRAME["lon_min"]) <= step or abs(lon - FRAME["lon_max"]) <= step
+    )
+
+
+def stronger_outside_frame(msl, lats, lons, lat, lon, kind):
+    """True when the extreme sits on the box edge and the field keeps rising or falling outside."""
+    if not on_frame_boundary(lat, lon):
+        return False
+    i = int(np.argmin(np.abs(lats - lat)))
+    j = int(np.argmin(np.abs(lons - lon)))
+    inside = float(msl[i, j])
+    nj, ni = msl.shape
+    candidates = []
+    for di, dj in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        ii = i + di
+        jj = (j + dj) % ni
+        if ii < 0 or ii >= nj:
+            continue
+        olat, olon = float(lats[ii]), float(lons[jj])
+        outside = not (
+            FRAME["lat_min"] <= olat <= FRAME["lat_max"]
+            and FRAME["lon_min"] <= olon <= FRAME["lon_max"]
+        )
+        if outside:
+            candidates.append(float(msl[ii, jj]))
+    if not candidates:
+        return False
+    if kind == "high":
+        return max(candidates) > inside + 0.05
+    return min(candidates) < inside - 0.05
+
+
 def frame_extreme(msl, lats, lons, vis, kind):
     """Strongest low or high: extreme MSLP on every grid point inside the map frame."""
     masked = np.where(vis, msl, np.nan)
@@ -374,7 +411,11 @@ def relative_label(valid_local, today):
     return stamp, "weekday"
 
 
-def build_text(horizon, valid_local, today, t850, msl, low, high):
+def edge_note(flag):
+    return " (am Rand des Ausschnitts; ausserhalb noch stärker)" if flag else ""
+
+
+def build_text(horizon, valid_local, today, t850, msl, low, high, low_edge=False, high_edge=False):
     d = valid_local.date()
     hm = valid_local.strftime("%H:%M")
     if d == today:
@@ -388,9 +429,9 @@ def build_text(horizon, valid_local, today, t850, msl, low, high):
     return (
         f"{when} liegt über Lech in 850 hPa {fmt_signed(t850)} °C (d), "
         f"bei Bodendruck {fmt_num(msl)} hPa (d). "
-        f"Das kräftigste Tief im Kartenausschnitt ({FRAME['label'].split(': ', 1)[1]}; "
-        f"{fmt_num(low_p, 1)} hPa, d) liegt {region_name(low_lat, low_lon)}; "
-        f"das kräftigste Hoch ({fmt_num(high_p, 1)} hPa, d) liegt {region_name(high_lat, high_lon)}."
+        f"Das kräftigste Tief im markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E) "
+        f"({fmt_num(low_p, 1)} hPa, d) liegt {region_name(low_lat, low_lon)}{edge_note(low_edge)}; "
+        f"das kräftigste Hoch ({fmt_num(high_p, 1)} hPa, d) liegt {region_name(high_lat, high_lon)}{edge_note(high_edge)}."
     )
 
 
@@ -430,6 +471,13 @@ def apply_age_stale(payload, now_utc=None):
         prov = payload.get("provenance") or ""
         if "veraltet" not in prov:
             payload["provenance"] = prov.rstrip() + " Die Karten sind veraltet; der letzte erfolgreiche Lauf bleibt stehen."
+    else:
+        payload["stale"] = False
+        payload.pop("stale_reason", None)
+        prov = payload.get("provenance") or ""
+        payload["provenance"] = prov.replace(
+            " Die Karten sind veraltet; der letzte erfolgreiche Lauf bleibt stehen.", ""
+        )
     return payload
 
 
@@ -441,6 +489,22 @@ def smooth_field(a):
         p[1:-1, 1:-1] + p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]
     ) / 5.0
     return acc
+
+
+def draw_frame(ax, ccrs):
+    """Thin dashed outline of the Europe/North Atlantic extrema frame."""
+    lat0, lat1 = FRAME["lat_min"], FRAME["lat_max"]
+    lon0, lon1 = FRAME["lon_min"], FRAME["lon_max"]
+    south_lon = np.linspace(lon0, lon1, 240)
+    north_lon = np.linspace(lon0, lon1, 240)
+    west_lat = np.linspace(lat0, lat1, 160)
+    east_lat = np.linspace(lat0, lat1, 160)
+    style = dict(transform=ccrs.PlateCarree(), color="#111827", linewidth=0.8,
+                 linestyle=(0, (3, 2)), zorder=6)
+    ax.plot(south_lon, np.full_like(south_lon, lat0), **style)
+    ax.plot(north_lon, np.full_like(north_lon, lat1), **style)
+    ax.plot(np.full_like(west_lat, lon0), west_lat, **style)
+    ax.plot(np.full_like(east_lat, lon1), east_lat, **style)
 
 
 def plot_map(path, fields, title, subtitle, lows, highs):
@@ -487,6 +551,7 @@ def plot_map(path, fields, title, subtitle, lows, highs):
         linestyles="dashed", transform=ccrs.PlateCarree(), zorder=4,
     )
     ax.clabel(cs_p, fmt="%d", fontsize=6.5, inline=True, inline_spacing=2)
+    draw_frame(ax, ccrs)
     ax.coastlines(resolution="50m", linewidth=0.45, color="#1c2834", zorder=5)
     ax.add_feature(cfeature.BORDERS.with_scale("50m"), linewidth=0.25, edgecolor="#334155", zorder=5)
     gl = ax.gridlines(draw_labels=False, linewidth=0.3, color="#94a3b8", alpha=0.7, linestyle="-")
@@ -516,7 +581,7 @@ def plot_map(path, fields, title, subtitle, lows, highs):
     fig.text(0.50, 0.052, "Temperatur 850 hPa (°C)", fontsize=8.5, ha="center", color="#1a1a1a")
     fig.text(
         0.045, 0.028,
-        "Schwarze Linien: Geopotential 500 hPa (gpdam) · weiß gestrichelt: Bodendruck (hPa) · H Hoch / T Tief",
+        "Schwarze Linien: Geopotential 500 hPa (gpdam) · weiß gestrichelt: Bodendruck (hPa) · H Hoch / T Tief · schwarz gestrichelt: Europa/Nordatlantik-Ausschnitt",
         fontsize=7.4, color="#334155", ha="left",
     )
     fig.text(
@@ -561,7 +626,7 @@ def mark_stale(reason, prev):
 
 
 def same_run(prev, init, chosen):
-    if not isinstance(prev, dict):
+    if not isinstance(prev, dict) or prev.get("stale"):
         return False
     if prev.get("run_init_utc") != init.strftime("%Y-%m-%dT%H:%M:%SZ"):
         return False
@@ -622,6 +687,8 @@ def refresh(force=False):
             plot_map(tmp_png, fields, title, subtitle, lows, highs)
             tmp_png.replace(out)
             low, high = lows[0], highs[0]
+            low_edge = stronger_outside_frame(fields["msl_hpa"], fields["lats"], fields["lons"], low[1], low[2], "low")
+            high_edge = stronger_outside_frame(fields["msl_hpa"], fields["lats"], fields["lons"], high[1], high[2], "high")
             maps[str(horizon)] = {
                 "file": FILES[horizon],
                 "horizon_h": horizon,
@@ -638,10 +705,10 @@ def refresh(force=False):
                 "z500_lech_gpdam": round(z500, 1),
                 "grid_lech": {"lat": glat, "lon": glon},
                 "low": {"hpa": round(low[0], 1), "lat": round(low[1], 2), "lon": round(low[2], 2),
-                        "where": region_name(low[1], low[2])},
+                        "where": region_name(low[1], low[2]), "edge_stronger": low_edge},
                 "high": {"hpa": round(high[0], 1), "lat": round(high[1], 2), "lon": round(high[2], 2),
-                         "where": region_name(high[1], high[2])},
-                "text": build_text(horizon, valid_local, today, t850, msl, low, high),
+                         "where": region_name(high[1], high[2]), "edge_stronger": high_edge},
+                "text": build_text(horizon, valid_local, today, t850, msl, low, high, low_edge, high_edge),
             }
             log(f"wrote {out.name} step +{step} h valid {valid_local:%Y-%m-%d %H:%M} MEZ")
 
@@ -683,7 +750,7 @@ def provenance_text(init, init_local, maps, stale):
         f"Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für {', '.join(bits)}. "
         f"Werte über Lech am nächsten Gitterpunkt ({fmt_num(grid['lat'], 2)}°N/{fmt_num(grid['lon'], 2)}°E). "
         f"Orthografische Projektion, Zentrum 50°N/10°E. "
-        f"Tief und Hoch gelten für den {FRAME['label']}. "
+        f"Tief und Hoch gelten für den markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E). "
         f"Kurztexte aus den Gitterwerten (d), ohne freie Einordnung."
         f"{stale_bit} Quelle: ECMWF, CC BY 4.0, bearbeitet."
     )
@@ -704,6 +771,8 @@ def rewrite_relative(prev, init, chosen):
             h, valid_local, today, m["t850_lech_c"], m["mslp_lech_hpa"],
             (m["low"]["hpa"], m["low"]["lat"], m["low"]["lon"]),
             (m["high"]["hpa"], m["high"]["lat"], m["high"]["lon"]),
+            bool(m["low"].get("edge_stronger")),
+            bool(m["high"].get("edge_stronger")),
         )
         if m.get("tab_label") != tab or m.get("text") != text:
             m["tab_label"] = tab
