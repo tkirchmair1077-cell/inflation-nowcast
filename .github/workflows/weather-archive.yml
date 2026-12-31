@@ -1,0 +1,92 @@
+# Daily Open-Meteo extended-range archive for a later Day-14 weight backtest.
+# Snapshots go to the orphan branch weather-archive only. This job never
+# commits to main, so GitHub Pages (legacy deploy from main /) stays unchanged.
+# 06:40 UTC is after the overnight 00 UTC model cycle is typically available.
+name: Archive extended weather forecasts
+
+on:
+  schedule:
+    - cron: "40 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weather-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --quiet requests numpy
+
+      - name: Fetch extended-range forecasts
+        id: fetch
+        run: |
+          set +e
+          python3 weather/scripts/archive_ext_forecasts.py --out-dir /tmp/ext_forecasts
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          shopt -s nullglob
+          files=(/tmp/ext_forecasts/*.json.gz)
+          if [ ${#files[@]} -gt 0 ]; then
+            echo "have_file=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "have_file=0" >> "$GITHUB_OUTPUT"
+          fi
+          # Partial model failures still write a file; keep going so the
+          # snapshot can be committed. A missing file is handled below.
+          exit 0
+
+      - name: Commit snapshot to weather-archive only
+        if: steps.fetch.outputs.have_file == '1'
+        env:
+          ARCHIVE_README: weather/scripts/ext_forecasts_README.md
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          mkdir -p /tmp/archive_payload/archive/ext_forecasts
+          cp /tmp/ext_forecasts/*.json.gz /tmp/archive_payload/archive/ext_forecasts/
+          cp "$ARCHIVE_README" /tmp/archive_payload/archive/ext_forecasts/README.md
+
+          if git ls-remote --exit-code --heads origin weather-archive >/dev/null 2>&1; then
+            git fetch origin weather-archive
+            git checkout -B weather-archive origin/weather-archive
+          else
+            git checkout --orphan weather-archive
+            git reset
+            git clean -fd
+          fi
+
+          mkdir -p archive/ext_forecasts
+          cp /tmp/archive_payload/archive/ext_forecasts/* archive/ext_forecasts/
+          git add archive/ext_forecasts
+          if git diff --staged --quiet; then
+            echo "No archive changes."
+            exit 0
+          fi
+          git commit -m "weather-archive: extended forecasts $(date -u +%F)"
+          git push origin weather-archive
+
+      - name: Report fetch status
+        if: always()
+        run: |
+          echo "fetch rc=${{ steps.fetch.outputs.rc }} have_file=${{ steps.fetch.outputs.have_file }}"
+          if [ "${{ steps.fetch.outputs.have_file }}" != "1" ]; then
+            echo "No snapshot file was written."
+            exit 1
+          fi
