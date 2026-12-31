@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Alpenwetter kompakt · Lech · Kufstein · Thalwil</title>
+<title>Wetter kompakt · Lech · Kufstein · Thalwil · Porto Cervo</title>
 <style>
 
 :root{--bg:#f3f6fa;--card:#ffffff;--paper:#ffffff;--ink:#14283c;--mut:#5b6b7c;--muted:#5b6b7c;--line:#e3e9f0;--soft:#f7f9fc;--acc:#0f4c81;--acc2:#e8f1fa;--sel:#0f4c81;--blue:#2563eb;--snow:#3b82c4;--rain:#2a9d8f;--sun:#f0b429;--warn:#b45309;--bad:#b42318;--good:#15803d;--r:16px}
@@ -456,6 +456,18 @@ details.hdrop .hnote{padding-bottom:8px}
 .p4 .ln.liftflag span{color:#c1121f}
 .p4 .h .windw{color:#c1121f;font-weight:750;font-size:10.5px}
 .p4 .wstack{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:3px}
+.freesearch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px;max-width:100%}
+.freesearch input{flex:1 1 160px;min-width:0;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px}
+.freesearch button{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.freehits,.freerecent{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.freehits button,.freerecent button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink);max-width:100%;white-space:normal;text-align:left}
+.dqnote{margin:8px 0 0;padding:8px 12px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:13px;color:var(--ink);line-height:1.4}
+@media(max-width:759px){
+ body{font-size:17px}
+ .wrap{max-width:760px}
+ .freesearch input,.freesearch button,.freehits button,.freerecent button{font-size:16px}
+ .dqnote{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -465,7 +477,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <div class="sticky"><div class="wrap">
 <div class="topbar">
 <div class="seg locseg" id="locPills" role="group" aria-label="Ort">
-<button type="button" data-loc="lech">Lech</button><button type="button" data-loc="kufstein">Kufstein</button><button type="button" data-loc="thalwil">Thalwil</button>
+<button type="button" data-loc="lech">Lech</button><button type="button" data-loc="kufstein">Kufstein</button><button type="button" data-loc="thalwil">Thalwil</button><button type="button" data-loc="porto_cervo">Porto Cervo</button>
 </div>
 <span class="lbl">Höhe</span>
 <div class="seg" id="elevPills" role="group" aria-label="Höhe"></div>
@@ -473,6 +485,12 @@ details.hdrop .hnote{padding-bottom:8px}
 <button type="button" id="refreshBtn" aria-label="Live-Daten aktualisieren" title="Live-Daten aktualisieren">⟳ Aktualisieren</button>
 <span class="stand" id="standTs" aria-live="polite">Aktualisiert: –</span>
 </div>
+</div>
+<div class="freesearch" id="freeSearch">
+<input id="freeQ" type="search" placeholder="Ort suchen (Open-Meteo)" aria-label="Freien Ort suchen" autocomplete="off">
+<button type="button" id="freeGo">Suchen</button>
+<div class="freehits" id="freeHits"></div>
+<div class="freerecent" id="freeRecent" aria-label="Zuletzt gesuchte Orte"></div>
 </div>
 <nav class="jump" id="jump" aria-label="Abschnitte">
 <a href="#heute">1 · Heute</a><a href="#boxen">2 · 5 Tage</a><a href="#charts">3 · Charts</a><a href="#radar">Vorschau</a><a href="#weltkugel">4 · Weltkugel</a><a href="#polarvortex">5 · Polarvortex</a><a href="#langfrist">6 · Langfrist</a>
@@ -484,6 +502,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <h1 id="kTitle">Alpenwetter kompakt</h1>
 <p id="kSub">Lade Vorhersage…</p>
 <p class="wxstale" id="wxStale" hidden></p>
+<p class="dqnote" id="dqNote" hidden></p>
 </header>
 <div id="err" class="err" hidden></div>
 <div class="wxwarn" id="wxWarn" aria-live="polite"><div class="quiet">Unwetterwarnungen werden geladen…</div></div>
@@ -516,7 +535,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <!-- ============ 2 ============ -->
 <section id="boxen">
 <div class="shead"><span class="num">2</span><h2>5 Tage im 4-Stunden-Raster</h2><span class="sub" id="boxenSub"></span></div>
-<details class="gsdrop modeldrop" id="modelDrop"><summary>Modellanalyse <span class="gsbadge">10-Modell-Blend inkl. GeoSphere 1 km · Gewichte</span></summary><div class="badge" id="blendBadge">✓ 10-Modell-Blend inkl. GeoSphere Austria 1 km (Modelllauf 28.12. 13:00 MEZ) · Gewichte nach Backtest gegen die GeoSphere-Stationen Warth/Galzig (28.12.2026): Tag 1–2 ICON-D2, ICON-CH1, ICON-CH2, GeoSphere 1 km je 3 · Tag 3–5 ICON-CH2 3, AIFS 2,5, GFS 0,5</div></details>
+<details class="gsdrop modeldrop" id="modelDrop"><summary>Modellanalyse <span class="gsbadge">Blend · Gewichte je Ort</span></summary><div class="badge" id="blendBadge">✓ Blend mit ortsbezogenen Backtest-Gewichten vom 31.12.2026 (OOS 21.11.–30.12.). Tage 8–14 und GeoSphere 1 km nicht backtestbar (U). Keine Bias-Korrektur. Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback. Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used).</div></details>
 <details class="gsdrop" id="gsDrop"><summary>GeoSphere Austria 1 km · Erklärung &amp; Höhenkorrektur <span class="gsbadge" id="gsBadge"></span></summary><div class="gsline" id="gsLine">GeoSphere Austria 1 km: lade…</div></details>
 <div class="toolbar">
 <div class="tabs" id="dayTabs"></div>
@@ -601,7 +620,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <span class="gtime" id="gtime"></span>
 </div>
 <div class="gticks" id="gticks"></div>
-<div class="note" style="margin-top:8px">Pins: Thalwil, Kufstein, Lech. Pin antippen wechselt den Ort oben. Windpartikel folgen dem 850-hPa-Wind (500-hPa-Wind auf der Geopotential-Ebene). Großräumiges Muster, keine Lokalprognose.</div>
+<div class="note" style="margin-top:8px">Pins: Thalwil, Kufstein, Lech, Porto Cervo. Pin antippen wechselt den Ort oben. Windpartikel folgen dem 850-hPa-Wind (500-hPa-Wind auf der Geopotential-Ebene). Großräumiges Muster, keine Lokalprognose.</div>
 </div>
 <div class="gsnap" id="globeSnap">
 <h3>850 hPa Großwetterlage · hochauflösende Karten (+12 h / +48 h / +96 h)</h3>
@@ -669,7 +688,7 @@ Amtliche Warnungen: <a href="https://www.meteoswiss.admin.ch" rel="noopener">Met
 </div>
 
 <div id="legacy" hidden aria-hidden="true">
-<select id="locsel"><option value="lech">Lech</option><option value="kufstein">Kufstein</option><option value="thalwil">Thalwil</option></select>
+<select id="locsel"><option value="lech">Lech</option><option value="kufstein">Kufstein</option><option value="thalwil">Thalwil</option><option value="porto_cervo">Porto Cervo</option></select>
 <span id="title"></span><span id="sub"></span>
 <span id="outTitle"></span><span id="outavatar"></span><span id="outcap"></span><div id="lead"></div><div id="gt"></div>
 <section id="gsSec"><h2 id="gsTitle"></h2><div id="gsPills"></div><div id="gsNote"></div><table id="gsTable"></table><div id="gsFoot"></div></section>
@@ -726,7 +745,24 @@ async function getJSON(url){
   return r.json();
 }
 async function loadLoc(id){
-  if(!cache[id]) cache[id] = await getJSON("data/" + id + ".json");
+  if(String(id).indexOf("free:") === 0){
+    if(!cache[id]) throw new Error("freier Ort noch nicht geladen");
+    return cache[id];
+  }
+  if(!cache[id]){
+    try{ cache[id] = await getJSON("data/" + id + ".json"); }
+    catch(e){
+      if(id === "porto_cervo" && window.WxFree){
+        const place = {id: "porto_cervo", name: "Porto Cervo · Liscia Ruja", short: "Porto Cervo", lat: 41.0705, lon: 9.5285, elev: 5};
+        const obj = await WxFree.buildPlace(place);
+        await WxFree.loadWeights();
+        const pack = (window.WX_WEIGHTS && window.WX_WEIGHTS.locations && window.WX_WEIGHTS.locations.porto_cervo) || {};
+        obj.id = "porto_cervo"; obj.free = false; obj.name = place.name; obj.short = "Porto Cervo";
+        obj._choiceWeights = {d12: pack.d12 || {}, d35: pack.d35 || {}, d7: pack.d7 || {}, d14: pack.d14 || {}};
+        cache[id] = obj;
+      } else throw e;
+    }
+  }
   return cache[id];
 }
 /* Europe/Zurich calendar date from the browser clock. The forecast file can still
@@ -1114,7 +1150,7 @@ function renderCaveats(){
   const runs = Object.entries((manifest && manifest.model_runs) || D.model_runs || {}).filter(x=>x[1] && x[1].initialisation).map(x=>x[0]+" "+x[1].initialisation.slice(5,16).replace("T"," ")).join(" · ");
   const fls = Object.entries(D.fl_sources||{}).map(x=>x[0]+": "+x[1]).join("; ");
   $("cav").innerHTML = '<ul>'+
-   '<li><b>Blend:</b> lead-weighted mean of '+D.models_used.join(", ")+'. High-resolution models (ICON-D2, ICON-CH1, AROME-HD) weigh more on days 1–2. Weights are a heuristic, not skill-fitted. No bias correction.</li>'+
+   '<li><b>Blend:</b> lead-weighted mean of '+D.models_used.join(", ")+'. backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U). Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback. Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used). No bias correction.</li>'+
    '<li><b>Model runs (local time):</b> '+esc(runs||"n/v")+'.</li>'+
    '<li><b>Spread / confidence:</b> '+esc(D.ensemble.note)+'. Confidence High / Med / Low combines ensemble spread and the deterministic model range; not calibrated.</li>'+
    '<li><b>Freezing level:</b> '+esc(fls)+'.</li>'+
@@ -1179,19 +1215,38 @@ function wmoSymT(code, snow, rain, wind, tempC, tmaxC){
   /* precipPhase liegt im Kompakt-Skript (eigener Scope) und wird dort als window.wxPrecipPhase bereitgestellt. */
   return (typeof window.wxPrecipPhase === "function") ? window.wxPrecipPhase(sym, snow, rain, tempC, tmaxC) : sym;
 }
+function extWeightTable(di){
+  const pack = (window.WX_WEIGHTS && window.WX_WEIGHTS.locations && window.WX_WEIGHTS.locations[locId]) || (D && D._extWeights) || null;
+  const block = di < 7 ? "d7" : "d14";
+  if(D && D.free && D._choiceWeights) return D._choiceWeights[block] || {};
+  if(pack && pack[block]) return pack[block];
+  if(window.WX_WEIGHTS && window.WX_WEIGHTS.default) return window.WX_WEIGHTS.default[block] || {};
+  return {};
+}
 function blendDay(ev, di){
   const ids = ["ecmwf_aifs025_single","ecmwf_ifs025","gfs_seamless","icon_global","gem_global"];
-  const keys = ["tmin","tmax","snow_cm","rain_mm","precip_mm","wind_kmh","gust_kmh","code","sun_h"];
+  const keys = ["tmin","tmax","snow_cm","rain_mm","precip_mm","wind_kmh","gust_kmh","sun_h"];
+  const W = extWeightTable(di);
   const out = {};
   for(const k of keys){
-    const vals = [];
+    let s = 0, w = 0;
     for(const id of ids){
       const m = ev.models[id];
       if(!m || m[k][di]===null || m[k][di]===undefined) continue;
-      vals.push(m[k][di]);
+      const ww = W[id] != null ? Number(W[id]) : 0;
+      if(!(ww > 0)) continue;
+      s += m[k][di] * ww; w += ww;
     }
-    out[k] = vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+    out[k] = w ? s / w : null;
   }
+  let best = null, bestW = -1;
+  for(const id of ids){
+    const m = ev.models[id];
+    if(!m || m.code[di]===null || m.code[di]===undefined) continue;
+    const ww = W[id] != null ? Number(W[id]) : 0;
+    if(ww > bestW){ bestW = ww; best = m.code[di]; }
+  }
+  out.code = best;
   return out;
 }
 function fmtOr(v, n, unit){
@@ -1214,7 +1269,7 @@ function renderExtended(){
   const n = Math.min(want, Array.isArray(X.days) ? X.days.length : 0);
   const ev = X.elev[elev] || X.elev[D.default_elev];
   $("extTitle").textContent = n + "-day outlook · " + D.name + " · " + elevObj().label;
-  $("extNote").textContent = "Daily values are the mean of the available models for this elevation. ECMWF AIFS is the AI model. ICON global covers about 7 days and GEM about 10 days. Freezing level: " + (ev.fl_source || "GFS") + ".";
+  $("extNote").textContent = "Daily central values use the per-location d7 weights on days 1–7 and d14 weights on days 8–14, renormalised over available models. Spread stays the AIFS ensemble p10–p90. ECMWF AIFS is the AI model. ICON global covers about 7 days and GEM about 10 days. Freezing level: " + (ev.fl_source || "GFS") + ".";
   let cards = "";
   for(let di=0; di<n; di++){
     if(!X.days[di]) break;
@@ -1283,7 +1338,9 @@ async function setLocation(id, push){
     alignForecastToZurichToday(D);
   }catch(e){ showErr("Could not load forecast for " + id + ": " + e.message); return; }
   locId = id;
-  $("locsel").value = id;
+  window.__wxLocId = id;
+  if($("locsel").querySelector('option[value="' + id + '"]')) $("locsel").value = id;
+  paintDqNote();
   if(!D.elevations.some(e=>e.id===elev)) elev = D.default_elev;
   hours = D.ski ? "ski" : "all";
   if(!D.days.some(d=>d.dd===day)) day = "all";
@@ -1296,6 +1353,42 @@ async function setLocation(id, push){
   gsLoad(false);
 }
 function showErr(msg){ const e = $("err"); e.hidden = false; e.textContent = msg; }
+function paintDqNote(){
+  const el = $("dqNote");
+  if(!el || !D) return;
+  if(D.free && D.quality){
+    const q = D.quality;
+    el.hidden = false;
+    el.textContent = "Datenqualität: Gewichte " + (q.inherited_from ? ("inherited from " + q.inherited_from) : "default") +
+      " · km-scale regional models: " + ((q.km_models && q.km_models.length) ? q.km_models.join(", ") : "none covering this point") +
+      " · no station cross-check · terrain " + q.terrain_class +
+      (q.distance_to_sea_km != null ? (" · coarse coast distance " + q.distance_to_sea_km + " km") : " · coast distance unknown");
+    return;
+  }
+  if(locId === "porto_cervo"){
+    el.hidden = false;
+    el.textContent = "Porto Cervo · Spiaggia Liscia Ruja · year-round weights · ICON-2I where it covers the point · no station cross-check (Olbia LIEO METAR information only, no auto-correction).";
+    return;
+  }
+  el.hidden = true;
+  el.textContent = "";
+}
+async function loadLieoInfo(){
+  try{
+    const r = await fetch("https://mesonet.agron.iastate.edu/json/current.py?station=LIEO&network=IT__ASOS", {cache: "no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const ob = j && j.last_ob;
+    if(ob){
+      const f = ob["airtemp[F]"];
+      const c = (f == null || f === "") ? null : Math.round(((Number(f) - 32) * 5 / 9) * 10) / 10;
+      window.__wxLieo = {temp: c, reportTime: ob.utc_valid || ob.local_valid || ""};
+    }
+  }catch(e){
+    window.__wxLieo = {temp: null, reportTime: "METAR derzeit nicht abrufbar"};
+  }
+  if(locId === "porto_cervo" && typeof window.renderLive === "function") window.renderLive();
+}
 
 
 /* ---------------- GeoSphere Austria live layer (browser-only, no API key) ---------------- */
@@ -1539,6 +1632,7 @@ async function gsRefreshAll(manual){
   try{
     const id = locId;
     try{
+      if(String(id).indexOf("free:") === 0) throw new Error("free");
       const fresh = await getJSON("data/" + id + ".json");
       cache[id] = fresh;
       try{ manifest = await getJSON("data/manifest.json"); }catch(e){}
@@ -2011,8 +2105,8 @@ const Globe = (()=>{
     pinPos = [];
     ctx.save();
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    const labelDy = {thalwil: -18, lech: 20, kufstein: -18};
-    const labelDx = {thalwil: -34, lech: 4, kufstein: 36};
+    const labelDy = {thalwil: -18, lech: 20, kufstein: -18, porto_cervo: 18};
+    const labelDx = {thalwil: -34, lech: 4, kufstein: 36, porto_cervo: 8};
     const mob = Wd < 480;
     // City labels at about 60% of the previous size. Mobile stays at least 9px.
     const fs = mob ? 9 : 7.2, lh = mob ? 6.9 : 5.4, pad = mob ? 3 : 2.5;
@@ -2255,6 +2349,7 @@ const Globe = (()=>{
     resize();
     try{
       G = await getJSON("data/europe_globe.json");
+      if(G && Array.isArray(G.pins) && !G.pins.some(p => p.id === "porto_cervo")) G.pins.push({id: "porto_cervo", name: "Porto Cervo", lat: 41.0705, lon: 9.5285});
     }catch(e){ showErr("Could not load globe data: " + e.message); return; }
     $("scrub").max = G.frames.length - 1;
     const ticks = [];
@@ -2275,6 +2370,7 @@ const Globe = (()=>{
     const fresh = await getJSON("data/europe_globe.json");
     if(!fresh || !Array.isArray(fresh.frames) || !fresh.frames.length) throw new Error("globe data empty");
     G = fresh;
+    if(G && Array.isArray(G.pins) && !G.pins.some(p => p.id === "porto_cervo")) G.pins.push({id: "porto_cervo", name: "Porto Cervo", lat: 41.0705, lon: 9.5285});
     $("scrub").max = G.frames.length - 1;
     setFrame(Math.min(fi, G.frames.length - 1));
   }
@@ -2286,8 +2382,9 @@ window.Globe = Globe;
   gsInit();
   $("locsel").addEventListener("change", e=>setLocation(e.target.value));
   try{ manifest = await getJSON("data/manifest.json"); }catch(e){ manifest = null; }
+  try{ window.WX_WEIGHTS = await getJSON("data/blend_weights.json"); }catch(e){ window.WX_WEIGHTS = null; }
   const h = (location.hash || "").replace("#","");
-  const startLoc = ["lech","kufstein","thalwil"].includes(h) ? h : "lech";
+  const startLoc = ["lech","kufstein","thalwil","porto_cervo"].includes(h) ? h : "lech";
   await setLocation(startLoc, false);
   Globe.init();
 })();
@@ -2793,8 +2890,8 @@ if ("serviceWorker" in navigator) {
 const K = { range: "5", daySel: "all", openKey: null, om: {}, omErr: {}, seq: 0 };
 const WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 const MON = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-const LOCNAME = {lech: "Lech / Oberlech", kufstein: "Kufstein / SkiWelt", thalwil: "Thalwil"};
-const ELEV_DE = {"1450": "1.450 m Tal", "2000": "2.000 m Berg", "2500": "2.500 m Gipfel", "500": "500 m Stadt", "1650": "1.650 m SkiWelt", "435": "435 m See/Ort", "870": "870 m Uetliberg"};
+const LOCNAME = {lech: "Lech / Oberlech", kufstein: "Kufstein / SkiWelt", thalwil: "Thalwil", porto_cervo: "Porto Cervo · Liscia Ruja"};
+const ELEV_DE = {"1450": "1.450 m Tal", "2000": "2.000 m Berg", "2500": "2.500 m Gipfel", "500": "500 m Stadt", "1650": "1.650 m SkiWelt", "435": "435 m See/Ort", "870": "870 m Uetliberg", "5": "5 m Liscia Ruja"};
 const COND = {sun:"Sonnig", partly_cloudy:"Teils sonnig", cloudy:"Bewölkt", light_snow:"Leichter Schneefall", heavy_snow:"Schneefall", fog:"Nebel / Hochnebel", wind_snow:"Schnee & Wind", rain_mix:"Schneeregen", rain:"Regen", clear_night:"Klar", partly_night:"Teils bewölkt", storm:"Gewitter", windy:"Windig"};
 const LOCAL = ["ICON-D2","ICON-CH1","ICON-CH2","AROME-HD"];
 const ORDER = ["ICON-D2","ICON-CH1","AROME-HD","ICON-CH2","ICON-EU","ECMWF IFS","AIFS","ARPEGE-EU","GFS"];
@@ -3332,26 +3429,44 @@ function renderHourlyToday(){
 
 /* ---------- Live-Leiste ---------- */
 async function omCurrent(force){
-  if(locId !== "thalwil") return;
+  if(locId !== "thalwil" && locId !== "porto_cervo" && String(locId).indexOf("free:") !== 0) return;
   const id = locId;
   if(K.om[id] && !force && Date.now() - K.om[id].at < 10*60e3) return;
   const e = D.elevations.find(x => x.id === elev) || D.elevations[0];
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + D.lat + "&longitude=" + D.lon + "&current=temperature_2m,apparent_temperature,precipitation,rain,snowfall,wind_speed_10m,wind_gusts_10m,weather_code,snow_depth,cloud_cover&timezone=Europe%2FZurich" + (e && e.elev ? "&elevation=" + e.elev : "");
   try{
-    const j = await gsFetch(url, 15000);
-    if(!j || !j.current) throw new Error("keine current-Daten");
+    let j = null, last = null;
+    for(let attempt = 0; attempt < 3; attempt++){
+      try{
+        j = await gsFetch(url, 15000);
+        if(j && j.current) break;
+        last = new Error("keine current-Daten");
+      }catch(err){
+        last = err;
+        await new Promise(res => setTimeout(res, 1200 + attempt * 1500));
+      }
+    }
+    if(!j || !j.current) throw last || new Error("keine current-Daten");
     K.om[id] = { at: Date.now(), cur: j.current, units: j.current_units || {}, elev: j.elevation, reqElev: e ? e.elev : null };
     K.omErr[id] = null;
   }catch(err){ K.omErr[id] = String(err && err.message || err); }
   if(id === locId) renderLive();
 }
 function renderLive(){
+  window.renderLive = renderLive;
   const chips = $("liveChips"), title = $("liveBarTitle"), src = $("liveSrc");
   if(!chips) return;
-  if(locId === "thalwil"){
-    title.textContent = "Live · Open-Meteo aktuell (Modellanalyse)";
-    const o = K.om.thalwil;
-    if(!o){ chips.innerHTML = '<span class="lchip">'+(K.omErr.thalwil ? 'Open-Meteo aktuell nicht verfügbar ('+escK(K.omErr.thalwil)+')' : 'Lade Open-Meteo aktuell…')+'</span>'; src.textContent = ""; renderStations(); return; }
+  if(locId === "thalwil" || locId === "porto_cervo" || String(locId).indexOf("free:") === 0){
+    title.textContent = locId === "porto_cervo" ? "Live · Open-Meteo aktuell, keine Stationskorrektur" : (locId === "thalwil" ? "Live · Open-Meteo aktuell (Modellanalyse)" : "Live · Open-Meteo aktuell · no station cross-check");
+    const o = K.om[locId];
+    if(!o){
+      let miss = '<span class="lchip">'+(K.omErr[locId] ? 'Open-Meteo aktuell nicht verfügbar ('+escK(K.omErr[locId])+')' : 'Lade Open-Meteo aktuell…')+'</span>';
+      if(locId === "porto_cervo" && window.__wxLieo){
+        const m = window.__wxLieo;
+        miss += '<span class="lchip">Olbia LIEO METAR <b>'+(m.temp != null ? t1(m.temp) : "–")+'</b><span class="sm">nur Information, keine Korrektur · ' + escK(m.reportTime || "") + '</span></span>';
+      }
+      chips.innerHTML = miss; src.textContent = ""; renderStations(); return;
+    }
     const c = o.cur;
     const sym = wmoSymT(c.weather_code, c.snowfall, c.rain, c.wind_gusts_10m, c.temperature_2m, c.temperature_2m);
     let h = '<span class="lchip"><b>'+escK(COND[sym] || sym)+'</b><span class="sm">'+escK(String(c.time||"").slice(11,16))+' CET/CEST · Modellhöhe '+f0(o.elev)+' m</span></span>';
@@ -3360,7 +3475,11 @@ function renderLive(){
     h += '<span class="lchip">Wind / Böen <b>'+f0(c.wind_speed_10m)+' / '+f0(c.wind_gusts_10m)+' km/h</b><span class="sm">Bewölkung '+f0(c.cloud_cover)+' %</span></span>';
     h += '<span class="lchip">Schneehöhe <b>'+(ok(c.snow_depth) ? f0(c.snow_depth*100) : "–")+' cm</b><span class="sm">Modell, getrennt vom Neuschnee</span></span>';
     chips.innerHTML = h;
-    src.textContent = "Open-Meteo (CC BY 4.0), current-Werte aus dem Modell, keine Stationsmessung (U). Für Thalwil werden keine GeoSphere-TAWES/INCA-Daten gezeigt." + (K.omErr.thalwil ? " Letzte Aktualisierung fehlgeschlagen, vorheriger Stand." : "");
+    src.textContent = "Open-Meteo (CC BY 4.0), current-Werte aus dem Modell, keine Stationsmessung (U)." + (locId === "porto_cervo" ? " Keine Stationskorrektur für Porto Cervo. Olbia LIEO METAR nur zur Information, ohne Auto-Korrektur." : (String(locId).indexOf("free:") === 0 ? " Freier Ort: no station cross-check." : " Für Thalwil werden keine GeoSphere-TAWES/INCA-Daten gezeigt.")) + (K.omErr[locId] ? " Letzte Aktualisierung fehlgeschlagen, vorheriger Stand." : "");
+    if(locId === "porto_cervo" && window.__wxLieo){
+      const m = window.__wxLieo;
+      chips.innerHTML += '<span class="lchip">Olbia LIEO METAR <b>'+(m.temp != null ? t1(m.temp) : "–")+'</b><span class="sm">nur Information, keine Korrektur · ' + escK(m.reportTime || "") + '</span></span>';
+    }
     renderStations();
     return;
   }
@@ -3391,6 +3510,13 @@ function renderLive(){
 function renderStations(){
   const body = $("stnBody"), badge = $("stnBadge");
   if(!body || !badge) return;
+  if(locId === "porto_cervo" || String(locId).indexOf("free:") === 0){
+    badge.textContent = "0";
+    body.innerHTML = locId === "porto_cervo"
+      ? '<p class="stnnote">Für Porto Cervo gibt es keine offene Station mit brauchbarem Feed. Es gibt keinen Stationsabgleich und keine Auto-Korrektur. Olbia LIEO METAR kann in der Live-Leiste als Information erscheinen und wird nicht zur Korrektur verwendet.</p>'
+      : '<p class="stnnote">Freier Ort: no station cross-check. Die Jetzt-Anzeige bleibt der Open-Meteo-Modellwert.</p>';
+    return;
+  }
   if(locId === "thalwil"){
     const S = NOW.st.thalwil;
     const rows = S ? Object.values(S.rows || {}).filter(r => ok(r.t)).sort((a, b) => a.km - b.km) : [];
@@ -3778,9 +3904,31 @@ function h4Sum(arr, ix, date, s0, s1){
   for(let s = s0 + 1; s <= s1; s++){ n++; const i = ix[h4Stamp(date, s)]; if(i !== undefined && ok(arr[i])) v.push(arr[i]); }
   return v.length && v.length >= Math.ceil(n / 2) ? v.reduce((x, y) => x + y, 0) : null;
 }
+function extDayIndex(date){
+  if(D && D.extended && Array.isArray(D.extended.days)){
+    const i = D.extended.days.findIndex(d => d && d.date === date);
+    if(i >= 0) return i;
+  }
+  if(D && D.days && D.days[0] && D.days[0].date){
+    const a = Date.parse(D.days[0].date + "T00:00:00Z"), b = Date.parse(date + "T00:00:00Z");
+    if(isFinite(a) && isFinite(b)) return Math.max(0, Math.round((b - a) / 864e5));
+  }
+  return 0;
+}
+function wmeanPairs(pairs){
+  let s = 0, w = 0;
+  pairs.forEach(p => { if(ok(p[0]) && p[1] > 0){ s += p[0] * p[1]; w += p[1]; } });
+  return w ? s / w : null;
+}
 function h4Vals(hh, ix, date, s0, s1, base, mode){
   const out = [];
-  H4_MODELS.forEach(m => { const v = mode === "sum" ? h4Sum(h4Series(hh, base, m[0]), ix, date, s0, s1) : h4Mean(h4Series(hh, base, m[0]), ix, date, s0, s1); if(ok(v)) out.push(v); });
+  const di = extDayIndex(date);
+  const W = extWeightTable(di);
+  H4_MODELS.forEach(m => {
+    const v = mode === "sum" ? h4Sum(h4Series(hh, base, m[0]), ix, date, s0, s1) : h4Mean(h4Series(hh, base, m[0]), ix, date, s0, s1);
+    const ww = W[m[0]] != null ? Number(W[m[0]]) : 0;
+    if(ok(v) && ww > 0) out.push([v, ww]);
+  });
   return out;
 }
 function h4Slot(hh, ix, date, h0, len){
@@ -3789,10 +3937,11 @@ function h4Slot(hh, ix, date, h0, len){
   const pr = h4Vals(hh, ix, date, h0, s1, "precipitation", "sum");
   const sf = h4Vals(hh, ix, date, h0, s1, "snowfall", "sum");
   const fl = h4Mean(h4Series(hh, "freezing_level_height", "gfs_seamless"), ix, date, h0, s1);
-  const snow = sf.length ? mean(sf) : null;
-  const prec = pr.length ? mean(pr) : null;
+  const snow = wmeanPairs(sf);
+  const prec = wmeanPairs(pr);
   const rain = ok(prec) ? Math.max(0, prec - (ok(snow) ? snow : 0)) : null;
-  return { t: tm.length ? mean(tm) : null, tmin: tm.length ? Math.min(...tm) : null, tmax: tm.length ? Math.max(...tm) : null, nT: tm.length,
+  const tvals = tm.map(p => p[0]);
+  return { t: wmeanPairs(tm), tmin: tvals.length ? Math.min(...tvals) : null, tmax: tvals.length ? Math.max(...tvals) : null, nT: tm.length,
     snow, rain, fl };
 }
 function chartData4h(nDays){
@@ -3856,17 +4005,17 @@ function sym12FromHourly(date, h0){
   const hh = E.hourly, ix = h4Index(hh), s1 = h0 + 12;
   const sf = h4Vals(hh, ix, date, h0, s1, "snowfall", "sum");
   const pr = h4Vals(hh, ix, date, h0, s1, "precipitation", "sum");
-  const snow = sf.length ? mean(sf) : 0;
-  const rain = pr.length ? Math.max(0, mean(pr) - snow) : 0;
+  const snow = sf.length ? (wmeanPairs(sf) || 0) : 0;
+  const rain = pr.length ? Math.max(0, (wmeanPairs(pr) || 0) - snow) : 0;
   let fogN = 0, fogD = 0;
   H4_MODELS.forEach(m => { const wc = h4Series(hh, "weather_code", m[0]); if(!wc) return; for(let s = h0; s <= s1; s++){ const i = ix[h4Stamp(date, s)]; if(i !== undefined && ok(wc[i])){ fogD++; if(wc[i] === 45 || wc[i] === 48) fogN++; } } });
-  const cloud = mean(h4Vals(hh, ix, date, h0, s1, "cloud_cover", "mean"));
-  const low = mean(h4Vals(hh, ix, date, h0, s1, "cloud_cover_low", "mean"));
+  const cloud = wmeanPairs(h4Vals(hh, ix, date, h0, s1, "cloud_cover", "mean"));
+  const low = wmeanPairs(h4Vals(hh, ix, date, h0, s1, "cloud_cover_low", "mean"));
   let dayN = 0, dayD = 0;
   for(let s = h0; s < s1; s++){ const i = ix[h4Stamp(date, s)]; const v = hh.is_day_gfs_seamless || hh.is_day_ecmwf_ifs025; if(i !== undefined && v && ok(v[i])){ dayD++; if(v[i]) dayN++; } }
   if(!sf.length && !pr.length && !fogD) return null;
   const tv = h4Vals(hh, ix, date, h0, s1, "temperature_2m", "mean");
-  const t = tv.length ? mean(tv) : null;
+  const t = tv.length ? wmeanPairs(tv) : null;
   /* wärmstes Modell-Stundenmittel im Block als Obergrenze */
   let tmax = null;
   for(let q = h0; q <= s1; q++){ const vals = []; H4_MODELS.forEach(m => { const a = h4Series(hh, "temperature_2m", m[0]); const i = ix[h4Stamp(date, q)]; if(a && i !== undefined && ok(a[i])) vals.push(a[i]); }); if(vals.length){ const mm = mean(vals); if(tmax === null || mm > tmax) tmax = mm; } }
@@ -3991,9 +4140,9 @@ function sym6h(o){
 }
 function h6SlotLive(hh, ix, date, h0){
   const s = h4Slot(hh, ix, date, h0, 6);
-  const cloud = mean(h4Vals(hh, ix, date, h0, h0 + 6, "cloud_cover", "mean"));
-  const low = mean(h4Vals(hh, ix, date, h0, h0 + 6, "cloud_cover_low", "mean"));
-  const gusts = h4Vals(hh, ix, date, h0, h0 + 6, "wind_gusts_10m", "mean");
+  const cloud = wmeanPairs(h4Vals(hh, ix, date, h0, h0 + 6, "cloud_cover", "mean"));
+  const low = wmeanPairs(h4Vals(hh, ix, date, h0, h0 + 6, "cloud_cover_low", "mean"));
+  const gusts = h4Vals(hh, ix, date, h0, h0 + 6, "wind_gusts_10m", "mean").map(p => p[0]);
   let fogN = 0, fogD = 0;
   H4_MODELS.forEach(m => { const wc = h4Series(hh, "weather_code", m[0]); if(!wc) return; for(let q = h0; q <= h0 + 6; q++){ const i = ix[h4Stamp(date, q)]; if(i !== undefined && ok(wc[i])){ fogD++; if(wc[i] === 45 || wc[i] === 48) fogN++; } } });
   s.cloud = cloud; s.low = low; s.gust = gusts.length ? Math.max(...gusts) : null; s.fog = fogD ? fogN / fogD : null;
@@ -4215,9 +4364,9 @@ function renderCharts(){
 function renderKCaveats(){
   const runs = Object.entries((manifest && manifest.model_runs) || D.model_runs || {}).filter(x => x[1] && x[1].initialisation).map(x => x[0] + " " + x[1].initialisation.slice(5,16).replace("T"," ")).join(" · ");
   $("kCaveat").innerHTML = '<ul>' +
-    '<li><b>Abschnitte 1–3 (5 Tage):</b> Blend aus ' + escK(D.models_used.join(", ")) + ' aus der Prognosedatei vom ' + escK(String(D.generated_at).slice(0,16).replace("T"," ")) + ' CET/CEST (V), im Browser bei jedem Refresh neu geladen. Gewichte nach Backtest vom 28.12.2026 gegen die GeoSphere-Stationen Warth/Galzig (d): Tag 1–2 ICON-D2, ICON-CH1, ICON-CH2 und GeoSphere 1 km je 3; AROME-HD, ICON-EU, AIFS und ECMWF IFS je 2; ARPEGE-EU 1,5; GFS 1. Tag 3–5 ICON-CH2 3; AIFS 2,5; ICON-EU 2; ECMWF IFS und ARPEGE-EU je 1,5; ICON-D2, ICON-CH1, AROME-HD und GeoSphere 1 km je 1; GFS 0,5. GeoSphere 1 km war nicht Teil des Backtests; sein Gewicht folgt den anderen km-skaligen Alpenmodellen (U). Fehlt GeoSphere in der Prognosedatei, rechnet die Seite es nach dem Laden der Live-GeoSphere-Daten mit denselben Gewichten ein (d). Keine Bias-Korrektur (U). Modellläufe (Ortszeit, V): ' + escK(runs || "n/v") + '.</li>' +
+    '<li><b>Abschnitte 1–3 (5 Tage):</b> Blend aus ' + escK(D.models_used.join(", ")) + ' aus der Prognosedatei vom ' + escK(String(D.generated_at).slice(0,16).replace("T"," ")) + ' CET/CEST (V), im Browser bei jedem Refresh neu geladen. backtest-adjusted 31 Dec 2026 per location (OOS Nov 21–Dec 30); days 8–14 and GeoSphere 1 km not backtestable (U). Lech days 1-2: ICON-D2 only (train-picked best single model, OOS RMSE 1.62 vs blend 1.91 C (d)); blend used only as fallback. Kufstein days 1-5: equal weights (train CV shrank to equal; a Lech transfer looked better only on test data and was not used). Gewichte je Ort, renormalisiert über die in jedem Block verfügbaren Modelle. Fehlt GeoSphere in der Prognosedatei, rechnet die Seite es nach dem Laden der Live-GeoSphere-Daten mit denselben ortsbezogenen Gewichten ein (d). Keine Bias-Korrektur. Freie Orte: Übernahme-Schwellen 150 km / 100 km und die Höhengrenzen sind (U); Distanz zum Meer über eine grobe Küstenpunktliste, sonst unbekannt und nicht med_coast. Modellläufe (Ortszeit, V): ' + escK(runs || "n/v") + '.</li>' +
     '<li><b>4-h-Raster (d):</b> aus den 2-h-Blöcken zusammengefasst: Temperatur/gefühlte Temperatur/Frostgrenze = Mittel, Neuschnee/Regen/Sonne = Summe, Böen = Maximum. „Nacht 20–08“ umfasst 20–24 Uhr und 00–08 Uhr des Folgetags; am letzten Tag nur 20–24 Uhr.</li>' +
-    '<li><b>7/14 Tage:</b> 6-h-Perioden (00–06, 06–12, 12–18, 18–24 Uhr) aus Stundenwerten von Open-Meteo (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live im Browser geladen, Mittel der verfügbaren Modelle (d). Temperatur und Frostgrenze = Mittel der Stundenwerte in der 6-h-Periode, Neuschnee/Regen = Summe. ICON global reicht ca. 7 Tage, GEM ca. 10 Tage; danach Mittel aus den verbleibenden Modellen. Nativer Zeitschritt: ECMWF AIFS 6 h, ECMWF IFS 3 h (später 6 h), GFS 1 h (später 3 h) – Open-Meteo gibt alle als Stundenwerte aus, daher sind Niederschlagssummen bei 3-h-Modellen innerhalb der 6-h-Periode geglättet. Sind die Stundenwerte nicht abrufbar, zeigt die Seite die 6-h-Perioden aus der Prognosedatei (extended.h6), sonst deren Tageswerte.</li>' +
+    '<li><b>7/14 Tage:</b> 6-h-Perioden (00–06, 06–12, 12–18, 18–24 Uhr) aus Stundenwerten von Open-Meteo (ECMWF AIFS, ECMWF IFS, GFS, ICON global, GEM), live im Browser geladen. Zentralwert = d7-Gewichte an Tagen 1–7 und d14-Gewichte an Tagen 8–14, renormalisiert über verfügbare Modelle (d). Die Spanne bleibt das AIFS-Ensemble p10–p90. Temperatur und Frostgrenze = Mittel der Stundenwerte in der 6-h-Periode, Neuschnee/Regen = Summe. ICON global reicht ca. 7 Tage, GEM ca. 10 Tage; danach gewichtetes Mittel aus den verbleibenden Modellen. Nativer Zeitschritt: ECMWF AIFS 6 h, ECMWF IFS 3 h (später 6 h), GFS 1 h (später 3 h) – Open-Meteo gibt alle als Stundenwerte aus, daher sind Niederschlagssummen bei 3-h-Modellen innerhalb der 6-h-Periode geglättet. Sind die Stundenwerte nicht abrufbar, zeigt die Seite die 6-h-Perioden aus der Prognosedatei (extended.h6), sonst deren Tageswerte. Tage 8–14 nicht backtestbar (U).</li>' +
     '<li><b>Prognosesicherheit in den 4-h-Boxen (d):</b> aus der Streuung der im Fenster geladenen Modelle. Temperaturspanne ΔT = höchste − tiefste Modelltemperatur (Mittel im Fenster); Niederschlagsspanne ΔP = max − min der Modellsummen aus Neuschnee (cm) + Regen (mm); Übereinstimmung = Anteil der Modelle auf der Mehrheitsseite von „Niederschlag ≥ 1 mm“ bzw. „< 1 mm“. Teilwerte: sT = 1 bei ΔT ≤ 1 °C, linear auf 0 bei 6 °C; sP = 1 bei ΔP ≤ 1 mm, linear auf 0 bei 8 mm; sW = 0 bei 50 % Übereinstimmung, 1 bei 100 %. Sicherheit = 50 % sT + 30 % sP + 20 % sW (nur sT, wenn weniger als 3 Modelle Niederschlag liefern). Hoch ≥ 75 %, Mittel 50–74 %, Gering < 50 %. Modellübereinstimmung, keine kalibrierte Eintreffwahrscheinlichkeit (U); unter 3 Modellen: n/v.</li>' +
     '<li><b>Wettersymbole über „Temperatur &amp; Frostgrenze“:</b> 5 Tage: je 2 h, gleiche Symbole wie die 5-Tage-Boxen (Block-Symbol des Blends, Schneeregen-Regel der Seite, Stationsabgleich im laufenden Fenster der Talhöhe); Mond statt Sonne, wenn der 2-h-Block kein Tageslicht hat. 7/14 Tage: je 6 h aus den Open-Meteo-Stundenwerten (Mittel der Modelle) bzw. aus der Prognosedatei; Tagessymbole für 06–12 und 12–18 Uhr, Nachtsymbole (Mond) für 00–06 und 18–24 Uhr. Nachtperioden sind dezent schattiert. Unter 0 °C kein Regen oder Schneeregen.</li>' +
     '<li><b>GeoSphere Austria 1 km (live):</b> nwp-v2-1h-1km, INCA-Analyse und TAWES-10-Minuten-Stationen, direkt im Browser geladen. GeoSphere wird immer für den Talpunkt abgefragt (die API liefert keine Höhe und keinen Höhenparameter). Auf der Talhöhe zeigt GeoSphere die Roh-Temperatur der 1-km-Gitterzelle; auf höheren Höhenstufen wird nur die Temperatur mit dem Standardgradienten −0,65 °C / 100 m von der Tal-Gitterzelle auf die gewählte Höhe umgerechnet (d) – echte Inversionen können davon abweichen. Schneefallgrenze, Wind und Niederschlag von GeoSphere werden nicht höhenkorrigiert. Schnee cm ≈ mm Wasseräquivalent des Schneefalls (1 kg/m² ≈ 1 cm, d).</li>' +
@@ -4238,7 +4387,7 @@ const STN_FRESH_MIN = 90;
 const STN_MAX_DZ = 250;
 const STN_PREF_DZ = 150;
 const LAPSE = 0.0065; /* K/m */
-const VALLEY_ELEV = { lech: "1450", kufstein: "500", thalwil: "435" };
+const VALLEY_ELEV = { lech: "1450", kufstein: "500", thalwil: "435", porto_cervo: "5" };
 const STN_CATALOG = {
   lech: [
     {id: "11308", name: "Warth", elev: 1478, km: 6.1, src: "tawes"},
@@ -4327,6 +4476,12 @@ function gsLatestIdx(arr){ if(!Array.isArray(arr)) return -1; for(let i = arr.le
 async function nowStationsLoad(force){
   if(!D) return;
   const id = locId;
+  if(id === "porto_cervo" || String(id).indexOf("free:") === 0){
+    NOW.st[id] = { at: Date.now(), rows: {}, liveOk: false, err: null, none: true };
+    if(id === "porto_cervo") loadLieoInfo();
+    nowChanged();
+    return;
+  }
   const have = NOW.st[id];
   if(!force && have && Date.now() - have.at < 10 * 60e3) return;
   if(NOW.stPending[id]) return NOW.stPending[id];
@@ -4480,6 +4635,7 @@ function nowNoteText(R){
   const c = R.model;
   if(!P){
     const S = NOW.st[locId];
+    if(S && S.none) return locId === "porto_cervo" ? "Keine Stationskorrektur für Porto Cervo (keine offene Station mit brauchbarem Feed). Olbia LIEO METAR nur Information." : "Freier Ort: no station cross-check – Modellwert Open-Meteo.";
     if(!S) return "Lokale Messstation wird geladen…";
     return "Keine frische, höhenpassende Messstation (≤ " + STN_MAX_DZ + " m Höhendifferenz, ≤ " + STN_FRESH_MIN + " Min.) – Modellwert Open-Meteo.";
   }
@@ -4524,7 +4680,7 @@ function renderNow(){
 }
 function nowChanged(){
   if(!D || !elev) return;
-  try{ renderNow(); renderBoxes(); renderHourlyToday(); if(locId === "thalwil") renderStations(); }catch(e){ console.error("stationsabgleich", e); }
+  try{ renderNow(); renderBoxes(); renderHourlyToday(); if(locId === "thalwil" || locId === "porto_cervo" || String(locId).indexOf("free:") === 0) renderStations(); }catch(e){ console.error("stationsabgleich", e); }
 }
 function nowEnsure(force){
   nowOmLoad(force);
@@ -4571,7 +4727,7 @@ function renderKompakt(){
   if(K.daySel !== "all" && D.days && !D.days.some(d => d.date === K.daySel)) K.daySel = "all";
   try{ renderTop(); renderToday(); renderNow(); renderLive(); renderBoxes(); renderCharts(); renderKCaveats(); }
   catch(e){ console.error("kompakt render", e); }
-  if(locId === "thalwil") omCurrent(false);
+  if(locId === "thalwil" || locId === "porto_cervo" || String(locId).indexOf("free:") === 0) omCurrent(false);
   nowEnsure(false);
 }
 window.renderKompakt = renderKompakt;
@@ -4592,7 +4748,16 @@ gsRefreshAll = async function(manual){
   gsStandDe();
   try{
     await _gsRefreshAll.apply(this, arguments);
-    if(locId === "thalwil") await omCurrent(true);
+    if(locId === "thalwil" || locId === "porto_cervo" || String(locId).indexOf("free:") === 0) await omCurrent(true);
+    if(String(locId).indexOf("free:") === 0 && window.WxFree && D && D.freePlace){
+      try{
+        const rebuilt = await WxFree.buildPlace(D.freePlace);
+        rebuilt.freePlace = D.freePlace;
+        rebuilt._choiceWeights = D._choiceWeights;
+        cache[locId] = rebuilt;
+        D = rebuilt;
+      }catch(e){ /* freier Ort behält den bisherigen Stand */ }
+    }
     try{ await Promise.all([nowOmLoad(true), nowStationsLoad(true)]); }catch(e){ /* Jetzt-Anzeige behält den bisherigen Stand */ }
     if(manual && window.Globe && typeof Globe.reload === "function"){ try{ await Globe.reload(); }catch(e){ /* Weltkugel behält den bisherigen Stand */ } }
     if(manual && window.PV && typeof PV.reload === "function"){ try{ await PV.reload(); }catch(e){ /* Polarvortex behält den bisherigen Stand */ } }
@@ -4608,7 +4773,7 @@ gsRefreshAll = async function(manual){
 };
 
 $("locPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.openKey = null; K.daySel = "all"; setLocation(b.dataset.loc); });
-$("elevPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; elev = b.dataset.e; K.openKey = null; renderAll(); if(locId === "thalwil") omCurrent(true); nowEnsure(true); });
+$("elevPills").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; elev = b.dataset.e; K.openKey = null; renderAll(); if(locId === "thalwil" || locId === "porto_cervo" || String(locId).indexOf("free:") === 0) omCurrent(true); nowEnsure(true); });
 $("dayTabs").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.daySel = b.dataset.d; K.openKey = null; renderBoxes(); });
 $("p4wrap").addEventListener("click", ev => { const b = ev.target.closest(".p4"); if(!b || !b.dataset.k) return; K.openKey = K.openKey === b.dataset.k ? null : b.dataset.k; renderBoxes(); if(K.openKey) h4Ensure(false); });
 $("rangeSeg").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; K.range = b.dataset.r; renderCharts(); h4Ensure(false); });
@@ -4627,11 +4792,31 @@ NOW.timer = setInterval(() => { if(!document.hidden && D && elev) nowEnsure(true
    P10-P90 in boxes, Lage overview, Section 6 seasonal outlook ===== */
 (function(){
 'use strict';
-const W12 = {"ICON-D2":3,"ICON-CH1":3,"ICON-CH2":3,"GeoSphere 1 km":3,"AROME-HD":2,"ICON-EU":2,"AIFS":2,"ECMWF IFS":2,"ARPEGE-EU":1.5,"GFS":1};
-const W35 = {"ICON-CH2":3,"AIFS":2.5,"ICON-EU":2,"ECMWF IFS":1.5,"ARPEGE-EU":1.5,"ICON-D2":1,"ICON-CH1":1,"AROME-HD":1,"GeoSphere 1 km":1,"GFS":0.5};
+const LAB_TO_ID = {"ICON-D2":"icon_d2","ICON-CH1":"meteoswiss_icon_ch1","ICON-CH2":"meteoswiss_icon_ch2","GeoSphere 1 km":"geosphere_nwp_1km","AROME-HD":"meteofrance_arome_france_hd","ICON-EU":"icon_eu","AIFS":"ecmwf_aifs025_single","ECMWF IFS":"ecmwf_ifs","ARPEGE-EU":"meteofrance_arpege_europe","GFS":"gfs_seamless","ICON-2I":"italia_meteo_arpae_icon_2i"};
 const GS_SNOW_CM_PER_MM = 0.7;
-window.wxBlendWeights = {days_1_2: W12, days_3_5: W35};
-function wt(name, dayIdx){ const W = dayIdx <= 1 ? W12 : W35; return W[name] != null ? W[name] : 1; }
+function currentBlockWeights(dayIdx){
+  const block = dayIdx <= 1 ? "d12" : "d35";
+  if(D && D.free && D._choiceWeights) return D._choiceWeights[block] || {};
+  const pack = window.WX_WEIGHTS && window.WX_WEIGHTS.locations && window.WX_WEIGHTS.locations[locId];
+  if(pack && pack[block]) return pack[block];
+  return (window.WX_WEIGHTS && window.WX_WEIGHTS.default && window.WX_WEIGHTS.default[block]) || {};
+}
+window.wxBlendWeights = {note: "per-location 31 Dec 2026"};
+function lechD12FallbackWeights(){
+  const pack = window.WX_WEIGHTS && window.WX_WEIGHTS.locations && window.WX_WEIGHTS.locations.lech;
+  return (pack && pack.d12_fallback) || {};
+}
+function wt(name, dayIdx, rows){
+  const id = LAB_TO_ID[name] || name;
+  if(locId === "lech" && dayIdx <= 1){
+    const iconOk = !rows || rows.some(r => r[0] === "ICON-D2" && ok(r[1]));
+    if(iconOk) return id === "icon_d2" ? 1 : 0;
+    const F = lechD12FallbackWeights();
+    return F[id] != null ? Number(F[id]) : 0;
+  }
+  const W = currentBlockWeights(dayIdx);
+  return W[id] != null ? Number(W[id]) : 0;
+}
 function wavg(pairs){ let s = 0, w = 0; pairs.forEach(([v, ww]) => { if(ok(v)){ s += v * ww; w += ww; } }); return w ? s / w : null; }
 function r1(x, n){ if(!ok(x)) return null; const f = Math.pow(10, n == null ? 1 : n); const v = Math.round(x * f) / f; return v; }
 
@@ -4689,16 +4874,17 @@ function applyBlend(){
         }
       }
       b.m = rows;
-      if(!added){
-        /* file blend already uses the backtest weights (refresh script / verified Lech run) */
+      const lechIconOnly = locId === "lech" && di <= 1 && rows.some(r => r[0] === "ICON-D2" && ok(r[1]));
+      if(!added || lechIconOnly){
+        /* file blend already uses the backtest weights; Lech days 1-2 stay ICON-D2 only when that model has data */
         b.t = o.t; b.feels = o.feels; b.sn = o.sn; b.rn = o.rn; b.pr = o.pr; b.g = o.g; b.nm = o.nm; b.sym = o.sym;
         b.blendSrc = hasGS ? "file-10" : "file";
         return;
       }
-      const t = wavg(rows.map(r => [r[1], wt(r[0], di)]));
-      const sn = wavg(rows.map(r => [r[2], wt(r[0], di)]));
-      const rn = wavg(rows.map(r => [r[3], wt(r[0], di)]));
-      const gg = wavg(rows.map(r => [r[4], wt(r[0], di)]));
+      const t = wavg(rows.map(r => [r[1], wt(r[0], di, rows)]));
+      const sn = wavg(rows.map(r => [r[2], wt(r[0], di, rows)]));
+      const rn = wavg(rows.map(r => [r[3], wt(r[0], di, rows)]));
+      const gg = wavg(rows.map(r => [r[4], wt(r[0], di, rows)]));
       if(ok(t)){
         if(ok(o.t) && ok(o.feels)) b.feels = r1(o.feels + (t - o.t));
         b.t = r1(t);
@@ -4979,6 +5165,7 @@ tabs.addEventListener("click", function(ev){
     return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   }
   function locNow(){
+    if(window.__wxLocId) return window.__wxLocId;
     const b = document.querySelector("#locPills button.on");
     return (b && b.dataset.loc) || "lech";
   }
@@ -5086,6 +5273,12 @@ tabs.addEventListener("click", function(ev){
     const el = document.getElementById("wxWarn");
     if(el && !cache[id]) paint('<div class="quiet">Unwetterwarnungen werden geladen…</div>');
     try{
+      if(id === "porto_cervo" || String(id).indexOf("free:") === 0){
+        if(my !== seq || locNow() !== id) return;
+        paint(quiet(id === "porto_cervo" ? "Porto Cervo" : "freier Ort", new Date(), "https://www.meteoalarm.org/", "Für diesen Ort werden keine amtlichen AT/CH-Warnungen geladen"));
+        window.__wxWarnBox = {loc: id, items: []};
+        return;
+      }
       const res = id === "thalwil" ? await loadSwiss(bust) : await loadAustria(id, bust);
       if(my !== seq || locNow() !== id) return;
       cache[id] = res;
@@ -5124,6 +5317,63 @@ tabs.addEventListener("click", function(ev){
   if(btn) btn.addEventListener("click", () => show(true));
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => show(false));
   else show(false);
+})();
+</script>
+<script src="free_location.js" defer></script>
+<script>
+(function(){
+  function ready(fn){ if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn); else fn(); }
+  function paintRecent(){
+    const host = document.getElementById("freeRecent");
+    if(!host || !window.WxFree) return;
+    const list = WxFree.loadRecent();
+    host.innerHTML = list.map(p => '<button type="button" data-free="' + p.id + '">' + String(p.short || p.name).replace(/[&<>"]/g, "") + "</button>").join("");
+    host.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      const p = list.find(x => x.id === b.dataset.free);
+      if(p) openFreePlace(p);
+    }));
+  }
+  async function openFreePlace(place){
+    const sub = document.getElementById("kSub");
+    if(sub) sub.textContent = "Lade " + (place.short || place.name) + " …";
+    try{
+      const obj = await WxFree.buildPlace(place);
+      await WxFree.loadWeights();
+      const choice = WxFree.chooseWeights(place.lat, place.lon, place.elev);
+      obj.freePlace = place;
+      obj._choiceWeights = {d12: choice.weights.d12 || {}, d35: choice.weights.d35 || {}, d7: choice.weights.d7 || {}, d14: choice.weights.d14 || {}};
+      cache[place.id] = obj;
+      WxFree.saveRecent(place);
+      paintRecent();
+      document.getElementById("freeHits").innerHTML = "";
+      await setLocation(place.id);
+    }catch(e){
+      showErr("Freier Ort konnte nicht geladen werden: " + (e && e.message || e));
+    }
+  }
+  async function runSearch(){
+    const q = (document.getElementById("freeQ").value || "").trim();
+    const hits = document.getElementById("freeHits");
+    if(!q || !window.WxFree){ hits.innerHTML = ""; return; }
+    hits.innerHTML = '<span class="past">Suche…</span>';
+    try{
+      const list = await WxFree.search(q);
+      if(!list.length){ hits.innerHTML = '<span class="past">Kein Treffer.</span>'; return; }
+      hits.innerHTML = list.map((p, i) => '<button type="button" data-i="' + i + '">' + String(p.name).replace(/[&<>"]/g, "") + " · " + Math.round(p.elev) + " m</button>").join("");
+      hits.querySelectorAll("button").forEach(b => b.addEventListener("click", () => openFreePlace(list[+b.dataset.i])));
+    }catch(e){
+      hits.innerHTML = '<span class="past">Geocoding derzeit nicht verfügbar.</span>';
+    }
+  }
+  ready(function(){
+    const go = document.getElementById("freeGo");
+    const inp = document.getElementById("freeQ");
+    if(go) go.addEventListener("click", runSearch);
+    if(inp) inp.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); runSearch(); } });
+    const wait = setInterval(() => { if(window.WxFree){ clearInterval(wait); paintRecent(); } }, 50);
+    setTimeout(() => clearInterval(wait), 8000);
+  });
+  window.openFreePlace = openFreePlace;
 })();
 </script>
 <script src="radar.js" defer></script>
