@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T13:08+01:00",
+  "generated_at": "2026-12-31T22:16+01:00",
   "stale": false,
   "source": "ECMWF IFS HRES open data",
   "resolution_deg": 0.25,
   "mirror": "https://data.ecmwf.int/forecasts",
-  "run_init_utc": "2026-12-31T00:00:00Z",
-  "run_init_local": "2026-12-31T01:00+01:00",
+  "run_init_utc": "2026-12-31T12:00:00Z",
+  "run_init_local": "2026-12-31T13:00+01:00",
   "projection": "orthographic",
   "centre": {
     "lat": 50,
@@ -34,41 +34,41 @@
     "12": {
       "file": "globe_12.png",
       "horizon_h": 12,
-      "step_h": 12,
-      "valid_utc": "2026-12-31T12:00:00Z",
-      "valid_local": "2026-12-31T13:00+01:00",
-      "valid_date": "2026-12-31",
+      "step_h": 24,
+      "valid_utc": "2027-01-01T12:00:00Z",
+      "valid_local": "2027-01-01T13:00+01:00",
+      "valid_date": "2027-01-01",
       "valid_hm_local": "13:00",
-      "tab_label": "Heute Do 31.12.",
-      "relative": "heute",
-      "caption": "Heute Do 31.12. · gültig 13:00 MEZ",
-      "t850_lech_c": 0.7,
-      "mslp_lech_hpa": 1003.7,
-      "z500_lech_gpdam": 539.2,
+      "tab_label": "Morgen Fr 01.01.",
+      "relative": "morgen",
+      "caption": "Morgen Fr 01.01. · gültig 13:00 MEZ",
+      "t850_lech_c": -0.8,
+      "mslp_lech_hpa": 1001.2,
+      "z500_lech_gpdam": 537.0,
       "grid_lech": {
         "lat": 47.25,
         "lon": 10.25
       },
       "low": {
-        "hpa": 979.8,
-        "lat": 79.5,
-        "lon": 67.25,
-        "where": "in der Karasee östlich von Nowaja Semlja",
+        "hpa": 971.0,
+        "lat": 51.0,
+        "lon": 1.0,
+        "where": "über der Nordsee",
         "edge_stronger": false
       },
       "high": {
-        "hpa": 1046.9,
-        "lat": 54.25,
+        "hpa": 1043.5,
+        "lat": 56.25,
         "lon": 70.0,
-        "where": "über Nordkasachstan",
+        "where": "über Westsibirien",
         "edge_stronger": true
       },
-      "text": "Heute um 13:00 MEZ liegt über Lech in 850 hPa +0,7 °C (d), bei Bodendruck 1004 hPa (d). Das kräftigste Tief im markierten Ausschnitt (979,8 hPa, d) liegt in der Karasee östlich von Nowaja Semlja; das kräftigste Hoch im markierten Ausschnitt (1046,9 hPa, d) liegt über Nordkasachstan (am Rand des Ausschnitts; ausserhalb noch stärker)."
+      "text": "Morgen um 13:00 MEZ liegt über Lech in 850 hPa -0,8 °C (d), bei Bodendruck 1001 hPa (d). Das kräftigste Tief im markierten Ausschnitt (971,0 hPa, d) liegt über der Nordsee; das kräftigste Hoch im markierten Ausschnitt (1043,5 hPa, d) liegt über Westsibirien (am Rand des Ausschnitts; ausserhalb noch stärker)."
     },
     "48": {
       "file": "globe_48.png",
       "horizon_h": 48,
-      "step_h": 60,
+      "step_h": 48,
       "valid_utc": "2027-01-02T12:00:00Z",
       "valid_local": "2027-01-02T13:00+01:00",
       "valid_date": "2027-01-02",
@@ -76,33 +76,33 @@
       "tab_label": "Sa 02.01.",
       "relative": "weekday",
       "caption": "Sa 02.01. · gültig 13:00 MEZ",
-      "t850_lech_c": -2.3,
-      "mslp_lech_hpa": 997.9,
-      "z500_lech_gpdam": 532.4,
+      "t850_lech_c": -3.4,
+      "mslp_lech_hpa": 1002.3,
+      "z500_lech_gpdam": 530.1,
       "grid_lech": {
         "lat": 47.25,
         "lon": 10.25
       },
       "low": {
-        "hpa": 981.9,
-        "lat": 54.5,
-        "lon": 18.5,
+        "hpa": 981.2,
+        "lat": 55.0,
+        "lon": 17.5,
         "where": "über der Ostsee",
         "edge_stronger": false
       },
       "high": {
-        "hpa": 1040.9,
+        "hpa": 1040.7,
         "lat": 58.0,
         "lon": 70.0,
         "where": "über Westsibirien",
         "edge_stronger": true
       },
-      "text": "Am Sa 02.01. um 13:00 MEZ liegt über Lech in 850 hPa -2,3 °C (d), bei Bodendruck 998 hPa (d). Das kräftigste Tief im markierten Ausschnitt (981,9 hPa, d) liegt über der Ostsee; das kräftigste Hoch im markierten Ausschnitt (1040,9 hPa, d) liegt über Westsibirien (am Rand des Ausschnitts; ausserhalb noch stärker)."
+      "text": "Am Sa 02.01. um 13:00 MEZ liegt über Lech in 850 hPa -3,4 °C (d), bei Bodendruck 1002 hPa (d). Das kräftigste Tief im markierten Ausschnitt (981,2 hPa, d) liegt über der Ostsee; das kräftigste Hoch im markierten Ausschnitt (1040,7 hPa, d) liegt über Westsibirien (am Rand des Ausschnitts; ausserhalb noch stärker)."
     },
     "96": {
       "file": "globe_96.png",
       "horizon_h": 96,
-      "step_h": 108,
+      "step_h": 96,
       "valid_utc": "2027-01-04T12:00:00Z",
       "valid_local": "2027-01-04T13:00+01:00",
       "valid_date": "2027-01-04",
@@ -110,31 +110,31 @@
       "tab_label": "Mo 04.01.",
       "relative": "weekday",
       "caption": "Mo 04.01. · gültig 13:00 MEZ",
-      "t850_lech_c": -8.1,
-      "mslp_lech_hpa": 1019.1,
-      "z500_lech_gpdam": 533.2,
+      "t850_lech_c": -8.0,
+      "mslp_lech_hpa": 1021.2,
+      "z500_lech_gpdam": 536.1,
       "grid_lech": {
         "lat": 47.25,
         "lon": 10.25
       },
       "low": {
-        "hpa": 981.1,
-        "lat": 58.0,
-        "lon": -22.25,
-        "where": "über dem Nordatlantik westlich von Irland und Schottland",
+        "hpa": 962.5,
+        "lat": 60.0,
+        "lon": -26.25,
+        "where": "über dem Nordatlantik südlich von Island",
         "edge_stronger": false
       },
       "high": {
-        "hpa": 1044.6,
-        "lat": 53.0,
-        "lon": 62.0,
-        "where": "über Nordkasachstan",
+        "hpa": 1044.1,
+        "lat": 51.75,
+        "lon": 58.75,
+        "where": "über dem Westen Russlands",
         "edge_stronger": false
       },
-      "text": "Am Mo 04.01. um 13:00 MEZ liegt über Lech in 850 hPa -8,1 °C (d), bei Bodendruck 1019 hPa (d). Das kräftigste Tief im markierten Ausschnitt (981,1 hPa, d) liegt über dem Nordatlantik westlich von Irland und Schottland; das kräftigste Hoch im markierten Ausschnitt (1044,6 hPa, d) liegt über Nordkasachstan."
+      "text": "Am Mo 04.01. um 13:00 MEZ liegt über Lech in 850 hPa -8,0 °C (d), bei Bodendruck 1021 hPa (d). Das kräftigste Tief im markierten Ausschnitt (962,5 hPa, d) liegt über dem Nordatlantik südlich von Island; das kräftigste Hoch im markierten Ausschnitt (1044,1 hPa, d) liegt über dem Westen Russlands."
     }
   },
-  "provenance": "Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 31.12.2026 00 UTC (= 01:00 MEZ, Open Data). Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (31.12. 13:00 MEZ), +60 h (02.01. 13:00 MEZ), +108 h (04.01. 13:00 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Tief und Hoch gelten für den markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E). Kurztexte aus den Gitterwerten (d), ohne freie Einordnung. Quelle: ECMWF, CC BY 4.0, bearbeitet.",
+  "provenance": "Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 31.12.2026 12 UTC (= 13:00 MEZ, Open Data). Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +24 h (01.01. 13:00 MEZ), +48 h (02.01. 13:00 MEZ), +96 h (04.01. 13:00 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Tief und Hoch gelten für den markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E). Kurztexte aus den Gitterwerten (d), ohne freie Einordnung. Quelle: ECMWF, CC BY 4.0, bearbeitet.",
   "note": "Regelbasierte Kurztexte aus Gitterwerten (d). Keine freie Einordnung. Ausschnitt = markierter Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E).",
-  "run_age_h": 12.1
+  "run_age_h": 9.3
 }
