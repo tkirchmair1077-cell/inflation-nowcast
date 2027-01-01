@@ -110,7 +110,8 @@ section{padding:22px 0 6px;scroll-margin-top:118px}
 .dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px;gap:8px;flex-wrap:wrap}
 .dayhead h3{margin:0;font-size:15px}
 .dayhead span{font-size:12.5px;color:var(--mut)}
-.dayhead .sund{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:baseline}
+.dayhead .fogd{display:inline-flex;align-items:center;gap:3px;font-weight:600;color:#475569;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:1px 7px;font-size:11.5px;white-space:nowrap}.fogd.hi{color:#92400e;background:#fef3c7;border-color:#fcd34d}
+.sund{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:baseline}
 .dayhead .sund .sunic{flex:0 0 auto;display:inline-block;vertical-align:-2px}
 .p4grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:760px){.p4grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
@@ -3094,6 +3095,35 @@ function worstVis(bs){
 }
 function visDe(v){ return v && VIS_DE[v] ? VIS_DE[v] : "n/v"; }
 function visCls(v){ return v === "Clear" ? "vis-good" : v === "Flat Light" ? "vis-warn" : v === "Fog/Whiteout" ? "vis-bad" : ""; }
+function fogVisText(a){
+  if(ok(a.fog_p) && a.fog_p >= 35){
+    const lbl = locId === "thalwil" ? "Hochnebel" : "Talnebel*";
+    return lbl + " " + a.fog_p + " %" + (ok(a.fog_top_m) ? " · ~" + f0(a.fog_top_m) + " m" : "") + (a.fog_degraded ? " (ohne 925/850)" : "");
+  }
+  return visDe(a.vis);
+}
+function fogVisCls(a){
+  if(ok(a.fog_p) && a.fog_p >= 70) return "vis-bad";
+  if(ok(a.fog_p) && a.fog_p >= 45) return "vis-warn";
+  return visCls(a.vis);
+}
+function fogDayHTML(date){
+  const dd = (D.daily || []).find(x => x.date === date);
+  const f = dd && dd.elev && dd.elev[elev] ? dd.elev[elev].fog : null;
+  if(!f || !ok(f.prob) || f.prob < 35) return "";
+  const isCal = (f.calibrated !== undefined) ? !!f.calibrated : (locId === "thalwil");
+  const lbl = isCal ? "Hochnebel" : "Talnebel-Schätzung";
+  const parts = [lbl + " " + f.prob + " %"];
+  if(ok(f.top_m)) parts.push("~" + f0(f.top_m) + " m");
+  if(f.clear_time) parts.push(f.clear_time === "hält ganztags" ? "hält ganztags" : "löst ~" + f.clear_time);
+  if(!isCal) parts.push("nicht gebacktestet");
+  if(f.degraded) parts.push("ohne 925/850 hPa");
+  const hiCls = f.prob >= 45 ? " hi" : "";
+  const tip = isCal
+    ? ("Tages-Hochnebelwahrscheinlichkeit (kalibriert auf Kloten Winter 2024/25, Schwelle 45 % in-sample gewählt, OOS-validiert auf archiviertem 4-Modell-Subset mit nur ~47 % des Produktions-Blendgewichts), geschätzte Nebelobergrenze und voraussichtliche Auflösung" + (f.bise ? " · Bise" : "") + (f.degraded ? " · degradiert: 925/850-hPa-Profil fehlt" : ""))
+    : ("Talnebel-Schätzung (nicht gebacktestet; Kloten-Parameter übertragen), geschätzte Obergrenze und voraussichtliche Auflösung" + (f.degraded ? " · degradiert: 925/850-hPa-Profil fehlt" : ""));
+  return ' <span class="fogd' + hiCls + '" title="' + escK(tip) + '">☁ ' + escK(parts.join(" · ")) + '</span>';
+}
 
 /* ---------- Aggregation von 2-h-Blöcken ---------- */
 function blocksOf(e){ return (D && D.blocks && D.blocks[e || elev]) || []; }
@@ -3127,7 +3157,11 @@ function aggIdx(idxs){
     snow, rain, gust, ridge: !!ridge, sun: sum(bs.map(b => b.sun)), wind: mean(bs.map(b => b.g)),
     fl: mean(fl), flmin: flmin.filter(ok).length ? Math.min(...flmin.filter(ok)) : null, flmax: flmax.filter(ok).length ? Math.max(...flmax.filter(ok)) : null,
     sym: pickSym(bs, snow, rain, gust, night, mean(bs.map(b => b.t)), Math.max(...bs.map(b => b.t).filter(ok))), models, past: bs.every(b => b.past), nm: max(bs.map(b => b.nm)),
-    vis: worstVis(bs)
+    vis: worstVis(bs),
+    fog_p: (()=>{ const fp = bs.map(b => b.fog_p).filter(ok); return fp.length ? Math.round(mean(fp)) : null; })(),
+    fog_top_m: (()=>{ const ft = bs.map(b => b.fog_top_m).filter(ok); return ft.length ? Math.round(mean(ft) / 50) * 50 : null; })(),
+    fog_degraded: bs.some(b => !!b.fog_degraded),
+    sun_raw: (()=>{ const sr = bs.map(b => ok(b.sun_raw) ? b.sun_raw : b.sun).filter(ok); return sr.length ? sum(sr) : null; })()
   };
 }
 
@@ -3208,11 +3242,19 @@ function renderToday(){
     h += '<div><span class="k">Neuschnee</span><span class="v">'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.1 ? ' <small>Regen '+f1(a.rain)+' mm</small>' : '')+'</span></div>';
     h += '<div><span class="k">'+(a.ridge ? 'Böen Grat' : 'Böen')+'</span><span class="v">'+f0(a.gust)+' <small>km/h</small></span></div>';
     h += '<div><span class="k">Frostgrenze</span><span class="v">'+f0(a.fl)+' <small>m</small></span></div>';
-    h += '<div><span class="k">Sicht</span><span class="v visv '+visCls(a.vis)+'">'+escK(visDe(a.vis))+'</span></div>';
+    h += '<div><span class="k">Sicht</span><span class="v visv '+fogVisCls(a)+'">'+escK(fogVisText(a))+'</span></div>';
     h += '</div></div>';
   });
   $("todayCards").innerHTML = h;
-  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d)." + todayPastNote(date);
+  const fogObsObj = (D && D.fog_obs) || (typeof NOW !== "undefined" && NOW.fb && NOW.fb.fog_obs && NOW.fb.fog_obs[locId]) || null;
+  const fogObs = (fogObsObj && fogObsObj.summary_de) ? (" " + fogObsObj.summary_de + ".") : "";
+  const fogDegNote = (D && D.fog_profile_degraded) ? " Hinweis: 925/850-hPa-Profil derzeit nicht verfügbar (Nebelwahrscheinlichkeit und Obergrenze degradiert)." : "";
+  const fogDesc = locId === "thalwil"
+    ? "Sicht/Hochnebel = kalibriertes Mittelland-Hochnebel-Modell (Kloten Winter 2024/25, Schwelle 45 % in-sample, OOS-validiert auf archiviertem 4-Modell-Subset mit nur ~47 % des Produktions-Blendgewichts) aus ICON-CH1/CH2, ICON-D2/EU (inkl. 925/850 hPa Inversion & Feuchte) und Taupunktdifferenz (d)."
+    : (locId === "lech" || locId === "kufstein")
+      ? "Sicht/Nebel = *Talnebel-Schätzung, nicht gebacktestet (übertragene Kloten-Parameter mit ICON-CH1/CH2, ICON-D2/EU inkl. 925/850 hPa Inversion & Feuchte und Taupunktdifferenz) (d)."
+      : "Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d).";
+  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). " + fogDesc + fogObs + fogDegNote + todayPastNote(date);
   try{ renderHourlyToday(); }catch(e){ console.error("hourly chart", e); }
   scheduleTodayRemain();
 }
@@ -3363,6 +3405,10 @@ function renderHourlyToday(){
       const tied = Object.keys(cnt).filter(k => cnt[k] === mx);
       c.sym = tied.includes(mid) ? mid : syms.find(s => cnt[s.sym] === mx).sym;
     }
+    const fps = rs.map(r => r.fog_p).filter(ok);
+    const fts = rs.map(r => r.fog_top_m).filter(ok);
+    c.fog_p = fps.length ? Math.round(mean(fps)) : null;
+    c.fog_top_m = fts.length ? Math.round(mean(fts) / 50) * 50 : null;
     c.now = isToday && c.h0 <= n.hour && n.hour < c.h1;
     c.past = isOver || (isToday && c.h1 <= n.hour);
     c.label = c.night ? p2(c.h0) + "–" + p2(c.h1) : p2(c.h0);
@@ -3425,8 +3471,11 @@ function renderHourlyToday(){
   cols.forEach(c => {
     const x = c.cx;
     q += '<g'+(c.past ? ' opacity=".45"' : '')+'>' + ksymChart(c.sym, x - size / 2, 14, size) + '</g>';
+    if(!c.night && ok(c.fog_p) && c.fog_p >= 35){
+      q += '<text x="'+x.toFixed(1)+'" y="54" text-anchor="middle" font-size="9.5" font-weight="600" fill="'+(c.fog_p >= 45 ? '#92400e' : '#64748b')+'">'+c.fog_p+'%</text>';
+    }
     q += '<text x="'+x.toFixed(1)+'" y="'+axisY+'" text-anchor="middle" font-size="'+(c.night ? '10' : '10.5')+'" fill="'+(c.past ? '#94a3b8' : '#14283c')+'">'+c.label+'</text>';
-    q += '<title>'+p2(c.h0)+'–'+p2(c.h1)+' Uhr'+(c.night && c.len > 1 ? ' ('+c.len+'-h-Periode)' : '')+': '+escK(COND[c.sym] || c.sym)+', '+t1(ok(c.t) ? c.t + adj.dt : null)+', Schnee '+f1(c.sn)+' cm, Regen '+f1(c.rn)+' mm</title>';
+    q += '<title>'+p2(c.h0)+'–'+p2(c.h1)+' Uhr'+(c.night && c.len > 1 ? ' ('+c.len+'-h-Periode)' : '')+': '+escK(COND[c.sym] || c.sym)+', '+t1(ok(c.t) ? c.t + adj.dt : null)+', Schnee '+f1(c.sn)+' cm, Regen '+f1(c.rn)+' mm'+(ok(c.fog_p) && c.fog_p >= 35 ? ', '+(locId === 'thalwil' ? 'Hochnebel ' : 'Talnebel-Schätzung (nicht gebacktestet) ')+c.fog_p+' %'+(ok(c.fog_top_m) ? ' (~'+f0(c.fog_top_m)+' m)' : '') : '')+'</title>';
   });
   q += '<line x1="'+x0+'" x2="'+x1+'" y1="'+bot+'" y2="'+bot+'" stroke="#c3cfdb"/>';
   q += '</svg>';
@@ -3758,6 +3807,12 @@ window.__wxRenderBoxes = function(){ if(typeof D !== "undefined" && D && elev) r
 function detailHTML(a, w, dlabel, date){
   let h = '<div class="detail"><h4>'+escK(dlabel)+' · '+escK(w.label)+' Uhr · '+escK(elevLabel())+' · Modellvergleich</h4>';
   if(date) h += warnDetailHTML(date, w) + hourlyStripHTML(date, w);
+  if(ok(a.fog_p) && a.fog_p >= 35){
+    const lbl = locId === "thalwil" ? "Hochnebel" : "Talnebel-Schätzung (nicht gebacktestet)";
+    const sunNote = (ok(a.sun_raw) && ok(a.sun) && a.sun_raw > a.sun) ? (" · Sonne nebelkorrigiert " + Math.round(a.sun) + " min (Rohmodell " + Math.round(a.sun_raw) + " min)") : "";
+    const degNote = a.fog_degraded ? " · degradiert (925/850-hPa-Profil fehlt)" : "";
+    h += '<p class="hnote"><b>' + lbl + ':</b> ' + a.fog_p + ' %' + (ok(a.fog_top_m) ? ' · geschätzte Nebelobergrenze ~' + f0(a.fog_top_m) + ' m' : '') + sunNote + degNote + '.</p>';
+  }
   h += '<table><tr><th>Modell</th><th>Temp.</th><th>Neuschnee</th><th>Regen</th><th>Böen</th></tr>';
   const names = Object.keys(a.models).sort((x,y) => ORDER.indexOf(x) - ORDER.indexOf(y));
   names.forEach(nm => {
@@ -3797,7 +3852,10 @@ function daySunHours(date){
 }
 function sunDayHTML(date){
   const r = daySunHours(date);
-  const tip = "Sonnenstunden (Tag)" + (r.src === "blocks" ? ", Summe der 2-h-Blöcke (d)" : r.src === "daily" ? ", Tageswert der Prognosedatei" : "");
+  const dd = (D.daily || []).find(x => x.date === date);
+  const rawH = dd && dd.elev && dd.elev[elev] ? dd.elev[elev].sun_h_raw : null;
+  const adjNote = (ok(rawH) && ok(r.h) && rawH - r.h >= 0.2) ? (" · " + (locId === "thalwil" ? "Hochnebel" : "Nebel") + "-korrigiert (Rohmodell " + f1(rawH) + " h)") : "";
+  const tip = "Sonnenstunden (Tag)" + (r.src === "blocks" ? ", Summe der 2-h-Blöcke (d)" : r.src === "daily" ? ", Tageswert der Prognosedatei" : "") + adjNote;
   return ' · <span class="sund" title="' + escK(tip) + '" aria-label="' + escK(tip + ": " + (ok(r.h) ? f1(r.h) + " Stunden" : "nicht verfügbar")) + '">' + SUN_DAY_SVG + '<span>' + (ok(r.h) ? f1(r.h) : "–") + ' h</span></span>';
 }
 function renderBoxes(){
@@ -3810,7 +3868,7 @@ function renderBoxes(){
   days.forEach(date => {
     const dayIdx = idxWhere(b => b.date === date);
     const dsn = sum(dayIdx.map(i => blocksOf()[i].sn)), drn = sum(dayIdx.map(i => blocksOf()[i].rn));
-    h += '<div class="dayblock"><div class="dayhead"><h3>'+dShort(date)+'</h3><span>Neuschnee '+f1(dsn)+' cm · Regen '+f1(drn)+' mm'+sunDayHTML(date)+'</span></div><div class="p4grid">';
+    h += '<div class="dayblock"><div class="dayhead"><h3>'+dShort(date)+'</h3><span>Neuschnee '+f1(dsn)+' cm · Regen '+f1(drn)+' mm'+sunDayHTML(date)+fogDayHTML(date)+'</span></div><div class="p4grid">';
     dayWindows(date).forEach(w => {
       const a = aggIdx(winIdx(w));
       const key = date + "|" + w.label;
@@ -3825,7 +3883,7 @@ function renderBoxes(){
       h += '<div class="ln"><span>Neuschnee</span><span>'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.2 ? ' · '+f1(a.rain)+' mm' : '')+'</span></div>';
       h += '<div class="ln"><span>'+(a.ridge ? 'Böen Grat' : 'Böen')+'</span><span>'+f0(a.gust)+' km/h</span></div>';
       h += '<div class="ln"><span>Frostgrenze</span><span>'+f0(a.fl)+' m</span></div>';
-      h += '<div class="ln visln '+visCls(a.vis)+'"><span>Sicht</span><span>'+escK(visDe(a.vis))+'</span></div>';
+      h += '<div class="ln visln '+fogVisCls(a)+'"><span>Sicht</span><span>'+escK(fogVisText(a))+'</span></div>';
       h += confHTML(a);
       h += warnBadgeHTML(date, w);
       h += '</button>';
