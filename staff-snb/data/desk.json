@@ -7,31 +7,31 @@
     "name": "SNB Staff Desk",
     "id": "cd81f4f5-1d61-459a-9068-7a2073aea100"
   },
-  "title": "SNB Staff Desk — Switzerland (31 Dec 2026)",
+  "title": "SNB Staff Desk — Switzerland (1 Jan 2027)",
   "short_title": "SNB Staff Desk",
   "subtitle": "Switzerland · staff-style research view · not the Governing Board and not official SNB staff work · public sources only · not investment advice",
-  "as_of": "2026-12-31",
-  "as_of_display": "31 Dec 2026",
+  "as_of": "2027-01-01",
+  "as_of_display": "1 Jan 2027",
   "timezone": "Europe/Zurich",
   "source": {
-    "label": "SNB Staff Desk commentary, 31 December 2026",
-    "file": "SNB Staff Desk commentary, 31 December 2026",
-    "prepared": "Data refreshed 31 Dec 2026, 07:06 Europe/Zurich; latest data point 30 Dec 2026 (10-year yield; SARON 29 Dec); sight deposits 25 Dec; commentary 31 Dec 2026, 07:06 Europe/Zurich"
+    "label": "SNB Staff Desk commentary, 1 January 2027",
+    "file": "SNB Staff Desk commentary, 1 January 2027",
+    "prepared": "Data refreshed 1 Jan 2027, 06:52 Europe/Zurich; latest data point 30 Dec 2026 (10-year yield and SARON); sight deposits 25 Dec; commentary 1 Jan 2027, 06:52 Europe/Zurich"
   },
   "freshness": {
     "status": "partly current",
     "dot": "amber",
-    "label": "Data refreshed 31 Dec 2026, 07:06 Europe/Zurich",
-    "banner": "<b>Data refreshed 31 Dec 2026, 07:06 Europe/Zurich.</b> <span class=\"data-as-of\">Latest data points: BFS LIK and official FX to November 2026, SARON 29 Dec, 10-year yield 30 Dec, sight deposits 25 Dec, SNB business-cycle signals 2026 Q4.</span> <span class=\"commentary-as-of\">Commentary as of 31 Dec 2026, 07:06 Europe/Zurich.</span>",
-    "data_refreshed_at": "2026-12-31T07:06:00",
-    "data_refreshed_display": "31 Dec 2026, 07:06 Europe/Zurich",
+    "label": "Data refreshed 1 Jan 2027, 06:52 Europe/Zurich",
+    "banner": "<b>Data refreshed 1 Jan 2027, 06:52 Europe/Zurich.</b> <span class=\"data-as-of\">Latest data points: BFS LIK and official FX to November 2026, SARON 30 Dec, 10-year yield 30 Dec, sight deposits 25 Dec, SNB business-cycle signals 2026 Q4.</span> <span class=\"commentary-as-of\">Commentary as of 1 Jan 2027, 06:52 Europe/Zurich.</span>",
+    "data_refreshed_at": "2027-01-01T06:52:00",
+    "data_refreshed_display": "1 Jan 2027, 06:52 Europe/Zurich",
     "obs_as_of": "2026-12-30"
   },
   "summary": {
     "heading": "Current state",
-    "text": "Central conclusion (as of 31 Dec 2026): Our call for the 18 March 2027 SNB monetary policy assessment remains HOLD at 0.00% (own estimate: hold 64 / +25 bp 34 / cut 2; committee hawk/dove score +1.5 on −5..+5, unchanged). Since the SNB held the policy rate at 0.00% on 10 December (V), no new Swiss inflation print has arrived, and there has been no new Governing Board speech or policy signal since the 10 December introductory remarks; Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). The 10-year Swiss Confederation yield (R10) eased to 0.622% on 30 December (V, SNB; 24 Dec empty), −2.1 bp from 29 December (0.643%, V; diff d), but still +5.7 bp above the 10 December decision-day level of 0.565% (V; diff d) and +17.4 bp above its 16 December trough of 0.448% (V; diff d), while SARON remains anchored at −0.04% through 29 December (V, SNB two-decimal republication; 30 Dec empty). Weekly SNB sight deposits rose to CHF 461,288 mn in the week ending 25 December (V; +CHF 5,232 mn w/w, d), a move that is not on its own evidence of FX intervention. With the SNB's December conditional inflation forecast remaining inside the 0–2% price-stability range at a 0% policy rate (V) and November core 1 at 0.6% y/y (V, BFS), the reaction condition for a March hike is not met ahead of the 5 January December CPI release. Market pricing was checked internally from a licensed source; levels are not shown.",
-    "as_of": "2026-12-31",
-    "source": "SNB Staff Desk commentary, 31 December 2026"
+    "text": "Central conclusion (as of 1 Jan 2027): Our call for the 18 March 2027 SNB monetary policy assessment remains HOLD at 0.00% (own estimate: hold 64 / +25 bp 34 / cut 2; committee hawk/dove score +1.5 on −5..+5, unchanged). Since the SNB held the policy rate at 0.00% on 10 December (V), no new Swiss inflation print has arrived, and there has been no new Governing Board speech or policy signal since the 10 December introductory remarks; Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). The 10-year Swiss Confederation yield (R10) eased to 0.622% on 30 December (V, SNB; 24 Dec empty), −2.1 bp from 29 December (0.643%, V; diff d), but still +5.7 bp above the 10 December decision-day level of 0.565% (V; diff d) and +17.4 bp above the 0.448% close of 16 December, the lowest close since 31 August (V; diff d), while SARON remains anchored at −0.04% through 30 December (V, SNB two-decimal republication; 31 Dec empty). Weekly SNB sight deposits rose to CHF 461,288 mn in the week ending 25 December (V; +CHF 5,232 mn w/w, d), a move that is not on its own evidence of FX intervention. With the SNB's December conditional inflation forecast remaining inside the 0–2% price-stability range at a 0% policy rate (V) and November core 1 at 0.6% y/y (V, BFS), the reaction condition for a March hike is not met ahead of the 5 January December CPI release. Market pricing was checked internally from a licensed source; levels are not shown.",
+    "as_of": "2027-01-01",
+    "source": "SNB Staff Desk commentary, 1 January 2027"
   },
   "nowcast_hint": "There is no staff LIK component nowcast on this page; that model is pending. Official BFS, SECO and SNB readings are shown with their V / (d) labels. The 10 December policy call and the hawk/dove score are staff judgment.",
   "nowcast_note": "HOLD at 0.00%. Hold 64 / +25 bp 34 / cut 2 (own estimate). Derivation: the SNB's conditional forecast stays inside 0–2% with the policy rate at 0% over the whole horizon (V), core is 0.6% (V), and the Taylor line is 0.40% (d). The hawkish tilt is in the language and in a small medium-term upward revision (+0.1 pp per quarter from 2027Q3 on, d from the table), not in the reaction condition being met. Hike 34 is above our pre-meeting 22 for December because there are three more months of data and the Board has now named broader dynamics; it is not based on the overstated overshoot. Strongest counter-argument: the SNB itself says inflation rose more than it expected in September, energy and the weaker franc could keep imported inflation high, and several peer central banks are tightening; if broader dynamics show up in core, March becomes a live hike.",
@@ -65,8 +65,8 @@
       "period": "18 Mar 2027",
       "interval": "–",
       "prior": "Hold at 0% (24 Sep decision, V)",
-      "source": "Staff judgment, SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026",
+      "source": "Staff judgment, SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027",
       "rationale": "HOLD at 0.00%. Hold 64 / +25 bp 34 / cut 2 (own estimate). Derivation: conditional forecast stays inside 0–2% on a 0% rate over the entire horizon (V), core 1 is 0.6% (V), Taylor line is 0.40% (d), SARON stays at −0.04% (V), and no new Board signal has arrived. Strongest counter-argument: sustained global yield pressure and wider rate differentials could weaken the franc and lift imported inflation (3.3% y/y in Nov, V BFS) into broader domestic prices; an upside surprise in December CPI (5 Jan 2027) would make March live. Flip triggers: BFS LIK December (5 Jan) or January headline ≥ 1.7% y/y and core 1 ≥ 0.8%; Governing Board signal of emerging second-round effects; sharp CHF appreciation (raising hold/cut weights).",
       "headline": true,
       "kpi_label": "18 Mar baseline",
@@ -80,12 +80,12 @@
       "unit": "",
       "quality": "d",
       "status": "own estimate",
-      "period": "As of 31 Dec 2026",
+      "period": "As of 1 Jan 2027",
       "interval": "Scale −5 (very dovish) to +5 (very hawkish)",
       "prior": "–",
-      "source": "Staff judgment, SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026",
-      "rationale": "Re-affirmed 31 Dec 2026 with no new Swiss inflation print and no new Governing Board policy signal since 10 December (V, snb.ch; Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V)). The +1.5 hawkish tilt reflects the 10 December language (\"initial signs of broader inflation dynamics\"; \"will not hesitate to adjust our monetary policy if necessary\", V; RM Part A statement barometer +0.30 on −2..+2, d) and the +0.1 pp quarterly medium-term forecast revision from 2027Q3 onward (V/d), tempered by \"medium-term inflationary pressure has increased only slightly so far\" (V), core 1 at 0.6% (V, Nov), and a conditional forecast remaining inside 0–2% at a 0% policy rate (V). Next-meeting call for 18 March 2027 remains HOLD at 0.00% (hold 64 / +25 bp 34 / cut 2, own estimate).",
+      "source": "Staff judgment, SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027",
+      "rationale": "Re-affirmed 1 Jan 2027 with no new Swiss inflation print and no new Governing Board policy signal since 10 December (V, snb.ch; Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V)). The +1.5 hawkish tilt reflects the 10 December language (\"initial signs of broader inflation dynamics\"; \"will not hesitate to adjust our monetary policy if necessary\", V; RM Part A statement barometer +0.30 on −2..+2, d) and the +0.1 pp quarterly medium-term forecast revision from 2027Q3 onward (V/d), tempered by \"medium-term inflationary pressure has increased only slightly so far\" (V), core 1 at 0.6% (V, Nov), and a conditional forecast remaining inside 0–2% at a 0% policy rate (V). Next-meeting call for 18 March 2027 remains HOLD at 0.00% (hold 64 / +25 bp 34 / cut 2, own estimate).",
       "kpi_note": "Einschätzung · +1.5"
     },
     {
@@ -96,12 +96,12 @@
       "unit": "%",
       "quality": "V",
       "status": "latest SNB republication",
-      "period": "Close of trading 29 Dec 2026",
+      "period": "Close of trading 30 Dec 2026",
       "interval": "–",
-      "prior": "−0.04% (Close of trading 28 Dec 2026)",
-      "source": "SNB current-rates Excel interestRates.xlsx (file date 30 Dec 2026, pulled 31 Dec 2026 07:05), column SARH (two-decimal republication of SIX)",
-      "as_of": "29 Dec 2026",
-      "rationale": "SIX is the benchmark administrator and publishes six decimals; the six-decimal SIX print was not fetched. The SNB republishes SARON at two decimals for information only. SARON −0.04% on 29 December 2026 (V); −0.04% on 28 December 2026 (V). The SNB current-rates Excel (file date 30 Dec 2026, pulled 31 Dec 2026) has no SARH value for 30 Dec 2026 (not imputed), so the tile shows the latest published print, 29 Dec 2026. SARON has stayed slightly below the 0% policy rate (V: same file)."
+      "prior": "−0.04% (Close of trading 29 Dec 2026)",
+      "source": "SNB current-rates Excel interestRates.xlsx (file date 31 Dec 2026, pulled 1 Jan 2027 06:50), column SARH (two-decimal republication of SIX)",
+      "as_of": "30 Dec 2026",
+      "rationale": "SIX is the benchmark administrator and publishes six decimals; the six-decimal SIX print was not fetched. The SNB republishes SARON at two decimals for information only. SARON −0.04% on 30 December 2026 (V); −0.04% on 29 December 2026 (V). The SNB current-rates Excel (file date 31 Dec 2026, pulled 1 Jan 2027) has no SARH value for 31 Dec 2026 (not imputed), so the tile shows the latest published print, 30 Dec 2026. SARON has stayed slightly below the 0% policy rate (V: same file)."
     },
     {
       "id": "conf-10y",
@@ -114,9 +114,9 @@
       "period": "30 Dec 2026",
       "interval": "–",
       "prior": "0.643% on 29 Dec 2026",
-      "source": "SNB current-rates Excel, file date 30 Dec 2026, pulled 31 Dec 2026 07:05 (interestRates.xlsx, column R10)",
+      "source": "SNB current-rates Excel, file date 31 Dec 2026, pulled 1 Jan 2027 06:50 (interestRates.xlsx, column R10)",
       "as_of": "30 Dec 2026",
-      "rationale": "Down 2.1 bp (d) from 0.643% on 29 Dec 2026; up 0.9 bp (d) from 0.613% on 28 Dec 2026; up 3.0 bp (d) from 0.592% on 23 Dec 2026; up 2.3 bp (d) from 0.599% on 22 Dec 2026 and up 5.2 bp (d) from 0.570% on 21 Dec 2026; up 9.7 bp (d) from 0.525% on 18 Dec 2026; up 13.0 bp (d) from 0.492% on 11 Dec 2026; up 5.7 bp (d) from 0.565% on 10 Dec 2026, 9.8 bp (d) above 0.524% on 12 Nov 2026 and 3.3 bp (d) above 0.589% on 27 Nov 2026; up 17.4 bp (d) from the 16 Dec 2026 trough of 0.448% (V: same file). The SNB current-rates Excel (file date 30 Dec 2026) has no R10 value for 24 Dec 2026 (not imputed). Market pricing was checked internally from a licensed source; levels are not shown."
+      "rationale": "Down 2.1 bp (d) from 0.643% on 29 Dec 2026; up 0.9 bp (d) from 0.613% on 28 Dec 2026; up 3.0 bp (d) from 0.592% on 23 Dec 2026; up 2.3 bp (d) from 0.599% on 22 Dec 2026 and up 5.2 bp (d) from 0.570% on 21 Dec 2026; up 9.7 bp (d) from 0.525% on 18 Dec 2026; up 13.0 bp (d) from 0.492% on 11 Dec 2026; up 5.7 bp (d) from 0.565% on 10 Dec 2026, 9.8 bp (d) above 0.524% on 12 Nov 2026 and 3.3 bp (d) above 0.589% on 27 Nov 2026; up 17.4 bp (d) from 0.448% on 16 Dec 2026, the lowest close since 31 Aug 2026 (V: same file). The SNB current-rates Excel (file date 31 Dec 2026) has no R10 value for 24 Dec 2026 or 31 Dec 2026 (not imputed); the latest R10 print is 30 Dec 2026. Market pricing was checked internally from a licensed source; levels are not shown."
     },
     {
       "id": "cpi-nov",
@@ -249,14 +249,14 @@
   "baseline_note": "October–November headline average about 1.45% (d) vs September 2026Q4 forecast 1.2% (V) → about +0.25 pp (d); vs December 2026Q4 forecast 1.3% (V) → about +0.15 pp (d). Medium term: December path 2027 0.9 / 2028 0.9 annual (V), inside 0–2%. Test against the SNB's stated condition: the forecast is inside the price-stability range on a 0% rate, and the SNB names \"potential second-round effects\" as the trigger it watches. Core 1 is 0.6% (V, Nov), so no second-round evidence yet.",
   "baseline": [
     {
-      "variable": "Decision (10 Dec, unchanged through 30 Dec)",
-      "staff": "Policy rate unchanged at 0.00%; sight-deposit discount above threshold unchanged at 0.25 pp; FX sentence unchanged (V, SNB press release 10 Dec and interestRates.xlsx to 30 Dec).",
+      "variable": "Decision (10 Dec, unchanged through 31 Dec)",
+      "staff": "Policy rate unchanged at 0.00%; sight-deposit discount above threshold unchanged at 0.25 pp; FX sentence unchanged (V, SNB press release 10 Dec and interestRates.xlsx to 31 Dec). On 14 December 2026 the SNB announced that it is lowering the threshold factor for sight-deposit remuneration from 13.5 to 12, effective 1 February 2027; the SNB states that the adjustment has no impact on the current monetary policy stance (V, SNB press release 14 Dec 2026).",
       "previous": "–",
       "change": "–",
       "official": "–",
       "quality": "V",
-      "source": "SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026"
+      "source": "SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027"
     },
     {
       "variable": "Market pricing",
@@ -265,18 +265,18 @@
       "change": "–",
       "official": "–",
       "quality": "d",
-      "source": "SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026"
+      "source": "SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027"
     },
     {
       "variable": "Money markets & long end (to 30 Dec)",
-      "staff": "R10 at 0.622% (V, 30 Dec; −2.1 bp vs 29 Dec, +5.7 bp vs 10 Dec, d); SARON two-decimal close at −0.04% (V, 29 Dec; 30 Dec empty); weekly sight deposits CHF 461,288 mn in the week ending 25 Dec (+CHF 5,232 mn w/w, V/d; not standalone intervention evidence).",
+      "staff": "R10 at 0.622% (V, 30 Dec; −2.1 bp vs 29 Dec, +5.7 bp vs 10 Dec, d); SARON two-decimal close at −0.04% (V, 30 Dec; 31 Dec empty); weekly sight deposits CHF 461,288 mn in the week ending 25 Dec (+CHF 5,232 mn w/w, V/d; not standalone intervention evidence).",
       "previous": "–",
       "change": "–",
       "official": "–",
       "quality": "d",
-      "source": "SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026"
+      "source": "SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027"
     },
     {
       "variable": "Taylor (d)",
@@ -285,8 +285,8 @@
       "change": "–",
       "official": "–",
       "quality": "d",
-      "source": "SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026"
+      "source": "SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027"
     },
     {
       "variable": "Nowcast vs SNB",
@@ -295,42 +295,42 @@
       "change": "–",
       "official": "–",
       "quality": "d",
-      "source": "SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026"
+      "source": "SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027"
     },
     {
-      "variable": "Governing Board (checked to 31 Dec)",
+      "variable": "Governing Board (checked to 1 Jan 2027)",
       "staff": "No new policy signal since 10 Dec introductory remarks (V, snb.ch); Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). Language: \"initial signs of broader inflation dynamics\" and \"will not hesitate to adjust our monetary policy if necessary\", offset by \"medium-term inflationary pressure has increased only slightly so far\" (V). RM Part A statement barometer: +0.30 on −2..+2 (d, RM, single-pass), up from 0.00 on 5 Nov.",
       "previous": "–",
       "change": "–",
       "official": "–",
       "quality": "d",
-      "source": "SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026"
+      "source": "SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027"
     },
     {
-      "variable": "Call (18 March 2027, re-affirmed 31 Dec 2026)",
+      "variable": "Call (18 March 2027, re-affirmed 1 Jan 2027)",
       "staff": "HOLD at 0.00%. Hold 64 / +25 bp 34 / cut 2 (own estimate). Derivation: conditional forecast stays inside 0–2% on a 0% rate over the entire horizon (V), core 1 is 0.6% (V), Taylor line is 0.40% (d), SARON stays at −0.04% (V), and no new Board signal has arrived. Strongest counter-argument: sustained global yield pressure and wider rate differentials could weaken the franc and lift imported inflation (3.3% y/y in Nov, V BFS) into broader domestic prices; an upside surprise in December CPI (5 Jan 2027) would make March live. Flip triggers: BFS LIK December (5 Jan) or January headline ≥ 1.7% y/y and core 1 ≥ 0.8%; Governing Board signal of emerging second-round effects; sharp CHF appreciation (raising hold/cut weights).",
       "previous": "–",
       "change": "–",
       "official": "–",
       "quality": "d",
-      "source": "SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026"
+      "source": "SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027"
     },
     {
       "variable": "Hawk/dove on the committee scale (−5..+5)",
-      "staff": "+1.5 (own estimate, re-affirmed 31 Dec 2026).",
+      "staff": "+1.5 (own estimate, re-affirmed 1 Jan 2027).",
       "previous": "–",
       "change": "–",
       "official": "–",
       "quality": "d",
-      "source": "SNB Staff Desk commentary, 31 December 2026",
-      "as_of": "31 Dec 2026"
+      "source": "SNB Staff Desk commentary, 1 January 2027",
+      "as_of": "1 Jan 2027"
     }
   ],
   "recent_hint": "Official releases and official SNB series since the 24 September 2026 assessment that are in the 12 November baseline note. Daily exchange rates computed from Bloomberg BFIX are omitted.",
-  "recent_note": "New since the last commentary (12 Nov): SECO Q3 GDP and Q2 revision (30 Nov), a third-party Q4 GDP model nowcast (vintage 30 Nov 2026; later vintages not shown), BFS employment outlook Q3 (26 Nov), BFS industrial production September (19 Nov), SNB balance sheet end-October (30 Nov), sight deposits to 25 Dec (cube published 28 Dec), SARON to 29 Dec and the 10-year Confederation yield to 30 Dec (SNB current-rates Excel), BFS LIK November (2 Dec), official monthly FX to November (1 Dec), and Vice Chairman Martin's interview (22 Nov). Sight-deposit and FX-reserve stock moves are not intervention figures.",
+  "recent_note": "New since the last commentary (12 Nov): SECO Q3 GDP and Q2 revision (30 Nov), a third-party Q4 GDP model nowcast (vintage 30 Nov 2026; later vintages not shown), BFS employment outlook Q3 (26 Nov), BFS industrial production September (19 Nov), SNB balance sheet end-November (cube published 31 Dec 2026 09:00), sight deposits to 25 Dec (cube published 28 Dec), SARON to 30 Dec and the 10-year Confederation yield to 30 Dec (SNB current-rates Excel), BFS LIK November (2 Dec), official monthly FX to November (1 Dec), and Vice Chairman Martin's interview (22 Nov). Sight-deposit and FX-reserve stock moves are not intervention figures.",
   "recent_data": [
     {
       "release": "LIK, September — BFS",
@@ -391,12 +391,12 @@
     },
     {
       "release": "SNB monthly balance sheet (cube snbbipo)",
-      "date": "End-October 2026 (cube published 2026-11-30 09:00)",
+      "date": "End-November 2026 (cube published 2026-12-31 09:00)",
       "quality": "V",
-      "actual": "Total assets CHF 923,212 mn; foreign-currency investments 797,561; gold 107,948; claims from CHF repos 0. Sight deposits of domestic banks 426,350; liabilities from CHF repos 71,110; SNB Bills 85,192; provisions and equity 186,002.",
-      "prior": "End-September: total assets 945,829; FX investments 810,727",
-      "why": "FX-reserve stocks move with valuation as well as transactions; month-to-month changes are not intervention figures. Values in CHF million (V).",
-      "obs_date": "2026-10-01"
+      "actual": "Total assets CHF 924,570 mn (+1,357 mn vs end-October, d); foreign-currency investments 804,424 (+6,863 mn, d); gold 102,682 (−5,266 mn, d); claims from CHF repos 0. Sight deposits of domestic banks 425,531 (−818 mn, d); liabilities from CHF repos 60,786 (−10,324 mn, d); SNB Bills 93,232 (+8,040 mn, d); provisions and equity 187,958 (+1,956 mn, d).",
+      "prior": "End-October: total assets 923,212; FX investments 797,561; gold 107,948",
+      "why": "Balance-sheet moves include valuation effects; month-to-month changes are not intervention figures. Values in CHF million, rounded from the cube (V); changes (d).",
+      "obs_date": "2026-11-01"
     }
   ],
   "calendar_hint": "Next dates: 5 Jan 2027 BFS CPI December; 7 Jan 2027 09:30 SNB Summary of monetary policy discussion; 18 Mar 2027 SNB monetary policy assessment; 24 Jun 2027 SNB monetary policy assessment",
@@ -429,18 +429,18 @@
   ],
   "staff_hint": "Staff view, not the Governing Board and not official SNB staff work. Probabilities and the hawk/dove score are staff judgment, not a formula and not market-implied. Market pricing was checked internally from a licensed source; levels are not shown.",
   "staff_view": {
-    "lead": "Central conclusion (as of 31 Dec 2026): Our call for the 18 March 2027 SNB monetary policy assessment remains HOLD at 0.00% (own estimate: hold 64 / +25 bp 34 / cut 2; committee hawk/dove score +1.5 on −5..+5, unchanged). Since the SNB held the policy rate at 0.00% on 10 December (V), no new Swiss inflation print has arrived, and there has been no new Governing Board speech or policy signal since the 10 December introductory remarks; Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). The 10-year Swiss Confederation yield (R10) eased to 0.622% on 30 December (V, SNB; 24 Dec empty), −2.1 bp from 29 December (0.643%, V; diff d), but still +5.7 bp above the 10 December decision-day level of 0.565% (V; diff d) and +17.4 bp above its 16 December trough of 0.448% (V; diff d), while SARON remains anchored at −0.04% through 29 December (V, SNB two-decimal republication; 30 Dec empty). Weekly SNB sight deposits rose to CHF 461,288 mn in the week ending 25 December (V; +CHF 5,232 mn w/w, d), a move that is not on its own evidence of FX intervention. With the SNB's December conditional inflation forecast remaining inside the 0–2% price-stability range at a 0% policy rate (V) and November core 1 at 0.6% y/y (V, BFS), the reaction condition for a March hike is not met ahead of the 5 January December CPI release. Market pricing was checked internally from a licensed source; levels are not shown.",
+    "lead": "Central conclusion (as of 1 Jan 2027): Our call for the 18 March 2027 SNB monetary policy assessment remains HOLD at 0.00% (own estimate: hold 64 / +25 bp 34 / cut 2; committee hawk/dove score +1.5 on −5..+5, unchanged). Since the SNB held the policy rate at 0.00% on 10 December (V), no new Swiss inflation print has arrived, and there has been no new Governing Board speech or policy signal since the 10 December introductory remarks; Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). The 10-year Swiss Confederation yield (R10) eased to 0.622% on 30 December (V, SNB; 24 Dec empty), −2.1 bp from 29 December (0.643%, V; diff d), but still +5.7 bp above the 10 December decision-day level of 0.565% (V; diff d) and +17.4 bp above the 0.448% close of 16 December, the lowest close since 31 August (V; diff d), while SARON remains anchored at −0.04% through 30 December (V, SNB two-decimal republication; 31 Dec empty). Weekly SNB sight deposits rose to CHF 461,288 mn in the week ending 25 December (V; +CHF 5,232 mn w/w, d), a move that is not on its own evidence of FX intervention. With the SNB's December conditional inflation forecast remaining inside the 0–2% price-stability range at a 0% policy rate (V) and November core 1 at 0.6% y/y (V, BFS), the reaction condition for a March hike is not met ahead of the 5 January December CPI release. Market pricing was checked internally from a licensed source; levels are not shown.",
     "bullets": [
-      "Policy anchor (10 Dec 2026 assessment, unchanged): SNB policy rate at 0.00%, sight-deposit discount above threshold at 0.25 pp (threshold factor 13.5; SNBGIRO1 0.00%, SNBGIRO2 −0.25%, special rate 0.25%; V, SNB press release 10 Dec and interestRates.xlsx to 30 Dec 2026), and the FX sentence unchanged from September (\"willing to be active in the foreign exchange market as necessary to ensure appropriate monetary conditions\", V).",
-      "Rates and money markets (to 30 Dec 2026): The 10-year Confederation bond yield (R10) eased to 0.622% on 30 December (V, SNB interestRates.xlsx; 24 Dec empty), down −2.1 bp from 0.643% on 29 December (V; diff d), but still +5.7 bp vs 10 December (0.565%, V; diff d) and +17.4 bp above the 16 December trough (0.448%, V; diff d). The SNB's two-decimal SARON close fixing (SARH) held at −0.04% through 29 December (V; 30 Dec empty), indicating relaxed short-term liquidity below the 0.00% policy rate.",
-      "Sight deposits and liquidity (to 25 Dec 2026): Total weekly average sight deposits rose +CHF 5,232 mn (+1.15%, d) to CHF 461,288 mn in the week ending 25 December (domestic banks CHF 434,696 mn, +CHF 941 mn; other CHF 26,592 mn, +CHF 4,291 mn; V, SNB snbgwdchfsgw, published 28 Dec 10:00; diffs d), +CHF 1,276 mn above the 4 December level of CHF 460,012 mn (V; diff d). Year-end banknote demand, SNB Bills/repo operations, and government account flows regularly affect December readings; sight-deposit moves are not, on their own, evidence of FX intervention.",
+      "Policy anchor (10 Dec 2026 assessment, unchanged): SNB policy rate at 0.00%, sight-deposit discount above threshold at 0.25 pp (threshold factor 13.5; SNBGIRO1 0.00%, SNBGIRO2 −0.25%, special rate 0.25%; V, SNB press release 10 Dec and interestRates.xlsx to 31 Dec 2026), and the FX sentence unchanged from September (\"willing to be active in the foreign exchange market as necessary to ensure appropriate monetary conditions\", V). On 14 December 2026 the SNB announced that it is lowering the threshold factor for sight-deposit remuneration from 13.5 to 12, effective 1 February 2027; the SNB states that the adjustment has no impact on the current monetary policy stance (V, SNB press release 14 Dec 2026).",
+      "Rates and money markets (to 30 Dec 2026): The 10-year Confederation bond yield (R10) eased to 0.622% on 30 December (V, SNB interestRates.xlsx; 24 Dec empty), down 2.1 bp from 0.643% on 29 December (V; diff d), but still +5.7 bp vs 10 December (0.565%, V; diff d) and +17.4 bp above the 0.448% close of 16 December, the lowest close since 31 August (V; diff d). The SNB's two-decimal SARON close fixing (SARH) held at −0.04% through 30 December (V; 31 Dec empty), indicating relaxed short-term liquidity below the 0.00% policy rate.",
+      "Sight deposits and liquidity (to 25 Dec 2026): Total weekly average sight deposits rose CHF 5,232 mn (+1.15%, d) to CHF 461,288 mn in the week ending 25 December (domestic banks CHF 434,696 mn, +CHF 941 mn; other CHF 26,592 mn, +CHF 4,291 mn; V, SNB snbgwdchfsgw, published 28 Dec 10:00; diffs d), +CHF 1,276 mn above the 4 December level of CHF 460,012 mn (V; diff d). Year-end banknote demand, SNB Bills/repo operations, and government account flows regularly affect December readings; sight-deposit moves are not, on their own, evidence of FX intervention. The SNB monthly balance sheet for end-November 2026 (cube snbbipo, published 31 Dec 2026 09:00, V) shows total assets of CHF 924,570 mn (+CHF 1,357 mn vs end-October, d): foreign currency investments rose CHF 6,863 mn to 804,424 mn, gold holdings fell CHF 5,266 mn to 102,682 mn, liabilities from CHF repo transactions fell CHF 10,324 mn to 60,786 mn, SNB debt certificates (SNB Bills) rose CHF 8,040 mn to 93,232 mn, and sight deposits of domestic banks were CHF 425,531 mn (−CHF 818 mn, d) (V; changes d). These balance-sheet moves include valuation effects and are not intervention figures.",
       "SNB conditional inflation forecast (10 Dec 2026, 0% policy rate throughout): Quarterly path 2026Q4 1.3 · 2027Q1 1.3 · Q2 0.9 · Q3 0.8 · Q4 0.8 · 2028 Q1–Q4 0.8/0.9/0.9/0.9 · 2029 Q1–Q3 1.0/1.0/1.1; annual 2026 0.7 · 2027 0.9 · 2028 0.9 (V, official SNB Dec release table). The entire horizon stays inside the 0–2% price-stability range.",
       "Inflation alignment (BFS LIK to Nov 2026): Headline CPI stood at 1.4% y/y in November (−0.3% m/m; October 1.5% y/y; V, BFS 2 Dec), with core 1 at 0.6% y/y, domestic 0.8%, imported 3.3%, and petroleum products +32.1% (V). The October–November headline average of about 1.45% (d) sits about +0.15 pp above the December 2026Q4 conditional forecast of 1.3% (V; gap d). December CPI (due 5 January 2027) is the next key test.",
       "Business-cycle signals (KOSIQ 2026 Q4, published 16 Dec): SNB regional network indicators show business-situation assessment UVJQ at 0.65 (vs 0.58 in Q3) and expected business activity UERW at 0.79 (vs 0.83 in Q3) (V), consistent with moderate growth alongside the SNB's 2026 (1.7%) and 2027 (around 1.5%) GDP forecasts (V, 10 Dec).",
-      "Governing Board communication (checked to 31 Dec 2026): No new Governing Board speeches since the 10 December introductory remarks (Schlegel, Martin, Tschudin; V, SNB feeds); Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). Tone remains neutral with a hawkish tilt: \"initial signs of broader inflation dynamics\" and \"will not hesitate to adjust our monetary policy if necessary\", balanced by \"medium-term inflationary pressure has increased only slightly so far\" (V, 10 Dec).",
+      "Governing Board communication (checked to 1 Jan 2027): No new Governing Board speeches since the 10 December introductory remarks (Schlegel, Martin, Tschudin; V, SNB feeds); Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). Tone remains neutral with a hawkish tilt: \"initial signs of broader inflation dynamics\" and \"will not hesitate to adjust our monetary policy if necessary\", balanced by \"medium-term inflationary pressure has increased only slightly so far\" (V, 10 Dec).",
       "Correction (11 Dec 2026): An earlier version of this page shifted the SNB's September 2026 conditional forecast by one quarter. The September forecast for 2026Q4 is 1.2% (V: SNB, Dec 2026 release table), making the October–November headline gap about +0.25 pp (d) rather than a larger overshoot."
     ],
-    "policy": "Decision (10 Dec, unchanged through 30 Dec): Policy rate unchanged at 0.00%; sight-deposit discount above threshold unchanged at 0.25 pp; FX sentence unchanged (V, SNB press release 10 Dec and interestRates.xlsx to 30 Dec). | Market pricing: Market pricing was checked internally from a licensed source; levels are not shown. | Money markets & long end (to 30 Dec): R10 at 0.622% (V, 30 Dec; −2.1 bp vs 29 Dec, +5.7 bp vs 10 Dec, d); SARON two-decimal close at −0.04% (V, 29 Dec; 30 Dec empty); weekly sight deposits CHF 461,288 mn in the week ending 25 Dec (+CHF 5,232 mn w/w, V/d; not standalone intervention evidence). | Taylor (d): i = r* + π + 0.5(π − π*) + 0.5·y; r* = 0%, π = core 1 November 0.6% (V, BFS 2 Dec 2026), π* = 1%, y = 0 → 0.40% vs policy rate 0.00% (+40 bp gap). Inertial variant 0.20%; headline 1.4% variant 1.60% (energy-driven, not the SNB's underlying gauge). No new inflation or output print; unchanged. | Nowcast vs SNB: October–November headline average about 1.45% (d) vs December 2026Q4 forecast 1.3% (V) → about +0.15 pp (d). Medium term: December path 2027 0.9% / 2028 0.9% annual (V), inside 0–2%. Core 1 is 0.6% (V, Nov), so no second-round evidence yet. | Governing Board (checked to 31 Dec): No new policy signal since 10 Dec introductory remarks (V, snb.ch); Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). Language: \"initial signs of broader inflation dynamics\" and \"will not hesitate to adjust our monetary policy if necessary\", offset by \"medium-term inflationary pressure has increased only slightly so far\" (V). RM Part A statement barometer: +0.30 on −2..+2 (d, RM, single-pass), up from 0.00 on 5 Nov. | Call (18 March 2027, re-affirmed 31 Dec 2026): HOLD at 0.00%. Hold 64 / +25 bp 34 / cut 2 (own estimate). Derivation: conditional forecast stays inside 0–2% on a 0% rate over the entire horizon (V), core 1 is 0.6% (V), Taylor line is 0.40% (d), SARON stays at −0.04% (V), and no new Board signal has arrived. Strongest counter-argument: sustained global yield pressure and wider rate differentials could weaken the franc and lift imported inflation (3.3% y/y in Nov, V BFS) into broader domestic prices; an upside surprise in December CPI (5 Jan 2027) would make March live. Flip triggers: BFS LIK December (5 Jan) or January headline ≥ 1.7% y/y and core 1 ≥ 0.8%; Governing Board signal of emerging second-round effects; sharp CHF appreciation (raising hold/cut weights). | Hawk/dove on the committee scale (−5..+5): +1.5 (own estimate, re-affirmed 31 Dec 2026).",
+    "policy": "Decision (10 Dec, unchanged through 31 Dec): Policy rate unchanged at 0.00%; sight-deposit discount above threshold unchanged at 0.25 pp; FX sentence unchanged (V, SNB press release 10 Dec and interestRates.xlsx to 31 Dec). On 14 December 2026 the SNB announced that it is lowering the threshold factor for sight-deposit remuneration from 13.5 to 12, effective 1 February 2027; the SNB states that the adjustment has no impact on the current monetary policy stance (V, SNB press release 14 Dec 2026). | Market pricing: Market pricing was checked internally from a licensed source; levels are not shown. | Money markets & long end (to 30 Dec): R10 at 0.622% (V, 30 Dec; −2.1 bp vs 29 Dec, +5.7 bp vs 10 Dec, d); SARON two-decimal close at −0.04% (V, 30 Dec; 31 Dec empty); weekly sight deposits CHF 461,288 mn in the week ending 25 Dec (+CHF 5,232 mn w/w, V/d; not standalone intervention evidence). | Taylor (d): i = r* + π + 0.5(π − π*) + 0.5·y; r* = 0%, π = core 1 November 0.6% (V, BFS 2 Dec 2026), π* = 1%, y = 0 → 0.40% vs policy rate 0.00% (+40 bp gap). Inertial variant 0.20%; headline 1.4% variant 1.60% (energy-driven, not the SNB's underlying gauge). No new inflation or output print; unchanged. | Nowcast vs SNB: October–November headline average about 1.45% (d) vs December 2026Q4 forecast 1.3% (V) → about +0.15 pp (d). Medium term: December path 2027 0.9% / 2028 0.9% annual (V), inside 0–2%. Core 1 is 0.6% (V, Nov), so no second-round evidence yet. | Governing Board (checked to 1 Jan 2027): No new policy signal since 10 Dec introductory remarks (V, snb.ch); Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V). Language: \"initial signs of broader inflation dynamics\" and \"will not hesitate to adjust our monetary policy if necessary\", offset by \"medium-term inflationary pressure has increased only slightly so far\" (V). RM Part A statement barometer: +0.30 on −2..+2 (d, RM, single-pass), up from 0.00 on 5 Nov. | Call (18 March 2027, re-affirmed 1 Jan 2027): HOLD at 0.00%. Hold 64 / +25 bp 34 / cut 2 (own estimate). Derivation: conditional forecast stays inside 0–2% on a 0% rate over the entire horizon (V), core 1 is 0.6% (V), Taylor line is 0.40% (d), SARON stays at −0.04% (V), and no new Board signal has arrived. Strongest counter-argument: sustained global yield pressure and wider rate differentials could weaken the franc and lift imported inflation (3.3% y/y in Nov, V BFS) into broader domestic prices; an upside surprise in December CPI (5 Jan 2027) would make March live. Flip triggers: BFS LIK December (5 Jan) or January headline ≥ 1.7% y/y and core 1 ≥ 0.8%; Governing Board signal of emerging second-round effects; sharp CHF appreciation (raising hold/cut weights). | Hawk/dove on the committee scale (−5..+5): +1.5 (own estimate, re-affirmed 1 Jan 2027).",
     "taylor": {
       "title": "Taylor-type comparison (d) — illustrative, not an SNB rule",
       "note": "Specification (Taylor 1993 form): i = r* + π + 0.5 × (π − π*) + 0.5 × y. r* = 0% (assumption; no official estimate). π* = 1%, the mid-point of the SNB's 0–2% range (V for the range, (d) for the mid-point); a 2% ceiling variant is shown. y = output gap; no official gap series exists, so y = 0 is the central case and −0.5 pp a stylised mild-slack variant. Inertial variant: 0.5 × policy rate + 0.5 × Taylor. Central reading: on core inflation, policy is neutral to 40 bp too loose; on headline it is clearly too loose, but the SNB looks through energy. Not a fitted SNB reaction function.",
@@ -476,7 +476,7 @@
       "score": "+1.5",
       "scale": "−5 (very dovish) to +5 (very hawkish); committee judgement scale",
       "label": "Einschätzung, keine Formel",
-      "reasoning": "Re-affirmed 31 Dec 2026 with no new Swiss inflation print and no new Governing Board policy signal since 10 December (V, snb.ch; Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V)). The +1.5 hawkish tilt reflects the 10 December language (\"initial signs of broader inflation dynamics\"; \"will not hesitate to adjust our monetary policy if necessary\", V; RM Part A statement barometer +0.30 on −2..+2, d) and the +0.1 pp quarterly medium-term forecast revision from 2027Q3 onward (V/d), tempered by \"medium-term inflationary pressure has increased only slightly so far\" (V), core 1 at 0.6% (V, Nov), and a conditional forecast remaining inside 0–2% at a 0% policy rate (V). Next-meeting call for 18 March 2027 remains HOLD at 0.00% (hold 64 / +25 bp 34 / cut 2, own estimate)."
+      "reasoning": "Re-affirmed 1 Jan 2027 with no new Swiss inflation print and no new Governing Board policy signal since 10 December (V, snb.ch; Martin Schlegel's interview in Die Volkswirtschaft (snb.ch, dated 11 Dec) restates the December hold and adds no new policy signal (V)). The +1.5 hawkish tilt reflects the 10 December language (\"initial signs of broader inflation dynamics\"; \"will not hesitate to adjust our monetary policy if necessary\", V; RM Part A statement barometer +0.30 on −2..+2, d) and the +0.1 pp quarterly medium-term forecast revision from 2027Q3 onward (V/d), tempered by \"medium-term inflationary pressure has increased only slightly so far\" (V), core 1 at 0.6% (V, Nov), and a conditional forecast remaining inside 0–2% at a 0% policy rate (V). Next-meeting call for 18 March 2027 remains HOLD at 0.00% (hold 64 / +25 bp 34 / cut 2, own estimate)."
     }
   },
   "leading_indicators": {
@@ -641,7 +641,7 @@
   "gaps": [
     "Market-implied SNB path (SARON OIS, futures, hike probabilities): Market pricing was checked internally from a licensed source; levels are not shown. Hard public-page gap.",
     "Official quarterly FX-intervention purchase/sale figures for 2026 Q3 were not located.",
-    "SIX official six-decimal SARON was not fetched. Latest SNB two-decimal print is 29 December 2026 (−0.04%, V); the SNB current-rates Excel (file date 30 Dec 2026, pulled 31 Dec 2026) has no SARH value for 30 December 2026 (not imputed).",
+    "SIX official six-decimal SARON was not fetched. Latest SNB two-decimal print is 30 December 2026 (−0.04%, V); the SNB current-rates Excel (file date 31 Dec 2026, pulled 1 Jan 2027) has no SARH value for 31 December 2026 (not imputed).",
     "Official SNB or SECO output-gap / r* series were not fetched. The Taylor comparison is illustrative (d).",
     "November 2026 CPI was published on 2 December 2026, 08:30 (V, BFS): headline 1.4% y/y, core 1 0.6% y/y. A staff LIK component nowcast is not shown.",
     "Sight deposits: latest weekly observation in the SNB cube snbgwdchfsgw (published 2026-12-28 10:00) is Friday 25 December 2026, total CHF 461,288 mn (V). The chart on this page shows the series to 25 December 2026.",
@@ -650,10 +650,10 @@
   ],
   "data_refresh": {
     "data_as_of": "2026-12-30",
-    "commentary_as_of": "31 Dec 2026, 07:06 Europe/Zurich",
-    "stamp": "Data refreshed 31 Dec 2026, 07:06 Europe/Zurich; latest data point 30 Dec 2026 (10-year yield; SARON 29 Dec); sight deposits 25 Dec; commentary 31 Dec 2026, 07:06 Europe/Zurich",
-    "latest": "R10 0.622 on 2026-12-30 (V); SARON -0.04 on 2026-12-29 (V); LIK Nov 2026 headline 1.4% y/y, core 1 0.6% (V); EUR/CHF Nov 2026 average 0.91978 (V); sight deposits CHF 461,288 mn (461.3 bn) on 2026-12-25 (V); SNB business-cycle signals 2026 Q4: UVJQ 0.65, UERW 0.79 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
+    "commentary_as_of": "1 Jan 2027, 06:52 Europe/Zurich",
+    "stamp": "Data refreshed 1 Jan 2027, 06:52 Europe/Zurich; latest data point 30 Dec 2026 (10-year yield and SARON); sight deposits 25 Dec; commentary 1 Jan 2027, 06:52 Europe/Zurich",
+    "latest": "R10 0.622 on 2026-12-30 (V); SARON -0.04 on 2026-12-30 (V); SNB balance sheet end-November 2026: total assets CHF 924,570 mn (V); LIK Nov 2026 headline 1.4% y/y, core 1 0.6% (V); EUR/CHF Nov 2026 average 0.91978 (V); sight deposits CHF 461,288 mn (461.3 bn) on 2026-12-25 (V); SNB business-cycle signals 2026 Q4: UVJQ 0.65, UERW 0.79 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
     "obs_as_of": "2026-12-30",
-    "refreshed": "2026-12-31T07:06:00+01:00"
+    "refreshed": "2027-01-01T06:52:00+01:00"
   }
 }

@@ -1,10 +1,10 @@
 {
  "feed": "circular_financing",
- "as_of": "2026-12-31T05:50:00+01:00",
+ "as_of": "2027-01-01T05:48:00+01:00",
  "timezone": "Europe/Zurich",
  "summary": {
-  "text": "Overall tier remains Elevated (since 20 Nov); Critical is not confirmed, and the 31 Dec morning scan found no new Watch-or-higher signal. On 30 Dec the loop closed lower in a broad tech decline: CoreWeave 53.82 (-4.68%), Nebius 88.20 (-3.19%), Nvidia 136.67 (-2.46%), Oracle 113.42 (-1.60%) and Broadcom 393.69 (-1.08%) (V, changes (d)). The provisional Watch at Oracle, Broadcom and OpenAI stays open: a single-origin report relayed by Reuters (29 Dec; U) names Broadcom as lender of Oracle's up-to-$15.7bn supplier facility for OpenAI's Jalapeño chips, while the facilities themselves are verified in Oracle's 10-Q and Broadcom's 10-K without naming each other (V); no company has confirmed the link. The public DTCC tape still shows no newer 5y CDS levels than Nvidia 130.5bp (28 Dec), CoreWeave 1,103.8bp (22 Dec) and Oracle 391.5bp (4 Dec) (V). The provisional OpenAI Watch from the 28 Dec Financial Times report of a Q4 target miss (U) also stays open.",
-  "as_of": "2026-12-31T05:50:00+01:00"
+  "text": "Overall tier remains Elevated (since 20 Nov); Critical is not confirmed, and the 1 Jan morning scan found no new Watch-or-higher signal. The loop closed 2026 lower: Anthropic 144.70 (-5.65%), CoreWeave 51.57 (-4.18%), Nebius 85.94 (-2.56%), Oracle 111.04 (-2.10%), Broadcom 386.85 (-1.74%) and Nvidia 134.85 (-1.33%) on 31 Dec (V, changes (d)). The public DTCC tape still shows no newer 5y CDS levels than Nvidia 130.5bp (28 Dec), CoreWeave 1,103.8bp (22 Dec) and Oracle 391.5bp (4 Dec) (V), so the equity weakness has no fresh credit confirmation. A paywalled report relayed on 1 Jan says OpenAI ran out of time on its year-end deadline to raise the remaining ~$9bn of a $20bn round at a $1.25tn valuation (U; outcome not confirmed, no OpenAI statement). The provisional Watches at Oracle, Broadcom and OpenAI (30 Dec, reported Broadcom-funded $15.7bn supplier facility; U link, V facilities) and at OpenAI (28 Dec, reported Q4 target miss; U) stay open.",
+  "as_of": "2027-01-01T05:48:00+01:00"
  },
  "status": {
   "current_user_alert": "AM 30 Dec: new provisional Watch at Oracle / Broadcom / OpenAI. A single-origin paywalled report relayed by Reuters (29 Dec; U) names Broadcom as the lender behind Oracle's up-to-$15.7bn secured supplier facility, used to buy OpenAI's Broadcom co-designed Jalapeño chips and lease capacity back to OpenAI. Both facilities are verified in Oracle's 10-Q (15 Dec) and Broadcom's 10-K (16 Dec), which do not name each other (V). No credit confirmation: no fresh Oracle 5y CDS level on the public tape (V). Overall tier remains Elevated (since 20 Nov); Critical not confirmed. Independent source check requested, reply pending.",
@@ -229,6 +229,255 @@
   ]
  },
  "items": [
+  {
+   "id": "openai-round-year-end-deadline-2026-12-31",
+   "tone": "negative",
+   "event_time": "2027-01-01T01:02:00+01:00",
+   "as_of": "2027-01-01",
+   "node": "OpenAI / MGX / SoftBank",
+   "title": "A paywalled tech-press report (31 Dec 2026, 16:02 PST / 1 Jan 01:02 CET; U, headline only) says OpenAI 'ran out of time' on its year-end deadline. A secondary relay (shattered.io, 1 Jan; U) describes the report's figures: a $20bn round at a $1.25tn pre-money valuation, about $11bn raised by early November including from MGX, and the remaining ~$9bn targeted for year-end. The relay says that the outcome, i.e. whether the remaining amount closed, is not established. OpenAI has made no statement. This is an incremental, unconfirmed update to the OpenAI funding-friction signal already on the feed (1 Dec and 28 Dec), not a new verified signal.",
+   "relationship": "OpenAI equity funding is the cash that underwrites its compute commitments to Oracle, CoreWeave, Microsoft, Nvidia, AMD and Broadcom; a shortfall against a self-set deadline is a lab-node funding-friction signal.",
+   "figures": [
+    {
+     "label": "Round size sought",
+     "value": "20",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Pre-money valuation",
+     "value": "1,250",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Raised by early November",
+     "value": "~11",
+     "unit": "USD bn",
+     "quality": "U"
+    },
+    {
+     "label": "Remaining targeted for year-end",
+     "value": "~9",
+     "unit": "USD bn",
+     "quality": "d"
+    }
+   ],
+   "sources": [
+    {
+     "title": "shattered.io: OpenAI's $20B Raise: $11B In, $9B Due by Year-End (1 Jan 2027; secondary relay, U)",
+     "url": "https://shattered.io/openai-20-billion-raise-11-billion-in-9-billion-due-year-end-tesla-deadline-jan-1/"
+    }
+   ]
+  },
+  {
+   "id": "us-close-2026-12-31",
+   "tone": "neutral",
+   "event_time": "2026-12-31T22:00:00+01:00",
+   "as_of": "2026-12-31",
+   "node": "Oracle / CoreWeave / Nebius / Nvidia / Broadcom / AMD / Microsoft / Amazon / Alphabet / Anthropic",
+   "title": "31 Dec US closes (Yahoo Finance history, V; changes d vs 30 Dec closes) and DTCC 5y CDS (irates.today, checked ~05:55 CET 1 Jan; V, thin): no new Watch-or-higher signal in the AM scan. The loop closed 2026 lower across nodes: Anthropic 144.70 -5.65%, CoreWeave 51.57 -4.18%, Nebius 85.94 -2.56%, Oracle NaN NaN%, Broadcom 386.85 -1.74%, AMD 466.37 -1.41%, Nvidia 134.85 -1.33%, Microsoft 457.31 -1.05%, Amazon 270.02 -0.67%, Alphabet 281.25 -0.28%. Nvidia ended 2026 down about 28% (Yahoo Finance, 31 Dec; U as a year-to-date figure, not recomputed here). The public DTCC tape shows no 5y levels newer than Nvidia 130.5bp (28 Dec), CoreWeave 1,103.8bp (22 Dec) and Oracle 391.5bp (4 Dec), so there is no credit confirmation of the equity weakness. US markets are closed on 1 Jan; SoftBank (Tokyo) last closed 4,387 JPY on 30 Dec (V).",
+   "relationship": "Close-to-close US equity and DTCC public-tape CDS check across supplier, intermediary, hyperscaler, neocloud and lab nodes.",
+   "figures": [
+    {
+     "label": "Anthropic close 31 Dec",
+     "value": "144.70",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave close 31 Dec",
+     "value": "51.57",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius close 31 Dec",
+     "value": "85.94",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle close 31 Dec",
+     "value": "NaN",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Broadcom close 31 Dec",
+     "value": "386.85",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "AMD close 31 Dec",
+     "value": "466.37",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia close 31 Dec",
+     "value": "134.85",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Microsoft close 31 Dec",
+     "value": "457.31",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Amazon close 31 Dec",
+     "value": "270.02",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Alphabet close 31 Dec",
+     "value": "281.25",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle 5y CDS, latest DTCC print",
+     "value": "391.5",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave 5y CDS, latest DTCC print",
+     "value": "1,103.8",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia 5y CDS, latest DTCC print",
+     "value": "130.5",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance price history (CRWV, NBIS, ORCL, AVGO, AMD, NVDA, MSFT, AMZN, GOOGL, ANT), 31 Dec 2026",
+     "url": "https://finance.yahoo.com/quote/CRWV/history/"
+    },
+    {
+     "title": "Yahoo Finance: Nvidia closes 2026 down 28%, erases $1.3 trillion in value (31 Dec 2026)",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-closes-2026-down-28-213814032.html"
+    },
+    {
+     "title": "irates.today DTCC public swap tape: Oracle",
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "irates.today DTCC public swap tape: CoreWeave",
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": "irates.today DTCC public swap tape: Nvidia",
+     "url": "https://irates.today/name/nvidia.html"
+    }
+   ]
+  },
+  {
+   "id": "us-intraday-2026-12-31",
+   "tone": "neutral",
+   "event_time": "2026-12-31T16:26:00+01:00",
+   "as_of": "2026-12-31",
+   "node": "Oracle / CoreWeave / Nebius / Nvidia / Broadcom / AMD / Microsoft / Amazon / Alphabet / Anthropic",
+   "title": "31 Dec US intraday (~10:26 ET / 16:26 CET, V on Yahoo Finance as secondary vendor; changes d vs 30 Dec closes) and DTCC 5y CDS (irates.today, checked ~16:30 CET; V, thin): no new Watch-or-higher signal in the PM scan. The loop extended its decline on the last session of 2026: CoreWeave 52.07 -3.26%, Oracle 111.13 -2.02%, AMD 464.34 -1.84%, Broadcom 387.92 -1.47%, Nebius 86.92 -1.45%, Amazon 269.31 -0.93%, Microsoft 458.02 -0.90%, Nvidia 135.74 -0.68%, Alphabet 280.42 -0.58%. Anthropic (ANT) fell 5.26% to 145.30 amid reports on Claude misuse and a hidden device-check module in the Claude desktop app (press reports 30-31 Dec; U), a trust story rather than a financing signal, but it marks down the listed equity held by Amazon and Google. The public DTCC tape has no new 5y levels: Nvidia 130.5bp (28 Dec), CoreWeave 1,103.8bp (22 Dec), Oracle 391.5bp (4 Dec). Mitigating context: Stocktwits (31 Dec; U, citing third-party research data) reports CoreWeave bond spreads eased to about 928bp from above 1,200bp after its $3bn equity-plus-warrant raise (already on the feed, V) and $4.35bn delayed-draw loan (V, 8-K $4.347bn). No company confirmed the reported Broadcom-to-Oracle $15.7bn chip loan today.",
+   "relationship": "Intraday US equity and DTCC public-tape CDS check across supplier, intermediary, hyperscaler, neocloud and lab nodes during the US cash session, plus single-origin context on CoreWeave bond spreads and an Anthropic trust story.",
+   "figures": [
+    {
+     "label": "CoreWeave intraday (10:26 ET)",
+     "value": "52.07",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle intraday",
+     "value": "111.13",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Broadcom intraday",
+     "value": "387.92",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nebius intraday",
+     "value": "86.92",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Nvidia intraday",
+     "value": "135.74",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "Anthropic (ANT) intraday",
+     "value": "145.30",
+     "unit": "USD",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave bond spread (reported)",
+     "value": "~928",
+     "unit": "bp",
+     "quality": "U"
+    },
+    {
+     "label": "Nvidia 5y CDS (latest public print)",
+     "value": "130.5",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "CoreWeave 5y CDS (latest public print)",
+     "value": "1103.8",
+     "unit": "bp",
+     "quality": "V"
+    },
+    {
+     "label": "Oracle 5y CDS (latest public print)",
+     "value": "391.5",
+     "unit": "bp",
+     "quality": "V"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yahoo Finance quotes (CRWV, ORCL, AVGO, NBIS, NVDA, AMD, MSFT, AMZN, GOOGL, ANT), 31 Dec ~10:26 ET",
+     "url": "https://finance.yahoo.com/quote/CRWV/"
+    },
+    {
+     "title": "irates.today DTCC public CDS tape: Oracle",
+     "url": "https://irates.today/name/oracle.html"
+    },
+    {
+     "title": "irates.today DTCC public CDS tape: CoreWeave",
+     "url": "https://irates.today/name/coreweave.html"
+    },
+    {
+     "title": "irates.today DTCC public CDS tape: Nvidia",
+     "url": "https://irates.today/name/nvidia.html"
+    },
+    {
+     "title": "Stocktwits: CRWV stock heads for December win, CoreWeave credit spread sinks into year-end (31 Dec 2026)",
+     "url": "https://stocktwits.com/news-articles/markets/equity/crwv-stock-december-win-coreweave-credit-spread-sinks-year-end-liquidity-push/cN3GrbiRaXB"
+    },
+    {
+     "title": "Wall Street Digest: Anthropic slides after hidden Claude tool (30 Dec 2026)",
+     "url": "https://wallstreetdigest.com/stories/anthropic-slides-as-crowdstrike-chief-faults-hidden-claude-t-2e4b6c/"
+    }
+   ]
+  },
   {
    "id": "us-close-2026-12-30-am-2026-12-31",
    "tone": "neutral",
@@ -9245,6 +9494,7 @@
   }
  ],
  "caveats": [
+  "31 Dec PM scan (16:25-16:35 CET): no new Watch-or-higher signal, so no independent source check was requested. The Jane Street $3bn CoreWeave relay is the 7 Dec deal already on the feed. The CoreWeave ~928bp bond-spread figure comes from a press report citing third-party data (U), not a CDS print. Anthropic's intraday fall is V; its cause rests on press reports (U). No 31 Dec public 5y CDS levels yet; Reuters originals return 401 from this box.",
   "30 Dec PM scan (16:24-16:30 CET): no new Watch-or-higher signal, so no independent source check was requested. Reuters originals return 401 from this box; the Nvidia distributor-cancellation report rests on one unnamed executive (U). The Saline tax-abatement stay is known from local press only (U); the court order was not read. No fresh public 5y CDS levels for Oracle, CoreWeave or Nvidia; Broadcom's tape was not re-checked.",
   "28 Dec pre-08:00 fix: three qualitative Silicon Data items added from its public alerts file (28 Dec 00:13, 26 Dec 20:51 and 25 Dec 18:44 Zurich); context only, no tier change. Post texts V; the regulatory dates and index directions are as stated by the author (U). Licensed index figures and percentages are not shown.",
   "25 Dec AM independent source check (completed 05:52 CET; tier remains Elevated, Critical not confirmed). The SB Energy IPO pause is U: every version found traces back to one press origin, the original was not readable, and no company statement or second independently sourced report was found. S-1/A figures are V as company disclosure; its exhibits, including the Nvidia share agreements, were not read. The operating status of SB Energy's Austin-area site after 19 Nov was not established. The federal permit notice describes two buildings against 17 leases in the S-1/A, so it may cover only part of the campus. No current public SoftBank 5y CDS level was found. The SoftBank share price is intraday, not a close.",
