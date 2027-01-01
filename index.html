@@ -360,6 +360,34 @@ footer{margin:10px 0 48px}
   </section>
 
   <!-- 2. Charts -->
+  <!-- SHADOW_CORE_CPI_BOX:BEGIN -->
+  <section id="shadowCoreCpi" aria-labelledby="shadowCoreCpiTitle">
+  <style>
+    #shadowCoreCpi{margin:22px 0 26px}
+    #shadowCoreCpi .scc-box{max-width:760px;background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:10px;padding:12px 16px 12px;font-size:12.5px;color:var(--text-2);line-height:1.55}
+    #shadowCoreCpi .scc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+    #shadowCoreCpi .scc-title{margin:0;font-size:13px;font-weight:650;color:var(--text-2);letter-spacing:.01em}
+    #shadowCoreCpi .scc-tags{display:flex;gap:6px;flex-wrap:wrap}
+    #shadowCoreCpi .scc-tag{display:inline-block;font-size:10.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text-2);background:var(--neutral-bg)}
+    #shadowCoreCpi .scc-tag.preview{color:#fff;background:var(--amber);border-color:var(--amber);font-size:11.5px;letter-spacing:.06em}
+    #shadowCoreCpi .scc-val{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 2px}
+    #shadowCoreCpi .scc-num{font-size:20px;font-weight:650;color:var(--text);letter-spacing:-.01em}
+    #shadowCoreCpi .scc-unit{font-size:12px;color:var(--text-2)}
+    #shadowCoreCpi .scc-none{font-size:15px;font-weight:600;color:var(--text-2)}
+    #shadowCoreCpi .scc-meta{margin:2px 0 6px}
+    #shadowCoreCpi .scc-notes{margin:6px 0 0;padding:6px 0 0;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-3)}
+    #shadowCoreCpi .scc-notes p{margin:0 0 3px}
+    #shadowCoreCpi .scc-notes p:last-child{margin:0}
+    @media (max-width:640px){#shadowCoreCpi .scc-box{padding:11px 12px}#shadowCoreCpi .scc-num{font-size:19px}}
+  </style>
+    <div class="scc-box">
+      <div class="scc-head"><h3 class="scc-title" id="shadowCoreCpiTitle">Shadow core CPI · orientation, 3 months ahead</h3><div class="scc-tags"><span class="scc-tag">Experimental, for internal use only</span></div></div>
+      <div class="scc-val" data-scc-slot="filled"><span class="scc-num">2.86% (d)</span><span class="scc-unit">annualised 3-month rate, November 2026 → February 2027</span></div>
+      <div class="scc-meta">Horizon: 3 months ahead · target month: February 2027 · Origin: 31 December 2026. This is not the nowcast for the next CPI release.</div>
+      <div class="scc-notes"><p>Orientation only, not part of the nowcast. Shadow variant: official FIPI-US components plus Truflation, core CPI only.</p><p>Not proven: in the backtest over 25 origins (about 8 independent windows) the core CPI forecast error was about 10% lower than with the official FIPI alone (RMSE ratio 0.900; Holm p 0.074, limit 0.10). For core PCE the same variant was slightly worse (RMSE ratio 1.013, 27 origins), so it did not pass the frozen test on both targets. The backtest uses today's revised data, not the data available at each origin.</p><p>Source: Truflation, own calculation (d). Origin 31 Dec 2026; Truflation data to 30 Dec 2026; core CPI to Nov 2026 (BLS, released 10 Dec 2026).</p></div>
+    </div>
+  </section>
+  <!-- SHADOW_CORE_CPI_BOX:END -->
   <!--PRESSURE_COMMODITY:BEGIN-->
   <section id="pressure-commodity" aria-labelledby="hPressureCommodity">
 
@@ -766,7 +794,7 @@ footer{margin:10px 0 48px}
         <li><b>PCE (Nov 2026), released and scored: sealed 22 Dec 2026 18:31 Zurich, stage B2 (post-CPI and post-PPI); BEA first release 23 Dec 2026 14:30 CET.</b> Sealed nowcast: headline +0.098 (80% band −0.035…+0.231), derived y/y 3.74; core +0.286 (+0.150…+0.421), derived y/y 3.40 (d); BEA first release (V): headline 0.1, core 0.2 m/m SA as published, 0.0557 / 0.2458 unrounded from the index levels (d); y/y 3.750 / 3.413 (d; published 3.8 / 3.4). Error (d) = sealed nowcast − actual: headline +0.042 pp, core +0.040 pp; we overshot both; both m/m actuals inside the 80% bands; rounded to one decimal, headline 0.1 vs 0.1 (hit), core 0.3 vs 0.2 (miss). Stage B1 (seq 000007) errors +0.037 / +0.034 pp (d), so the PPI update at stage B2 did not help this month. Score records chain seq 000011 (B2) and 000010 (B1). October 2026 index levels were revised up in this release (headline 132.703 to 132.773, core 131.312 to 131.387); y/y NOT robust (seal robust flag False: ALFRED cross-check incomplete). Seal pce:2026-11:B2, chain seq 000009, SHA 0f646430…. Data through CPI Nov 2026, PPI Nov 2026, BEA prices Oct 2026. Audit: AUD-65 PASS covers the pre-seal stage-B2 run 20261215T141651Z, its pinned inputs and figures; it is not a seal and not a publish approval, and does not cover this page or model accuracy. Earlier stage records of the same month (stage B1, sealed 13 Dec 2026, chain seq 000007) are kept as track record. The backtest uses latest-vintage CPI items and weights and BEA first releases as targets, not fully real-time; Oct/Nov 2025 are excluded. Backtest RMSE (d), stage B2 (post-CPI and post-PPI), the stage of the sealed card and of the Nowcast vs actuals chart: 0.072 headline / 0.073 core (n=157, Apr 2013 – Sep 2026). Bands are exploratory with no coverage guarantee (stage-B2 backtest coverage 0.78 / 0.79). y/y is derived (d) and the BEA Oct/Nov 2025 values may rest on estimates.</li>
         <li><b>Backtests.</b> CPI: 30 quasi-real-time targets Jan 2024–Sep 2026 (d, not certified), release timing of weights unknown (U), Oct–Dec 2025 missing; the last two points are the sealed Oct 2026 and Nov 2026 nowcasts scored against the first prints (Nov: nowcast +0.092 / +0.302 vs actual −0.083 / +0.245, d). PPI chart: 34 post-CPI stage-B1 targets Apr 2023–Sep 2026, pseudo-real-time, actuals = BLS first prints (V), plus the sealed Oct 2026 and Nov 2026 stage-B1 nowcasts scored against the BLS first prints. PCE chart: 157 stage-B2 targets Apr 2013–Sep 2026 (d) plus the sealed Oct 2026 and Nov 2026 stage-B2 nowcasts against the BEA first prints.</li>
         <li><b>No data:</b> CPI and PPI y/y nowcasts, consensus history. The former simulated «Refresh» button was removed because it would have altered real figures.</li>
-        <li><b>Not shown on purpose:</b> licensed third-party shadow indicators (used-car and rent data; internal research use only), internal or licensed benchmark and consensus comparisons, any broker-sourced content, and EA HICP (model status RED, not validated – this page covers the US only).</li>
+        <li><b>Not shown on purpose:</b> licensed third-party shadow indicator inputs and raw values (used-car and rent data; internal research use only; the experimental shadow core CPI box above shows only a derived value, no raw Truflation data), internal or licensed benchmark and consensus comparisons, any broker-sourced content, and EA HICP (model status RED, not validated – this page covers the US only).</li>
       </ul>
       <div class="fine" id="srcLine"></div>
     </div>
