@@ -97,7 +97,16 @@ BLEND_LOC = "lech"
 SHORT = {"icon_d2", "meteoswiss_icon_ch1", "meteofrance_arome_france_hd"}
 RIDGE_MODELS = ["icon_d2", "meteoswiss_icon_ch1", "meteoswiss_icon_ch2", "icon_eu"]
 SURF = ("temperature_2m,apparent_temperature,snowfall,precipitation,freezing_level_height,cloud_cover,cloud_cover_low,"
-        "relative_humidity_2m,sunshine_duration,wind_gusts_10m,wind_direction_10m")
+        "relative_humidity_2m,dew_point_2m,sunshine_duration,wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl")
+FOG_PROF_MODELS = ["icon_d2", "icon_eu"]
+FOG_PROF_VARS = "temperature_925hPa,relative_humidity_925hPa,temperature_850hPa,relative_humidity_850hPa"
+FOG_LOCS = {"thalwil", "lech", "kufstein"}
+# Calibrated strictly on Winter 2024/25 (Nov 2024-Feb 2025) against MeteoSwiss KLO (426 m) dry daytime obs (n=858 h);
+# production-path 2-h block backtest (08-18 CET, Thalwil d12 weights, archived 4-model subset of 10 live models = ~47% of Thalwil d12 production blend weight, 36.8% in calib winter, 57.4% at d35)
+# on 180 OOS winter days (2025/26 + Nov-Dec 2026): Day CSI 0.634 vs 0.477, FAR 23.5% vs 44.6%, Brier 0.1261 vs 0.3111.
+# Day threshold 45% chosen strictly in-sample (Winter 2024/25 CSI 0.533 vs 0.500 at 50%), NOT on OOS.
+FOG_W = (-3.793, 0.516, 2.245, 0.596, 0.481, 2.568, -0.537)  # intercept, s_cl, s_rh2, s_rh925, s_inv, s_spr, wb
+FOG_DAY_THRESHOLD = 45
 
 # Globe grids.
 # Fine Europe grid, 4 deg: 12N-80N (18 rows) x 56W-68E (32 cols) = 576 points.
@@ -357,7 +366,162 @@ def daylight_blocks(lat, lon, start_date):
 
 
 # ---------------------------------------------------------------- locations
-def build_location(loc, raw, ens, start_date, now_local, runs):
+def _fog_wind_bise(ws, wd):
+    if ws is None or wd is None or (isinstance(ws, float) and np.isnan(ws)) or (isinstance(wd, float) and np.isnan(wd)):
+        return 0.0
+    if 20 <= wd <= 110:
+        return 1.0 if 5 <= ws <= 35 else 0.5
+    if (200 <= wd <= 310) and ws >= 18:
+        return -1.0
+    if ws >= 25:
+        return -0.8
+    return 0.0
+
+
+def _fog_eval(t2, rh2, td2, cl, cl_hr, pr_h, ws, wd, t925, rh925, t850, rh850, base_elev, point_elev, is_swiss=True):
+    """Evaluate fog/Hochnebel probability (0..100), estimated Nebelobergrenze (m), bise flag, and profile-degraded flag."""
+    degraded = (t925 is None or rh925 is None or t850 is None or rh850 is None)
+    if t2 is None or rh2 is None:
+        return None, None, False, degraded
+    if pr_h is not None and pr_h >= 0.4:
+        return 5, None, False, degraded
+    spread = (t2 - td2) if td2 is not None else max(0.0, (100.0 - rh2) / 5.0)
+    cl_eff = cl_hr if cl_hr is not None else (cl if cl is not None else 0.0)
+    s_cl = float(np.clip((cl_eff - 20.0) / 75.0, 0.0, 1.0))
+    s_rh2 = float(np.clip((rh2 - 70.0) / 28.0, 0.0, 1.0))
+    s_rh925 = float(np.clip((rh925 - 60.0) / 35.0, 0.0, 1.0)) if rh925 is not None else s_rh2
+    s_spr = float(np.clip((4.0 - spread) / 3.5, 0.0, 1.0))
+    s_inv = 0.0
+    if t925 is not None:
+        d925_std = -0.0065 * max(0.0, 780.0 - base_elev)
+        s_inv = max(s_inv, float(np.clip(((t925 - t2) - d925_std) / 3.5, 0.0, 1.0)))
+    if t850 is not None:
+        d850_std = -0.0065 * max(0.0, 1480.0 - base_elev)
+        s_inv = max(s_inv, 0.85 * float(np.clip(((t850 - t2) - (d850_std + 1.3)) / 5.5, 0.0, 1.0)))
+    wb = _fog_wind_bise(ws, wd) if is_swiss else (-0.8 if (ws is not None and ws >= 22) else 0.0)
+    w0, w_cl, w_rh2, w_rh925, w_inv, w_spr, w_wb = FOG_W
+    z = w0 + w_cl * s_cl + w_rh2 * s_rh2 + w_rh925 * s_rh925 + w_inv * s_inv + w_spr * s_spr + w_wb * wb
+    if pr_h is not None and pr_h >= 0.15:
+        z -= 0.7
+    p = 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, z))))
+
+    top_m = None
+    if p >= 0.35:
+        r0 = rh2
+        r1 = rh925 if rh925 is not None else r0
+        r2 = rh850 if rh850 is not None else max(40.0, r1 - 20.0)
+        if is_swiss:
+            if r1 < 75.0:
+                frac = float(np.clip((r0 - 80.0) / max(1.0, r0 - r1), 0.15, 0.95))
+                top = 435.0 + frac * (780.0 - 435.0)
+            elif r2 < 78.0:
+                frac = float(np.clip((r1 - 80.0) / max(1.0, r1 - r2), 0.10, 0.95))
+                top = 780.0 + frac * (1480.0 - 780.0)
+            else:
+                top = 1550.0 + (150.0 if wb > 0.5 else 0.0)
+            if wb > 0.5 and top < 1400.0:
+                top += 100.0
+        else:
+            if r2 < 78.0 and base_elev < 1200:
+                frac = float(np.clip((r0 - 80.0) / max(1.0, r0 - r2), 0.15, 0.90))
+                top = base_elev + frac * max(250.0, 1480.0 - base_elev)
+            else:
+                top = base_elev + (300.0 if r0 >= 92 else 200.0)
+        top_m = int(round(top / 50.0) * 50)
+
+    if top_m is not None and point_elev > base_elev + 100:
+        if point_elev >= top_m + 100:
+            p = min(p, 0.15)
+        elif point_elev >= top_m:
+            p *= 0.45
+        elif point_elev >= top_m - 100:
+            p *= 0.75
+
+    bise = bool(is_swiss and wd is not None and 20 <= wd <= 110 and ws is not None and ws >= 8)
+    return int(round(100 * p)), (top_m if p >= 0.35 else None), bise, degraded
+
+
+def _fog_sun_att(p_pct):
+    if p_pct is None or p_pct < 35:
+        return 1.0
+    p = p_pct / 100.0
+    return max(0.05, 1.0 - 1.15 * max(0.0, p - 0.15))
+
+
+def fetch_fog_profile(start_date, end_date):
+    """Fetch 925 hPa & 850 hPa T/RH from ICON-D2 & ICON-EU for Thalwil, Lech, Kufstein (1 batched call per model)."""
+    fog_locs = [l for l in LOCATIONS if l["id"] in FOG_LOCS]
+    lats = ",".join(f"{l['lat']:.4f}" for l in fog_locs)
+    lons = ",".join(f"{l['lon']:.4f}" for l in fog_locs)
+    out = {l["id"]: {} for l in fog_locs}
+    for m in FOG_PROF_MODELS:
+        J = fetch_points(API, f"fog_prof:{m}", {
+            "latitude": lats, "longitude": lons,
+            "hourly": FOG_PROF_VARS, "models": m,
+            "start_date": start_date.isoformat(), "end_date": end_date.isoformat(),
+            "timezone": "Europe/Zurich",
+        }, len(fog_locs))
+        if not J:
+            continue
+        for li, loc in enumerate(fog_locs):
+            out[loc["id"]][m] = J[li].get("hourly", {}) or {}
+    return out
+
+
+def _fog_prof_blocks(prof_loc):
+    if not prof_loc:
+        return None
+    keys = ("temperature_925hPa", "relative_humidity_925hPa", "temperature_850hPa", "relative_humidity_850hPa")
+    res = {}
+    for k in keys:
+        arrs = []
+        for m in FOG_PROF_MODELS:
+            h = prof_loc.get(m)
+            if not h:
+                continue
+            n = len(h.get("time", []))
+            if n < 24:
+                continue
+            arrs.append(agg_blocks(series(h, k, n), "mean"))
+        if arrs:
+            with np.errstate(all="ignore"):
+                res[k] = np.nanmean(np.vstack(arrs), axis=0)
+        else:
+            res[k] = np.full(NB, np.nan)
+    return res
+
+
+def _fog_prof_hourly_today(prof_loc, start_date):
+    if not prof_loc:
+        return None
+    date = start_date.isoformat()
+    keys = ("temperature_925hPa", "relative_humidity_925hPa", "temperature_850hPa", "relative_humidity_850hPa")
+    res = {}
+    for k in keys:
+        arrs = []
+        for m in FOG_PROF_MODELS:
+            h = prof_loc.get(m)
+            if not h:
+                continue
+            times = h.get("time", []) or []
+            ix = {t: i for i, t in enumerate(times)}
+            a = h.get(k)
+            if a is None:
+                continue
+            vals = []
+            for hh in range(24):
+                i = ix.get(f"{date}T{hh:02d}:00")
+                vals.append(float(a[i]) if (i is not None and i < len(a) and a[i] is not None) else np.nan)
+            arrs.append(np.array(vals, dtype=float))
+        if arrs:
+            with np.errstate(all="ignore"):
+                res[k] = np.nanmean(np.vstack(arrs), axis=0)
+        else:
+            res[k] = np.full(24, np.nan)
+    return res
+
+
+def build_location(loc, raw, ens, start_date, now_local, runs, fog_prof=None):
     global BLEND_LOC
     BLEND_LOC = loc["id"]
     pts = loc["points"]
@@ -376,8 +540,8 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
             d = {}
             for k in ("snowfall", "precipitation", "sunshine_duration"):
                 d[k] = agg_blocks(series(h, k, n), "sum")
-            for k in ("temperature_2m", "apparent_temperature", "relative_humidity_2m", "cloud_cover", "cloud_cover_low",
-                      "freezing_level_height"):
+            for k in ("temperature_2m", "apparent_temperature", "relative_humidity_2m", "dew_point_2m", "wind_speed_10m",
+                      "cloud_cover", "cloud_cover_low", "freezing_level_height"):
                 d[k] = agg_blocks(series(h, k, n), "mean")
             d["wind_gusts_10m"] = agg_blocks(series(h, "wind_gusts_10m", n), "max")
             d["wind_direction_10m"] = agg_blocks(series(h, "wind_direction_10m", n), "circ")
@@ -431,6 +595,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
         return None if len(v) == 0 else round(float(np.percentile(v, q)), nd)
 
     dl = {pi: daylight_blocks(p["lat"], p["lon"], start_date) for pi, p in enumerate(pts)}
+    _fp_loc_blocks = _fog_prof_blocks(fog_prof) if (loc["id"] in FOG_LOCS and fog_prof) else None
     out_blocks = {}
     for pi, p in enumerate(pts):
         blocks = []
@@ -484,15 +649,50 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
             rec["sp90"] = pct(sp, 90)
             pp = col(ens_p, b)
             rec["pop"] = None if len(pp) == 0 else int(round(100 * np.mean(pp > 0.2)))
+            # Swiss Hochnebel / Alpine valley fog model (calibrated OOS on MeteoSwiss KLO)
+            fp_b = _fp_loc_blocks
+            fog_p = None
+            fog_top_m = None
+            fog_bise = False
+            fog_deg = False
+            if loc["id"] in FOG_LOCS:
+                td_v, _ = blend(models, lambda m, pi=pi: M[m][pi]["dew_point_2m"], b, day)
+                ws_v, _ = blend(models, lambda m, pi=pi: M[m][pi]["wind_speed_10m"], b, day)
+                hr_ms = [m for m in ("meteoswiss_icon_ch1", "meteoswiss_icon_ch2", "icon_d2", "icon_eu") if m in models]
+                cl_hr_v, _ = blend(hr_ms or models, lambda m, pi=pi: M[m][pi]["cloud_cover_low"], b, day)
+                def _fpv(k):
+                    if not fp_b:
+                        return None
+                    v = fp_b[k][b]
+                    return None if np.isnan(v) else float(v)
+                pr_h = (rec["pr"] / 2.0) if rec["pr"] is not None else 0.0
+                fog_p, fog_top_m, fog_bise, fog_deg = _fog_eval(
+                    rec["t"], rec["rh"], r1(td_v, 1), rec["cl"], r1(cl_hr_v, 0), pr_h,
+                    r1(ws_v, 1), rec["wd"],
+                    _fpv("temperature_925hPa"), _fpv("relative_humidity_925hPa"),
+                    _fpv("temperature_850hPa"), _fpv("relative_humidity_850hPa"),
+                    pts[0]["elev"], p["elev"], is_swiss=(loc["id"] == "thalwil"),
+                )
+            rec["fog_p"] = fog_p
+            if fog_top_m is not None:
+                rec["fog_top_m"] = fog_top_m
+            if fog_bise:
+                rec["bise"] = True
+            if fog_deg:
+                rec["fog_degraded"] = True
+            if fog_p is not None and fog_p >= 35 and rec["sun"] is not None and rec["sun"] > 0:
+                rec["sun_raw"] = rec["sun"]
+                rec["sun"] = int(round(rec["sun"] * _fog_sun_att(fog_p)))
+
             # visibility
             low = rec["cl"] if rec["cl"] is not None else 0
             cld = rec["c"] if rec["c"] is not None else 0
             rh = rec["rh"] if rec["rh"] is not None else 0
-            if low >= 85 and rh >= 90:
+            if (fog_p is not None and fog_p >= 70) or (low >= 85 and rh >= 90):
                 vis = "Fog/Whiteout"
-            elif low >= 65 and rh >= 85:
+            elif (fog_p is not None and fog_p >= FOG_DAY_THRESHOLD) or (low >= 65 and rh >= 85):
                 vis = "Flat Light"
-            elif low >= 35 or cld >= 85:
+            elif (fog_p is not None and fog_p >= 35) or low >= 35 or cld >= 85:
                 vis = "Mixed"
             else:
                 vis = "Clear"
@@ -545,7 +745,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
         out_blocks[p["id"]] = blocks
 
     # Layout-Update 29.12.2026: hourly values for today (1-h chart below "Heute").
-    hourly_today = build_hourly_today(loc, raw, pts, models, M, start_date)
+    hourly_today = build_hourly_today(loc, raw, pts, models, M, start_date, fog_prof=fog_prof)
 
     # freezing level (GeoSphere 1 km excluded: its snowlmt is the snow line, not the 0 °C level)
     fl_out, fl_models = [], []
@@ -601,16 +801,44 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
                     s -= 2
                 scores.append((x["b"], s))
             best = max(scores, key=lambda z: z[1]) if scores else None
+            fog_ps = [x["fog_p"] for x in dh if x.get("fog_p") is not None]
+            fog_tops = [x["fog_top_m"] for x in dh if x.get("fog_top_m") is not None]
+            fog_obj = None
+            if loc["id"] in FOG_LOCS and fog_ps:
+                prob_day = int(round(float(np.mean(fog_ps))))
+                prob_peak = int(max(fog_ps))
+                top_day = int(round(float(np.median(fog_tops)) / 50.0) * 50) if fog_tops else None
+                clear_time = None
+                if prob_day >= 35 or prob_peak >= FOG_DAY_THRESHOLD:
+                    hi_idx = [j for j, x in enumerate(dh) if (x.get("fog_p") or 0) >= FOG_DAY_THRESHOLD]
+                    if hi_idx:
+                        last_hi = hi_idx[-1]
+                        clear_time = "hält ganztags" if last_hi >= len(dh) - 2 else f"{dh[last_hi + 1]['sh']:02d}:00"
+                    else:
+                        clear_time = "vormittags"
+                status = "hochnebel" if prob_day >= FOG_DAY_THRESHOLD else ("moeglich" if prob_day >= 35 else "frei")
+                fog_obj = {
+                    "prob": prob_day, "peak": prob_peak,
+                    "top_m": top_day if prob_day >= 35 else None,
+                    "clear_time": clear_time if prob_day >= 35 else None,
+                    "status": status, "bise": any(x.get("bise") for x in dh),
+                    "calibrated": (loc["id"] == "thalwil"),
+                    "degraded": any(bool(x.get("fog_degraded")) for x in dh),
+                }
+            sun_raw_h = round(sum((x.get("sun_raw") if x.get("sun_raw") is not None else (x["sun"] or 0)) for x in bl) / 60, 1)
+            sun_adj_h = round(sum(x["sun"] or 0 for x in bl) / 60, 1)
             e["elev"][p["id"]] = {
                 "snow_cm": round(sum(x["sn"] or 0 for x in bl), 1),
                 "rain_mm": round(sum(x["rn"] or 0 for x in bl), 1),
                 "precip_mm": round(sum(x["pr"] or 0 for x in bl), 1),
                 "t_min": min(ts) if ts else None, "t_max": max(ts) if ts else None,
                 "gust_max": max((x["g"] or 0) for x in bl),
-                "sun_h": round(sum(x["sun"] or 0 for x in bl) / 60, 1),
+                "sun_h": sun_adj_h,
+                "sun_h_raw": sun_raw_h,
                 "pop_max": max((x["pop"] or 0) for x in bl),
                 "best_block": best[0] if best else None,
                 "fog_blocks_day": sum(1 for x in dh if x["vis"] in ("Fog/Whiteout", "Flat Light")),
+                "fog": fog_obj,
             }
         fls = [fl_out[i][0] for i in dayh if fl_out[i][0] is not None]
         e["fl_min"] = min(fls) if fls else None
@@ -637,6 +865,7 @@ def build_location(loc, raw, ens, start_date, now_local, runs):
         "elevations": [{"id": p["id"], "elev": p["elev"], "label": p["label"], "short": p["short"], "lat": p["lat"], "lon": p["lon"],
                         "ridge": bool(p.get("ridge"))} for p in pts],
         "default_elev": loc["default_elev"],
+        "fog_profile_degraded": (loc["id"] in FOG_LOCS and any(bool(x.get("fog_degraded")) for bls in out_blocks.values() for x in bls)),
         "blocks": out_blocks,
         "hourly_today": hourly_today,
         "fl": fl_out, "fl_models": fl_models,
@@ -660,7 +889,7 @@ def _hourly_series(h, k, axis_len):
     return series(h, k, axis_len)
 
 
-def build_hourly_today(loc, raw, pts, models, M, start_date):
+def build_hourly_today(loc, raw, pts, models, M, start_date, fog_prof=None):
     global BLEND_LOC
     BLEND_LOC = loc["id"]
     """Hourly blend for today (24 periods h..h+1, Europe/Zurich), same models and day-1/2 weights as the 2-h blocks.
@@ -692,7 +921,7 @@ def build_hourly_today(loc, raw, pts, models, M, start_date):
                     return np.nan
                 return float(a[i])
 
-            d = {k: [] for k in ("t", "feels", "c", "cl", "rh", "g", "sn", "pr", "sun")}
+            d = {k: [] for k in ("t", "feels", "c", "cl", "rh", "td", "ws", "wd", "g", "sn", "pr", "sun")}
             for hh in range(24):
                 s0 = date + "T%02d:00" % hh
                 s1 = (date + "T%02d:00" % (hh + 1)) if hh < 23 else (nxt + "T00:00")
@@ -701,6 +930,9 @@ def build_hourly_today(loc, raw, pts, models, M, start_date):
                 d["c"].append(at("cloud_cover", s0))
                 d["cl"].append(at("cloud_cover_low", s0))
                 d["rh"].append(at("relative_humidity_2m", s0))
+                d["td"].append(at("dew_point_2m", s0))
+                d["ws"].append(at("wind_speed_10m", s0))
+                d["wd"].append(at("wind_direction_10m", s0))
                 d["g"].append(at("wind_gusts_10m", s0))
                 d["sn"].append(at("snowfall", s1))
                 d["pr"].append(at("precipitation", s1))
@@ -712,6 +944,7 @@ def build_hourly_today(loc, raw, pts, models, M, start_date):
             d["rn"] = np.where(np.isnan(d["pr"]), np.nan, np.maximum(0, d["pr"] - np.nan_to_num(d["sn"], nan=0.0)))
             H[m][pi] = d
     hm = [m for m in models if m in H]
+    _fp_hr = _fog_prof_hourly_today(fog_prof, start_date) if (loc["id"] in FOG_LOCS and fog_prof) else None
     out = {}
     for pi, p in enumerate(pts):
         rows = []
@@ -727,14 +960,43 @@ def build_hourly_today(loc, raw, pts, models, M, start_date):
             rec["dl"] = bool(solar_is_day(p["lat"], p["lon"], local.replace(tzinfo=TZ).astimezone(dt.UTC)))
             tv = [H[m][pi]["t"][hh] for m in hm if not np.isnan(H[m][pi]["t"][hh])]
             rec["nm"] = len(tv)
+            fog_p = None
+            fog_top_m = None
+            fog_deg = False
+            if loc["id"] in FOG_LOCS:
+                td_v, _ = blend(hm, lambda m, pi=pi: H[m][pi]["td"], hh, 0)
+                ws_v, _ = blend(hm, lambda m, pi=pi: H[m][pi]["ws"], hh, 0)
+                wd_v, _ = blend(hm, lambda m, pi=pi: H[m][pi]["wd"], hh, 0, circ=True)
+                hr_ms = [m for m in ("meteoswiss_icon_ch1", "meteoswiss_icon_ch2", "icon_d2", "icon_eu") if m in hm]
+                cl_hr_v, _ = blend(hr_ms or hm, lambda m, pi=pi: H[m][pi]["cl"], hh, 0)
+                def _fph(k):
+                    if not _fp_hr:
+                        return None
+                    v = _fp_hr[k][hh]
+                    return None if np.isnan(v) else float(v)
+                fog_p, fog_top_m, _, fog_deg = _fog_eval(
+                    rec["t"], rec["rh"], r1(td_v, 1), rec["cl"], r1(cl_hr_v, 0), rec["pr"] or 0.0,
+                    r1(ws_v, 1), r1(wd_v, 0),
+                    _fph("temperature_925hPa"), _fph("relative_humidity_925hPa"),
+                    _fph("temperature_850hPa"), _fph("relative_humidity_850hPa"),
+                    pts[0]["elev"], p["elev"], is_swiss=(loc["id"] == "thalwil"),
+                )
+            rec["fog_p"] = fog_p
+            if fog_top_m is not None:
+                rec["fog_top_m"] = fog_top_m
+            if fog_deg:
+                rec["fog_degraded"] = True
+            if fog_p is not None and fog_p >= 35 and rec["sun"] is not None and rec["sun"] > 0:
+                rec["sun_raw"] = rec["sun"]
+                rec["sun"] = int(round(rec["sun"] * _fog_sun_att(fog_p)))
             low = rec["cl"] if rec["cl"] is not None else 0
             cld = rec["c"] if rec["c"] is not None else 0
             rh = rec["rh"] if rec["rh"] is not None else 0
-            if low >= 85 and rh >= 90:
+            if (fog_p is not None and fog_p >= 70) or (low >= 85 and rh >= 90):
                 vis = "Fog/Whiteout"
-            elif low >= 65 and rh >= 85:
+            elif (fog_p is not None and fog_p >= FOG_DAY_THRESHOLD) or (low >= 65 and rh >= 85):
                 vis = "Flat Light"
-            elif low >= 35 or cld >= 85:
+            elif (fog_p is not None and fog_p >= 35) or low >= 35 or cld >= 85:
                 vis = "Mixed"
             else:
                 vis = "Clear"
@@ -1452,11 +1714,12 @@ LOCAL_TAWES_NAMES = {
     "11308": "Warth", "11306": "Schröcken", "11307": "Langen am Arlberg", "11110": "Galzig", "11124": "Valluga",
     "11130": "Kufstein", "11135": "Hahnenkamm/Ehrenbachhöhe", "8989044": "Hahnenkamm/Sonnenrast",
 }
-LOCAL_SMN_IDS = ["WAE", "CHZ", "REH", "SMA", "KLO", "UEB", "LAE"]
+LOCAL_SMN_IDS = ["WAE", "CHZ", "REH", "SMA", "KLO", "UEB", "LAE", "HOE", "NAP", "SAE", "GUT", "GVE"]
 LOCAL_SMN_NAMES = {
     "WAE": ("Wädenswil", 485.0), "CHZ": ("Cham", 443.0), "REH": ("Zürich / Affoltern", 444.0),
     "SMA": ("Zürich / Fluntern", 604.0), "KLO": ("Zürich / Kloten", 426.0), "UEB": ("Uetliberg", 854.0),
-    "LAE": ("Lägern", 845.0),
+    "LAE": ("Lägern", 845.0), "HOE": ("Hörnli", 1133.0), "NAP": ("Napf", 1404.0), "SAE": ("Säntis", 2501.0),
+    "GUT": ("Güttingen", 440.0), "GVE": ("Genève / Cointrin", 411.0),
 }
 
 
@@ -1537,8 +1800,72 @@ def refresh_local_stations(now_local=None):
                 t, rh, td = col("ta1tows0"), col("uretows0"), col("tdetows0")
             nm, elev = LOCAL_SMN_NAMES.get(sid, (sid, None))
             rows.append({"id": sid, "name": nm, "source": "MeteoSwiss SwissMetNet", "elev": elev, "time": iso,
-                         "t": t, "td": td, "rh": rh, "rr": col("rre150z0"), "snow_depth": None})
-        out["stations"]["thalwil"] = rows
+                         "t": t, "td": td, "rh": rh, "rr": col("rre150z0"), "sun": col("sre000z0"),
+                         "qff": col("pp0qffs0"), "ws": col("fu3010z0") or col("fu3towz0"),
+                         "wd": col("dkl010z0") or col("dv1towz0"), "snow_depth": None})
+        by_id = {r["id"]: r for r in rows}
+        out["stations"]["thalwil"] = [r for r in rows if r["id"] in ("WAE", "CHZ", "REH", "SMA", "KLO", "UEB", "LAE")]
+        val_sts = [by_id[s] for s in ("KLO", "WAE", "SMA", "REH") if s in by_id and by_id[s]["t"] is not None]
+        mtn_sts = [by_id[s] for s in ("LAE", "UEB", "HOE", "NAP", "SAE") if s in by_id and by_id[s]["t"] is not None]
+        fog_obs = {}
+        if val_sts:
+            v_t = float(np.mean([r["t"] for r in val_sts]))
+            v_rh = float(np.mean([r["rh"] for r in val_sts if r["rh"] is not None])) if any(r["rh"] is not None for r in val_sts) else None
+            v_rr = max((r["rr"] or 0.0) for r in val_sts)
+            v_sun = max((r["sun"] or 0.0) for r in val_sts)
+            v_elev = float(np.mean([r["elev"] for r in val_sts if r["elev"]]))
+            inv_dt, inv_st = None, None
+            for mr in mtn_sts:
+                if (mr["elev"] - v_elev) <= 200:
+                    continue
+                dt_act = mr["t"] - v_t
+                if inv_dt is None or dt_act > inv_dt:
+                    inv_dt, inv_st = dt_act, mr["name"]
+            is_inv = (inv_dt is not None and inv_dt > -1.0)
+            obs_top_m = None
+            valley_moist = (v_rh is not None and v_rh >= 86.0 and v_rr < 0.2)
+            if valley_moist:
+                ladder = sorted([r for r in (val_sts + mtn_sts) if r["elev"] and r["rh"] is not None], key=lambda x: x["elev"])
+                last_wet = v_elev
+                for lr in ladder:
+                    if lr["elev"] <= v_elev + 100:
+                        continue
+                    spr = (lr["t"] - lr["td"]) if (lr["t"] is not None and lr["td"] is not None) else 9.0
+                    if lr["rh"] < 85.0 or spr > 2.2 or ((lr["sun"] or 0) >= 5 and v_sun == 0):
+                        obs_top_m = int(round(((last_wet + lr["elev"]) / 2.0) / 50.0) * 50)
+                        break
+                    last_wet = lr["elev"]
+            bise_dp = None
+            if "GUT" in by_id and "GVE" in by_id and by_id["GUT"].get("qff") and by_id["GVE"].get("qff"):
+                bise_dp = round(by_id["GUT"]["qff"] - by_id["GVE"]["qff"], 1)
+            parts = []
+            parts.append(f"Inversion ({inv_st} {inv_dt:+.1f} °C vs. Tal)" if is_inv else "keine Inversion")
+            if obs_top_m is not None:
+                parts.append(f"beob. Obergrenze ~{obs_top_m} m")
+            elif valley_moist and is_inv:
+                parts.append("feuchte Grundschicht")
+            else:
+                parts.append("kein Hochnebel")
+            if bise_dp is not None:
+                parts.append(f"Bise ΔP {bise_dp:+.1f} hPa" + (" (Bise)" if bise_dp >= 2.0 else ""))
+            fog_obs["thalwil"] = {
+                "inversion": is_inv, "inv_dt": round(inv_dt, 1) if inv_dt is not None else None,
+                "inv_station": inv_st, "valley_rh": round(v_rh, 0) if v_rh is not None else None,
+                "valley_fog_now": bool(valley_moist and (is_inv or v_rh >= 92.0)),
+                "obs_top_m": obs_top_m, "bise_dp_hpa": bise_dp,
+                "summary_de": "Live-Stationen (SwissMetNet): " + " · ".join(parts),
+            }
+        for at_loc in ("lech", "kufstein"):
+            sts = out["stations"].get(at_loc) or []
+            if sts:
+                low_s = min(sts, key=lambda x: x.get("elev") or 9999)
+                hi_s = max(sts, key=lambda x: x.get("elev") or 0)
+                if low_s.get("t") is not None and low_s.get("rh") is not None:
+                    inv = (hi_s.get("t") is not None and hi_s["elev"] - low_s["elev"] > 300 and hi_s["t"] > low_s["t"] - 1.0)
+                    moist = (low_s["rh"] >= 90.0 and (low_s.get("rr") or 0) < 0.2)
+                    txt = f"Live-Stationen (TAWES): {low_s['name']} RH {int(round(low_s['rh']))} %" + (" · Talnebel-Inversion" if (inv and moist) else (" · Inversion" if inv else " · kein Talnebel"))
+                    fog_obs[at_loc] = {"inversion": inv, "valley_fog_now": bool(inv and moist), "summary_de": txt}
+        out["fog_obs"] = fog_obs
         out["sources"]["meteoswiss"] = {"url": LOCAL_SMN_URL, "ok": True}
     except Exception as e:
         errors.append("MeteoSwiss: " + str(e)[:160])
@@ -1553,6 +1880,7 @@ def refresh_local_stations(now_local=None):
         print(json.dumps({"stations_local.json": size, "counts": {k: len(v) for k, v in out["stations"].items()}, "errors": errors}, ensure_ascii=False))
     except Exception as e:
         print("WARN stations_local.json not written:", e, file=sys.stderr)
+    return out.get("fog_obs", {})
 
 
 # ---- GeoSphere Austria NWP 1 km: 10th deterministic blend model (28 Dec 2026) ----------------
@@ -1828,6 +2156,7 @@ def main():
     except Exception as e:
         print("WARN extended 6h buckets failed:", e, file=sys.stderr)
 
+    fog_profs = fetch_fog_profile(start_date, end_date)
     sizes = {}
     ok_locs = []
     for li, loc in enumerate(LOCATIONS):
@@ -1837,7 +2166,7 @@ def main():
         ens = None
         if E and li < len(E) and E[li]:
             ens = [E[li]] * len(loc["points"])
-        obj = build_location(loc, raw_by_loc[loc["id"]], ens, start_date, now_local, runs)
+        obj = build_location(loc, raw_by_loc[loc["id"]], ens, start_date, now_local, runs, fog_prof=fog_profs.get(loc["id"]))
         if extended and loc["id"] in extended:
             obj["extended"] = extended[loc["id"]]
         sizes[loc["id"] + ".json"] = write_json(loc["id"] + ".json", obj)
@@ -1880,7 +2209,13 @@ def main():
     except Exception as e:
         print("WARN Swiss warnings refresh failed:", e, file=sys.stderr)
     try:
-        refresh_local_stations(now_local)
+        _fog_obs_map = refresh_local_stations(now_local) or {}
+        for _fid, _fobs in _fog_obs_map.items():
+            _fp = DATA / f"{_fid}.json"
+            if _fp.exists():
+                _d = json.loads(_fp.read_text(encoding="utf-8"))
+                _d["fog_obs"] = _fobs
+                write_json(f"{_fid}.json", _d)
     except Exception as e:
         print("WARN local stations refresh failed:", e, file=sys.stderr)
     print(json.dumps({"sizes": sizes, "api": manifest["api"], "runtime_s": manifest["runtime_s"],

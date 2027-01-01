@@ -110,7 +110,8 @@ section{padding:22px 0 6px;scroll-margin-top:118px}
 .dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px;gap:8px;flex-wrap:wrap}
 .dayhead h3{margin:0;font-size:15px}
 .dayhead span{font-size:12.5px;color:var(--mut)}
-.dayhead .sund{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:baseline}
+.dayhead .fogd{display:inline-flex;align-items:center;gap:3px;font-weight:600;color:#475569;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:999px;padding:1px 7px;font-size:11.5px;white-space:nowrap}.fogd.hi{color:#92400e;background:#fef3c7;border-color:#fcd34d}
+.sund{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:baseline}
 .dayhead .sund .sunic{flex:0 0 auto;display:inline-block;vertical-align:-2px}
 .p4grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:760px){.p4grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
@@ -381,6 +382,17 @@ details.stndrop[open]>summary::before{transform:rotate(90deg)}
 .card.pv{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .pv img,.card.pv img{width:100%;height:auto;display:block;border-radius:12px}
 .interp{font-size:14px;margin:12px 0 0;line-height:1.45}
+.pvday{margin:0 0 4px}
+.pvday .pvstatus{font-size:14.5px;margin:0 0 10px;line-height:1.45}
+.pvday .pvstale{margin:0 0 10px;padding:8px 12px;border:1px solid #e0a800;background:#fff8e6;border-radius:10px;font-weight:700;color:#7a5b00}
+.pvday svg{width:100%;height:auto;display:block}
+.pvday .pvcap{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+.pvday .pvprov{margin:8px 0 0;font-size:12px;color:var(--mut)}
+.pvday .pvprov a{color:var(--acc)}
+@media(max-width:480px){
+ .pvday .metric .v{font-size:16px}
+ .pvday .pvstatus{font-size:13.5px}
+}
 .pvlive{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px}
 .pvlive > h3{margin:0 0 6px;font-size:15px}
 .seas{max-width:680px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
@@ -641,16 +653,27 @@ details.hdrop .hnote{padding-bottom:8px}
 
 <!-- ============ 5 ============ -->
 <section id="polarvortex">
-<div class="shead"><span class="num">5</span><h2>Polarvortex</h2><span class="sub">Statischer Screen 28.12.2026, 17:46 MEZ</span></div>
+<div class="shead"><span class="num">5</span><h2>Polarvortex</h2><span class="sub" id="pvDaySub">Täglich aktualisiert · Daten werden geladen</span></div>
+<div class="pvday" id="pvDay">
+<p class="pvstale" id="pvDayStale" hidden>Polarwirbel-Daten veraltet.</p>
+<p class="pvstatus" id="pvDayStatus">Lade U10 60°N und Klimatologie…</p>
 <div class="metrics" id="pvMetrics">
-<div class="metric"><div class="k">U10 60°N (IFS ENS, d)</div><div class="v">32,0 m/s</div><div class="s">Klimamittel 38,6 m/s · NASA-Analyse 26.12.: 36,0 m/s (V)</div></div>
-<div class="metric"><div class="k">Zustand</div><div class="v" style="font-size:15px">Stark (erholt), unter Klimamittel</div><div class="s">SSW-Tag +48 seit 10.11. · P(U10 &lt; 15 m/s in 15 Tagen) IFS 0 %, AIFS 0 %</div></div>
-<div class="metric"><div class="k">AO / NAO (GEFS)</div><div class="v">AO W2 −0,97</div><div class="s">AO Woche 1 −0,03 · P(AO &lt; −1) Woche 2: 48 % · NAO Woche 2 +0,38 · beobachtet 26.12.: AO +1,85, NAO +1,07 (V)</div></div>
-<div class="metric"><div class="k">Blocking (IFS ENS, d)</div><div class="v">Skand. 22 %</div><div class="s">Tage 11–15: Skandinavien 22 %, Ural 36 %, Grönland 0 % · Tage 1–5: Skandinavien 0 %, Ural 47 %</div></div>
+<div class="metric"><div class="k">U10 60°N</div><div class="v" id="pvDayU">–</div><div class="s" id="pvDayUSub">Analyse wird geladen</div></div>
+<div class="metric"><div class="k">Zustand</div><div class="v" id="pvDayState" style="font-size:15px">–</div><div class="s" id="pvDayStateSub">SSW-Regel siehe Hinweis unter dem Chart</div></div>
+<div class="metric"><div class="k">Polkappe 10 hPa</div><div class="v" id="pvDayT">–</div><div class="s" id="pvDayTSub">60–90°N, Temperatur</div></div>
+<div class="metric"><div class="k">Prognose</div><div class="v" id="pvDayF" style="font-size:15px">–</div><div class="s" id="pvDayFSub">nächste 10–16 Tage, als Prognose gekennzeichnet</div></div>
 </div>
-<p class="note" id="pvStaticNote">Kennzahlen, Chart und der folgende Text sind ein statischer Screen vom 28.12.2026, 17:46 MEZ (NASA-Analyse, IFS/AIFS-Ensemble, GEFS, AO/NAO). Sie werden nicht mit dem Wetter-Refresh neu gezeichnet. Aktuelle Quelle für den Polarwirbel: die Live-Ansicht 10 hPa darunter.</p>
-<div class="card pv"><img id="pvImg" src="data/pv_chart.png" width="1320" height="990" alt="Statischer Polarvortex-Screen vom 28.12.2026: U10 60°N gegen Klimatologie, AO/NAO"></div>
-<p class="interp" id="pvText"><b>Einordnung für die Alpen / Lech:</b> Der Polarwirbel hat sich vom November-SSW erholt, liegt derzeit aber unter dem Klimamittel (32,0 vs. 38,6 m/s). Kein Signal für einen stratosphärischen Kälteeinbruch: IFS-Median bis 45,4 m/s am 5.1., am 11.1. 33,0 m/s. Für Lech zeigt das IFS-Ensemble (Lauf 28.12., 07 MEZ) in den Tagen 1–5 (29.12.–2.1.) +2,4 K gegenüber der ERA5-Norm und median 16 cm Neuschnee; in den Tagen 6–15 (3.–11.1.) liegt der Median bei +1,2 K (kalt 16 % / mild 41 %), median 26 cm Neuschnee. Das negative AO-Signal der zweiten Woche (schwächer als am Vormittag: −0,97 statt −1,29) passt eher zu hohem Druck über Skandinavien/Russland (Blocking an den Tagen 11–15: Ural 36 %, Skandinavien 22 %) als zu einer Grönland-Blockade. Föhn: Südföhn-Signal am 30.12. (bis 84 % der Mitglieder), Nordföhn-Signal am 28.12., 3.1. und 7.1.; Bise: kein Signal.</p>
+<div class="card pv">
+<svg id="pvDayChartU" viewBox="0 0 720 280" role="img" aria-label="Zonales Mittel des Westwinds auf 10 hPa und 60°N gegen Klimatologie, mit SSW-Linie 0 m/s"></svg>
+<p class="pvcap" id="pvDayCapU">U10 60°N: dieser Winter gegen Klimatologie. Die rote Linie ist die SSW-Schwelle 0 m/s.</p>
+<svg id="pvDayChartT" viewBox="0 0 720 220" role="img" aria-label="Polkappen-Temperatur 10 hPa, 60–90°N, gegen Klimatologie"></svg>
+<p class="pvcap" id="pvDayCapT">Polkappen-Temperatur 10 hPa, 60–90°N.</p>
+</div>
+<p class="legend" id="pvDayLegend"><span><i class="band" style="background:#94a3b8"></i>Klimatologie min–max</span><span><i class="band" style="background:#60a5fa"></i>10–90 %</span><span><i style="background:#1d4ed8"></i>Klimamittel</span><span><i style="background:#0f172a"></i>NASA-Analyse</span><span><i style="background:#0f766e"></i>GFS-Lückenfüllung</span><span><i style="background:#d97706"></i>Prognose</span><span><i style="background:#dc2626"></i>SSW 0 m/s</span></p>
+<p class="note" id="pvSswRule">SSW nach Charlton &amp; Polvani (2007): U10 auf 60°N unter 0 m/s von November bis März, Ereignisse mindestens 20 aufeinanderfolgende Westwindtage auseinander, keine finale Erwärmung (Westwind muss mindestens 10 Tage vor dem 30. April zurückkehren); fehlt diese Rückkehr noch, heißt das Ereignis vorläufig.</p>
+<p class="pvprov" id="pvDayProv">Quelle: NASA Ozone Watch (MERRA-2 / GEOS FP) und NCEP GFS. Datenstand wird geladen.</p>
+<p class="note" id="pvStaticNote">Die Kennzahlen und Charts oben kommen aus der täglich aktualisierten Datei polarvortex.json. Die Live-Ansicht 10 hPa darunter lädt zusätzlich ECMWF und GFS im Browser.</p>
+</div>
 <div class="pvlive">
 <div id="pvSec" aria-labelledby="pvTitle" style="margin-top:0">
 <div class="shead"><h3 id="pvTitle">Live-Ansicht · Stratosphäre (10 hPa · 60°N)</h3></div>
@@ -3072,6 +3095,35 @@ function worstVis(bs){
 }
 function visDe(v){ return v && VIS_DE[v] ? VIS_DE[v] : "n/v"; }
 function visCls(v){ return v === "Clear" ? "vis-good" : v === "Flat Light" ? "vis-warn" : v === "Fog/Whiteout" ? "vis-bad" : ""; }
+function fogVisText(a){
+  if(ok(a.fog_p) && a.fog_p >= 35){
+    const lbl = locId === "thalwil" ? "Hochnebel" : "Talnebel*";
+    return lbl + " " + a.fog_p + " %" + (ok(a.fog_top_m) ? " · ~" + f0(a.fog_top_m) + " m" : "") + (a.fog_degraded ? " (ohne 925/850)" : "");
+  }
+  return visDe(a.vis);
+}
+function fogVisCls(a){
+  if(ok(a.fog_p) && a.fog_p >= 70) return "vis-bad";
+  if(ok(a.fog_p) && a.fog_p >= 45) return "vis-warn";
+  return visCls(a.vis);
+}
+function fogDayHTML(date){
+  const dd = (D.daily || []).find(x => x.date === date);
+  const f = dd && dd.elev && dd.elev[elev] ? dd.elev[elev].fog : null;
+  if(!f || !ok(f.prob) || f.prob < 35) return "";
+  const isCal = (f.calibrated !== undefined) ? !!f.calibrated : (locId === "thalwil");
+  const lbl = isCal ? "Hochnebel" : "Talnebel-Schätzung";
+  const parts = [lbl + " " + f.prob + " %"];
+  if(ok(f.top_m)) parts.push("~" + f0(f.top_m) + " m");
+  if(f.clear_time) parts.push(f.clear_time === "hält ganztags" ? "hält ganztags" : "löst ~" + f.clear_time);
+  if(!isCal) parts.push("nicht gebacktestet");
+  if(f.degraded) parts.push("ohne 925/850 hPa");
+  const hiCls = f.prob >= 45 ? " hi" : "";
+  const tip = isCal
+    ? ("Tages-Hochnebelwahrscheinlichkeit (kalibriert auf Kloten Winter 2024/25, Schwelle 45 % in-sample gewählt, OOS-validiert auf archiviertem 4-Modell-Subset mit nur ~47 % des Produktions-Blendgewichts), geschätzte Nebelobergrenze und voraussichtliche Auflösung" + (f.bise ? " · Bise" : "") + (f.degraded ? " · degradiert: 925/850-hPa-Profil fehlt" : ""))
+    : ("Talnebel-Schätzung (nicht gebacktestet; Kloten-Parameter übertragen), geschätzte Obergrenze und voraussichtliche Auflösung" + (f.degraded ? " · degradiert: 925/850-hPa-Profil fehlt" : ""));
+  return ' <span class="fogd' + hiCls + '" title="' + escK(tip) + '">☁ ' + escK(parts.join(" · ")) + '</span>';
+}
 
 /* ---------- Aggregation von 2-h-Blöcken ---------- */
 function blocksOf(e){ return (D && D.blocks && D.blocks[e || elev]) || []; }
@@ -3105,7 +3157,11 @@ function aggIdx(idxs){
     snow, rain, gust, ridge: !!ridge, sun: sum(bs.map(b => b.sun)), wind: mean(bs.map(b => b.g)),
     fl: mean(fl), flmin: flmin.filter(ok).length ? Math.min(...flmin.filter(ok)) : null, flmax: flmax.filter(ok).length ? Math.max(...flmax.filter(ok)) : null,
     sym: pickSym(bs, snow, rain, gust, night, mean(bs.map(b => b.t)), Math.max(...bs.map(b => b.t).filter(ok))), models, past: bs.every(b => b.past), nm: max(bs.map(b => b.nm)),
-    vis: worstVis(bs)
+    vis: worstVis(bs),
+    fog_p: (()=>{ const fp = bs.map(b => b.fog_p).filter(ok); return fp.length ? Math.round(mean(fp)) : null; })(),
+    fog_top_m: (()=>{ const ft = bs.map(b => b.fog_top_m).filter(ok); return ft.length ? Math.round(mean(ft) / 50) * 50 : null; })(),
+    fog_degraded: bs.some(b => !!b.fog_degraded),
+    sun_raw: (()=>{ const sr = bs.map(b => ok(b.sun_raw) ? b.sun_raw : b.sun).filter(ok); return sr.length ? sum(sr) : null; })()
   };
 }
 
@@ -3186,11 +3242,19 @@ function renderToday(){
     h += '<div><span class="k">Neuschnee</span><span class="v">'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.1 ? ' <small>Regen '+f1(a.rain)+' mm</small>' : '')+'</span></div>';
     h += '<div><span class="k">'+(a.ridge ? 'Böen Grat' : 'Böen')+'</span><span class="v">'+f0(a.gust)+' <small>km/h</small></span></div>';
     h += '<div><span class="k">Frostgrenze</span><span class="v">'+f0(a.fl)+' <small>m</small></span></div>';
-    h += '<div><span class="k">Sicht</span><span class="v visv '+visCls(a.vis)+'">'+escK(visDe(a.vis))+'</span></div>';
+    h += '<div><span class="k">Sicht</span><span class="v visv '+fogVisCls(a)+'">'+escK(fogVisText(a))+'</span></div>';
     h += '</div></div>';
   });
   $("todayCards").innerHTML = h;
-  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d)." + todayPastNote(date);
+  const fogObsObj = (D && D.fog_obs) || (typeof NOW !== "undefined" && NOW.fb && NOW.fb.fog_obs && NOW.fb.fog_obs[locId]) || null;
+  const fogObs = (fogObsObj && fogObsObj.summary_de) ? (" " + fogObsObj.summary_de + ".") : "";
+  const fogDegNote = (D && D.fog_profile_degraded) ? " Hinweis: 925/850-hPa-Profil derzeit nicht verfügbar (Nebelwahrscheinlichkeit und Obergrenze degradiert)." : "";
+  const fogDesc = locId === "thalwil"
+    ? "Sicht/Hochnebel = kalibriertes Mittelland-Hochnebel-Modell (Kloten Winter 2024/25, Schwelle 45 % in-sample, OOS-validiert auf archiviertem 4-Modell-Subset mit nur ~47 % des Produktions-Blendgewichts) aus ICON-CH1/CH2, ICON-D2/EU (inkl. 925/850 hPa Inversion & Feuchte) und Taupunktdifferenz (d)."
+    : (locId === "lech" || locId === "kufstein")
+      ? "Sicht/Nebel = *Talnebel-Schätzung, nicht gebacktestet (übertragene Kloten-Parameter mit ICON-CH1/CH2, ICON-D2/EU inkl. 925/850 hPa Inversion & Feuchte und Taupunktdifferenz) (d)."
+      : "Sicht = schlechteste Sichtstufe der 2-h-Blöcke im Fenster, abgeleitet aus tiefer Bewölkung und Feuchte (d).";
+  $("heuteNote").textContent = "Mittel bzw. Summe aus den 2-h-Blöcken des Blends (" + D.models_used.length + " Modelle). Neuschnee = Neuschnee in cm, nicht die Schneehöhe. Frostgrenze = Blend der Modell-Frostgrenzen (d). " + fogDesc + fogObs + fogDegNote + todayPastNote(date);
   try{ renderHourlyToday(); }catch(e){ console.error("hourly chart", e); }
   scheduleTodayRemain();
 }
@@ -3341,6 +3405,10 @@ function renderHourlyToday(){
       const tied = Object.keys(cnt).filter(k => cnt[k] === mx);
       c.sym = tied.includes(mid) ? mid : syms.find(s => cnt[s.sym] === mx).sym;
     }
+    const fps = rs.map(r => r.fog_p).filter(ok);
+    const fts = rs.map(r => r.fog_top_m).filter(ok);
+    c.fog_p = fps.length ? Math.round(mean(fps)) : null;
+    c.fog_top_m = fts.length ? Math.round(mean(fts) / 50) * 50 : null;
     c.now = isToday && c.h0 <= n.hour && n.hour < c.h1;
     c.past = isOver || (isToday && c.h1 <= n.hour);
     c.label = c.night ? p2(c.h0) + "–" + p2(c.h1) : p2(c.h0);
@@ -3403,8 +3471,11 @@ function renderHourlyToday(){
   cols.forEach(c => {
     const x = c.cx;
     q += '<g'+(c.past ? ' opacity=".45"' : '')+'>' + ksymChart(c.sym, x - size / 2, 14, size) + '</g>';
+    if(!c.night && ok(c.fog_p) && c.fog_p >= 35){
+      q += '<text x="'+x.toFixed(1)+'" y="54" text-anchor="middle" font-size="9.5" font-weight="600" fill="'+(c.fog_p >= 45 ? '#92400e' : '#64748b')+'">'+c.fog_p+'%</text>';
+    }
     q += '<text x="'+x.toFixed(1)+'" y="'+axisY+'" text-anchor="middle" font-size="'+(c.night ? '10' : '10.5')+'" fill="'+(c.past ? '#94a3b8' : '#14283c')+'">'+c.label+'</text>';
-    q += '<title>'+p2(c.h0)+'–'+p2(c.h1)+' Uhr'+(c.night && c.len > 1 ? ' ('+c.len+'-h-Periode)' : '')+': '+escK(COND[c.sym] || c.sym)+', '+t1(ok(c.t) ? c.t + adj.dt : null)+', Schnee '+f1(c.sn)+' cm, Regen '+f1(c.rn)+' mm</title>';
+    q += '<title>'+p2(c.h0)+'–'+p2(c.h1)+' Uhr'+(c.night && c.len > 1 ? ' ('+c.len+'-h-Periode)' : '')+': '+escK(COND[c.sym] || c.sym)+', '+t1(ok(c.t) ? c.t + adj.dt : null)+', Schnee '+f1(c.sn)+' cm, Regen '+f1(c.rn)+' mm'+(ok(c.fog_p) && c.fog_p >= 35 ? ', '+(locId === 'thalwil' ? 'Hochnebel ' : 'Talnebel-Schätzung (nicht gebacktestet) ')+c.fog_p+' %'+(ok(c.fog_top_m) ? ' (~'+f0(c.fog_top_m)+' m)' : '') : '')+'</title>';
   });
   q += '<line x1="'+x0+'" x2="'+x1+'" y1="'+bot+'" y2="'+bot+'" stroke="#c3cfdb"/>';
   q += '</svg>';
@@ -3736,6 +3807,12 @@ window.__wxRenderBoxes = function(){ if(typeof D !== "undefined" && D && elev) r
 function detailHTML(a, w, dlabel, date){
   let h = '<div class="detail"><h4>'+escK(dlabel)+' · '+escK(w.label)+' Uhr · '+escK(elevLabel())+' · Modellvergleich</h4>';
   if(date) h += warnDetailHTML(date, w) + hourlyStripHTML(date, w);
+  if(ok(a.fog_p) && a.fog_p >= 35){
+    const lbl = locId === "thalwil" ? "Hochnebel" : "Talnebel-Schätzung (nicht gebacktestet)";
+    const sunNote = (ok(a.sun_raw) && ok(a.sun) && a.sun_raw > a.sun) ? (" · Sonne nebelkorrigiert " + Math.round(a.sun) + " min (Rohmodell " + Math.round(a.sun_raw) + " min)") : "";
+    const degNote = a.fog_degraded ? " · degradiert (925/850-hPa-Profil fehlt)" : "";
+    h += '<p class="hnote"><b>' + lbl + ':</b> ' + a.fog_p + ' %' + (ok(a.fog_top_m) ? ' · geschätzte Nebelobergrenze ~' + f0(a.fog_top_m) + ' m' : '') + sunNote + degNote + '.</p>';
+  }
   h += '<table><tr><th>Modell</th><th>Temp.</th><th>Neuschnee</th><th>Regen</th><th>Böen</th></tr>';
   const names = Object.keys(a.models).sort((x,y) => ORDER.indexOf(x) - ORDER.indexOf(y));
   names.forEach(nm => {
@@ -3775,7 +3852,10 @@ function daySunHours(date){
 }
 function sunDayHTML(date){
   const r = daySunHours(date);
-  const tip = "Sonnenstunden (Tag)" + (r.src === "blocks" ? ", Summe der 2-h-Blöcke (d)" : r.src === "daily" ? ", Tageswert der Prognosedatei" : "");
+  const dd = (D.daily || []).find(x => x.date === date);
+  const rawH = dd && dd.elev && dd.elev[elev] ? dd.elev[elev].sun_h_raw : null;
+  const adjNote = (ok(rawH) && ok(r.h) && rawH - r.h >= 0.2) ? (" · " + (locId === "thalwil" ? "Hochnebel" : "Nebel") + "-korrigiert (Rohmodell " + f1(rawH) + " h)") : "";
+  const tip = "Sonnenstunden (Tag)" + (r.src === "blocks" ? ", Summe der 2-h-Blöcke (d)" : r.src === "daily" ? ", Tageswert der Prognosedatei" : "") + adjNote;
   return ' · <span class="sund" title="' + escK(tip) + '" aria-label="' + escK(tip + ": " + (ok(r.h) ? f1(r.h) + " Stunden" : "nicht verfügbar")) + '">' + SUN_DAY_SVG + '<span>' + (ok(r.h) ? f1(r.h) : "–") + ' h</span></span>';
 }
 function renderBoxes(){
@@ -3788,7 +3868,7 @@ function renderBoxes(){
   days.forEach(date => {
     const dayIdx = idxWhere(b => b.date === date);
     const dsn = sum(dayIdx.map(i => blocksOf()[i].sn)), drn = sum(dayIdx.map(i => blocksOf()[i].rn));
-    h += '<div class="dayblock"><div class="dayhead"><h3>'+dShort(date)+'</h3><span>Neuschnee '+f1(dsn)+' cm · Regen '+f1(drn)+' mm'+sunDayHTML(date)+'</span></div><div class="p4grid">';
+    h += '<div class="dayblock"><div class="dayhead"><h3>'+dShort(date)+'</h3><span>Neuschnee '+f1(dsn)+' cm · Regen '+f1(drn)+' mm'+sunDayHTML(date)+fogDayHTML(date)+'</span></div><div class="p4grid">';
     dayWindows(date).forEach(w => {
       const a = aggIdx(winIdx(w));
       const key = date + "|" + w.label;
@@ -3803,7 +3883,7 @@ function renderBoxes(){
       h += '<div class="ln"><span>Neuschnee</span><span>'+f1(a.snow)+' cm'+(ok(a.rain) && a.rain >= 0.2 ? ' · '+f1(a.rain)+' mm' : '')+'</span></div>';
       h += '<div class="ln"><span>'+(a.ridge ? 'Böen Grat' : 'Böen')+'</span><span>'+f0(a.gust)+' km/h</span></div>';
       h += '<div class="ln"><span>Frostgrenze</span><span>'+f0(a.fl)+' m</span></div>';
-      h += '<div class="ln visln '+visCls(a.vis)+'"><span>Sicht</span><span>'+escK(visDe(a.vis))+'</span></div>';
+      h += '<div class="ln visln '+fogVisCls(a)+'"><span>Sicht</span><span>'+escK(fogVisText(a))+'</span></div>';
       h += confHTML(a);
       h += warnBadgeHTML(date, w);
       h += '</button>';
@@ -5492,6 +5572,201 @@ fetch("data/globe_snap.json?v=" + Date.now(), {cache: "no-store"}).then(function
     setTimeout(() => clearInterval(wait), 8000);
   });
   window.openFreePlace = openFreePlace;
+})();
+</script>
+<script>
+/* Section 5: daily polar-vortex series from weather/data/polarvortex.json. */
+(function(){
+"use strict";
+var root = document.getElementById("pvDay");
+if(!root) return;
+function deNum(x, d){
+  if(x === null || x === undefined || !isFinite(x)) return "–";
+  return Number(x).toFixed(d == null ? 1 : d).replace(".", ",").replace("-", "−");
+}
+function deDate(iso){
+  if(!iso) return "–";
+  var p = String(iso).split("-");
+  return p[2] + "." + p[1] + "." + p[0];
+}
+function niceRange(vals, pad){
+  var xs = vals.filter(function(v){ return v !== null && v !== undefined && isFinite(v); });
+  if(!xs.length) return [-10, 10];
+  var lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
+  if(lo === hi){ lo -= 1; hi += 1; }
+  var span = hi - lo;
+  return [lo - span * pad, hi + span * pad];
+}
+function drawChart(svg, series, opt){
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  var narrow = (svg.clientWidth || 720) < 520;
+  var W = 720, H = opt.h, L = narrow ? 58 : 46, R = 12, T = 18, B = narrow ? 42 : 36;
+  var fs = narrow ? 20 : 12;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  var dates = series.map(function(p){ return p.date; });
+  if(!dates.length) return;
+  var yvals = [];
+  var keys = [opt.valKey, opt.meanKey, opt.minKey, opt.maxKey, opt.p10Key, opt.p90Key];
+  series.forEach(function(p){
+    keys.forEach(function(k){
+      if(p[k] !== null && p[k] !== undefined && isFinite(p[k])) yvals.push(p[k]);
+    });
+  });
+  if(opt.zero) yvals.push(0);
+  var yr = niceRange(yvals, 0.08);
+  function X(i){ return L + (W - L - R) * (dates.length === 1 ? 0.5 : i / (dates.length - 1)); }
+  function Y(v){ return T + (H - T - B) * (1 - (v - yr[0]) / (yr[1] - yr[0])); }
+  function el(name, attrs){
+    var n = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.keys(attrs || {}).forEach(function(k){ n.setAttribute(k, attrs[k]); });
+    svg.appendChild(n);
+    return n;
+  }
+  el("rect", {x:0, y:0, width:W, height:H, fill:"#fff"});
+  var ticks = 5;
+  for(var t = 0; t <= ticks; t++){
+    var v = yr[0] + (yr[1] - yr[0]) * t / ticks;
+    var y = Y(v);
+    el("line", {x1:L, x2:W-R, y1:y, y2:y, stroke:"#e3e9f0"});
+    var lab = el("text", {x:L-6, y:y+4, "text-anchor":"end", "font-size": String(fs), fill:"#5b6b7c"});
+    lab.textContent = deNum(v, opt.digits);
+  }
+  function band(loKey, hiKey, fill){
+    var up = [], dn = [];
+    series.forEach(function(p, i){
+      if(p[loKey] == null || p[hiKey] == null) return;
+      up.push(X(i).toFixed(1) + " " + Y(p[hiKey]).toFixed(1));
+      dn.push(X(i).toFixed(1) + " " + Y(p[loKey]).toFixed(1));
+    });
+    if(up.length < 2) return;
+    el("path", {d: "M" + up.join(" L") + " L" + dn.reverse().join(" L") + " Z", fill: fill, stroke: "none"});
+  }
+  band(opt.minKey, opt.maxKey, "rgba(148,163,184,.28)");
+  band(opt.p10Key, opt.p90Key, "rgba(96,165,250,.28)");
+  function line(key, color, width, dash, pred){
+    var d = "", started = false;
+    series.forEach(function(p, i){
+      if(p[key] == null || (pred && !pred(p))) { started = false; return; }
+      d += (started ? " L" : "M") + X(i).toFixed(1) + " " + Y(p[key]).toFixed(1) + " ";
+      started = true;
+    });
+    if(d) el("path", {d:d, fill:"none", stroke:color, "stroke-width": width, "stroke-dasharray": dash || "none", "stroke-linejoin":"round", "stroke-linecap":"round"});
+  }
+  line(opt.meanKey, "#1d4ed8", 1.6);
+  if(opt.zero){
+    var y0 = Y(0);
+    el("line", {x1:L, x2:W-R, y1:y0, y2:y0, stroke:"#dc2626", "stroke-width":"1.4", "stroke-dasharray":"5 4"});
+    var z = el("text", {x:W-R, y:y0-4, "text-anchor":"end", "font-size": String(fs), fill:"#dc2626"});
+    z.textContent = "0 m/s SSW";
+  }
+  line(opt.valKey, "#0f172a", 2.2, null, function(p){ return p.kind === "analysis" && p.source === "nasa"; });
+  line(opt.valKey, "#0f766e", 2.4, null, function(p){ return p.kind === "analysis" && p.source === "gfs"; });
+  var fcstColor = opt.forecastColor || "#d97706";
+  line(opt.valKey, fcstColor, 2.2, "6 4", function(p){ return p.kind === "forecast"; });
+  for(var c = 1; c < series.length; c++){
+    var a = series[c-1], b = series[c];
+    if(a[opt.valKey] == null || b[opt.valKey] == null) continue;
+    if(a.kind === b.kind && a.source === b.source) continue;
+    el("line", {x1:X(c-1), y1:Y(a[opt.valKey]), x2:X(c), y2:Y(b[opt.valKey]), stroke:"#64748b", "stroke-width":"1.4"});
+  }
+  var step = Math.max(1, Math.round(dates.length / (narrow ? 4 : 6)));
+  for(var i = 0; i < dates.length; i += step){
+    var tx = el("text", {x:X(i), y:H-12, "text-anchor":"middle", "font-size": String(fs), fill:"#5b6b7c"});
+    tx.textContent = dates[i].slice(8,10) + "." + dates[i].slice(5,7) + ".";
+  }
+  var last = dates.length - 1;
+  if((last % step) !== 0){
+    var tx2 = el("text", {x:X(last), y:H-12, "text-anchor":"middle", "font-size": String(fs), fill:"#5b6b7c"});
+    tx2.textContent = dates[last].slice(8,10) + "." + dates[last].slice(5,7) + ".";
+  }
+  var ylab = el("text", {x:12, y:16, "font-size": String(fs), fill:"#5b6b7c"});
+  ylab.textContent = opt.ylab;
+}
+function mergeSeries(j){
+  var map = {};
+  (j.analysis || []).forEach(function(p){
+    map[p.date] = Object.assign({kind:"analysis"}, p);
+  });
+  (j.forecast || []).forEach(function(p){
+    if(!map[p.date]) map[p.date] = Object.assign({kind:"forecast"}, p);
+  });
+  return Object.keys(map).sort().map(function(d){ return map[d]; });
+}
+function dataAgeHours(j){
+  var stamp = j.generated_at || j.checked_at;
+  var t = stamp ? Date.parse(stamp) : NaN;
+  if(!isFinite(t)) return Infinity;
+  return (Date.now() - t) / 36e5;
+}
+function render(j){
+  var stale = document.getElementById("pvDayStale");
+  var status = document.getElementById("pvDayStatus");
+  var sub = document.getElementById("pvDaySub");
+  var limitH = j.stale_after_h || 36;
+  var aged = dataAgeHours(j) > limitH;
+  var isStale = !!(j.stale || aged);
+  if(sub) sub.textContent = j.subtitle_de || ("Analyse " + deDate(j.analysis_date));
+  if(stale){
+    stale.hidden = !isStale;
+    var gfsBit = j.gfs_data_date ? (" Letzter guter GFS-Stand: " + deDate(j.gfs_data_date) + ".") : "";
+    stale.textContent = "Polarwirbel-Daten veraltet. Angezeigt wird der letzte erfolgreiche Stand vom " + deDate(j.data_date) + "." + gfsBit;
+  }
+  status.textContent = j.status_de || "Kein Status.";
+  var latest = j.latest || {};
+  var srcDe = latest.source_de || (latest.source === "gfs" ? "GFS-Lückenfüllung" : "NASA-Analyse");
+  document.getElementById("pvDayU").textContent = deNum(latest.u) + " m/s";
+  document.getElementById("pvDayUSub").textContent = "Analyse (" + srcDe + ") " + deDate(latest.date) + " · Klimamittel " + deNum(latest.mean) + " m/s";
+  document.getElementById("pvDayState").textContent = j.state_de || "–";
+  document.getElementById("pvDayStateSub").textContent = j.ssw ? ((j.ssw.provisional ? "vorläufige SSW am " : "SSW am ") + deDate(j.ssw.date) + " · U10 " + deNum(j.ssw.u) + " m/s") : "Keine SSW in diesem Winter in der Analyse";
+  document.getElementById("pvDayT").textContent = latest.t == null ? "–" : deNum(latest.t) + " K";
+  document.getElementById("pvDayTSub").textContent = "Klimamittel " + deNum(latest.t_mean) + " K · 60–90°N";
+  var fc = j.forecast || [];
+  var fcstLabel = j.forecast_label || "Prognose";
+  if(fc.length){
+    var last = fc[fc.length - 1];
+    document.getElementById("pvDayF").textContent = deNum(last.u) + " m/s";
+    document.getElementById("pvDayFSub").textContent = fcstLabel + " " + deDate(last.date) + (j.forecast_ssw ? " · SSW prognostiziert" : " · keine SSW in der Prognose");
+  } else {
+    document.getElementById("pvDayF").textContent = "–";
+    document.getElementById("pvDayFSub").textContent = "Prognose derzeit nicht verfügbar";
+  }
+  var series = mergeSeries(j);
+  var fcstColor = fcstLabel.indexOf("GEOS") >= 0 ? "#7c3aed" : "#d97706";
+  drawChart(document.getElementById("pvDayChartU"), series, {
+    h:280, digits:0, zero:true, ylab:"m/s", forecastColor: fcstColor,
+    valKey:"u", meanKey:"mean", minKey:"min", maxKey:"max", p10Key:"p10", p90Key:"p90"
+  });
+  drawChart(document.getElementById("pvDayChartT"), series, {
+    h:220, digits:0, zero:false, ylab:"K", forecastColor: fcstColor,
+    valKey:"t", meanKey:"t_mean", minKey:"t_min", maxKey:"t_max", p10Key:"t_p10", p90Key:"t_p90"
+  });
+  var legend = document.getElementById("pvDayLegend");
+  if(legend){
+    legend.innerHTML = '<span><i class="band" style="background:#94a3b8"></i>Klimatologie min–max</span><span><i class="band" style="background:#60a5fa"></i>10–90 %</span><span><i style="background:#1d4ed8"></i>Klimamittel</span><span><i style="background:#0f172a"></i>NASA-Analyse</span><span><i style="background:#0f766e"></i>GFS-Lückenfüllung</span><span><i style="background:' + fcstColor + '"></i>' + fcstLabel + '</span><span><i style="background:#dc2626"></i>SSW 0 m/s</span>';
+  }
+  if(j.ssw_rule_de) document.getElementById("pvSswRule").textContent = j.ssw_rule_de;
+  document.getElementById("pvDayCapU").textContent = "U10 60°N, dieser Winter gegen Klimatologie (min–max und 10–90 %). Schwarz: NASA-Analyse. Grün: GFS-Lückenfüllung. Gestrichelt: " + fcstLabel + ". Rot: SSW-Linie 0 m/s.";
+  document.getElementById("pvDayCapT").textContent = "Polkappen-Temperatur 10 hPa, 60–90°N, gegen dieselbe Klimatologie. Schwarz: NASA-Analyse. Grün: GFS-Lückenfüllung. Gestrichelt: " + fcstLabel + ".";
+  var season = String(j.season || "").split("/")[0] || "2026";
+  document.getElementById("pvDayProv").textContent = j.provenance_de || "";
+  var prov = document.getElementById("pvDayProv");
+  prov.appendChild(document.createTextNode(" "));
+  [["https://ozonewatch.gsfc.nasa.gov/meteorology/wind_" + season + "_MERRA2_NH.html", "NASA Ozone Watch"],
+   ["https://www.cpc.ncep.noaa.gov/products/stratosphere/SSW/", "NOAA CPC SSW"],
+   ["https://nomads.ncep.noaa.gov/", "NOMADS GFS"]].forEach(function(pair, i){
+    if(i) prov.appendChild(document.createTextNode(" · "));
+    var a = document.createElement("a");
+    a.href = pair[0]; a.rel = "noopener"; a.textContent = pair[1];
+    prov.appendChild(a);
+  });
+  prov.appendChild(document.createTextNode("."));
+}
+fetch("data/polarvortex.json?v=" + Date.now(), {cache:"no-store"}).then(function(r){
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}).then(render).catch(function(){
+  document.getElementById("pvDayStatus").textContent = "Polarwirbel-Daten derzeit nicht verfügbar. Die Live-Ansicht darunter und die Alpenprognose bleiben davon unberührt.";
+});
 })();
 </script>
 <script src="radar.js" defer></script>
