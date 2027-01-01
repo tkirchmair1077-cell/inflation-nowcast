@@ -658,7 +658,7 @@ details.hdrop .hnote{padding-bottom:8px}
 <p class="pvstatus" id="pvDayStatus">Lade U10 60°N und Klimatologie…</p>
 <div class="metrics" id="pvMetrics">
 <div class="metric"><div class="k">U10 60°N</div><div class="v" id="pvDayU">–</div><div class="s" id="pvDayUSub">Analyse wird geladen</div></div>
-<div class="metric"><div class="k">Zustand</div><div class="v" id="pvDayState" style="font-size:15px">–</div><div class="s" id="pvDayStateSub">Regel: SSW unter 0 m/s, schwach unter 15 m/s, stark ab Klimamittel</div></div>
+<div class="metric"><div class="k">Zustand</div><div class="v" id="pvDayState" style="font-size:15px">–</div><div class="s" id="pvDayStateSub">SSW-Regel siehe Hinweis unter dem Chart</div></div>
 <div class="metric"><div class="k">Polkappe 10 hPa</div><div class="v" id="pvDayT">–</div><div class="s" id="pvDayTSub">60–90°N, Temperatur</div></div>
 <div class="metric"><div class="k">Prognose</div><div class="v" id="pvDayF" style="font-size:15px">–</div><div class="s" id="pvDayFSub">nächste 10–16 Tage, als Prognose gekennzeichnet</div></div>
 </div>
@@ -668,7 +668,8 @@ details.hdrop .hnote{padding-bottom:8px}
 <svg id="pvDayChartT" viewBox="0 0 720 220" role="img" aria-label="Polkappen-Temperatur 10 hPa, 60–90°N, gegen Klimatologie"></svg>
 <p class="pvcap" id="pvDayCapT">Polkappen-Temperatur 10 hPa, 60–90°N.</p>
 </div>
-<p class="legend" id="pvDayLegend"><span><i class="band" style="background:#94a3b8"></i>Klimatologie min–max</span><span><i class="band" style="background:#60a5fa"></i>10–90 %</span><span><i style="background:#1d4ed8"></i>Klimamittel</span><span><i style="background:#0f172a"></i>Analyse</span><span><i style="background:#d97706"></i>Prognose</span><span><i style="background:#dc2626"></i>SSW 0 m/s</span></p>
+<p class="legend" id="pvDayLegend"><span><i class="band" style="background:#94a3b8"></i>Klimatologie min–max</span><span><i class="band" style="background:#60a5fa"></i>10–90 %</span><span><i style="background:#1d4ed8"></i>Klimamittel</span><span><i style="background:#0f172a"></i>NASA-Analyse</span><span><i style="background:#0f766e"></i>GFS-Lückenfüllung</span><span><i style="background:#d97706"></i>Prognose</span><span><i style="background:#dc2626"></i>SSW 0 m/s</span></p>
+<p class="note" id="pvSswRule">SSW nach Charlton &amp; Polvani (2007): U10 auf 60°N unter 0 m/s von November bis März, Ereignisse mindestens 20 aufeinanderfolgende Westwindtage auseinander, keine finale Erwärmung (Westwind muss mindestens 10 Tage vor dem 30. April zurückkehren); fehlt diese Rückkehr noch, heißt das Ereignis vorläufig.</p>
 <p class="pvprov" id="pvDayProv">Quelle: NASA Ozone Watch (MERRA-2 / GEOS FP) und NCEP GFS. Datenstand wird geladen.</p>
 <p class="note" id="pvStaticNote">Die Kennzahlen und Charts oben kommen aus der täglich aktualisierten Datei polarvortex.json. Die Live-Ansicht 10 hPa darunter lädt zusätzlich ECMWF und GFS im Browser.</p>
 </div>
@@ -5600,8 +5601,16 @@ function drawChart(svg, series, opt){
     var z = el("text", {x:W-R, y:y0-4, "text-anchor":"end", "font-size": String(fs), fill:"#dc2626"});
     z.textContent = "0 m/s SSW";
   }
-  line(opt.valKey, "#0f172a", 2.2, null, function(p){ return p.kind === "analysis"; });
-  line(opt.valKey, "#d97706", 2.2, "6 4", function(p){ return p.kind === "forecast"; });
+  line(opt.valKey, "#0f172a", 2.2, null, function(p){ return p.kind === "analysis" && p.source === "nasa"; });
+  line(opt.valKey, "#0f766e", 2.4, null, function(p){ return p.kind === "analysis" && p.source === "gfs"; });
+  var fcstColor = opt.forecastColor || "#d97706";
+  line(opt.valKey, fcstColor, 2.2, "6 4", function(p){ return p.kind === "forecast"; });
+  for(var c = 1; c < series.length; c++){
+    var a = series[c-1], b = series[c];
+    if(a[opt.valKey] == null || b[opt.valKey] == null) continue;
+    if(a.kind === b.kind && a.source === b.source) continue;
+    el("line", {x1:X(c-1), y1:Y(a[opt.valKey]), x2:X(c), y2:Y(b[opt.valKey]), stroke:"#64748b", "stroke-width":"1.4"});
+  }
   var step = Math.max(1, Math.round(dates.length / (narrow ? 4 : 6)));
   for(var i = 0; i < dates.length; i += step){
     var tx = el("text", {x:X(i), y:H-12, "text-anchor":"middle", "font-size": String(fs), fill:"#5b6b7c"});
@@ -5625,43 +5634,61 @@ function mergeSeries(j){
   });
   return Object.keys(map).sort().map(function(d){ return map[d]; });
 }
+function dataAgeHours(j){
+  var stamp = j.generated_at || j.checked_at;
+  var t = stamp ? Date.parse(stamp) : NaN;
+  if(!isFinite(t)) return Infinity;
+  return (Date.now() - t) / 36e5;
+}
 function render(j){
   var stale = document.getElementById("pvDayStale");
   var status = document.getElementById("pvDayStatus");
   var sub = document.getElementById("pvDaySub");
+  var limitH = j.stale_after_h || 36;
+  var aged = dataAgeHours(j) > limitH;
+  var isStale = !!(j.stale || aged);
   if(sub) sub.textContent = j.subtitle_de || ("Analyse " + deDate(j.analysis_date));
   if(stale){
-    stale.hidden = !j.stale;
-    stale.textContent = "Polarwirbel-Daten veraltet. Angezeigt wird der letzte erfolgreiche Stand vom " + deDate(j.data_date) + ".";
+    stale.hidden = !isStale;
+    var gfsBit = j.gfs_data_date ? (" Letzter guter GFS-Stand: " + deDate(j.gfs_data_date) + ".") : "";
+    stale.textContent = "Polarwirbel-Daten veraltet. Angezeigt wird der letzte erfolgreiche Stand vom " + deDate(j.data_date) + "." + gfsBit;
   }
   status.textContent = j.status_de || "Kein Status.";
   var latest = j.latest || {};
+  var srcDe = latest.source_de || (latest.source === "gfs" ? "GFS-Lückenfüllung" : "NASA-Analyse");
   document.getElementById("pvDayU").textContent = deNum(latest.u) + " m/s";
-  document.getElementById("pvDayUSub").textContent = "Analyse " + deDate(latest.date) + " · Klimamittel " + deNum(latest.mean) + " m/s · " + (latest.source === "gfs" ? "GFS" : "NASA");
+  document.getElementById("pvDayUSub").textContent = "Analyse (" + srcDe + ") " + deDate(latest.date) + " · Klimamittel " + deNum(latest.mean) + " m/s";
   document.getElementById("pvDayState").textContent = j.state_de || "–";
-  document.getElementById("pvDayStateSub").textContent = j.ssw ? ("SSW am " + deDate(j.ssw.date) + " · U10 " + deNum(j.ssw.u) + " m/s") : "Keine SSW in diesem Winter in der Analyse";
+  document.getElementById("pvDayStateSub").textContent = j.ssw ? ((j.ssw.provisional ? "vorläufige SSW am " : "SSW am ") + deDate(j.ssw.date) + " · U10 " + deNum(j.ssw.u) + " m/s") : "Keine SSW in diesem Winter in der Analyse";
   document.getElementById("pvDayT").textContent = latest.t == null ? "–" : deNum(latest.t) + " K";
   document.getElementById("pvDayTSub").textContent = "Klimamittel " + deNum(latest.t_mean) + " K · 60–90°N";
   var fc = j.forecast || [];
+  var fcstLabel = j.forecast_label || "Prognose";
   if(fc.length){
     var last = fc[fc.length - 1];
     document.getElementById("pvDayF").textContent = deNum(last.u) + " m/s";
-    document.getElementById("pvDayFSub").textContent = (j.forecast_label || "Prognose") + " " + deDate(last.date) + (j.forecast_ssw ? " · SSW prognostiziert" : " · keine SSW in der Prognose");
+    document.getElementById("pvDayFSub").textContent = fcstLabel + " " + deDate(last.date) + (j.forecast_ssw ? " · SSW prognostiziert" : " · keine SSW in der Prognose");
   } else {
     document.getElementById("pvDayF").textContent = "–";
     document.getElementById("pvDayFSub").textContent = "Prognose derzeit nicht verfügbar";
   }
   var series = mergeSeries(j);
+  var fcstColor = fcstLabel.indexOf("GEOS") >= 0 ? "#7c3aed" : "#d97706";
   drawChart(document.getElementById("pvDayChartU"), series, {
-    h:280, digits:0, zero:true, ylab:"m/s",
+    h:280, digits:0, zero:true, ylab:"m/s", forecastColor: fcstColor,
     valKey:"u", meanKey:"mean", minKey:"min", maxKey:"max", p10Key:"p10", p90Key:"p90"
   });
   drawChart(document.getElementById("pvDayChartT"), series, {
-    h:220, digits:0, zero:false, ylab:"K",
+    h:220, digits:0, zero:false, ylab:"K", forecastColor: fcstColor,
     valKey:"t", meanKey:"t_mean", minKey:"t_min", maxKey:"t_max", p10Key:"t_p10", p90Key:"t_p90"
   });
-  document.getElementById("pvDayCapU").textContent = "U10 60°N, dieser Winter gegen Klimatologie (min–max und 10–90 %). Schwarz: Analyse. Orange gestrichelt: " + (j.forecast_label || "Prognose") + ". Rot: SSW-Linie 0 m/s.";
-  document.getElementById("pvDayCapT").textContent = "Polkappen-Temperatur 10 hPa, 60–90°N, gegen dieselbe Klimatologie. Orange gestrichelt: " + (j.forecast_label || "Prognose") + ".";
+  var legend = document.getElementById("pvDayLegend");
+  if(legend){
+    legend.innerHTML = '<span><i class="band" style="background:#94a3b8"></i>Klimatologie min–max</span><span><i class="band" style="background:#60a5fa"></i>10–90 %</span><span><i style="background:#1d4ed8"></i>Klimamittel</span><span><i style="background:#0f172a"></i>NASA-Analyse</span><span><i style="background:#0f766e"></i>GFS-Lückenfüllung</span><span><i style="background:' + fcstColor + '"></i>' + fcstLabel + '</span><span><i style="background:#dc2626"></i>SSW 0 m/s</span>';
+  }
+  if(j.ssw_rule_de) document.getElementById("pvSswRule").textContent = j.ssw_rule_de;
+  document.getElementById("pvDayCapU").textContent = "U10 60°N, dieser Winter gegen Klimatologie (min–max und 10–90 %). Schwarz: NASA-Analyse. Grün: GFS-Lückenfüllung. Gestrichelt: " + fcstLabel + ". Rot: SSW-Linie 0 m/s.";
+  document.getElementById("pvDayCapT").textContent = "Polkappen-Temperatur 10 hPa, 60–90°N, gegen dieselbe Klimatologie. Schwarz: NASA-Analyse. Grün: GFS-Lückenfüllung. Gestrichelt: " + fcstLabel + ".";
   var season = String(j.season || "").split("/")[0] || "2026";
   document.getElementById("pvDayProv").textContent = j.provenance_de || "";
   var prov = document.getElementById("pvDayProv");
