@@ -1,0 +1,56 @@
+name: Fair value daily refresh
+
+# 22:45 UTC Mon-Fri = after the US cash close. Public data only.
+# No LLM, no paid API, no token beyond GITHUB_TOKEN.
+on:
+  schedule:
+    - cron: "45 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fair-value-daily
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install numerics libraries
+        run: pip install --quiet "pandas>=2.2,<4" "numpy>=1.26,<3" "openpyxl>=3.1" "xlrd>=2.0" "requests>=2.31"
+
+      - name: Fetch public data, rebuild FV, render /fair-value/
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python3 fair-value/code/refresh.py
+
+      - name: Commit only fair-value data and page files
+        run: |
+          git add fair-value/index.html fair-value/data
+          if git diff --cached --quiet; then
+            echo "No change. No commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fair value daily refresh"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            if git push; then
+              echo "Push succeeded on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed."
+            sleep $((attempt * 4))
+          done
+          echo "Push failed after 3 attempts."
+          exit 1
