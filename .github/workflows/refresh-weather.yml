@@ -51,6 +51,13 @@ jobs:
         run: |
           pip install --quiet matplotlib cartopy eccodes
           python3 weather/scripts/refresh_globe_snap.py
+      - name: Refresh polar vortex series
+        id: polarvortex
+        continue-on-error: true
+        if: always()
+        run: |
+          pip install --quiet requests numpy eccodes
+          python3 weather/scripts/refresh_polarvortex.py
       - name: Commit data if changed
         if: always() && steps.forecast.outcome == 'success'
         run: |
