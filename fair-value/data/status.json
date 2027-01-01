@@ -1,12 +1,14 @@
 {
- "built_utc": "2026-12-31 19:58 UTC",
- "pull_utc": "2026-12-31T19:56:22Z",
- "stale": [],
+ "built_utc": "2027-01-01 05:57 UTC",
+ "pull_utc": "2027-01-01T05:55:16Z",
+ "stale": [
+  "fred_FYGFGDQ188S.csv"
+ ],
  "missing": [],
  "notes": [
-  "ALFRED vintages reused from the committed public vintage file (no FRED API key). Latest FRED debt CSV was fetched."
+  "DGS10: FRED CSV unreachable; used US Treasury daily par 10Y"
  ],
- "any_stale": false,
+ "any_stale": true,
  "rebuilt": true,
  "page_asof": "2026-12-30",
  "us_acm_last": "2026-12-30",
