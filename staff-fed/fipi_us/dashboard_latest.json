@@ -5,30 +5,80 @@
     "baseline": "fixed, 2000-2019",
     "source": "intern",
     "quality": "(d)",
-    "h2_sha256": "5a6bbb32ccc1a2aef50305b0db719d98ebb29a4592080d5488e5d472adcda7af",
+    "h2_sha256": "acf3dcf3343febb25fa35e5275a573f60b538f5b436dc8e0f85b403c01e92e06",
     "chart": "fipi_us.png",
-    "freeze_display": "ragged-edge build 20 Dec 2026, 12:12 Europe/Zurich (snapshot 20261220T111202Z_info20261220_ragged)"
+    "freeze_display": "ragged-edge build 1 Jan 2027, 07:04 Europe/Zurich (snapshot 20270101T055404Z_info20270101_ragged)"
   },
   "latest": {
-    "info_date": "2026-12-20",
+    "info_date": "2027-01-01",
     "value": 1.547,
-    "mom3": 0.183,
+    "mom3": -0.036,
     "zone": "high",
     "threshold": 0.5,
     "provisional": false,
     "incomplete": true,
-    "coverage_new_weight": 0.8333,
-    "n_new": 10,
+    "coverage_new_weight": 0.0,
+    "n_new": 0,
     "n_components": 12,
     "carried_components": [
       {
+        "id": "c01",
+        "component": "Small-business price plans (survey)",
+        "ref_month": "2026-11"
+      },
+      {
+        "id": "c02",
+        "component": "Philly Fed future prices",
+        "ref_month": "2026-12"
+      },
+      {
         "id": "c03",
         "component": "Richmond Fed services prices",
-        "ref_month": "2026-11"
+        "ref_month": "2026-12"
       },
       {
         "id": "c04",
         "component": "Atlanta Fed BIE unit costs",
+        "ref_month": "2026-12"
+      },
+      {
+        "id": "c05",
+        "component": "Services prices (purchasing-managers survey)",
+        "ref_month": "2026-11"
+      },
+      {
+        "id": "c06",
+        "component": "Manufacturing prices (purchasing-managers survey)",
+        "ref_month": "2026-11"
+      },
+      {
+        "id": "c07",
+        "component": "Small-business compensation plans (survey)",
+        "ref_month": "2026-11"
+      },
+      {
+        "id": "c08",
+        "component": "Job openings per unemployed",
+        "ref_month": "2026-10"
+      },
+      {
+        "id": "c09",
+        "component": "Quits rate",
+        "ref_month": "2026-10"
+      },
+      {
+        "id": "c10",
+        "component": "Rent index (6m annualised)",
+        "ref_month": "2026-11"
+      },
+      {
+        "id": "c11",
+        "component": "NY Fed supply chain (GSCPI)",
+        "ref_month": "2026-11"
+      },
+      {
+        "id": "c12",
+        "component": "US dollar, inverted 6m change",
         "ref_month": "2026-11"
       }
     ],
@@ -37,117 +87,117 @@
         "id": "c01",
         "component": "Small-business price plans (survey)",
         "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:15 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:55:38 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c07",
         "component": "Small-business compensation plans (survey)",
         "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:15 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:55:38 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c05",
         "component": "Services prices (purchasing-managers survey)",
         "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:15 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:55:38 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c06",
         "component": "Manufacturing prices (purchasing-managers survey)",
         "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:15 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:55:38 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c08",
         "component": "Job openings per unemployed",
         "latest_ref_month": "2026-10",
-        "retrieved_at": "2026-12-18 06:22:49 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:56:02 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c09",
         "component": "Quits rate",
         "latest_ref_month": "2026-10",
-        "retrieved_at": "2026-12-18 06:22:49 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:56:02 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c12",
         "component": "US dollar, inverted 6m change",
         "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:49 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:56:02 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c02",
         "component": "Philly Fed future prices",
         "latest_ref_month": "2026-12",
-        "retrieved_at": "2026-12-18 06:22:49 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:56:02 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c03",
         "component": "Richmond Fed services prices",
-        "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:49 +0100",
+        "latest_ref_month": "2026-12",
+        "retrieved_at": "2027-01-01 06:56:02 +0100",
         "new_release_this_month": false
       },
       {
         "id": "c04",
         "component": "Atlanta Fed BIE unit costs",
-        "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:50 +0100",
+        "latest_ref_month": "2026-12",
+        "retrieved_at": "2027-01-01 06:56:03 +0100",
         "new_release_this_month": false
       },
       {
         "id": "c10",
         "component": "Rent index (6m annualised)",
         "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:50 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:56:03 +0100",
+        "new_release_this_month": false
       },
       {
         "id": "c11",
         "component": "NY Fed supply chain (GSCPI)",
         "latest_ref_month": "2026-11",
-        "retrieved_at": "2026-12-18 06:22:51 +0100",
-        "new_release_this_month": true
+        "retrieved_at": "2027-01-01 06:56:03 +0100",
+        "new_release_this_month": false
       }
     ],
     "method_note": "Method: carry-forward at fixed weights (1/12 each): a component without a new release for this month keeps its latest released value; baseline and ±3 caps are unchanged. The point is replaced by the complete value once all components are out.",
-    "stichtag_date": "2026-11-30",
-    "stichtag_value": 1.763,
-    "stichtag_mom3": 0.533,
+    "stichtag_date": "2026-12-31",
+    "stichtag_value": 1.547,
+    "stichtag_mom3": 0.183,
     "history_from": "2015-08-31",
-    "n_months": 137,
+    "n_months": 138,
     "momentum": {
       "variant": "GAP3",
       "rule": "GAP3, distance from the 3-month average",
       "state": "rising",
       "stichtag_state": "rising",
-      "as_of_T": "2026-11-30",
-      "as_of_month": "2026-11",
+      "as_of_T": "2026-12-31",
+      "as_of_month": "2026-12",
       "provisional": false,
-      "FIPI_fix": 1.763,
-      "stichtag_T": "2026-11-30",
-      "stichtag_FIPI_fix": 1.763,
+      "FIPI_fix": 1.547,
+      "stichtag_T": "2026-12-31",
+      "stichtag_FIPI_fix": 1.547,
       "quality": "(d)",
       "source": "FIPI-Momentum v1.1",
-      "h2_sha256": "5a6bbb32ccc1a2aef50305b0db719d98ebb29a4592080d5488e5d472adcda7af"
+      "h2_sha256": "acf3dcf3343febb25fa35e5275a573f60b538f5b436dc8e0f85b403c01e92e06"
     }
   },
   "pce": {
     "headline": {
       "series": "PCEPI",
-      "obs_date": "2026-10-01",
-      "index": 132.703,
-      "index_lag12": 127.79,
+      "obs_date": "2026-11-01",
+      "index": 132.847,
+      "index_lag12": 128.045,
       "index_quality": "V",
-      "yoy": 3.845,
+      "yoy": 3.75,
       "yoy_quality": "(d)",
       "units": "Index 2017=100",
       "source": "BEA via FRED",
@@ -155,16 +205,16 @@
     },
     "core": {
       "series": "PCEPILFE",
-      "obs_date": "2026-10-01",
-      "index": 131.312,
-      "index_lag12": 127.165,
+      "obs_date": "2026-11-01",
+      "index": 131.71,
+      "index_lag12": 127.363,
       "index_quality": "V",
-      "yoy": 3.261,
+      "yoy": 3.413,
       "yoy_quality": "(d)",
       "units": "Index 2017=100",
       "source": "BEA via FRED",
       "construction": "100*(x_t/x_{t-12}-1) (d)"
     }
   },
-  "credit": "FIPI-US composite (V12R, fixed 2000–2019 baseline, H2), with US headline and core PCE. Composite built by us from public and licensed survey inputs; components are shown in the internal component breakdown above. Authors’ calculations (d). Headline and core PCE: BEA via FRED (PCEPI, PCEPILFE), 12-month change computed here (d). Last complete FIPI point 30 Nov 2026; latest point 20 Dec 2026 is incomplete (10 of 12 components new, rest carried forward). last PCE month Oct 2026. Before Aug 2015 (EA: Dec 2012) the line is a different basket (L9 / EXK9), spliced without adjustment; the splice decision uses the 2015–2026 (EA: 2012–2026) overlap (ex post). The history is pseudo-real-time, not a real-time record. Join gap +0.212 is close to the 0.25 threshold. History revised vs the previous pointer set (source revisions in the rent-index input); join gap recomputed +0.212. Internal staff use."
+  "credit": "FIPI-US composite (V12R, fixed 2000–2019 baseline, H2), with US headline and core PCE. Composite built by us from public and licensed survey inputs; components are shown in the internal component breakdown above. Authors’ calculations (d). Headline and core PCE: BEA via FRED (PCEPI, PCEPILFE), 12-month change computed here (d). Last complete FIPI point 31 Dec 2026; latest point 1 Jan 2027 is incomplete (0 of 12 components new, rest carried forward). last PCE month Nov 2026. Before Aug 2015 (EA: Dec 2012) the line is a different basket (L9 / EXK9), spliced without adjustment; the splice decision uses the 2015–2026 (EA: 2012–2026) overlap (ex post). The history is pseudo-real-time, not a real-time record. Join gap +0.212 is close to the 0.25 threshold. History revised vs the previous pointer set (source revisions in the rent-index input); join gap recomputed +0.212. Internal staff use."
 }

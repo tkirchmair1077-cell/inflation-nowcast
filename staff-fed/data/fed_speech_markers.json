@@ -3,7 +3,7 @@
  "title": "Fed speech markers on the FIPI-US chart",
  "chart": {
   "png": "fipi_us/fipi_us.png",
-  "png_sha256": "a33fd716385b3430d11ad952cadeedf5433bbd82985c76c79db449f7e99af964",
+  "png_sha256": "3b10749dfec5f16621c2b9a55c92af1e993cc5400300ab52ad28db56819a431e",
   "width_px": 1568,
   "height_px": 777,
   "x_min": "2006-06-02",
@@ -14,7 +14,7 @@
    "top": 6.796,
    "bottom": 82.043
   },
-  "last_fipi_point": "2026-12-15"
+  "last_fipi_point": "2027-01-01"
  },
  "lean_rule": "Barometer score of the statement (dimension scale -2..+2, weights 40/20/20/10/10): hawk above +20, dove below -20, otherwise neutral.",
  "source_types": [
@@ -24,20 +24,20 @@
   "squawk"
  ],
  "squawk_note": "Squawk = press or headline report. Only speaker, date and lean are shown; wording and link are internal.",
- "as_of": "2026-12-14",
+ "as_of": "2027-01-02",
  "zoom": {
   "weeks": 8,
   "days": 56,
-  "start": "2026-10-20",
-  "end": "2026-12-14",
+  "start": "2026-11-06",
+  "end": "2027-01-01",
   "n_markers": 34,
   "by_lean": {
-   "hawk": 20,
-   "neutral": 14,
+   "hawk": 19,
+   "neutral": 15,
    "dove": 0
   }
  },
- "n_markers": 181,
+ "n_markers": 187,
  "markers": [
   {
    "id": "m001",
@@ -2026,6 +2026,72 @@
    "lean": "hawk",
    "source_type": "interview",
    "url": null,
+   "x_pct": 93.93,
+   "y_pct": 28.515,
+   "after_last_fipi": false
+  },
+  {
+   "id": "m182",
+   "date": "2026-12-15",
+   "speaker": "John C. Williams",
+   "lean": "neutral",
+   "source_type": "squawk",
+   "url": null,
+   "x_pct": 93.93,
+   "y_pct": 28.515,
+   "after_last_fipi": false
+  },
+  {
+   "id": "m183",
+   "date": "2026-12-15",
+   "speaker": "John C. Williams",
+   "lean": "hawk",
+   "source_type": "speech",
+   "url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil261215",
+   "x_pct": 93.93,
+   "y_pct": 28.515,
+   "after_last_fipi": false
+  },
+  {
+   "id": "m184",
+   "date": "2026-12-16",
+   "speaker": "Michelle W. Bowman",
+   "lean": "neutral",
+   "source_type": "speech",
+   "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+   "x_pct": 93.93,
+   "y_pct": 28.515,
+   "after_last_fipi": false
+  },
+  {
+   "id": "m185",
+   "date": "2026-12-17",
+   "speaker": "Austan D. Goolsbee",
+   "lean": "hawk",
+   "source_type": "squawk",
+   "url": null,
+   "x_pct": 93.93,
+   "y_pct": 28.515,
+   "after_last_fipi": false
+  },
+  {
+   "id": "m186",
+   "date": "2026-12-17",
+   "speaker": "Beth M. Hammack",
+   "lean": "hawk",
+   "source_type": "squawk",
+   "url": null,
+   "x_pct": 93.93,
+   "y_pct": 28.515,
+   "after_last_fipi": false
+  },
+  {
+   "id": "m187",
+   "date": "2026-12-18",
+   "speaker": "John C. Williams",
+   "lean": "hawk",
+   "source_type": "interview",
+   "url": "https://www.cnbc.com/2026/12/18/fed-williams-ai-inflation-interest-rates.html",
    "x_pct": 93.93,
    "y_pct": 28.515,
    "after_last_fipi": false
