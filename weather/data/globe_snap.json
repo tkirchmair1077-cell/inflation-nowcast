@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:33+01:00",
+  "generated_at": "2027-01-02T11:57+01:00",
   "stale": false,
   "source": "ECMWF IFS HRES open data",
   "resolution_deg": 0.25,
@@ -131,10 +131,10 @@
         "where": "über dem Westen Russlands",
         "edge_stronger": false
       },
-      "text": "Am Mi 06.01. um 13:00 MEZ liegt über Lech in 850 hPa +1,2 °C (d), bei Bodendruck 1023 hPa (d). Das kräftigste Tief im markierten Ausschnitt (979,9 hPa, d) liegt über der nördlichen Nordsee; das kräftigste Hoch im markierten Ausschnitt (1039,5 hPa, d) liegt über dem Westen Russlands."
+      "text": "Am Mi 06.01. um 13:00 MEZ liegt über Lech in 850 hPa +1,2 °C (d), bei Bodendruck 1024 hPa (d). Das kräftigste Tief im markierten Ausschnitt (979,9 hPa, d) liegt über der nördlichen Nordsee; das kräftigste Hoch im markierten Ausschnitt (1039,5 hPa, d) liegt über dem Westen Russlands."
     }
   },
   "provenance": "Quelle der Karten: ECMWF IFS HRES (deterministisch), Lauf 02.01.2027 00 UTC (= 01:00 MEZ, Open Data). Gezeigt: Temperatur 850 hPa, Geopotential 500 hPa, Bodendruck für +12 h (02.01. 13:00 MEZ), +60 h (04.01. 13:00 MEZ), +108 h (06.01. 13:00 MEZ). Werte über Lech am nächsten Gitterpunkt (47,25°N/10,25°E). Orthografische Projektion, Zentrum 50°N/10°E. Tief und Hoch gelten für den markierten Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E). Kurztexte aus den Gitterwerten (d), ohne freie Einordnung. Quelle: ECMWF, CC BY 4.0, bearbeitet.",
   "note": "Regelbasierte Kurztexte aus Gitterwerten (d). Keine freie Einordnung. Ausschnitt = markierter Europa/Nordatlantik-Ausschnitt (28-80N, 45W-70E).",
-  "run_age_h": 9.6
+  "run_age_h": 11.0
 }
