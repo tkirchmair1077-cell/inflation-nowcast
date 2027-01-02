@@ -156,6 +156,29 @@ footer{margin:10px 0 48px}
 @media (max-width:900px){.grid2d{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>#sitenav{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:rgba(15,23,42,.96);backdrop-filter:blur(4px);border-bottom:1px solid #334155;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif}#sitenav a{color:#e2e8f0;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding:5px 12px;border-radius:999px;border:1px solid #475569}#sitenav a:hover{background:#1e293b}#sitenav a.active{background:#e2e8f0;color:#0f172a;border-color:#e2e8f0}</style>
+<!-- staff-tiles-style:start -->
+<style>
+.kd{margin:10px 0 8px;border-top:1px solid var(--border);padding-top:8px;font-size:17px;line-height:1.4}
+.kd-row{display:grid;grid-template-columns:minmax(96px,30%) 1fr;gap:2px 10px;padding:4px 0;border-bottom:1px dashed var(--border)}
+.kd-row:last-child{border-bottom:0}
+.kd-l{color:var(--text-2);font-size:15px;font-weight:600;padding-top:2px}
+.kd-v{color:var(--text);font-weight:600}
+.kd-d{color:var(--text-2);font-size:15px;font-weight:400}
+.kd-t{color:var(--text-3);font-size:14px;font-weight:400}
+.kd-na{color:var(--text-3);font-weight:500}
+.desk-card .blurb{font-size:17px}
+@media (max-width:480px){.kd-row{grid-template-columns:1fr;gap:0}}
+</style>
+<style>
+/* light mobile layout: ~760px column, body text >= 17px */
+body{font-size:17px}
+.wrap{max-width:760px;padding:0 16px}
+.top-inner{max-width:760px;padding:12px 16px}
+.grid2d{grid-template-columns:1fr !important}
+.intro p,.caveat ul{font-size:17px}
+.tbl-wrap{overflow-x:auto}
+</style>
+<!-- staff-tiles-style:end -->
 </head>
 <body>
 <nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowcasts</a><a href="/inflation-nowcast/staff/" class="active" aria-current="page">Staff</a><a href="/inflation-nowcast/staff-fed/">Fed</a><a href="/inflation-nowcast/staff-ecb/">ECB</a><a href="/inflation-nowcast/staff-snb/">SNB</a><a href="/inflation-nowcast/consumer-health/">Consumer Health</a><a href="/inflation-nowcast/ai-token/">AI / Token</a><a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a><a href="/inflation-nowcast/spx-gex/">SPX GEX</a><a href="/inflation-nowcast/fx-1m/">FX 1M Setup</a><a href="/inflation-nowcast/regimes/">Regimes</a><a href="/inflation-nowcast/fair-value/">Fair Value</a></nav>
@@ -197,6 +220,15 @@ footer{margin:10px 0 48px}
         <span class="badge YELLOW">Data refreshed 30 Dec 2026 · commentary 25 Dec</span>
       </div>
       <div class="k">Data refreshed 30 Dec 2026, 06:15 Europe/Zurich · commentary as of 25 Dec 2026, ~06:48 Europe/Zurich</div>
+      <!-- staff-tiles-keydata:start -->
+      <div class="kd" aria-label="Key data">
+      <div class="kd-row"><div class="kd-l">Inflation</div><div><div class="kd-v">CPI Nov 2026: headline 3.7% · core 2.9% y/y</div><div class="kd-d">headline −0.1% · core +0.2% m/m SA (BLS, V)</div><div class="kd-t">released 10 Dec 2026</div><div class="kd-v">PCE Nov 2026: headline 3.8% · core 3.4% y/y</div><div class="kd-d">headline +0.1% · core +0.2% m/m SA (BEA, V)</div><div class="kd-t">released 23 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Our nowcast</div><div><div class="kd-v">CPI Dec 2026: +0.09 / +0.27% m/m SA (d)</div><div class="kd-d">headline / core · sealed</div><div class="kd-t">sealed 14 Dec 2026 07:59</div><div class="kd-v">PCE: no sealed nowcast yet</div><div class="kd-d">next PCE release</div><div class="kd-v">PPI: no sealed nowcast yet</div><div class="kd-d">next PPI release</div></div></div>
+      <div class="kd-row"><div class="kd-l">FIPI</div><div><div class="kd-v">FIPI-US +1.547 (d)</div><div class="kd-d">zone high · incomplete month, carry-forward (0 of 12 components new)</div><div class="kd-t">info date 1 Jan 2027</div></div></div>
+      <div class="kd-row"><div class="kd-l">Energy pressure</div><div><div class="kd-v">Energy z −0.341 (d) · neutral</div><div class="kd-d">WB Energy index 127.7 (USD), 6M −4.59% · global, USD block</div><div class="kd-t">data month Nov 2026 · block built 21 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Hawkometer</div><div><div class="kd-v">+1.25 voters · +1.12 all speakers</div><div class="kd-d">Hawkish: further 25 bp hikes; debate is the pace (January or later) (d)</div><div class="kd-t">as of 14 Dec 2026</div></div></div>
+      </div>
+      <!-- staff-tiles-keydata:end -->
       <p class="blurb">Bottom line. The Atlanta Fed GDPNow estimate for Q4 2026 fell to 0.8% SAAR on 23 Dec (FRED GDPNOW 0.7758), from 1.5% (1.4654) on 17 Dec (V); the nowcast for Q4 real PCE growth went from 2.5% to 1.8% and for real gross private domestic investment from 9.9% to 8.5%. That puts GDPNow 2.2 pp below the staff Q4 baseline of 3.0 (d). The NY Fed Staff Nowcast for Q4 is 2.945% (25 Dec 2026 vintage); the two are not averaged. November PCE (BEA, 23 Dec): core +0.2% m/m, +3.4% y/y; headline +0.1% m/m, +3.8% y/y. January 2027 call unchanged: +25 bp ~65% / hold ~33% / +50 bp ~1% / cut ~1% (d). Staff baseline unchanged and distinct from the SEP; growth risk to the downside, inflation risk to the upside.</p>
       <div class="src-line">Source: staff-fed/data/desk.json (Fed Staff Desk daily comments, 25 Dec 2026; data refreshed 30 Dec 2026)</div>
     </a>
@@ -206,6 +238,15 @@ footer{margin:10px 0 48px}
         <span class="badge GREEN">Data refreshed 25 Dec 2026 · commentary 30 Dec 2026, 06:35</span>
       </div>
       <div class="k">Data refreshed 25 Dec 2026 · commentary as of 30 Dec 2026, 06:35 Europe/Zurich</div>
+      <!-- staff-tiles-keydata:start -->
+      <div class="kd" aria-label="Key data">
+      <div class="kd-row"><div class="kd-l">Inflation</div><div><div class="kd-v">HICP Nov 2026: headline 3.7% · core (HICPX) 2.4% y/y</div><div class="kd-d">Eurostat, V</div><div class="kd-t">released 17 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Our nowcast</div><div><div class="kd-v kd-na">n/a</div><div class="kd-d">no public sealed EA HICP nowcast</div></div></div>
+      <div class="kd-row"><div class="kd-l">FIPI</div><div><div class="kd-v">FIPI-EA +2.244 (d)</div><div class="kd-d">zone high · momentum falling · incomplete month, carry-forward</div><div class="kd-t">info date 31 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Energy pressure</div><div><div class="kd-v">Energy z −0.341 (d) · neutral</div><div class="kd-d">WB Energy index 127.7 (USD), 6M −4.59% · global, USD block</div><div class="kd-t">data month Nov 2026 · block built 21 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Hawkometer</div><div><div class="kd-v">+0.66 weighted · +0.73 equal member</div><div class="kd-d">hawkish lean (d) · window 26 Nov – 25 Dec 2026</div><div class="kd-t">as of 25 Dec 2026</div></div></div>
+      </div>
+      <!-- staff-tiles-keydata:end -->
       <p class="blurb">The ECB AAA curve steepened slightly on 28 December (3M 2.832%, −1.0 bp; 10Y 3.309%, +0.9 bp; 10Y−3M spread +0.477 pp derived, +1.9 bp), with the short end settled just above the deposit facility rate of 2.75%. No new HICP, GDP, stress-index or energy prints arrived, so the Q4 2026 HICP central estimate stays at 3.80% (derived, ±0.3 pp) and the 2026 average at 3.043% (derived, vs Dec BMPE 3.1%). Our re-derived 4 February 2027 policy call is unchanged: Hold at DFR 2.75% — 80% hold / 20% +25 bp / &lt;1% cut (own judgement), with 18 March 2027 as the next live hike window.</p>
       <div class="src-line">Source: staff-ecb/data/desk.json (Commentary 30 Dec 2026, 06:35 · data refreshed 25 Dec 2026)</div>
     </a>
@@ -215,6 +256,15 @@ footer{margin:10px 0 48px}
         <span class="badge GREEN">Data refreshed 21 Dec 2026, 07:05</span>
       </div>
       <div class="k">Data refreshed 21 Dec 2026, 07:05 Europe/Zurich · policy call &amp; barometer as of 21 Dec 2026 · other commentary as of 8 Nov 2026</div>
+      <!-- staff-tiles-keydata:start -->
+      <div class="kd" aria-label="Key data">
+      <div class="kd-row"><div class="kd-l">Inflation</div><div><div class="kd-v">CPI November 2026: headline 3.6% · core 2.8% y/y</div><div class="kd-d">ONS, V</div><div class="kd-t">released 16 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Our nowcast</div><div><div class="kd-v kd-na">n/a</div><div class="kd-d">no sealed UK CPI nowcast; desk own estimates of 8 Nov are superseded by published outturns</div></div></div>
+      <div class="kd-row"><div class="kd-l">FIPI</div><div><div class="kd-v kd-na">n/a</div><div class="kd-d">no FIPI for the UK</div></div></div>
+      <div class="kd-row"><div class="kd-l">Energy pressure</div><div><div class="kd-v">Energy z −0.341 (d) · neutral</div><div class="kd-d">WB Energy index 127.7 (USD), 6M −4.59% · global, USD block</div><div class="kd-t">data month Nov 2026 · block built 21 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Hawkometer</div><div><div class="kd-v">+0.64</div><div class="kd-d">slightly hawkish · Feb +25bp in play (d)</div><div class="kd-t">data as of 18 Dec 2026 · commentary 21 Dec 2026</div></div></div>
+      </div>
+      <!-- staff-tiles-keydata:end -->
       <p class="blurb">Bank Rate was maintained at 4.00% on 17 Dec 2026 by a narrow 5–4 MPC vote (four members dissented for +25bp; V). Policy call for 4 Feb 2027 (re-derived 21 Dec 2026): +25bp increase to 4.25%, desk probability 55% (hold 43%, +50bp 2%, cut 0%; own judgement). November CPI 3.6% y/y, core 2.8%, services 3.7% (ONS, 16 Dec, V); August–October unemployment 4.7% (ONS, 15 Dec, V).</p>
       <div class="src-line">Source: staff-boe/data/desk.json (BoE Staff Desk freshness refresh, 21 Dec 2026)</div>
     </a>
@@ -224,6 +274,15 @@ footer{margin:10px 0 48px}
         <span class="badge GREEN">Data updated 29 Dec 2026 · commentary 28 Dec</span>
       </div>
       <div class="k">Data updated 29 Dec 2026 (Labour Force Survey and jobs-to-applicants ratio, November 2026) · commentary as of 28 Dec 2026</div>
+      <!-- staff-tiles-keydata:start -->
+      <div class="kd" aria-label="Key data">
+      <div class="kd-row"><div class="kd-l">Inflation</div><div><div class="kd-v">CPI November 2026: headline 2.5% · core (ex fresh food) 2.6% y/y</div><div class="kd-d">core-core 2.2% · Statistics Bureau, V</div><div class="kd-t">released 18 Dec 2026</div><div class="kd-v">Tokyo CPI December 2026 (prelim.): headline 3.1% · core 3.1% y/y</div><div class="kd-d">leading signal, not national CPI · V</div><div class="kd-t">released 25 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Our nowcast</div><div><div class="kd-v kd-na">n/a</div><div class="kd-d">no sealed Japan CPI nowcast</div></div></div>
+      <div class="kd-row"><div class="kd-l">FIPI</div><div><div class="kd-v kd-na">n/a</div><div class="kd-d">no FIPI for Japan</div></div></div>
+      <div class="kd-row"><div class="kd-l">Energy pressure</div><div><div class="kd-v">Energy z −0.341 (d) · neutral</div><div class="kd-d">WB Energy index 127.7 (USD), 6M −4.59% · global, USD block</div><div class="kd-t">data month Nov 2026 · block built 21 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Hawkometer</div><div><div class="kd-v">+0.8</div><div class="kd-d">further standard steps (d) · 5 of 9 members scored</div><div class="kd-t">data as of 24 Dec 2026</div></div></div>
+      </div>
+      <!-- staff-tiles-keydata:end -->
       <p class="blurb">Data updated 29 Dec 2026: Labour Force Survey November 2026 (released 25 Dec, V): unemployment rate 2.5% s.a. (Oct 2.4%, +0.1 pp m/m); jobs-to-applicants ratio 1.20 (s.a.). Commentary as of 28 Dec 2026: the BoJ Summary of Opinions of the 17–18 Dec meeting (released 28 Dec, V) backed the December rate increase and said it is appropriate to continue raising the policy interest rate, while from the next meeting onward decisions should be made at each meeting without preconceptions on timing and pace. The Bank raised the policy rate by 25 bp to around 1.50% at the 17–18 Dec meeting (7–2; effective 21 Dec 2026; V). Tokyo ku-area CPI December 2026 preliminary (25 Dec): core (ex fresh food) +3.1% y/y, core-core +2.6% (V). National CPI November (18 Dec): core +2.6% y/y, core-core +2.2% (V).</p>
       <div class="src-line">Source: staff-boj/data/desk.json (BoJ Staff Desk update of 29 Dec 2026)</div>
     </a>
@@ -233,6 +292,15 @@ footer{margin:10px 0 48px}
         <span class="badge YELLOW">Data refreshed 30 Dec 2026 · commentary 28 Dec</span>
       </div>
       <div class="k">Data refreshed 30 Dec 2026, 06:15 Europe/Zurich · commentary as of 28 Dec 2026, 07:35 Europe/Zurich</div>
+      <!-- staff-tiles-keydata:start -->
+      <div class="kd" aria-label="Key data">
+      <div class="kd-row"><div class="kd-l">Inflation</div><div><div class="kd-v">CPI (LIK) Nov 2026: headline 1.4% · core 1 0.6% y/y</div><div class="kd-d">BFS, V</div><div class="kd-t">released 2 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Our nowcast</div><div><div class="kd-v kd-na">n/a</div><div class="kd-d">no staff LIK nowcast on the SNB page (model pending)</div></div></div>
+      <div class="kd-row"><div class="kd-l">FIPI</div><div><div class="kd-v kd-na">n/a</div><div class="kd-d">no FIPI for Switzerland</div></div></div>
+      <div class="kd-row"><div class="kd-l">Energy pressure</div><div><div class="kd-v">Energy z −0.341 (d) · neutral</div><div class="kd-d">WB Energy index 127.7 (USD), 6M −4.59% · global, USD block</div><div class="kd-t">data month Nov 2026 · block built 21 Dec 2026</div></div></div>
+      <div class="kd-row"><div class="kd-l">Hawkometer</div><div><div class="kd-v">+1.5 (scale −5..+5)</div><div class="kd-d">hawkish lean · committee barometer, own estimate (d)</div><div class="kd-t">as of 1 Jan 2027</div></div></div>
+      </div>
+      <!-- staff-tiles-keydata:end -->
       <p class="blurb">Central conclusion (as of 28 Dec 2026): the call for the 18 March 2027 SNB monetary policy assessment remains HOLD at 0.00% (own estimate: hold 64 / +25 bp 34 / cut 2; committee hawk/dove score +1.5, unchanged). The SNB held the policy rate at 0.00% on 10 December (V). Latest data on the page: 10-year Swiss Confederation yield (R10) 0.643% on 29 December (V, SNB), SARON −0.04% on 28 December (V), SNB sight deposits CHF 461,288 mn in the week ending 25 December (V). CH GDP nowcast Q4 2026 +0.72% (frozen, 1 Dec).</p>
       <div class="src-line">Source: staff-snb/data/desk.json (SNB Staff Desk commentary, 28 December 2026; data refreshed 30 Dec 2026)</div>
     </a>

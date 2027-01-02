@@ -468,43 +468,43 @@
     }
   ],
   "calendar_hint": "Released in December 2026 and next releases to the January 2027 FOMC (times Europe/Zurich = CET; BLS schedules, BEA 2027 release schedule and Federal Reserve FOMC calendar, read 23 Dec 2026, V).",
-  "calendar_note": "Rows marked \"Released\" are past. The November CPI actuals (BLS, released 10 Dec 2026) are on the CPI card (2.2) and in 2.1. The next initial jobless claims date is not listed: the DOL claims release schedule could not be read on 23 Dec 2026; the latest claims report came out on Thu 31 Dec 2026 (DOL, USDL 26-1902-NAT).",
+  "calendar_note": "Upcoming events from 2 Jan 2027; past rows are removed. The November CPI actuals (BLS, released 10 Dec 2026) are on the CPI card (2.2) and in 2.1. Released December data are in “Key data since last update”. Weekly claims are listed for Thu 7 Jan 2027 on the usual Thursday 08:30 ET slot (U); the latest claims report came out on Thu 31 Dec 2026 (DOL, USDL 26-1902-NAT).",
   "calendar": [
     {
-      "date": "Tue 15 Dec 2026 · Released",
-      "event": "Producer Price Index, November (BLS)",
-      "time": "14:30",
-      "why": "Released 15 Dec 2026. PCE mapping."
+      "date": "Mon 4 Jan 2027",
+      "event": "Atlanta Fed GDPNow update, Q4 2026",
+      "time": "not stated",
+      "why": "Next update date stated on the Atlanta Fed GDPNow page (read 2 Jan 2027). Q4 tracking vs staff 3.0."
     },
     {
-      "date": "Wed 16 Dec 2026 · Released",
-      "event": "Atlanta Fed GDPNow update; Employer Costs for Employee Compensation, Q3 (BLS)",
-      "time": "GDPNow time not stated; ECEC 16:00",
-      "why": "Released 16 Dec 2026. Q4 tracking after the 9 Dec 1.51; labour costs."
+      "date": "Mon 4 Jan 2027",
+      "event": "Fed speakers: Gov. Barr panel (AEA/ASSA, AI and productivity) and Gov. Cook panel (NABE, AI-augmented economist)",
+      "time": "14:00 / 20:30",
+      "why": "Fed Board schedule of public appearances, 1–10 Jan 2027 (31 Dec 2026)."
     },
     {
-      "date": "Thu 17 Dec 2026 · Released",
-      "event": "Import and Export Price Indexes, November (BLS)",
-      "time": "14:30",
-      "why": "Released 17 Dec 2026. Goods-price pass-through."
+      "date": "Tue 5 Jan 2027",
+      "event": "Manufacturing PMI, December; JOLTS, November (BLS)",
+      "time": "16:00",
+      "why": "PMI release calendar 2027 (moved from the first business day because of the New Year holiday); BLS schedule, January 2027."
     },
     {
-      "date": "Wed 23 Dec 2026 · Released",
-      "event": "GDP Q3 third estimate and personal income and outlays, November (BEA)",
-      "time": "14:30 (U)",
-      "why": "Released: Q3 real GDP +4.3% annualised, unrevised; real final sales to private domestic purchasers +5.5%, revised down 0.3 percentage point (BEA, 23 Dec). November core PCE 0.2% m/m, 3.4% y/y (BEA (V)), versus the SEP 2026 Q4 median of 3.3 (V)."
+      "date": "Wed 6 Jan 2027",
+      "event": "Fed speakers: Vice Chair Jefferson, welcoming remarks; Vice Chair for Supervision Bowman, virtual discussion",
+      "time": "15:25 / 23:00",
+      "why": "Fed Board schedule of public appearances, 1–10 Jan 2027."
     },
     {
-      "date": "Wed 23 Dec 2026 · Released",
-      "event": "Unemployment Insurance Weekly Claims (DOL)",
-      "time": "14:30",
-      "why": "Released 23 Dec 2026: initial claims 181,000 in the week to 19 Dec, unchanged; 4-week average 184,500; continuing claims 1,652,000 in the week to 12 Dec (DOL, USDL 26-1898-NAT). Cyberattacks on state unemployment insurance systems currently distort the claims figures (Reuters, 23 Dec)."
+      "date": "Thu 7 Jan 2027",
+      "event": "Services PMI, December; Unemployment Insurance Weekly Claims (DOL); U.S. International Trade, November (BEA)",
+      "time": "PMI 16:00; claims and trade 14:30",
+      "why": "PMI release calendar 2027; BEA release schedule; claims: usual Thursday 08:30 ET slot (U), latest claims report Thu 31 Dec 2026 (DOL, USDL 26-1902-NAT)."
     },
     {
-      "date": "Thu 31 Dec 2026 · Released",
-      "event": "Unemployment Insurance Weekly Claims (DOL)",
-      "time": "14:30",
-      "why": "Released 31 Dec 2026: initial claims 188,000 in the week to 26 Dec, an increase of 6,000 from the previous week’s revised level of 182,000 (revised from 181,000); 4-week average 186,250; continuing claims 1,637,000 in the week to 19 Dec (DOL, USDL 26-1902-NAT). Cyberattacks on state unemployment insurance systems currently distort the claims figures (Reuters, 23 Dec)."
+      "date": "Thu 7 Jan 2027",
+      "event": "Fed speaker: Vice Chair Jefferson, “How Bank Lending Practices Inform Monetary Policymaking” (SLOOS 60th anniversary conference)",
+      "time": "18:00",
+      "why": "Fed Board schedule of public appearances, 1–10 Jan 2027; text: yes."
     },
     {
       "date": "Fri 8 Jan 2027",
@@ -523,6 +523,12 @@
       "event": "Producer Price Index, December (BLS)",
       "time": "14:30",
       "why": "PCE mapping (d)."
+    },
+    {
+      "date": "Fri 15 Jan 2027",
+      "event": "U.S. Import and Export Price Indexes, December (BLS)",
+      "time": "14:30",
+      "why": "Goods-price pass-through."
     },
     {
       "date": "Tue 26 – Wed 27 Jan 2027",
