@@ -1075,7 +1075,7 @@ NAV = ('<nav id="sitenav" aria-label="Pages"><a href="/inflation-nowcast/">Nowca
        '<a href="/inflation-nowcast/fear-greed/">Fear &amp; Greed</a><a href="/inflation-nowcast/labour/">Labour</a>'
        '<a href="/inflation-nowcast/spx-gex/">SPX GEX</a><a href="/inflation-nowcast/fx-1m/">FX 1M Setup</a>'
        '<a href="/inflation-nowcast/regimes/">Regimes</a><a href="/inflation-nowcast/policy-error/">Policy Error</a>'
-       '<a href="/inflation-nowcast/fci/" class="active" aria-current="page">Financial Conditions</a><a href="/inflation-nowcast/fair-value/">Fair Value</a></nav>')
+       '<a href="/inflation-nowcast/fci/" class="active" aria-current="page">Financial Conditions</a><a href="/inflation-nowcast/fair-value/">Fair Value</a><a href="/inflation-nowcast/cb-diffusion/">CB Diffusion</a></nav>')
 
 REG_COLOR = {"Supportive": "#15803d", "Neutral": "#475569", "Tight": "#b45309", "Stressed": "#b91c1c"}
 REG_BG = {"Supportive": "#dcfce7", "Neutral": "#e2e8f0", "Tight": "#fef3c7", "Stressed": "#fee2e2"}
