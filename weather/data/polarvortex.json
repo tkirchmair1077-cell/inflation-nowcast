@@ -1282,5 +1282,5 @@
   ],
   "provenance_de": "Analyse: NASA Ozone Watch (MERRA-2; aktuelle Tage GEOS FP) bis 29.12.2026, danach GFS-Lückenfüllung bis 01.01.2027. Klimatologie 1978/1979 bis 2025/2026: Mittel, Spanne min–max und 10–90 %. GFS-Prognose aus GFS-Lauf 2027-01-01T18:00Z (nomads), zonal gemittelt aus dem 1°-Gitter (d). Keine übernommenen Fremdgrafiken. Quellen: NASA Ozone Watch, NOAA/NCEP GFS. Die Daten sind veraltet; der letzte erfolgreiche Stand bleibt stehen.",
   "stale_reason": "GFS unavailable, keeping last good file: GFS cycle incomplete",
-  "checked_at": "2027-01-02T04:36+01:00"
+  "checked_at": "2027-01-02T10:34+01:00"
 }
