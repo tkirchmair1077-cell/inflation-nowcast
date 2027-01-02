@@ -36,6 +36,9 @@ jobs:
       - name: Release check, fetch, rebuild
         run: python3 scripts/fipi/refresh.py --as-of "${{ inputs.as_of }}"
 
+      - name: Mirror FIPI-US composite to the Nowcasts copy and card
+        run: python3 scripts/fipi/sync_nowcast_fipi.py
+
       - name: Commit only when data or charts changed
         run: |
           if git diff --quiet; then
@@ -51,7 +54,11 @@ jobs:
             staff-fed/pressure_commodity/fipi_us_composite.csv \
             staff-fed/pressure_commodity/fipi_us_composite.json \
             staff-ecb/fipi \
-            staff-ecb/fipi_ea
+            staff-ecb/fipi_ea \
+            pressure_commodity/fipi_us.png \
+            pressure_commodity/fipi_us_composite.csv \
+            pressure_commodity/fipi_us_composite.json \
+            index.html
           git diff --cached --quiet && echo "No change. No commit." && exit 0
           git commit -m "FIPI refresh ${{ inputs.as_of || 'scheduled' }}"
           git push

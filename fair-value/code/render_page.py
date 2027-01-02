@@ -28,6 +28,7 @@ NAV = (
     '<a href="/inflation-nowcast/fx-1m/">FX 1M Setup</a>'
     '<a href="/inflation-nowcast/regimes/">Regimes</a>'
     '<a href="/inflation-nowcast/fair-value/" class="active" aria-current="page">Fair Value</a>'
+    '<a href="/inflation-nowcast/cb-diffusion/">CB Diffusion</a>'
     "</nav>"
 )
 
