@@ -1,16 +1,16 @@
 {
   "title": "Financial Conditions",
   "internal_use_only": true,
-  "built_at_zurich": "2027-01-01 04:48",
-  "built_at_utc": "2027-01-01T03:48:44Z",
+  "built_at_zurich": "2027-01-02 04:28",
+  "built_at_utc": "2027-01-02T03:28:40Z",
   "as_of": "2026-12-31",
   "calendar_last_completed_spy_day": "2026-12-31",
   "dropped_partial_bars": {},
   "score": -1.404,
-  "raw_score": -1.566,
+  "raw_score": -1.565,
   "regime": "Tight",
   "change_1d": -0.108,
-  "change_5d": 0.032,
+  "change_5d": 0.033,
   "change_21d": 0.672,
   "prev_regime": "Tight",
   "interpretation": "Conditions are tighter than their one-year average. In the 2018-2026 out-of-sample test this state carried negative next-day SPY returns and elevated volatility.",
@@ -44,12 +44,12 @@
       "label": "MOVE",
       "source": "Yahoo Finance ^MOVE",
       "unit": "index",
-      "level": 100.294,
+      "level": 100.29,
       "obs_date": "2026-12-31",
       "filled": false,
       "raw_last_date": "2026-12-31",
-      "chg_1obs": 11.654,
-      "chg_5obs": 15.244,
+      "chg_1obs": 11.65,
+      "chg_5obs": 15.24,
       "mean_252": 79.736,
       "z_inverted": -1.47,
       "stale": false,
@@ -62,14 +62,14 @@
       "label": "US dollar index (DXY)",
       "source": "Yahoo Finance DX-Y.NYB",
       "unit": "index",
-      "level": 107.447,
+      "level": 107.44,
       "obs_date": "2026-12-31",
       "filled": false,
       "raw_last_date": "2026-12-31",
-      "chg_1obs": 0.447,
-      "chg_5obs": 1.077,
+      "chg_1obs": 0.44,
+      "chg_5obs": 1.07,
       "mean_252": 100.407,
-      "z_inverted": -2.998,
+      "z_inverted": -2.995,
       "stale": false,
       "carried_forward": false,
       "fresh": true,
@@ -2422,95 +2422,95 @@
       {
         "source": "Yahoo SPY",
         "host": "query1.finance.yahoo.com",
-        "seconds": 0.129,
+        "seconds": 0.206,
         "status": "ok_try_1"
       },
       {
         "source": "Yahoo ^MOVE",
         "host": "query1.finance.yahoo.com",
-        "seconds": 0.069,
+        "seconds": 0.143,
         "status": "ok_try_1"
       },
       {
         "source": "Yahoo DX-Y.NYB",
         "host": "query1.finance.yahoo.com",
-        "seconds": 0.074,
+        "seconds": 0.108,
         "status": "ok_try_1"
       },
       {
         "source": "Yahoo ^VIX",
         "host": "query1.finance.yahoo.com",
-        "seconds": 0.083,
+        "seconds": 0.155,
         "status": "ok_try_1"
       },
       {
         "source": "Cboe VIX",
         "host": "cdn.cboe.com",
-        "seconds": 0.128,
+        "seconds": 0.144,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API VIXCLS",
         "host": "api.stlouisfed.org",
-        "seconds": 0.479,
+        "seconds": 0.3,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API BAMLH0A0HYM2",
         "host": "api.stlouisfed.org",
-        "seconds": 0.203,
+        "seconds": 0.269,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API BAMLC0A0CM",
         "host": "api.stlouisfed.org",
-        "seconds": 0.309,
+        "seconds": 0.202,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API WALCL",
         "host": "api.stlouisfed.org",
-        "seconds": 0.202,
+        "seconds": 0.199,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API WTREGEN",
         "host": "api.stlouisfed.org",
-        "seconds": 0.195,
+        "seconds": 0.245,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API RRPONTSYD",
         "host": "api.stlouisfed.org",
-        "seconds": 0.182,
+        "seconds": 0.292,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API WRESBAL",
         "host": "api.stlouisfed.org",
-        "seconds": 0.234,
+        "seconds": 0.262,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API SOFR",
         "host": "api.stlouisfed.org",
-        "seconds": 0.216,
+        "seconds": 0.192,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API IORB",
         "host": "api.stlouisfed.org",
-        "seconds": 0.202,
+        "seconds": 0.422,
         "status": "ok_try_1"
       },
       {
         "source": "FRED API DFII10",
         "host": "api.stlouisfed.org",
-        "seconds": 0.219,
+        "seconds": 0.303,
         "status": "ok_try_1"
       }
     ],
-    "fetch_elapsed_s": 3.128,
+    "fetch_elapsed_s": 3.602,
     "fred_api_key_present": true
   },
   "series_cache": {
@@ -7109,7 +7109,7 @@
         88.69000244140625,
         89.13999938964844,
         88.63999938964844,
-        100.29389953613281
+        100.29000091552734
       ]
     },
     "DXY": {
@@ -9421,7 +9421,7 @@
         106.4000015258789,
         106.80999755859375,
         107.0,
-        107.4469985961914
+        107.44000244140625
       ]
     },
     "VIX_YAHOO": {
