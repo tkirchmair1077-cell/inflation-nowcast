@@ -1560,8 +1560,9 @@ def _ch_level(info):
         if len(parts) > 1:
             color = parts[1].lower()
     sev = str(info.get("severity") or "")
-    if num is None:
-        num = {"Minor": 2, "Moderate": 3, "Severe": 4, "Extreme": 5}.get(sev)
+    # Only the official numeric awareness level determines the displayed warning level.
+    if num not in (1, 2, 3, 4, 5):
+        num = None
     if not color:
         color = {1: "green", 2: "yellow", 3: "orange", 4: "red", 5: "red"}.get(num or 0, "")
     label = {1: "Stufe 1", 2: "Gelb", 3: "Orange", 4: "Rot", 5: "Dunkelrot"}.get(num or 0, sev or "Warnung")
@@ -1645,6 +1646,7 @@ def refresh_ch_warnings(now_local=None):
                 "onset": _ch_local(onset),
                 "expires": _ch_local(expires),
                 "level": lvl["level"],
+                "awareness_level": lvl["awareness_level"],
                 "color": lvl["color"],
                 "level_label": lvl["label"],
                 "severity": lvl["severity"],
@@ -2086,10 +2088,545 @@ def ensure_hourly_r3():
         path.write_bytes(new.encode("utf-8"))
 
 
+# Webcams: self-contained data and a compact strip directly below today's weather tiles. Refreshes restore or update it.
+# foto-webcam.eu permits embedding: https://www.foto-webcam.eu/page/webcam-infos.html
+# Images must link to the webcam, stay uncropped at 16:9 and carry a linked credit.
+# Other providers are link-only because no embedding permission was confirmed.
+WEBCAMS = {
+    "lech": [
+        {
+            "name": "Lech Dorf",
+            "detail": "1’430 m · Blick zum Omeshorn",
+            "page": "https://www.foto-webcam.eu/webcam/haldenhof/",
+            "image": "https://www.foto-webcam.eu/webcam/haldenhof/current/400.jpg",
+            "credit": "www.foto-webcam.eu",
+            "embed_allowed": True
+        },
+        {
+            "name": "Oberlech",
+            "detail": "1’556 m · Pension Bergland, Süden",
+            "page": "https://www.foto-webcam.eu/webcam/oberlech/",
+            "image": "https://www.foto-webcam.eu/webcam/oberlech/current/400.jpg",
+            "credit": "www.foto-webcam.eu",
+            "embed_allowed": True
+        },
+        {
+            "name": "Rüfikopf",
+            "detail": "2’350 m · Blick nach Süden",
+            "page": "https://www.foto-webcam.eu/webcam/ruefikopf/",
+            "image": "https://www.foto-webcam.eu/webcam/ruefikopf/current/400.jpg",
+            "credit": "www.foto-webcam.eu",
+            "embed_allowed": True
+        }
+    ],
+    "kufstein": [
+        {
+            "name": "Pendling · Kaisergebirge",
+            "detail": "1’565 m · Blick nach Osten",
+            "page": "https://www.foto-webcam.eu/webcam/pendling-ost/",
+            "image": "https://www.foto-webcam.eu/webcam/pendling-ost/current/400.jpg",
+            "credit": "www.foto-webcam.eu",
+            "embed_allowed": True
+        },
+        {
+            "name": "Pendling · Hinterthiersee",
+            "detail": "1’565 m · Blick nach Nordwesten",
+            "page": "https://www.foto-webcam.eu/webcam/pendling-west/",
+            "image": "https://www.foto-webcam.eu/webcam/pendling-west/current/400.jpg",
+            "credit": "www.foto-webcam.eu",
+            "embed_allowed": True
+        },
+        {
+            "name": "Kaiserlift · Brentenjoch",
+            "detail": "PANOMAX 360°",
+            "page": "https://webcam.kaiserlift.at/",
+            "image": None,
+            "credit": "Kaiserlift Kufstein / Panomax",
+            "embed_allowed": False
+        }
+    ],
+    "thalwil": [
+        {
+            "name": "Thalwil · Zürichsee",
+            "detail": "Seglerclub, Blick nach Küsnacht",
+            "page": "https://www.svt.ch/index.php?tab=webcam",
+            "image": None,
+            "credit": "Segler-Vereinigung Thalwil",
+            "embed_allowed": False
+        },
+        {
+            "name": "Uetliberg",
+            "detail": "Uto Kulm · Region Zürich",
+            "page": "https://uetliberg.roundshot.com/",
+            "image": None,
+            "credit": "UTO KULM / Roundshot",
+            "embed_allowed": False
+        },
+        {
+            "name": "MeteoSchweiz",
+            "detail": "Wetterkamera Zürich-Fluntern",
+            "page": "https://www.meteoschweiz.admin.ch/lokalprognose/thalwil/8800.html",
+            "image": None,
+            "credit": "MeteoSchweiz",
+            "embed_allowed": False
+        }
+    ],
+    "porto_cervo": [
+        {
+            "name": "Porto Cervo · Capo Ferro",
+            "detail": "Küste nördlich von Porto Cervo",
+            "page": "https://www.dailynautica.com/en/webcams/porto-cervo-webcam/",
+            "image": None,
+            "credit": "Daily Nautica / IPCamLive",
+            "embed_allowed": False
+        },
+        {
+            "name": "Porto Cervo · YCCS",
+            "detail": "Yacht Club Costa Smeralda",
+            "page": "https://www.yccs.it/meteo.html",
+            "image": None,
+            "credit": "Yacht Club Costa Smeralda",
+            "embed_allowed": False
+        },
+        {
+            "name": "Palau · Umgebung",
+            "detail": "Hafen Palau, nördlich von Porto Cervo",
+            "page": "https://panoramicams.com/porto-palau/",
+            "image": None,
+            "credit": "Panoramicams",
+            "embed_allowed": False
+        }
+    ]
+}
+
+WEBCAM_UI = r'''<!-- WEBCAMS:UI:START -->
+<div class="wxcam" id="wxCams" role="region" aria-label="Webcams" hidden>
+<div class="wxcam-grid" id="wxCamsGrid"></div>
+</div>
+<!-- WEBCAMS:UI:END -->
+'''
+
+WEBCAM_STYLE = '<style>\n#wxCams{margin:6px 0 8px;color:var(--ink,#14283c);max-width:100%;min-width:0}\n#wxCams[hidden]{display:none}\n#wxCams .wxcam-grid{display:flex;flex-wrap:nowrap;align-items:stretch;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain;padding:0;max-width:100%}\n#wxCams .wxcam-item{flex:1 1 0;min-width:0;display:flex;flex-direction:row;align-items:center;gap:7px;padding:3px;background:var(--card,#fff);border:1px solid var(--line,#e3e9f0);border-radius:10px;scroll-snap-align:start}\n#wxCams .wxcam-image{display:block;width:112px;flex:0 0 112px;aspect-ratio:16/9;border-radius:0;overflow:visible;background:var(--soft,#f7f9fc)}\n#wxCams .wxcam-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}\n#wxCams .wxcam-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:0;background:var(--acc2,#e8f1fa);color:var(--acc,#0f4c81);font-size:10px;line-height:1.1;text-align:center;gap:3px;padding:2px;box-sizing:border-box}\n#wxCams .wxcam-placeholder svg{width:18px;height:18px;flex:none}\n#wxCams .wxcam-text{min-width:0;display:flex;flex-direction:column;gap:1px}\n#wxCams .wxcam-name{color:var(--acc,#0f4c81);font-size:13px;line-height:1.2;font-weight:650;text-decoration:none;overflow-wrap:anywhere}\n#wxCams .wxcam-name:hover{text-decoration:underline}\n#wxCams .wxcam-credit{font-size:10px;line-height:1.2;color:var(--mut,#5b6b7c);overflow-wrap:anywhere}\n#wxCams .wxcam-credit a{color:var(--mut,#5b6b7c);text-decoration:underline}\n#wxCams .wxcam-linkonly .wxcam-image{width:32px;flex:0 0 32px;align-self:stretch;aspect-ratio:auto;min-height:32px}\n#wxCams .wxcam-linkonly .wxcam-placeholder span{display:none}\n#wxCams .wxcam-linkonly{padding:3px 8px 3px 3px}\n@media(max-width:759px){\n #wxCams .wxcam-grid{scroll-snap-type:x proximity;gap:6px}\n #wxCams .wxcam-item{flex:0 0 232px}\n #wxCams .wxcam-image{width:112px;flex-basis:112px}\n #wxCams .wxcam-linkonly{flex:0 0 164px}\n #wxCams .wxcam-linkonly .wxcam-image{width:30px;flex-basis:30px}\n}\n</style>'
+
+WEBCAM_JS = r'''
+(function(){
+  "use strict";
+  const data = document.getElementById("wxCamsData");
+  const box = document.getElementById("wxCams");
+  if(!data || !box) return;
+  const cams = JSON.parse(data.textContent);
+  const grid = document.getElementById("wxCamsGrid");
+  const labels = {lech:"Lech / Oberlech", kufstein:"Kufstein", thalwil:"Thalwil", porto_cervo:"Porto Cervo"};
+  let stamp = String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8);
+  let shown = null;
+
+  function link(url, cls){
+    const a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    if(cls) a.className = cls;
+    return a;
+  }
+  function placeholder(text){
+    const p = document.createElement("span");
+    p.className = "wxcam-placeholder";
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.7");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M3 7h4l2-3h6l2 3h4v13H3z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z");
+    svg.appendChild(path);
+    const label = document.createElement("span");
+    label.textContent = text;
+    p.appendChild(svg); p.appendChild(label);
+    return p;
+  }
+  function loadImages(){
+    if(box.hidden) return;
+    grid.querySelectorAll("img[data-src]").forEach(function(img){
+      const src = img.getAttribute("data-src");
+      img.removeAttribute("data-src");
+      img.src = src + (src.indexOf("?") === -1 ? "?" : "&") + "t=" + encodeURIComponent(stamp);
+    });
+  }
+  function render(force){
+    const id = window.__wxLocId || null;
+    if(id === shown && !force) return;
+    shown = id;
+    grid.textContent = "";
+    grid.scrollLeft = 0;
+    // Free-location searches have ids starting with "free:" and show no webcams.
+    const list = id && Object.prototype.hasOwnProperty.call(cams, id) ? cams[id] : null;
+    if(!list || !list.length){ box.hidden = true; return; }
+    box.setAttribute("aria-label", "Webcams · " + (labels[id] || id));
+    grid.classList.toggle("wxcam-compact", list.every(function(c){ return !(c.embed_allowed && c.image); }));
+    list.forEach(function(c){
+      const item = document.createElement("div");
+      const embed = !!(c.embed_allowed && c.image);
+      item.className = "wxcam-item" + (embed ? "" : " wxcam-linkonly");
+      const pic = link(c.page, "wxcam-image");
+      pic.setAttribute("aria-label", c.name + " – Webcam öffnen (neues Fenster)");
+      if(embed){
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.width = 400; img.height = 225;
+        img.alt = "Webcam " + c.name;
+        img.setAttribute("data-src", c.image);
+        img.addEventListener("error", function(){
+          if(img.parentNode === pic) pic.replaceChild(placeholder("Bild nicht verfügbar"), img);
+        });
+        pic.appendChild(img);
+      }else{
+        pic.appendChild(placeholder("Nur Link"));
+      }
+      const text = document.createElement("div");
+      text.className = "wxcam-text";
+      const name = link(c.page, "wxcam-name");
+      const shortNames = {
+        "Pendling · Kaisergebirge":"Pendling Ost",
+        "Pendling · Hinterthiersee":"Pendling West",
+        "Kaiserlift · Brentenjoch":"Kaiserlift",
+        "Thalwil · Zürichsee":"Thalwil · See",
+        "Porto Cervo · Capo Ferro":"Capo Ferro",
+        "Porto Cervo · YCCS":"YCCS",
+        "Palau · Umgebung":"Palau"
+      };
+      name.textContent = (shortNames[c.name] || c.name) + " ↗";
+      name.title = c.name + (c.detail ? " · " + c.detail : "");
+      pic.title = name.title;
+      const credit = document.createElement("span");
+      credit.className = "wxcam-credit";
+            const source = link(c.page);
+      source.textContent = c.credit;
+      credit.appendChild(source);
+      text.appendChild(name); text.appendChild(credit);
+      item.appendChild(pic); item.appendChild(text);
+      grid.appendChild(item);
+    });
+    box.hidden = false;
+    loadImages();
+  }
+  window.addEventListener("wx-location-change", function(){ render(false); });
+  window.addEventListener("pageshow", function(e){
+    if(e.persisted){
+      stamp = String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8);
+      render(true);
+    }
+  });
+  render(false);
+  // Fallback if the location-change event is absent after a later page layout change.
+  setInterval(function(){ render(false); }, 250);
+})();
+'''
+
+
+def add_webcams(page):
+    import re
+    payload = json.dumps(WEBCAMS, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    assets = ("<!-- WEBCAMS:ASSETS:START -->\n" + WEBCAM_STYLE + "\n"
+              + '<script type="application/json" id="wxCamsData">' + payload + "</script>\n"
+              + "<script>" + WEBCAM_JS + "</script>\n<!-- WEBCAMS:ASSETS:END -->\n")
+    new = page
+    for kind in ("UI", "ASSETS"):
+        start = "<!-- WEBCAMS:" + kind + ":START -->"
+        end = "<!-- WEBCAMS:" + kind + ":END -->"
+        if start not in new and end not in new:
+            continue
+        pattern = re.escape(start) + r".*?" + re.escape(end) + r"\n"
+        new, count = re.subn(pattern, "", new, flags=re.S)
+        if count != 1 or start in new or end in new:
+            raise RuntimeError("Cannot update webcams: malformed " + kind + " block")
+
+    anchor = '<div class="grid3" id="todayCards"><div class="card tc">Lade…</div></div>\n'
+    if new.count(anchor) != 1:
+        raise RuntimeError("Cannot add webcams: section 1 anchor not found")
+    new = new.replace(anchor, anchor + WEBCAM_UI, 1)
+    if new.count("</body>") != 1:
+        raise RuntimeError("Cannot add webcams: expected one </body>")
+    new = new.replace("</body>", assets + "</body>", 1)
+
+    loc_line = "  locId = id;\n  window.__wxLocId = id;\n"
+    event_line = '  window.dispatchEvent(new Event("wx-location-change"));\n'
+    if new.count(loc_line) != 1:
+        raise RuntimeError("Cannot add webcams: location switch anchor not found")
+    if loc_line + event_line not in new:
+        new = new.replace(loc_line, loc_line + event_line, 1)
+    return new
+
+
+def ensure_webcams():
+    path = ROOT / "index.html"
+    if not path.is_file():
+        return
+    old = path.read_bytes().decode("utf-8")
+    new = add_webcams(old)
+    if new != old:
+        path.write_bytes(new.encode("utf-8"))
+
+
+# Official warning levels: persistent replacements applied on every weather refresh.
+WARNING_REPLACEMENTS = [['  const LEVEL = {1:{label:"Gelb", cls:"lv1"}, 2:{label:"Orange", cls:"lv3"}, 3:{label:"Rot", cls:"lv4"}};',
+  '  const LEVEL = {1:{label:"Gelb", cls:"wl2", rank:2}, 2:{label:"Orange", cls:"wl3", rank:3}, 3:{label:"Rot", '
+  'cls:"wl4", rank:4}};\n'
+  '  const CH_LEVEL = {\n'
+  '    1:{label:"1 · Keine Gefahr", cls:"wl1", rank:1},\n'
+  '    2:{label:"2 · Gelb", cls:"wl2", rank:2},\n'
+  '    3:{label:"3 · Orange", cls:"wl3", rank:3},\n'
+  '    4:{label:"4 · Rot", cls:"wl4", rank:4},\n'
+  '    5:{label:"5 · Dunkelrot", cls:"wl5", rank:5}\n'
+  '  };\n'
+  '  function warningLevel(value, table){\n'
+  '    const key = (typeof value === "number" || typeof value === "string") ? String(value).trim() : "";\n'
+  '    if(/^[0-9]+$/.test(key) && Object.prototype.hasOwnProperty.call(table, key)) return table[key];\n'
+  '    return {label:"Stufe unbekannt", cls:"wl-unknown", rank:1.5};\n'
+  '  }\n'
+  '  function austriaLevel(value){\n'
+  '    const v = typeof value === "string" ? value.trim().toLowerCase() : value;\n'
+  '    return warningLevel(v, LEVEL);\n'
+  '  }\n'
+  '  function swissLevel(w){\n'
+  '    if(Object.prototype.hasOwnProperty.call(w, "awareness_level")){\n'
+  '      const value = w.awareness_level;\n'
+  '      const raw = typeof value === \"string\" ? value.split(\";\")[0].trim() : (typeof value === \"number\" ? value : \"\");\n'
+  '      return warningLevel(raw, CH_LEVEL);\n'
+  '    }\n'
+  '    return warningLevel(w.level, CH_LEVEL);\n'
+  '  }'],
+ ['      const lv = LEVEL[p.warnstufeid] || {label: "Warnung", cls: ""};',
+  '      const lv = austriaLevel(p.warnstufeid);'],
+ ['rank: p.warnstufeid === 3 ? 4 : p.warnstufeid === 2 ? 3 : 2, event: event,', 'rank: lv.rank, event: event,'],
+ ['      const lvl = w.level || 2;\n'
+  '      const rank = lvl >= 4 ? 4 : lvl === 3 ? 3 : 2;\n'
+  '      const label = w.level_label || ({2:"Gelb", 3:"Orange", 4:"Rot", 5:"Dunkelrot"}[lvl] || "Warnung");\n'
+  '      const cls = lvl >= 4 ? "lv4" : lvl === 3 ? "lv3" : "";',
+  '      const lv = swissLevel(w);\n'
+  '      const rank = lv.rank;\n'
+  '      const label = lv.label;\n'
+  '      const cls = lv.cls;'],
+ ['    const top = Math.max.apply(null, items.map(x => x.rank || 1));\n'
+  '    const cls = top >= 4 ? "lv4" : top === 3 ? "lv3" : "";\n'
+  '    let h = \'<div class="active \' + cls + \'">',
+  '    const top = items.slice().sort((a, b) => b.rank - a.rank)[0];\n'
+  '    const cls = top ? top.cls : "wl-unknown";\n'
+  '    let h = \'<div class="active wl-container \' + cls + \'">'],
+ ['      h += \'<div class="witem"><span class="badge \' + esc(it.cls || "") + \'">',
+  '      h += \'<div class="witem"><span class="badge wl-badge \' + esc(it.cls || "wl-unknown") + \'">'],
+ ['  return \'<div class="wbadge \' + escK(top.cls || "") + \'" title="\' ',
+  '  return \'<div class="wbadge wl-badge \' + escK(top.cls || "wl-unknown") + \'" title="\' '],
+ ['  let h = \'<div class="hboxwarn \' + escK(top.cls || "") + \'"><b>Unwetterwarnung in diesem Zeitfenster</b>\';',
+  '  let h = \'<div class="hboxwarn wl-container \' + escK(top.cls || "wl-unknown") + \'"><b>Unwetterwarnung in diesem '
+  "Zeitfenster</b>';"],
+ ['    h += \'<div style="margin-top:4px"><span class="badge \' + escK(it.cls || "") + \'">',
+  '    h += \'<div style="margin-top:4px"><span class="badge wl-badge \' + escK(it.cls || "wl-unknown") + \'">'],
+ ['  h += \'<span class="chip" id="lageWarn">Amtliche Warnungen: \' + escK(warnTxt || "werden geladen…") + '
+  "'</span>';",
+  '  const warnPack = window.__wxWarnBox;\n'
+  '  const warnItems = warnPack && warnPack.loc === locId && Array.isArray(warnPack.items) ? warnPack.items : [];\n'
+  '  const warnTop = warnItems.slice().sort((a, b) => (b.rank || 0) - (a.rank || 0))[0];\n'
+  '  const warnClass = warnTop ? " wl-badge " + (warnTop.cls || "wl-unknown") : "";\n'
+  '  const warnSummary = warnTop ? warnItems.map(it => it.event + " · " + it.level).join("; ") : (warnTxt || "werden '
+  'geladen…");\n'
+  '  h += \'<span class="chip\' + warnClass + \'" id="lageWarn">Amtliche Warnungen: \' + escK(warnSummary) + '
+  "'</span>';"]]
+WARNING_LEGEND = '<details id="wxWarnLegend"><summary>Legende Warnstufen</summary><div class="wl-body">\n<div class="wl-row"><b>MeteoSchweiz</b><span class="wl-badge wl1">1 · Keine Gefahr</span><span class="wl-badge wl2">2 · Gelb</span><span class="wl-badge wl3">3 · Orange</span><span class="wl-badge wl4">4 · Rot</span><span class="wl-badge wl5">5 · Dunkelrot</span></div>\n<div class="wl-row"><b>GeoSphere / MeteoAlarm AT</b><span class="wl-badge wl2">Gelb</span><span class="wl-badge wl3">Orange</span><span class="wl-badge wl4">Rot</span></div>\n<div class="wl-row"><span class="wl-badge wl-unknown">Stufe unbekannt</span><span>Keine gültige Warnstufe von der Quelle</span></div>\n</div></details>'
+WARNING_STYLE = '<style id="wxWarningColors">\n.wl-badge,.wxwarn .wl-badge,.detail .hboxwarn .wl-badge,.p4 .wbadge.wl-badge,.lage .chip.wl-badge{background:#e5e7eb;color:#27303a;border:1px solid #a8afb8}\n.wl-badge.wl1,.wxwarn .wl-badge.wl1,.detail .hboxwarn .wl-badge.wl1,.p4 .wbadge.wl1,.lage .chip.wl-badge.wl1{background:#217a38;color:#fff;border:1px solid #217a38}\n.wl-badge.wl2,.wxwarn .wl-badge.wl2,.detail .hboxwarn .wl-badge.wl2,.p4 .wbadge.wl2,.lage .chip.wl-badge.wl2{background:#ffe14d;color:#17212b;border:1px solid #c9aa00}\n.wl-badge.wl3,.wxwarn .wl-badge.wl3,.detail .hboxwarn .wl-badge.wl3,.p4 .wbadge.wl3,.lage .chip.wl-badge.wl3{background:#ffa64d;color:#17212b;border:1px solid #df8127}\n.wl-badge.wl4,.wxwarn .wl-badge.wl4,.detail .hboxwarn .wl-badge.wl4,.p4 .wbadge.wl4,.lage .chip.wl-badge.wl4{background:#bd2020;color:#fff;border:1px solid #bd2020}\n.wl-badge.wl5,.wxwarn .wl-badge.wl5,.detail .hboxwarn .wl-badge.wl5,.p4 .wbadge.wl5,.lage .chip.wl-badge.wl5{background:#8b0000;color:#fff;border:1px solid #8b0000}\n.wl-badge{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;line-height:1.5}\n#wxWarnLegend{margin:3px 0 6px;font-size:13px;color:var(--mut,#5b6b7c)}\n#wxWarnLegend>summary{cursor:pointer;width:fit-content;color:var(--acc,#0f4c81);padding:3px 0}\n#wxWarnLegend .wl-body{background:#fff;border:1px solid var(--line,#e3e9f0);border-radius:10px;padding:8px 10px}\n#wxWarnLegend .wl-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:5px 0}\n#wxWarnLegend .wl-row b{min-width:145px;color:var(--ink,#14283c)}\n</style>\n<style id="wxWarningBorders">\n.wxwarn .active.wl-container,.detail .hboxwarn.wl-container{background:#fff;border-color:var(--line,#e3e9f0);border-left-color:#8b949e;color:var(--ink,#14283c)}\n.wxwarn .active.wl-container.wl1,.detail .hboxwarn.wl-container.wl1{border-left-color:#217a38}\n.wxwarn .active.wl-container.wl2,.detail .hboxwarn.wl-container.wl2{border-left-color:#d6b500}\n.wxwarn .active.wl-container.wl3,.detail .hboxwarn.wl-container.wl3{border-left-color:#ee8b2e}\n.wxwarn .active.wl-container.wl4,.detail .hboxwarn.wl-container.wl4{border-left-color:#bd2020}\n.wxwarn .active.wl-container.wl5,.detail .hboxwarn.wl-container.wl5{border-left-color:#8b0000}\n</style>'
+
+
+def add_warning_colors(page):
+    new = page
+    # Undo the compact-layout edits on an already built page, then reapply all layers.
+    if "<!-- COMPACT:ASSETS:START -->" in new:
+        for olds, final in reversed(COMPACT_REPLACEMENTS):
+            if new.count(final) != 1:
+                raise RuntimeError("Cannot rebuild compact layout: expected one anchor: " + final[:120])
+            new = new.replace(final, olds[0], 1)
+    for old, replacement in WARNING_REPLACEMENTS:
+        if new.count(replacement) == 1:
+            continue
+        if new.count(old) != 1:
+            migrated = False
+            for previous, final in COMPACT_WARNING_MIGRATIONS:
+                if final == replacement and new.count(previous) == 1:
+                    new = new.replace(previous, final, 1)
+                    migrated = True
+                    break
+            if migrated:
+                continue
+            raise RuntimeError("Cannot update warning colours: expected one anchor: " + old[:100])
+        new = new.replace(old, replacement, 1)
+    start, end = "<!-- WARNING-COLORS:START -->", "<!-- WARNING-COLORS:END -->"
+    import re
+    block = start + "\n" + WARNING_STYLE + "\n" + end + "\n"
+    if start in new or end in new:
+        new, count = re.subn(re.escape(start) + ".*?" + re.escape(end) + r"\n", "", new, flags=re.S)
+        if count != 1 or start in new or end in new:
+            raise RuntimeError("Cannot update warning colours: malformed style block")
+    if new.count("</body>") != 1:
+        raise RuntimeError("Cannot update warning colours: expected one </body>")
+    new = new.replace("</body>", block + "</body>", 1)
+
+    ls, le = "<!-- WARNING-LEGEND:START -->", "<!-- WARNING-LEGEND:END -->"
+    lb = ls + "\n" + WARNING_LEGEND + "\n" + le + "\n"
+    if ls in new or le in new:
+        new, count = re.subn(re.escape(ls) + ".*?" + re.escape(le) + r"\n", "", new, flags=re.S)
+        if count != 1 or ls in new or le in new:
+            raise RuntimeError("Cannot update warning colours: malformed legend block")
+    matches = list(re.finditer(r'^<div class="wxwarn" id="wxWarn"[^\n]*</div>\n', new, flags=re.M))
+    if len(matches) != 1:
+        raise RuntimeError("Cannot add warning legend: warning banner not found")
+    pos = matches[0].end()
+    return new[:pos] + lb + new[pos:]
+
+
+def ensure_warning_colors():
+    path = ROOT / "index.html"
+    if not path.is_file():
+        return
+    old = path.read_bytes().decode("utf-8")
+    new = add_warning_colors(old)
+    if new != old:
+        path.write_bytes(new.encode("utf-8"))
+
+
+
+
+# Compact feedback layout: warnings inside forecast tiles and all legends at the end.
+COMPACT_REPLACEMENTS = [[['window.renderLage = renderLage;'],
+  'window.renderLage = renderLage;\n'
+  '/* Compact layout bridge */\n'
+  'window.__wxCompact = {\n'
+  '  info: function(){\n'
+  '    if(typeof D === "undefined" || !D || !D.days || !D.days.length) return null;\n'
+  '    return {\n'
+  '      loc: locId,\n'
+  '      days: D.days.map(function(d){\n'
+  '        return {date:d.date, start:zrhLocalMs(d.date,0), end:zrhLocalMs(d.date,24),\n'
+  '          windows:dayWindows(d.date).map(function(w){return boxInterval(d.date,w);})};\n'
+  '      }),\n'
+  '      today: TODAY_WINS.map(function(w){return '
+  '[zrhLocalMs(D.days[0].date,w.from),zrhLocalMs(D.days[0].date,w.to)];})\n'
+  '    };\n'
+  '  },\n'
+  '  symbols: function(){\n'
+  "    return Object.keys(COND).map(function(k){return '<span>' + ksym(k) + escK(COND[k]) + "
+  '\'</span>\';}).join("");\n'
+  '  },\n'
+  '  hits: function(it, a, b){\n'
+  '    const hs = typeof it.start === "number" && Number.isFinite(it.start);\n'
+  '    const he = typeof it.end === "number" && Number.isFinite(it.end);\n'
+  '    if(!hs && !he){\n'
+  '      const first = D && D.days && D.days[0] && D.days[0].date;\n'
+  '      if(!first) return false;\n'
+  '      return a < zrhLocalMs(first,24) && b > zrhLocalMs(first,0);\n'
+  '    }\n'
+  '    return (hs ? it.start : -Infinity) < b && (he ? it.end : Infinity) > a;\n'
+  '  }\n'
+  '};\n'],
+ [['  return pack.items.filter(it => isFinite(it.start) && isFinite(it.end) && it.start < iv[1] && it.end > iv[0]);'],
+  '  return pack.items.filter(it => window.__wxCompact ? window.__wxCompact.hits(it, iv[0], iv[1]) : '
+  '(isFinite(it.start) && isFinite(it.end) && it.start < iv[1] && it.end > iv[0]));'],
+ [['  h += \'<span class="chip\' + warnClass + \'" id="lageWarn">Amtliche Warnungen: \' + escK(warnSummary) + '
+   "'</span>';"],
+  '  /* Official warnings are shown only in the affected forecast tiles. */'],
+ [['<summary><span>Prognosesicherheit &amp; Warnungen</span>'], '<summary><span>Prognosesicherheit</span>'],
+ [['aria-label="Prognosesicherheit und Warnungen"'], 'aria-label="Prognosesicherheit"'],
+ [['<div class="wxwarn" id="wxWarn" aria-live="polite"><div class="quiet">Unwetterwarnungen werden '
+   'geladen…</div></div>'],
+  '<div class="wxwarn" id="wxWarn" hidden></div>'],
+ [['h += \'<div class="dayblock"><div class="dayhead">'],
+  'h += \'<div class="dayblock" data-date="\'+escK(date)+\'"><div class="dayhead">'],
+ [['  return \'<div class="wbadge wl-badge \' + escK(top.cls || "wl-unknown") + \'" title="\' + escK(hits.map(x => '
+   'x.event + " · " + x.level).join("; ")) + \'">⚠ \' + escK(top.level) + " " + escK(top.event) + extra + "</div>";'],
+  '  const unknownBadge = !["wl1","wl2","wl3","wl4","wl5"].includes(top.cls);\n'
+  '  const badgeText = unknownBadge ? "Stufe unbekannt · " + top.event : top.event;\n'
+  '  return \'<div class="wbadge wl-badge \' + escK(unknownBadge ? "wl-unknown" : top.cls) + \'" title="\' + '
+  'escK(hits.map(x => x.event + " · " + x.level).join("; ")) + \'" aria-label="\' + escK(hits.map(x => x.event + " · " '
+  '+ x.level).join("; ")) + \'">⚠ \' + escK(badgeText) + extra + "</div>";'],
+ [['  const extra = hits.length > 1 ? " +" + (hits.length - 1) : "";'],
+  '  const extra = hits.length > 1 ? " +" + (hits.length - 1) : ""; /* compact badges */'],
+ [['    if(it.desc) h += \'<div>\' + escK(it.desc) + "</div>";\n'
+   '    h += "</div>";\n'
+   '  });\n'
+   '  h += "</div>";\n'
+   '  return h;\n'
+   '}'],
+  '    if(it.desc) h += \'<div>\' + escK(it.desc) + "</div>";\n'
+  '    h += "</div>";\n'
+  '  });\n'
+  '  const official = locId === "thalwil" ? "https://www.meteoswiss.admin.ch/" :\n'
+  '    (locId === "porto_cervo" || String(locId).indexOf("free:") === 0 ? "https://www.meteoalarm.org/" : '
+  '"https://warnungen.zamg.at/");\n'
+  '  const officialName = locId === "thalwil" ? "MeteoSchweiz" :\n'
+  '    (locId === "porto_cervo" || String(locId).indexOf("free:") === 0 ? "MeteoAlarm" : "GeoSphere Austria");\n'
+  '  h += \'<div class="wtime"><a href="\' + official + \'" target="_blank" rel="noopener">Offizielle Warnungen: \' + '
+  "officialName + '</a></div>';\n"
+  '  h += "</div>";\n'
+  '  return h;\n'
+  '}'],
+ [['  function paint(html){\n    const el = document.getElementById("wxWarn");\n    if(el) el.innerHTML = html;\n  }'],
+  '  function paint(html){\n'
+  '    const el = document.getElementById("wxWarn");\n'
+  '    if(el){\n'
+  '      const tmp = document.createElement("template");\n'
+  '      tmp.innerHTML = html;\n'
+  '      const quiet = tmp.content.querySelector(".quiet span");\n'
+  '      window.__wxWarnStatus = {loc:locNow(), text:quiet ? quiet.textContent : ""};\n'
+  '      if(el.innerHTML) el.innerHTML = "";\n'
+  '    }\n'
+  '    if(typeof window.__wxCompactSync === "function") window.__wxCompactSync();\n'
+  '  }']]
+COMPACT_UI = '<!-- COMPACT:UI:START -->\n<details id="wxAllLegends">\n<summary>Legenden</summary>\n<div class="xlg-section" id="xlg-warnings"><h3>Warnstufen</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-symbols"><h3>Wettersymbole</h3><div class="xlg-content"><div id="wxSymbols"></div></div></div>\n<div class="xlg-section" id="xlg-confidence"><h3>Prognosesicherheit</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-hourly"><h3>Stundenverlauf</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-temp"><h3>Charts · Temperatur &amp; Frostgrenze</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-precip"><h3>Charts · Neuschnee &amp; Niederschlag</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-radar"><h3>Vorschaukarte</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-globe"><h3>Weltkugel</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-polar"><h3>Polarvortex · Tageswerte</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-polarlive"><h3>Polarvortex · Live-Ansicht</h3><div class="xlg-content"></div></div>\n<div class="xlg-section" id="xlg-notation"><h3>Kennzeichnung und Sicht</h3><div class="xlg-content"></div></div>\n</details>\n<!-- COMPACT:UI:END -->\n'
+COMPACT_ASSETS = '<!-- COMPACT:ASSETS:START -->\n<style id="wxCompactStyle">\n#wxWarn,#lageWarn{display:none!important}\n#l1:not(.wx-legend-moved),#l2:not(.wx-legend-moved),#radarLegend:not(.wx-legend-moved),#glegend:not(.wx-legend-moved),#pvDayLegend:not(.wx-legend-moved),.pvlegend:not(.wx-legend-moved),#wxWarnLegend:not(.wx-legend-moved),#todayHourly>details.hdrop{display:none!important}\n#todayCards .tc.wx-warned,#p4wrap .p4.wx-warned{box-shadow:inset 5px 0 0 var(--wx-warn);outline:1px solid var(--wx-warn);outline-offset:-1px}\n#todayCards .wx-warned,#p4wrap .wx-warned,#p4wrap .wx-daywarn{--wx-warn:#8b949e}\n#todayCards .wx-warned.wl1,#p4wrap .wx-warned.wl1,#p4wrap .wx-daywarn.wl1{--wx-warn:#217a38}\n#todayCards .wx-warned.wl2,#p4wrap .wx-warned.wl2,#p4wrap .wx-daywarn.wl2{--wx-warn:#d6b500}\n#todayCards .wx-warned.wl3,#p4wrap .wx-warned.wl3,#p4wrap .wx-daywarn.wl3{--wx-warn:#ee8b2e}\n#todayCards .wx-warned.wl4,#p4wrap .wx-warned.wl4,#p4wrap .wx-daywarn.wl4{--wx-warn:#bd2020}\n#todayCards .wx-warned.wl5,#p4wrap .wx-warned.wl5,#p4wrap .wx-daywarn.wl5{--wx-warn:#8b0000}\n#todayCards .tc.elapsed.wx-warned{opacity:1;filter:none}\n.wx-compact-warn,#todayCards .wx-compact-warn,#p4wrap .p4 .wbadge.wx-compact-warn,#p4wrap .wx-daywarn .wx-compact-warn{\n display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:3px 0 0;padding:0 5px;border-radius:5px;\n font-size:10.5px;line-height:1.4;font-weight:700;white-space:normal;overflow-wrap:anywhere;background:#e5e7eb;color:#27303a;border:1px solid #a8afb8}\n.wx-compact-warn.wl1,#todayCards .wx-compact-warn.wl1,#p4wrap .p4 .wbadge.wx-compact-warn.wl1,#p4wrap .wx-daywarn .wx-compact-warn.wl1{background:#217a38;color:#fff;border-color:#217a38}\n.wx-compact-warn.wl2,#todayCards .wx-compact-warn.wl2,#p4wrap .p4 .wbadge.wx-compact-warn.wl2,#p4wrap .wx-daywarn .wx-compact-warn.wl2{background:#ffe14d;color:#17212b;border-color:#c9aa00}\n.wx-compact-warn.wl3,#todayCards .wx-compact-warn.wl3,#p4wrap .p4 .wbadge.wx-compact-warn.wl3,#p4wrap .wx-daywarn .wx-compact-warn.wl3{background:#ffa64d;color:#17212b;border-color:#df8127}\n.wx-compact-warn.wl4,#todayCards .wx-compact-warn.wl4,#p4wrap .p4 .wbadge.wx-compact-warn.wl4,#p4wrap .wx-daywarn .wx-compact-warn.wl4{background:#bd2020;color:#fff;border-color:#bd2020}\n.wx-compact-warn.wl5,#todayCards .wx-compact-warn.wl5,#p4wrap .p4 .wbadge.wx-compact-warn.wl5,#p4wrap .wx-daywarn .wx-compact-warn.wl5{background:#8b0000;color:#fff;border-color:#8b0000}\n#dayTabs button.wx-daytab{background:#e5e7eb;color:#27303a;border-color:#8b949e}\n#dayTabs button.wx-daytab.wl1{background:#217a38;color:#fff;border-color:#217a38}\n#dayTabs button.wx-daytab.wl2{background:#ffe14d;color:#17212b;border-color:#c9aa00}\n#dayTabs button.wx-daytab.wl3{background:#ffa64d;color:#17212b;border-color:#df8127}\n#dayTabs button.wx-daytab.wl4{background:#bd2020;color:#fff;border-color:#bd2020}\n#dayTabs button.wx-daytab.wl5{background:#8b0000;color:#fff;border-color:#8b0000}\n#dayTabs button.wx-daytab.on{outline:2px solid #14283c;outline-offset:-3px}\n#p4wrap .wx-daywarn{margin:0 0 6px;font-size:12px}\n#p4wrap .wx-daywarn>summary{cursor:pointer}\n#p4wrap .wx-daywarn>.wx-fallback-detail{padding:6px 8px;background:#fff;border-radius:6px;border-left:4px solid var(--wx-warn)}\n#wxAllLegends{margin:12px 0 8px;background:#fff;border:1px solid var(--line,#e3e9f0);border-radius:12px;padding:0 12px;color:#14283c;font-size:12px;line-height:1.4}\n#wxAllLegends>summary{cursor:pointer;padding:9px 0;font-size:14px;font-weight:700;color:var(--acc,#0f4c81)}\n#wxAllLegends .xlg-section{border-top:1px solid var(--line,#e3e9f0);padding:8px 0;min-width:0}\n#wxAllLegends h3{font-size:13px;margin:0 0 5px;color:#14283c}\n#wxAllLegends .wl-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0}\n#wxAllLegends .wl-row b{min-width:140px}\n#wxSymbols{display:flex;flex-wrap:wrap;gap:6px 12px}\n#wxSymbols span{display:inline-flex;align-items:center;gap:4px}\n#wxSymbols svg{width:24px;height:24px;flex:none}\n#wxAllLegends .hleg{display:flex;flex-wrap:wrap;gap:4px 14px;border:0;padding:0;color:var(--mut,#5b6b7c)}\n#wxAllLegends .hleg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px;border-radius:2px}\n#wxAllLegends .hleg i.sq{height:9px;width:9px}\n#wxAllLegends .hnote{font-size:11.5px;color:var(--mut,#5b6b7c);margin:5px 0 0;padding:0}\n#wxAllLegends .glegend{background:#14243b;color:#e2e8f0;border-radius:7px;padding:8px;margin:0}\n#wxAllLegends .legend,#wxAllLegends .radarLegend{margin:0;color:#475569}\n#wxAllLegends .xlg-conf{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 6px}\n#wxAllLegends .xlg-conf span{padding:1px 7px;border-radius:6px;font-weight:700}\n#wxAllLegends p{margin:4px 0}\n</style>\n<script>\n(function(){\n"use strict";\nconst $=id=>document.getElementById(id);\nconst all=$("wxAllLegends");\nif(!all)return;\nconst levels=["wl1","wl2","wl3","wl4","wl5"];\nconst classes=levels.concat(["wl-unknown"]);\nconst esc=v=>String(v==null?"":v).replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\'":"&#39;"}[c]));\nconst slot=k=>$("xlg-"+k).querySelector(".xlg-content");\nconst cls=it=>it&&levels.includes(it.cls)?it.cls:"wl-unknown";\nfunction top(hits){\n const sorted=hits.slice().sort((a,b)=>(b.rank||0)-(a.rank||0));\n return sorted.find(it=>cls(it)!=="wl-unknown")||sorted[0];\n}\nfunction description(hits){return hits.map(it=>(it.event||"Unwetterwarnung")+" · "+(cls(it)==="wl-unknown"?"Stufe unbekannt":it.level)+(it.window?" · "+it.window:"")).join("; ");}\nfunction badge(hits){\n const t=top(hits),c=cls(t),b=document.createElement("div");\n b.className="wbadge wl-badge wx-compact-warn "+c;\n b.textContent="⚠ "+(hits.some(it=>cls(it)==="wl-unknown")?"Stufe unbekannt · ":"")+(t.event||"Unwetterwarnung")+(hits.length>1?" +"+(hits.length-1):"");\n b.title=description(hits);b.setAttribute("aria-label",b.title);\n return b;\n}\nfunction official(){\n const id=window.__wxLocId;\n if(id==="thalwil")return ["https://www.meteoswiss.admin.ch/wetter/gefahren/warnkarte.html","MeteoSchweiz"];\n if(id==="porto_cervo"||String(id||"").startsWith("free:"))return ["https://www.meteoalarm.org/","MeteoAlarm"];\n return ["https://warnungen.zamg.at/","GeoSphere Austria"];\n}\nfunction details(hits){\n return hits.map(it=>\'<div><span class="wl-badge \'+cls(it)+\'">\'+esc(cls(it)==="wl-unknown"?"Stufe unbekannt":it.level)+\'</span> <b>\'+esc(it.event)+\'</b>\'+\n (it.window?\'<div>\'+esc(it.window)+\'</div>\':\'\')+(it.desc?\'<div>\'+esc(it.desc)+\'</div>\':\'\')+\'</div>\').join("")+\n \'<div><a href="\'+esc(official()[0])+\'" target="_blank" rel="noopener">Offizielle Warnungen: \'+esc(official()[1])+\'</a></div>\';\n}\nfunction tile(el,hits,today){\n if(!el)return;\n const sig=JSON.stringify(hits);\n if(el.dataset.wxCompact===sig)return;\n el.dataset.wxCompact=sig;\n el.classList.remove("wx-warned",...classes);\n el.querySelectorAll(":scope > .wbadge,:scope .wx-compact-warn").forEach(x=>x.remove());\n if(el.hasAttribute("data-wx-title")){el.removeAttribute("title");el.removeAttribute("data-wx-title");}\n if(!hits.length)return;\n el.classList.add("wx-warned",cls(top(hits)));\n const b=badge(hits);\n const head=today&&el.querySelector(":scope > .wh > div");\n if(head)head.appendChild(b);else el.appendChild(b);\n if(today){el.title=description(hits);el.setAttribute("data-wx-title","1");}\n}\nfunction warnings(){\n const api=window.__wxCompact;\n if(!api)return;\n const info=api.info();\n if(!info)return;\n const pack=window.__wxWarnBox;\n const items=pack&&pack.loc===info.loc&&(!window.__wxLocId||window.__wxLocId===info.loc)&&Array.isArray(pack.items)?pack.items:[];\n const hits=iv=>items.filter(it=>api.hits(it,iv[0],iv[1]));\n const today=Array.from(document.querySelectorAll("#todayCards > .tc"));\n today.forEach((el,i)=>{if(info.today[i])tile(el,hits(info.today[i]),true);});\n info.days.forEach(d=>{\n   const tab=document.querySelector(\'#dayTabs button[data-d="\'+d.date+\'"]\');\n   const dh=hits([d.start,d.end]);\n   if(tab){\n     const sig=JSON.stringify(dh);\n     if(tab.dataset.wxCompact!==sig){\n       if(!tab.hasAttribute("data-wx-label"))tab.setAttribute("data-wx-label",tab.textContent);\n       tab.dataset.wxCompact=sig;\n       tab.classList.remove("wx-daytab",...classes);\n       tab.textContent=tab.getAttribute("data-wx-label");\n       tab.removeAttribute("title");tab.removeAttribute("aria-label");\n       if(dh.length){\n         const c=cls(top(dh));\n         tab.classList.add("wx-daytab",c);\n         tab.textContent="⚠ "+tab.textContent+(dh.some(it=>cls(it)==="wl-unknown")?" · Stufe unbekannt":"");\n         tab.title=description(dh);\n         tab.setAttribute("aria-label",tab.getAttribute("data-wx-label")+" · "+tab.title);\n       }\n     }\n   }\n   const block=document.querySelector(\'#p4wrap .dayblock[data-date="\'+d.date+\'"]\');\n   if(!block)return;\n   block.querySelectorAll(".p4grid > .p4").forEach((el,i)=>{if(d.windows[i])tile(el,hits(d.windows[i]),false);});\n\n   // Preserve warnings outside the available time windows (e.g. early morning of day 1).\n   const covered=items.filter(it=>info.days.some(day=>{\n     const db=document.querySelector(\'#p4wrap .dayblock[data-date="\'+day.date+\'"]\');\n     if(db){\n       const ts=db.querySelectorAll(".p4grid > .p4");\n       return day.windows.some((w,i)=>ts[i]&&ts[i].tagName==="BUTTON"&&api.hits(it,w[0],w[1]));\n     }\n     return day.windows.some(w=>api.hits(it,w[0],w[1]));\n   }));\n   const missing=dh.filter(it=>!covered.includes(it));\n   const fs=JSON.stringify(missing);\n   let old=block.querySelector(":scope > .wx-daywarn");\n   if(old&&old.dataset.wxCompact!==fs){old.remove();old=null;}\n   if(missing.length&&!old){\n     const det=document.createElement("details");\n     det.className="wx-daywarn "+cls(top(missing));\n     det.dataset.wxCompact=fs;\n     const sm=document.createElement("summary");sm.appendChild(badge(missing));\n     const body=document.createElement("div");body.className="wx-fallback-detail";body.innerHTML=details(missing);\n     det.appendChild(sm);det.appendChild(body);\n     const head=block.querySelector(".dayhead");\n     if(head)head.after(det);else block.prepend(det);\n   }\n });\n // Details of forecast tiles use the official link already generated by the forecast renderer.\n}\nfunction move(el,key){\n if(!el)return;\n el.classList.add("wx-legend-moved");\n const dest=slot(key);\n if(el.parentNode!==dest)dest.appendChild(el);\n}\nfunction legends(){\n const wl=$("wxWarnLegend");\n if(wl){\n   const body=wl.querySelector(".wl-body");\n   if(body){\n     const w=document.createElement("div");w.id="wxWarnLegend";\n     while(body.firstChild)w.appendChild(body.firstChild);\n     wl.replaceWith(w);\n     move(w,"warnings");\n   }else move(wl,"warnings");\n }\n document.querySelectorAll("#todayHourly details.hdrop").forEach(d=>{\n   const dest=slot("hourly");\n   dest.replaceChildren(...Array.from(d.children).filter(x=>x.tagName!=="SUMMARY"));\n   d.remove();\n });\n move($("l1"),"temp");move($("l2"),"precip");move($("radarLegend"),"radar");\n move($("glegend"),"globe");move($("pvDayLegend"),"polar");\n document.querySelectorAll(".pvlegend").forEach((el)=>{\n   if(!all.contains(el)){el.removeAttribute("aria-hidden");move(el,"polarlive");}\n });\n document.querySelectorAll(".legend,.hleg,.radarLegend,.glegend").forEach(el=>{\n   if(all.contains(el)||el.closest("#legacy"))return;\n   move(el,"notation");\n });\n const sym=$("wxSymbols");\n if(sym&&!sym.childNodes.length&&window.__wxCompact)sym.innerHTML=window.__wxCompact.symbols();\n\n if(!$("wxConfidenceLegend")){\n   const c=document.createElement("div");c.id="wxConfidenceLegend";\n   c.innerHTML=\'<div class="xlg-conf"><span style="background:#e3f5ea;color:#157347">Hoch ≥ 75 %</span><span style="background:#fff4d6;color:#8a5a00">Mittel 50–74 %</span><span style="background:#fde4e4;color:#b42318">Gering &lt; 50 %</span></div>\';\n   slot("confidence").appendChild(c);\n   const cm=document.createElement("div");cm.id="wxConfidenceMethod";slot("confidence").appendChild(cm);\n }\n document.querySelectorAll("#kCaveat li").forEach(li=>{\n   const b=li.querySelector("b");\n   if(b&&b.textContent.startsWith("Prognosesicherheit")){\n     const cm=$("wxConfidenceMethod");cm.replaceChildren();\n     const p=document.createElement("p");p.append(...Array.from(li.childNodes));cm.appendChild(p);li.remove();\n   }\n });\n const foot=$("kFoot");\n if(foot){\n   Array.from(foot.childNodes).forEach(n=>{\n     if(n.nodeType===3&&n.textContent.trim().startsWith("Kennzeichnung:")){\n       const prev=n.previousSibling;\n       const text=n.textContent.trim().replace(/^Kennzeichnung:\\s*/,"");\n       const p=document.createElement("p");p.textContent=text;\n       const vis=document.createElement("p");\n       vis.innerHTML=\'Sicht: <span style="color:var(--good);font-weight:650">gute Sicht</span> · <span style="color:var(--warn);font-weight:650">eingeschränkte Sicht</span> · <span style="color:var(--bad);font-weight:650">schlechte Sicht</span>. ⚠ Wind in einer 4-h-Kachel: Böen ab 55 km/h.\';\n       slot("notation").append(p,vis);\n       n.remove();\n       if(prev&&prev.nodeType===1&&prev.tagName==="BR")prev.remove();\n     }\n   });\n }\n let status=$("wxLegendWarningStatus");\n if(!status){status=document.createElement("p");status.id="wxLegendWarningStatus";slot("warnings").appendChild(status);}\n const st=window.__wxWarnStatus;\n const off=official();\n const text=st&&st.loc===window.__wxLocId&&st.text?st.text:"Warnungen werden in den betroffenen Vorhersagekacheln angezeigt.";\n const markup=esc(text)+\' · <a href="\'+esc(off[0])+\'" target="_blank" rel="noopener">\'+esc(off[1])+\'</a>\';\n if(status.innerHTML!==markup)status.innerHTML=markup;\n}\nlet queued=false;\nfunction run(){\n queued=false;\n observer.disconnect();\n try{legends();warnings();}\n finally{observer.observe(document.body,{childList:true,subtree:true});}\n}\nfunction schedule(){\n if(queued)return;\n queued=true;setTimeout(run,0);\n}\nconst observer=new MutationObserver(schedule);\nwindow.__wxCompactSync=schedule;\nwindow.addEventListener("wx-location-change",schedule);\nrun();\n// Location-specific data can finish loading before the final notification.\nwindow.addEventListener("load",schedule);\n})();\n</script>\n<!-- COMPACT:ASSETS:END -->\n'
+
+
+def add_compact_layout(page):
+    import re
+    new = page
+    for olds, replacement in COMPACT_REPLACEMENTS:
+        if replacement in new:
+            continue
+        found = [old for old in olds if new.count(old) == 1]
+        if len(found) != 1:
+            raise RuntimeError("Cannot apply compact layout: expected one anchor: " + olds[0][:120])
+        new = new.replace(found[0], replacement, 1)
+    for kind in ("UI", "ASSETS"):
+        start = "<!-- COMPACT:" + kind + ":START -->"
+        end = "<!-- COMPACT:" + kind + ":END -->"
+        if start in new or end in new:
+            new, count = re.subn(re.escape(start) + r".*?" + re.escape(end) + r"\n", "", new, flags=re.S)
+            if count != 1 or start in new or end in new:
+                raise RuntimeError("Cannot update compact layout: malformed " + kind)
+    anchor = '</footer>\n</div>\n\n<div id="legacy"'
+    if new.count(anchor) != 1:
+        raise RuntimeError("Cannot add legends: end-of-page anchor not found")
+    new = new.replace(anchor, '</footer>\n' + COMPACT_UI + '</div>\n\n<div id="legacy"', 1)
+    if new.count("</body>") != 1:
+        raise RuntimeError("Cannot add compact layout: expected one </body>")
+    return new.replace("</body>", COMPACT_ASSETS + "</body>", 1)
+
+
+def ensure_compact_layout():
+    path = ROOT / "index.html"
+    if not path.is_file():
+        return
+    old = path.read_bytes().decode("utf-8")
+    new = add_compact_layout(old)
+    if new != old:
+        path.write_bytes(new.encode("utf-8"))
+
+COMPACT_WARNING_MIGRATIONS = []
+
 def main():
     t0 = time.time()
     ensure_sitenav()
     ensure_hourly_r3()
+    ensure_webcams()
+    ensure_warning_colors()
+    ensure_compact_layout()
     Path(DATA).mkdir(parents=True, exist_ok=True)
     now_local = dt.datetime.now(TZ)
     start_date = now_local.date()
@@ -2227,4 +2764,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] in (["--webcams-only"], ["--layout-only"]):
+        ensure_webcams()
+        ensure_warning_colors()
+        ensure_compact_layout()
+    else:
+        main()
