@@ -33,7 +33,7 @@
     "as_of": "2027-01-01",
     "source": "SNB Staff Desk commentary, 1 January 2027"
   },
-  "nowcast_hint": "There is no staff LIK component nowcast on this page; that model is pending. Official BFS, SECO and SNB readings are shown with their V / (d) labels. The 10 December policy call and the hawk/dove score are staff judgment.",
+  "nowcast_hint": "Sealed staff LIK nowcast for December 2026 (d): headline −0.2% m/m, +1.3% y/y; core 1 0.0% m/m, +0.6% y/y. Official BFS, SECO and SNB readings are shown with their V / (d) labels. The 10 December policy call and the hawk/dove score are staff judgment.",
   "nowcast_note": "HOLD at 0.00%. Hold 64 / +25 bp 34 / cut 2 (own estimate). Derivation: the SNB's conditional forecast stays inside 0–2% with the policy rate at 0% over the whole horizon (V), core is 0.6% (V), and the Taylor line is 0.40% (d). The hawkish tilt is in the language and in a small medium-term upward revision (+0.1 pp per quarter from 2027Q3 on, d from the table), not in the reaction condition being met. Hike 34 is above our pre-meeting 22 for December because there are three more months of data and the Board has now named broader dynamics; it is not based on the overstated overshoot. Strongest counter-argument: the SNB itself says inflation rose more than it expected in September, energy and the weaker franc could keep imported inflation high, and several peer central banks are tightening; if broader dynamics show up in core, March becomes a live hike.",
   "nowcasts": [
     {
@@ -559,7 +559,7 @@
       }
     ]
   },
-  "charts_hint": "Official BFS and SNB series from the 12 November baseline note, plus a LIK month-on-month benchmark backtest (benchmarks only; the component model is pending). Daily Bloomberg BFIX-based FX rates are not shown.",
+  "charts_hint": "Official BFS and SNB series from the 12 November baseline note, plus a LIK month-on-month benchmark backtest (benchmarks only; the sealed December 2026 LIK nowcast is in section 3a). Daily Bloomberg BFIX-based FX rates are not shown.",
   "charts": [
     {
       "file": "charts/ch_cpi_yy_2026-12-02.png",
@@ -593,12 +593,12 @@
       "file": "charts/lik_mom_benchmarks_2011_2026.png",
       "wide": true,
       "title": "Swiss LIK month-on-month benchmark backtest — benchmarks only",
-      "subtitle": "Recursive, real-time-style benchmarks for official BFS LIK headline and core 1 month-on-month (not seasonally adjusted), scored against the published 1-decimal print. The component nowcast model is pending and is not in this chart. This is not a track record of a staff nowcast.",
+      "subtitle": "Recursive, real-time-style benchmarks for official BFS LIK headline and core 1 month-on-month (not seasonally adjusted), scored against the published 1-decimal print. The sealed December 2026 LIK nowcast (section 3a) is not in this chart. This is not a track record of a staff nowcast.",
       "caption": "Source: already-produced SNB-desk benchmark backtest of 12 November 2026, built from the stored BFS LIK25B25 workbook (su-d-05.02.66, published 3 November 2026); the backtest uses this 3 November workbook vintage, while the page's CPI extract is the 2 December 2026 vintage. Chart series are official 1-decimal MoM (V) and already-produced benchmark forecasts (d). Error statistics in the boxes are the already-produced full-sample (2011-01–2026-10, n=190) and 2024-01–2026-10 (n=34) figures from that backtest note, same rounding. Forecasts use only data available before that month. A seasonal naïve benchmark has a slightly lower headline MAE than the seasonal mean over 2011–2026 (0.176 vs 0.187) but not over 2024–26 (0.174 vs 0.159). Core 1 is already smooth; forecasting zero is similar to the seasonal mean over the long window. No new model was estimated. Quality of error statistics: (d).",
-      "note": "Benchmarks only. The component model is pending. Units are percentage points, month-on-month, not seasonally adjusted, scored against the official 1-decimal print. The chart shows 2018–October 2026 for readability; the error statistics are for the samples named in the boxes."
+      "note": "Benchmarks only; the sealed December 2026 LIK nowcast is shown separately in section 3a. Units are percentage points, month-on-month, not seasonally adjusted, scored against the official 1-decimal print. The chart shows 2018–October 2026 for readability; the error statistics are for the samples named in the boxes."
     }
   ],
-  "charts_note": "Daily exchange rates computed by the SNB from Bloomberg BFIX are not shown (licensed origin; the SNB republishes them for information only). Official monthly FX from cube devkum is shown instead. The LIK backtest is a set of simple benchmarks, not a sealed staff nowcast; a component model is pending and is not published here.",
+  "charts_note": "Daily exchange rates computed by the SNB from Bloomberg BFIX are not shown (licensed origin; the SNB republishes them for information only). Official monthly FX from cube devkum is shown instead. The LIK backtest is a set of simple benchmarks, not a sealed staff nowcast; the sealed December 2026 LIK nowcast is shown separately in section 3a.",
   "caveats": [
     "- The decision, forecast table and FX sentence are V from the official press release and the official HTML table (release manifest 20261210T091653Z, RM pull 10:10).",
     "- Quarter alignment: the stored September forecast CSV was shifted by one quarter (E20261210-5eb9); RM fixed it at about 10:22. The corrected September 2026Q4 value is 1.2 (V). The October–November average of about 1.45% (d) uses October 1.5 (V, BFS) and November 1.4 (V, SNB press release).",
@@ -622,8 +622,8 @@
       "reason": "Not used. Official quarterly purchase/sale figures were not located and are listed as a gap."
     },
     {
-      "item": "An unsealed LIK component-nowcast prototype and any incomplete November preview",
-      "reason": "Not a sealed nowcast and not shown on this public page. Only official prints and the already-produced benchmark backtest are shown."
+      "item": "Unsealed LIK nowcast variants and any incomplete November preview",
+      "reason": "Only the sealed December 2026 LIK v1 nowcast is shown; unsealed variants and incomplete previews are not shown."
     },
     {
       "item": "SIX official six-decimal SARON",
@@ -643,7 +643,7 @@
     "Official quarterly FX-intervention purchase/sale figures for 2026 Q3 were not located.",
     "SIX official six-decimal SARON was not fetched. Latest SNB two-decimal print is 30 December 2026 (−0.04%, V); the SNB current-rates Excel (file date 31 Dec 2026, pulled 1 Jan 2027) has no SARH value for 31 December 2026 (not imputed).",
     "Official SNB or SECO output-gap / r* series were not fetched. The Taylor comparison is illustrative (d).",
-    "November 2026 CPI was published on 2 December 2026, 08:30 (V, BFS): headline 1.4% y/y, core 1 0.6% y/y. A staff LIK component nowcast is not shown.",
+    "November 2026 CPI was published on 2 December 2026, 08:30 (V, BFS): headline 1.4% y/y, core 1 0.6% y/y. The sealed staff nowcast for December 2026 is shown in section 3a.",
     "Sight deposits: latest weekly observation in the SNB cube snbgwdchfsgw (published 2026-12-28 10:00) is Friday 25 December 2026, total CHF 461,288 mn (V). The chart on this page shows the series to 25 December 2026.",
     "No later official trade-weighted CHF index was fetched after the SNB’s September “around 3%” TWI figure.",
     "The June 2026 SNB growth figure that was later raised to 1.5–2% was not re-fetched."
@@ -655,5 +655,129 @@
     "latest": "R10 0.622 on 2026-12-30 (V); SARON -0.04 on 2026-12-30 (V); SNB balance sheet end-November 2026: total assets CHF 924,570 mn (V); LIK Nov 2026 headline 1.4% y/y, core 1 0.6% (V); EUR/CHF Nov 2026 average 0.91978 (V); sight deposits CHF 461,288 mn (461.3 bn) on 2026-12-25 (V); SNB business-cycle signals 2026 Q4: UVJQ 0.65, UERW 0.79 (V); BESTA outlook 2026 Q3 1.0309 (V); INDPAU B–E Sep 2026 −4.2% y/y unadjusted, provisional (V); SECO GDP Q3 2026 +0.2% q/q (V).",
     "obs_as_of": "2026-12-30",
     "refreshed": "2027-01-01T06:52:00+01:00"
+  },
+  "lik_nowcast_dec2026": {
+    "model": "Staff LIK v1",
+    "target_month": "2026-12",
+    "quality": "d",
+    "headline": {
+      "mom_pct": -0.151,
+      "yoy_pct": 1.258,
+      "display": "−0.2% m/m · +1.3% y/y",
+      "band_10_90_mom_pct": {
+        "hi": 0.123,
+        "lo": -0.337
+      },
+      "band_16_84_mom_pct": {
+        "hi": 0.051,
+        "lo": -0.288
+      },
+      "band_method": "empirical_oos_quantiles_2015_2026_n143"
+    },
+    "core1": {
+      "mom_pct": -0.039,
+      "yoy_pct": 0.616,
+      "display": "0.0% m/m · +0.6% y/y",
+      "method": "10-year seasonal mean"
+    },
+    "seal_sequence": 1,
+    "sealed_at_zurich": "2 Jan 2027 08:57 CET",
+    "seal_record_sha256": "0f007b30baac70c12e873620caa7a5790748d51f8bf26cea392ef5341256a9a4",
+    "payload_sha256": "2de341bd2d40edbe280421f2a1625a11925d224d727932aa039f5128dd4a7ef8",
+    "release_at_zurich": "5 Jan 2027 08:30 CET",
+    "full_december_sensitivity": {
+      "headline_mom_pct": -0.163,
+      "headline_yoy_pct": 1.246
+    },
+    "disclosure": "Post-hoc go-rule revision: On 2 Jan 2027, after seeing the historical backtest results (2015–2026 and 2024–2026) and the Nov 2026 shadow-run score (n = 1), the go-rule was revised to compare v1 only against the 10-year seasonal mean. Under the original Nov 2026 rule, which also required beating v0, v1 was NO-GO by 0.001 pp. The v0 benchmark was dropped because it uses BFS fuel prices published simultaneously with the LIK and cannot be formed before release. The revised rule was approved before sealing.",
+    "caveat": "Post-hoc selection inflates the apparent statistical significance: the reported p-values are too optimistic and do not account for this change of rule. The backtest uses revised BFS data (current vintage, base Dec 2025) with 2026 energy weights for all years, not real-time data vintages; only the availability lags of the proxy inputs approximate real-time conditions.",
+    "source": "Source: BFS (OPEN-BY), SNB (data.snb.ch, non-commercial use), U.S. EIA. Derived nowcasts and index values (d) are staff calculations."
+  },
+  "fipi_ch": {
+    "index": "FIPI-CH V8_PUBLIC",
+    "role": "risk monitor",
+    "quality": "d",
+    "info_month": "2026-12",
+    "as_of": "2027-01-02",
+    "value": 0.947,
+    "previous_month": 0.858,
+    "mom3": 0.233,
+    "fresh_components": "8/8",
+    "components": [
+      {
+        "id": "c01_lik_core1_yoy",
+        "name": "LIK core 1, y/y",
+        "reference_period": "2026-11",
+        "published_date": "2026-12-02",
+        "value": 0.5687,
+        "unit": "%",
+        "z_capped": 0.418
+      },
+      {
+        "id": "c02_lik_services_yoy",
+        "name": "LIK services, y/y",
+        "reference_period": "2026-11",
+        "published_date": "2026-12-02",
+        "value": 1.1757,
+        "unit": "%",
+        "z_capped": 0.621
+      },
+      {
+        "id": "c03_bfs_ppi_yoy",
+        "name": "BFS producer prices, y/y",
+        "reference_period": "2026-11",
+        "published_date": "2026-12-15",
+        "value": 0.6555,
+        "unit": "%",
+        "z_capped": 0.317
+      },
+      {
+        "id": "c04_bfs_ipi_yoy",
+        "name": "BFS import prices, y/y",
+        "reference_period": "2026-11",
+        "published_date": "2026-12-15",
+        "value": 4.4945,
+        "unit": "%",
+        "z_capped": 1.152
+      },
+      {
+        "id": "c05_snb_neer_inv_yoy",
+        "name": "SNB effective exchange rate, inverted y/y",
+        "reference_period": "2026-11",
+        "published_date": "2026-12-01",
+        "value": 1.3503,
+        "unit": "%",
+        "z_capped": 0.805
+      },
+      {
+        "id": "c06_brent_chf_yoy",
+        "name": "Brent in CHF, y/y",
+        "reference_period": "2026-12",
+        "published_date": "2026-12-29",
+        "value": 53.8605,
+        "unit": "%",
+        "z_capped": 1.193
+      },
+      {
+        "id": "c07_snb_kosiq_vpe",
+        "name": "SNB expected sales prices",
+        "reference_period": "2026-Q4",
+        "published_date": "2026-12-16 15:00",
+        "value": 0.52,
+        "unit": "",
+        "z_capped": 3.0
+      },
+      {
+        "id": "c08_bfs_besta_outlook",
+        "name": "BFS employment outlook (BESTA)",
+        "reference_period": "2026-Q3",
+        "published_date": "2026-11-26",
+        "value": 1.0309,
+        "unit": "",
+        "z_capped": 0.073
+      }
+    ],
+    "caveat": "Risk monitor only, not a trading signal. The level does not reliably predict future changes in inflation. Three-month momentum led core inflation in the backtest, but that result is not significant after correcting for multiple tests.",
+    "source": "Source: BFS (OPEN-BY), SNB (data.snb.ch, non-commercial use), U.S. EIA. Derived nowcasts and index values (d) are staff calculations."
   }
 }
