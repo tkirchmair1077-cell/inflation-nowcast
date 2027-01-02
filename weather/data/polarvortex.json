@@ -1,6 +1,6 @@
 {
   "generated_at": "2027-01-01T23:32+01:00",
-  "stale": false,
+  "stale": true,
   "stale_after_h": 36,
   "season": "2026/2027",
   "analysis_date": "2027-01-01",
@@ -12,8 +12,8 @@
   "gfs_cycle": "2027-01-01T18:00Z",
   "gfs_mirror": "nomads",
   "forecast_label": "GFS-Prognose",
-  "status_de": "Polarwirbel normal: U10 60°N am 01.01.2027 29,4 m/s (Analyse, GFS-Lückenfüllung), Klimamittel 36,3 m/s. SSW in diesem Winter am 10.11.2026 (U10 −0,4 m/s). Keine SSW in der GFS-Prognose bis 11.01.2027.",
-  "subtitle_de": "Täglich aktualisiert · Analyse (GFS-Lückenfüllung) 01.01.2027 · GFS-Prognose bis 11.01.2027",
+  "status_de": "Polarwirbel normal: U10 60°N am 01.01.2027 29,4 m/s (Analyse, GFS-Lückenfüllung), Klimamittel 36,3 m/s. SSW in diesem Winter am 10.11.2026 (U10 −0,4 m/s). Keine SSW in der GFS-Prognose bis 11.01.2027. Datenstand 01.01.2027; letzter erfolgreicher Abruf. Letzter guter GFS-Stand 11.01.2027.",
+  "subtitle_de": "Täglich aktualisiert · Analyse (GFS-Lückenfüllung) 01.01.2027 · GFS-Prognose bis 11.01.2027 · veraltet, letzter GFS-Stand 11.01.2027",
   "state": "normal",
   "state_de": "Normal",
   "latest": {
@@ -1280,5 +1280,7 @@
       "role": "Auffüllen fehlender Analysetage und 16-Tage-Prognose, zonal gemittelt (d)"
     }
   ],
-  "provenance_de": "Analyse: NASA Ozone Watch (MERRA-2; aktuelle Tage GEOS FP) bis 29.12.2026, danach GFS-Lückenfüllung bis 01.01.2027. Klimatologie 1978/1979 bis 2025/2026: Mittel, Spanne min–max und 10–90 %. GFS-Prognose aus GFS-Lauf 2027-01-01T18:00Z (nomads), zonal gemittelt aus dem 1°-Gitter (d). Keine übernommenen Fremdgrafiken. Quellen: NASA Ozone Watch, NOAA/NCEP GFS."
+  "provenance_de": "Analyse: NASA Ozone Watch (MERRA-2; aktuelle Tage GEOS FP) bis 29.12.2026, danach GFS-Lückenfüllung bis 01.01.2027. Klimatologie 1978/1979 bis 2025/2026: Mittel, Spanne min–max und 10–90 %. GFS-Prognose aus GFS-Lauf 2027-01-01T18:00Z (nomads), zonal gemittelt aus dem 1°-Gitter (d). Keine übernommenen Fremdgrafiken. Quellen: NASA Ozone Watch, NOAA/NCEP GFS. Die Daten sind veraltet; der letzte erfolgreiche Stand bleibt stehen.",
+  "stale_reason": "GFS unavailable, keeping last good file: GFS cycle incomplete",
+  "checked_at": "2027-01-02T04:36+01:00"
 }
